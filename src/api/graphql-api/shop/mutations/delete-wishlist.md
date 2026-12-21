@@ -39,7 +39,7 @@ examples:
         solution: Use a valid wishlist item IRI from the wishlists collection query
 ---
 
-# Delete Wishlist Item
+# Remove a Wishlist Item
 
 ## About
 
@@ -70,6 +70,8 @@ Authorization: Bearer <accessToken>
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `wishlist` | `Wishlist!` | The deleted wishlist item. |
+| `wishlist` | `Wishlist` | The deleted wishlist item. |
 | `wishlist.id` | `ID!` | IRI identifier of the removed item. |
 | `wishlist._id` | `Int!` | Numeric identifier of the removed item. |
+
+The payload keeps the full `Wishlist` type, so `product`, `customer`, `channel`, `shared` and the timestamps remain selectable on the deleted item — it does not collapse to `id` alone.

@@ -39,18 +39,18 @@ A newly created section is created switched off with a staged status, so an empt
 | [adminAppearanceThemes](/api/graphql-api/admin/appearance/themes/list) | Installed and available themes, with the channels each runs on |
 | [adminAppearanceTheme](/api/graphql-api/admin/appearance/themes/detail) | One theme by code |
 | [adminAppearanceThemeImpact](/api/graphql-api/admin/appearance/themes/impact) | What activating a theme would leave behind |
-| [createAdminAppearanceThemeActivate](/api/graphql-api/admin/appearance/themes/activate) | Point channels at a theme |
+| [activateAdminAppearanceTheme](/api/graphql-api/admin/appearance/themes/activate) | Point channels at a theme |
 | [adminAppearanceSections](/api/graphql-api/admin/appearance/sections/list) | Sections of a theme for one channel, in render order |
 | [adminAppearanceSection](/api/graphql-api/admin/appearance/sections/detail) | One section with its translations |
 | [createAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/create) | Add a section to a theme and channel |
 | [updateAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/update) | Write a section's published values |
 | [deleteAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/delete) | Remove a section |
-| [createAdminAppearanceSectionDraft](/api/graphql-api/admin/appearance/sections/draft) | Hold options as an unpublished draft |
-| [createAdminAppearanceSectionStatus](/api/graphql-api/admin/appearance/sections/status) | Stage a section on or off |
-| [createAdminAppearanceSectionReorder](/api/graphql-api/admin/appearance/sections/reorder) | Stage a new render order |
-| [createAdminAppearanceSectionDuplicate](/api/graphql-api/admin/appearance/sections/duplicate) | Copy a section and its content |
-| [createAdminAppearanceSectionPublish](/api/graphql-api/admin/appearance/sections/publish) | Promote every staged edit |
-| [createAdminAppearanceSectionDiscard](/api/graphql-api/admin/appearance/sections/discard) | Throw away every staged edit |
+| [saveDraftAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/draft) | Hold options as an unpublished draft |
+| [updateStatusAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/status) | Stage a section on or off |
+| [reorderAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/reorder) | Stage a new render order |
+| [duplicateAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/duplicate) | Copy a section and its content |
+| [publishSectionsAdminAppearanceTheme](/api/graphql-api/admin/appearance/sections/publish) | Promote every staged edit |
+| [discardSectionsAdminAppearanceTheme](/api/graphql-api/admin/appearance/sections/discard) | Throw away every staged edit |
 | [adminAppearanceSectionFields](/api/graphql-api/admin/appearance/sections/fields) | Field schema and current options |
 | [adminAppearanceSectionPreview](/api/graphql-api/admin/appearance/sections/preview) | The theme with staged edits applied |
 

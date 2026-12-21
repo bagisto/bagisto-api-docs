@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: get-customer-downloadable-products
-    title: Get All Customer Downloadable Products
+    title: List the Customer's Downloadable Products
     description: Retrieve all downloadable product purchases for the authenticated customer.
     request: |
       GET /api/shop/customer-downloadable-products
@@ -55,12 +55,12 @@ examples:
         cause: Missing or invalid customer Bearer token
         solution: Login and provide a valid customer authentication token
       - error: 401 Unauthorized
-        cause: Storefront key is missing or invalid
-        solution: Provide a valid X-STOREFRONT-KEY header
+        cause: The X-STOREFRONT-KEY header is missing, or the customer token is missing or invalid — an invalid or inactive key answers 403 instead
+        solution: Send the storefront key, and a current accessToken — refresh it with POST /api/shop/customer/refresh when the error is access_token_expired
 
 ---
 
-# Get Customer Downloadable Products
+# List the Customer's Downloadable Products
 
 Retrieve all downloadable product purchases belonging to the authenticated customer. This is a **read-only** API — customers can view their purchased downloadable links, check download status, and see remaining downloads.
 
@@ -94,6 +94,7 @@ GET /api/shop/customer-downloadable-products
 | `downloadCanceled` | Integer | Number of canceled downloads |
 | `status` | String | Purchase status: `available`, `expired`, or `pending` |
 | `remainingDownloads` | Integer | `downloadBought` minus used and canceled. `null` when the purchase has no download cap. |
+| `orderNumber` | String | Order number of the order the purchase belongs to. |
 | `order` | String | Path of the order, e.g. `/api/shop/customer-orders/384`. Not a nested object. |
 | `customer` | String | Path of the owning customer. |
 | `downloadUrl` | String | Absolute URL of the download route. It needs both auth headers, so it is a request URL rather than a shareable link. |

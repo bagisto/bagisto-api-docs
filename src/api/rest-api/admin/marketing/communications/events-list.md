@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: list
-    title: List Events
+    title: List Marketing Events
     description: Paginated list of every marketing event, returned in the { data, meta } envelope.
     query: |
       curl -X GET "https://your-domain.com/api/admin/marketing/events?per_page=10&page=1" \
@@ -48,7 +48,7 @@ examples:
       }
 ---
 
-# List Events
+# List Marketing Events
 
 Lists every marketing event in the store — the data behind the admin **Marketing →
 Communications → Events** datagrid.

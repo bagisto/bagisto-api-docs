@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: detail
-    title: Catalog Rule Detail
+    title: Get a Catalog Rule
     description: Full payload for a single catalog rule, including conditions, channels, and customer groups.
     query: |
       curl -X GET "https://your-domain.com/api/admin/marketing/catalog-rules/126" \
@@ -43,7 +43,7 @@ examples:
       }
 ---
 
-# Catalog Rule Detail
+# Get a Catalog Rule
 
 Returns a single catalog rule with its full field set — the data behind the admin
 **Marketing → Promotions → Catalog Rules** view screen.

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: send
-    title: Send Campaign
+    title: Send a Marketing Campaign
     description: Queue the campaign email to every subscribed member of its customer group.
     query: |
       curl -X POST "https://your-domain.com/api/admin/marketing/campaigns/5/send" \
@@ -20,7 +20,7 @@ examples:
       }
 ---
 
-# Send Campaign
+# Send a Marketing Campaign
 
 Queues a campaign's email — the **Send** action on the admin **Marketing →
 Communications → Campaigns** screen.

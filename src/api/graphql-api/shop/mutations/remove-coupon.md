@@ -5,9 +5,9 @@ examples:
     title: Remove Coupon
     description: Remove an applied coupon code from the cart.
     query: |
-      mutation createRemoveCoupon {
-        createRemoveCoupon(input: {}) {
-          removeCoupon {
+      mutation removeCouponCart {
+        removeCouponCart(input: {}) {
+          cart {
             id 
             discountAmount
             grandTotal
@@ -17,8 +17,8 @@ examples:
     response: |
       {
         "data": {
-          "createRemoveCoupon": {
-            "removeCoupon": {
+          "removeCouponCart": {
+            "cart": {
               "id": "5163",
               "discountAmount": 0,
               "grandTotal": 5000
@@ -28,7 +28,7 @@ examples:
       }
 ---
 
-# Remove Coupon
+# Remove the Coupon from the Cart
 
 Remove an applied coupon code from the cart.
 
@@ -43,13 +43,21 @@ This mutation supports both authenticated customers and guest users:
 Authorization: Bearer <accessToken>
 ```
  
+## Arguments
+
+`removeCouponCart` drops whichever coupon the current cart carries, so it takes no cart-specific arguments — send `input: {}`.
+
+| Argument | Type | Description |
+|----------|------|-------------|
+| `clientMutationId` | `String` | Arbitrary string echoed back in the payload. |
+
 ## Response
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `createRemoveCoupon` | Cart | Updated cart without coupon |
-| `message` | String | Success or error message |
-| `success` | Boolean | Removal success status |
+| `cart` | `removeCouponCartPayloadData` | Updated cart without coupon |
+| `cart.message` | String | Success or error message |
+| `cart.success` | Boolean | Removal success status |
 
 ## Cart Response Fields
 
@@ -59,7 +67,6 @@ Authorization: Bearer <accessToken>
 | `couponCode` | String | Coupon code (null if removed) |
 | `discountAmount` | Float | Discount amount (0 if removed) |
 | `grandTotal` | Float | Cart total without discount |
-| `discountAmount` | Float | Discounted amount  |
 
 ## Behavior
 
@@ -72,10 +79,11 @@ Authorization: Bearer <accessToken>
 
 ```json
 {
-  "errors": {
-    "cartId": ["Cart not found."],
-    "coupon": ["No coupon is currently applied to this cart."]
-  }
+  "errors": [
+    {
+      "message": "No coupon is currently applied to this cart."
+    }
+  ]
 }
 ```
 

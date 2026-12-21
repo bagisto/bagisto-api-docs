@@ -3,14 +3,14 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Start Import
+    title: Start an Import Batch
     query: |
       curl -X POST "https://your-domain.com/api/admin/settings/data-transfer/imports/12/start" -H "Authorization: Bearer <token>"
     response: |
       { "stats": { "processed": 10, "total": 12, "invalid": 0 }, "import": { "id": 12, "type": "products", "action": "append", "state": "processing", "processedRowsCount": 10, "invalidRowsCount": 0, "errorsCount": 0, "createdAt": "2026-06-08 09:00:00" } }
 ---
 
-# Start Import
+# Start an Import Batch
 
 | Endpoint | Method |
 |----------|--------|
@@ -42,4 +42,4 @@ A full import runs through these stages, in order:
 | Import has not been validated / is not valid | `400` |
 | `process_in_queue` requested but the queue is not configured | `400` |
 
-Permission: `settings.data_transfer.imports.edit`.
+Permission: `settings.data_transfer.imports.import`.

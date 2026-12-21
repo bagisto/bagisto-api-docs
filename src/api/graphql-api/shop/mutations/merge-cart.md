@@ -5,11 +5,11 @@ examples:
     title: Merge Guest Cart with Customer Cart
     description: Merge a guest cart into the authenticated customer's cart. Pass the guest cart's _id as cartId and the customer's Bearer token in the Authorization header. Returns the full merged cart with all items.
     query: |
-      mutation createMergeCart {
-        createMergeCart(input: {
+      mutation mergeCart {
+        mergeCart(input: {
           cartId: 4929
         }) {
-          mergeCart {
+          cart {
             grandTotal
             discountAmount
             cartToken
@@ -97,8 +97,8 @@ examples:
     response: |
       {
         "data": {
-          "createMergeCart": {
-            "mergeCart": {
+          "mergeCart": {
+            "cart": {
               "grandTotal": 2584,
               "discountAmount": 0,
               "cartToken": "4928",
@@ -253,11 +253,11 @@ examples:
         solution: Ensure the guest cart contains at least one item before merging
 ---
 
-# Merge Cart
+# Merge a Guest Cart into the Customer Cart
 
 ## About
 
-The `createMergeCart` mutation merges a guest (unauthenticated) cart into the authenticated customer's cart. This is essential for preserving the shopping experience when a guest user logs in after adding items to their cart. Use this mutation to:
+The `mergeCart` mutation merges a guest (unauthenticated) cart into the authenticated customer's cart. This is essential for preserving the shopping experience when a guest user logs in after adding items to their cart. Use this mutation to:
 
 - Transfer guest cart items to the customer's cart after login
 - Preserve products added during anonymous browsing
@@ -267,7 +267,7 @@ The `createMergeCart` mutation merges a guest (unauthenticated) cart into the au
 
 1. A guest user browses the store and adds items to a cart using the [Create Cart](/api/graphql-api/shop/mutations/create-cart) mutation, which returns a `cartToken` and cart `_id`
 2. The guest decides to log in via the [Customer Login](/api/graphql-api/shop/mutations/customer-login) mutation and receives a Bearer token
-3. The `createMergeCart` mutation is called with the guest cart's `_id` as `cartId` and the customer's Bearer token in the `Authorization` header
+3. The `mergeCart` mutation is called with the guest cart's `_id` as `cartId` and the customer's Bearer token in the `Authorization` header
 4. The system merges all guest cart items into the customer's cart and returns the updated cart state
 
 ## Authentication
@@ -283,13 +283,17 @@ X-STOREFRONT-KEY: <storefrontKey>
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
-| `cartId` | `Int!` | Yes | The `_id` of the guest cart to merge. This is the numeric ID returned by the [Create Cart](/api/graphql-api/shop/mutations/create-cart) mutation during the guest session. |
+| `cartId` | `Int` | Yes | The `_id` of the guest cart to merge. This is the numeric ID returned by the [Create Cart](/api/graphql-api/shop/mutations/create-cart) mutation during the guest session. |
+| `guestCartToken` | `String` | No | The guest session's `cartToken`, as an alternative to `cartId`. |
+| `clientMutationId` | `String` | No | Arbitrary string echoed back in the payload. |
 
 ## Response
 
+The payload answers under `cart`.
+
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | `String` | The merged cart ID (customer's cart) |
+| `id` | `ID!` | The merged cart ID (customer's cart) |
 | `itemsCount` | `Int` | Total number of distinct items in the merged cart |
 | `grandTotal` | `Float` | Updated grand total of the merged cart |
 | `success` | `Boolean` | Whether the merge was successful |
@@ -299,14 +303,14 @@ X-STOREFRONT-KEY: <storefrontKey>
 
 ```
 Guest Session:
-  1. createCartToken → get cartToken + cart _id (e.g. 364)
-  2. addProductInCart → add items using guest cart token
+  1. createCart → get cartToken + cart _id (e.g. 364)
+  2. addItemCart → add items using guest cart token
 
 Login:
-  3. createCustomerLogin → get customer Bearer token
+  3. createCustomerSession → get customer Bearer token
 
 Merge:
-  4. createMergeCart(cartId: 364) → with customer Bearer token
+  4. mergeCart(cartId: 364) → with customer Bearer token
      → Guest cart items are now in the customer's cart
 ```
 

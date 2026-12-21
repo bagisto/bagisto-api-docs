@@ -5,9 +5,9 @@ examples:
     title: Cancel Import
     description: Aborts a pending or processing import. The field name follows API Platform naming — clients typically alias it.
     query: |
-      mutation CancelImport($input: cancelAdminSettingsDataTransferImportCancelInput!) {
-        cancelAdminSettingsDataTransferImportCancel(input: $input) {
-          adminSettingsDataTransferImportCancel {
+      mutation CancelImport($input: cancelAdminSettingsDataTransferImportInput!) {
+        cancelAdminSettingsDataTransferImport(input: $input) {
+          adminSettingsDataTransferImport {
             _id
             state
             message
@@ -18,15 +18,14 @@ examples:
     variables: |
       {
         "input": {
-          "id": "/api/admin/settings/data-transfer/imports/3/cancel",
           "importId": 3
         }
       }
     response: |
       {
         "data": {
-          "cancelAdminSettingsDataTransferImportCancel": {
-            "adminSettingsDataTransferImportCancel": {
+          "cancelAdminSettingsDataTransferImport": {
+            "adminSettingsDataTransferImport": {
               "_id": 3,
               "state": "cancelled",
               "message": "Import cancelled successfully.",
@@ -45,7 +44,7 @@ Aborts an import that is still running. Sets its `state` to `cancelled`.
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `cancelAdminSettingsDataTransferImportCancel` | Mutation | Cancel a pending/processing import |
+| `cancelAdminSettingsDataTransferImport` | Mutation | Cancel a pending/processing import |
 
 ### Cancellable states
 
@@ -53,7 +52,7 @@ Only `pending` or `processing` imports can be cancelled. Any other state (e.g. `
 
 ## Quirks
 
-- The input takes the import's `importId` **and** an `id` (the cancel IRI) — API Platform requires the `id` field on every non-create mutation.
+- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0; sending it is now a validation error.
 - Select `_id` for the numeric import id; the payload `id` IRI does not resolve on mutation results.
 
 The example uses an illustrative import. Replace it with a pending/processing import in your store — use the [`adminSettingsDataTransferImports`](./list.md) query to discover valid ids.

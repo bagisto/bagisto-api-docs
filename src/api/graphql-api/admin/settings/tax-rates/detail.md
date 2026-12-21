@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gql
-    title: Tax Rate Detail
+    title: Get a Tax Rate
     query: |
       query AdminSettingsTaxRate($id: ID!) {
         adminSettingsTaxRate(id: $id) {
@@ -45,7 +45,7 @@ examples:
       }
 ---
 
-# Tax Rate Detail
+# Get a Tax Rate
 
 Fetches a single tax rate by its IRI id. The payload carries every field of the rate, including the location (`state` / `country`) and the zip targeting (a single `zipCode`, or a `zipFrom`–`zipTo` range when `isZip` is `true`).
 

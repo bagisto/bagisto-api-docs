@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gql
-    title: Create RMA status
+    title: Create an RMA Status
     query: |
       mutation CreateAdminRmaStatus($input: createAdminRmaStatusInput!) {
         createAdminRmaStatus(input: $input) {
@@ -47,7 +47,7 @@ examples:
       }
 ---
 
-# Create RMA status
+# Create an RMA Status
 
 Creates a new RMA status. Permission: `sales.rma.statuses.create`.
 

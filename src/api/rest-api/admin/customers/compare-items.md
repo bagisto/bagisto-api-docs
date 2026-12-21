@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-compare
-    title: Get Customer's Compare Items
+    title: Get a Customer's Compare List
     description: The customer's compare list — the right-sidebar "Compare Items" panel on the Create-Order screen.
     query: |
       curl -X GET "https://your-domain.com/api/admin/customers/19/compare-items" \
@@ -24,13 +24,13 @@ examples:
       }
 ---
 
-# Customer Compare Items
+# Get a Customer's Compare List
 
 The products the customer has added to their compare list. Right-sidebar panel on the Create-Order screen.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/customers/{customerId}/compare-items` | GET |
+| `/api/admin/customers/{customer_id}/compare-items` | GET |
 
 ## Response Fields
 

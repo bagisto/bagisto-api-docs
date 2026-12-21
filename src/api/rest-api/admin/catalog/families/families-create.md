@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-family-create
-    title: Create Attribute Family
+    title: Create a New Attribute Family
     description: Creates an attribute family with optional nested attribute groups and per-group `custom_attributes`. `code` must be unique and pass the Code rule.
     query: |
       curl -X POST "https://your-domain.com/api/admin/catalog/families" \
@@ -55,7 +55,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# Attribute Family — Create
+# Create a New Attribute Family
 
 Creates a new attribute family. Mirrors **Catalog → Attribute Families → Create**
 in the Bagisto admin panel.

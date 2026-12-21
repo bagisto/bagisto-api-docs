@@ -8,16 +8,16 @@ Everything so far describes the API as a consumer sees it. This section is the o
 
 The API package is the host. It owns authentication, rate limiting, pagination, error shapes, the Swagger and GraphiQL playgrounds, and the schema. A module — product Q&A, a loyalty scheme, a marketplace — does not build any of that again. It registers a few classes, and its endpoints appear inside the same surface, with the same credentials and the same response conventions as the core ones.
 
-## What you get for free
+## What You Get for Free
 
 Register a resource and these already apply, with no work on your side:
 
 - **Both transports from one declaration.** A class that declares REST operations and GraphQL operations serves `/api/shop/...` and `POST /api/graphql` from the same code.
-- **The existing credentials.** Your shop endpoints accept the storefront key and the customer Bearer; your admin endpoints accept the Integration token. You never issue a token.
+- **The existing credentials.** Your shop endpoints accept the storefront key and the customer access token; your admin endpoints accept an admin access token or API token. You never issue a token.
 - **The playgrounds and the schema.** Your endpoints show up in Swagger UI, in GraphiQL's Docs panel, and in the exported OpenAPI/SDL files.
 - **The shared conventions.** Pagination, the `{ data, meta }` admin envelope, rate-limit headers, and the error bodies documented under [Status Codes](/api/errors).
 
-## What you write
+## What You Write
 
 Four kinds of class, and most endpoints need only the first two:
 
@@ -30,11 +30,11 @@ Four kinds of class, and most endpoints need only the first two:
 
 Then one method in your service provider tells the host where they are.
 
-## What the host gives you to build on
+## What the Host Gives You to Build On
 
 Two kinds of reuse. The first applies to every module; the second only if you are adding admin endpoints.
 
-### Errors, in every module
+### Errors, In Every Module
 
 Throw one of the host's five exceptions and it becomes the right HTTP status on REST and an entry in `errors[]` on GraphQL. You never format an error response yourself.
 
@@ -46,7 +46,7 @@ throw new ResourceNotFoundException(__('productquestion::app.api.errors.not-foun
 
 The others are `AuthenticationException` (401), `AuthorizationException` (403), `InvalidInputException` (400, or any status you pass — this is how you return a 422) and `OperationFailedException` (500). All live in `Webkul\BagistoApi\Exception`. [Full table](/api/for-developers/conventions#errors).
 
-### Admin listings, if you build them
+### Admin listings, If You Build Them
 
 An admin listing has to authenticate the token, page, sort, and wrap the rows in `{ data, meta }`. Two base classes in `Webkul\BagistoApi\Admin\State\Concerns` do all of that, leaving you the parts only your module knows:
 
@@ -65,14 +65,14 @@ class AdminProductQuestionProvider extends AbstractAdminCollectionProvider
 
 Two more from the same namespace:
 
-- **`ChecksAdminPermission`** — a trait. `$this->authorizedAdmin('catalog.product_questions.view')` returns the admin or throws 403, honouring both the token's own scope and the owner's role.
+- **`ChecksAdminPermission`** — a trait. `$this->authorizedAdmin('catalog.product_questions.view')` returns the admin or throws `403`, checked against that admin's **role**; an admin token carries no permissions of its own. For a listing that extends `AbstractAdminCollectionProvider`, override `readPermission()` instead — the base class authorizes before your query runs.
 - **`AdminAuthHelper::resolveAdmin()`** (in `Webkul\BagistoApi\Admin\Helper`) — the admin behind the Bearer token, when you need it outside those base classes.
 
-Storefront endpoints need none of this for auth: `Auth::guard('sanctum')->user()` returns the customer the host already authenticated, or `null` for a guest.
+Storefront endpoints need none of this for auth: `CurrentCustomer::user()` returns the customer the host already authenticated, or `null` for a guest. The guard is `customer-api`, not Sanctum.
 
 Everything else inside the API package is internal. If it is not on this page, do not extend or copy it — it can change in a patch release.
 
-## The example used throughout
+## The Example Used Throughout
 
 The pages that follow build one module, `Webkul\ProductQuestion` — customer questions and answers on a product page. It is deliberately ordinary, and it covers the four shapes almost every module needs:
 
@@ -85,7 +85,7 @@ The pages that follow build one module, `Webkul\ProductQuestion` — customer qu
 
 Substitute your own nouns; the wiring does not change.
 
-## Read in this order
+## Read in This Order
 
 1. **[Register Your Package](/api/for-developers/register-your-package)** — the service-provider wiring that makes the host see your classes.
 2. **[Build an Endpoint](/api/for-developers/build-an-endpoint)** — resource, provider, and the REST + GraphQL declarations.

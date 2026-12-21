@@ -55,6 +55,6 @@ Both the single [Delete](./delete.md) and [Mass delete](./mass-delete.md) operat
 | [Create a currency](./create.md) | `createAdminSettingsCurrency` mutation |
 | [Update a currency](./update.md) | `updateAdminSettingsCurrency` mutation |
 | [Delete a currency](./delete.md) | `deleteAdminSettingsCurrency` mutation |
-| [Mass delete currencies](./mass-delete.md) | `createAdminSettingsCurrencyMassDelete` mutation |
+| [Mass delete currencies](./mass-delete.md) | `massDeleteAdminSettingsCurrency` mutation |
 
 Permissions: `settings.currencies.create` / `.edit` / `.delete`.

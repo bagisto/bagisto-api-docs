@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-address-update
-    title: Update Customer Address
+    title: Update Address
     query: |
       curl -X PUT "https://your-domain.com/api/admin/customers/14/addresses/27" \
         -H "Authorization: Bearer <token>" \
@@ -29,17 +29,17 @@ examples:
       }
 ---
 
-# Update Customer Address
+# Update Address
 
 Edits an existing customer address. The update is partial — send only the fields you want to change. The response is the full updated address detail.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/customers/{customerId}/addresses/{id}` | PUT |
+| `/api/admin/customers/{customer_id}/addresses/{id}` | PUT |
 
 ### Ownership guard
 
-If the path `customerId` doesn't match the address's `customer_id`, the request returns 403. This prevents cross-customer edits via fabricated URLs.
+If the path `customer_id` doesn't match the address's `customer_id`, the request returns 403. This prevents cross-customer edits via fabricated URLs.
 
 Permission: `customers.addresses.edit`.
 

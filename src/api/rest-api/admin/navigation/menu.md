@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-menu
-    title: Get Admin Menu
+    title: Get the Admin Navigation Menu
     description: Returns the admin sidebar as a permission-filtered nested tree. The response below is trimmed to three top-level menus; a full-access token returns the whole sidebar.
     query: |
       curl -X GET "https://your-domain.com/api/admin/menu" \
@@ -85,7 +85,7 @@ examples:
       ]
 ---
 
-# Get Admin Menu
+# Get the Admin Navigation Menu
 
 | Endpoint | Method |
 |----------|--------|

@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-family-create
-    title: Create Attribute Family
+    title: Create a New Attribute Family
     description: Create an attribute family with optional nested groups and per-group custom attributes.
     query: |
       mutation CreateAdminAttributeFamily($input: createAdminAttributeFamilyInput!) {
@@ -49,7 +49,7 @@ examples:
       }
 ---
 
-# Attribute Family — Create (GraphQL)
+# Create a New Attribute Family (GraphQL)
 
 Creates a new attribute family. A family is the set of attribute groups (and the attributes within each group) that a product of that family is edited against. You may seed the family's structure inline by passing `attributeGroups`, where each group may carry `customAttributes` to attach existing attributes to it. `code` must be unique.
 

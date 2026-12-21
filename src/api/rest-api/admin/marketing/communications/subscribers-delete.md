@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: delete
-    title: Delete Newsletter Subscriber
+    title: Delete a Subscription
     description: Delete a newsletter subscriber by id.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/marketing/subscribers/26" \
@@ -16,7 +16,7 @@ examples:
       }
 ---
 
-# Delete Newsletter Subscriber
+# Delete a Subscription
 
 Deletes a newsletter subscriber — the **Delete** row action on the admin
 **Marketing → Communications → Newsletter Subscribers** screen. When the subscriber

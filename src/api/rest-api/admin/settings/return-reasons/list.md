@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: List Return Reasons
+    title: List RMA Reasons
     query: |
       curl -X GET "https://your-domain.com/api/admin/rma/reasons" -H "Authorization: Bearer <token>"
     response: |
@@ -35,7 +35,7 @@ examples:
       }
 ---
 
-# List RMA reasons
+# List RMA Reasons
 
 Returns the store's return reasons. Rows come back in the standard `{ data, meta }` envelope.
 
@@ -81,6 +81,6 @@ Each filter narrows the result; supplying more than one combines with logical **
 | `position` | Sort order in the returns form. |
 | `isAdmin` | `1` if the reason was created by an admin, `0` if it is a seeded reason. |
 | `resolutionType` | The return actions this reason allows — an array of `return` and/or `cancel_items`. |
-| `message` | `null` on create / update / read; populated only on the delete confirmation. |
+| `message` | `null` on create / update / read; populated on the mass-action confirmation. A single delete answers `204` with no body at all. |
 
 For how this menu fits the rest of the RMA settings, see the [menu overview](./).

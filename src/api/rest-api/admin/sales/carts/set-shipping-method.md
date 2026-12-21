@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-cart-set-shipping-method
-    title: Set Shipping Method
+    title: Select a Shipping Method for the Draft Cart
     description: Save the selected shipping method on the draft cart and recollect totals.
     query: |
       curl -X POST "https://your-domain.com/api/admin/carts/314/shipping-methods" \
@@ -42,7 +42,7 @@ examples:
 
 ---
 
-# Set Shipping Method
+# Select a Shipping Method for the Draft Cart
 
 Saves the chosen shipping method on the cart and recollects totals. The response
 is the full updated cart so the UI can render new totals without another fetch.
@@ -51,7 +51,7 @@ is the full updated cart so the UI can render new totals without another fetch.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/carts/{cartId}/shipping-methods` | POST |
+| `/api/admin/carts/{id}/shipping-methods` | POST |
 
 ## Sequence
 

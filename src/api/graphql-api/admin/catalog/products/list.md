@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-products-list
-    title: Add-Product Search (Create-Order)
+    title: Search Products
     description: The slim product search behind the admin Create-Order "Add Product" modal. Not the product listing — for the full datagrid with every column and filter use List Products. Returns all statuses by default, so disabled and draft products appear.
     query: |
       query AdminProducts($first: Int, $after: String, $type: String, $sku: String) {
@@ -10,7 +10,6 @@ examples:
           edges {
             cursor
             node {
-              id
               _id
               sku
               type
@@ -45,7 +44,6 @@ examples:
               {
                 "cursor": "MA==",
                 "node": {
-                  "id": "/api/admin/admin_products/2512",
                   "_id": 2512,
                   "sku": "SP-001",
                   "type": "simple",
@@ -69,7 +67,7 @@ examples:
         }
       }
   - id: admin-products-search
-    title: Free-Text Search
+    title: Search Products by Free Text
     description: The `query` argument matches SKU or product name partially, which is what the modal's search box sends as the admin types.
     query: |
       query AdminProducts($first: Int, $query: String) {
@@ -112,7 +110,7 @@ examples:
       }
 ---
 
-# Add-Product Search (Create-Order)
+# Search Products (GraphQL)
 
 The slim product **search** behind the admin **Create Order** screen's "Add Product" modal. It answers one question — which product is the admin picking? — and returns just enough to render a picker row.
 
@@ -146,7 +144,7 @@ Arguments combine with AND — more arguments narrow the result. `query` and `sk
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | ID! | Resource identifier in IRI form, `/api/admin/admin_products/<id>`. |
+| `id` | ID! | API Platform IRI. This search resource declares only the collection endpoint, so the IRI resolves to nothing — read `_id`. |
 | `_id` | Int | Numeric product id — the value to send when adding the item to a cart. |
 | `sku` | String | Product SKU. |
 | `type` | String | Product type. |

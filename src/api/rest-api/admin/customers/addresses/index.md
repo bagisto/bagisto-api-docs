@@ -17,7 +17,7 @@ A customer has at most one default address. When you create or update an address
 
 ## Ownership guard
 
-Every address belongs to exactly one customer. Address endpoints are nested under that customer (`/customers/{customerId}/addresses/...`), and an address whose owner doesn't match the `customerId` in the path is rejected with a `403` — one customer's addresses can never be read or modified through another customer.
+Every address belongs to exactly one customer. Address endpoints are nested under that customer (`/customers/{customer_id}/addresses/...`), and an address whose owner doesn't match the `customer_id` in the path is rejected with a `403` — one customer's addresses can never be read or modified through another customer.
 
 ## What create / update / delete do
 
@@ -30,11 +30,11 @@ Every address belongs to exactly one customer. Address endpoints are nested unde
 
 | Action | Endpoint |
 |--------|----------|
-| [List Addresses](../addresses.md) | `GET /api/admin/customers/{customerId}/addresses` |
-| [Address Detail](./detail.md) | `GET /api/admin/customers/{customerId}/addresses/{id}` |
-| [Create Address](./create.md) | `POST /api/admin/customers/{customerId}/addresses` |
-| [Update Address](./update.md) | `PUT /api/admin/customers/{customerId}/addresses/{id}` |
-| [Delete Address](./delete.md) | `DELETE /api/admin/customers/{customerId}/addresses/{id}` |
-| [Set as Default](./set-default.md) | `POST /api/admin/customers/{customerId}/addresses/{id}/set-default` |
+| [List Addresses](../addresses.md) | `GET /api/admin/customers/{customer_id}/addresses` |
+| [Address Detail](./detail.md) | `GET /api/admin/customers/{customer_id}/addresses/{id}` |
+| [Create Address](./create.md) | `POST /api/admin/customers/{customer_id}/addresses` |
+| [Update Address](./update.md) | `PUT /api/admin/customers/{customer_id}/addresses/{id}` |
+| [Delete Address](./delete.md) | `DELETE /api/admin/customers/{customer_id}/addresses/{id}` |
+| [Set as Default](./set-default.md) | `POST /api/admin/customers/{customer_id}/addresses/{id}/set-default` |
 
 Permissions: `customers.addresses.create` / `.edit` / `.delete`.

@@ -15,7 +15,7 @@ packages/Webkul/ProductQuestion/src/Api/
 └── Shop/State/ProductQuestionProcessor.php # the write path
 ```
 
-## The input DTO
+## The Input DTO
 
 A plain class listing the fields a caller may set. Nothing outside it can be written, which is the point.
 
@@ -42,7 +42,7 @@ class AskQuestionInput
 
 Snake_case properties again — a client sends `productId` and it lands on `$product_id`.
 
-## Declaring the operations
+## Declaring the Operations
 
 Point the REST `Post` and the GraphQL `Mutation` at the same input and the same processor:
 
@@ -84,9 +84,18 @@ new Mutation(
 ),
 ```
 
-`name: 'create'` on a resource whose `shortName` is `ProductQuestion` produces the field `createProductQuestion`. The host composes it as `{name}{ShortName}` — you never write the field name yourself.
+`name: 'create'` on a resource whose `shortName` is `ProductQuestion` produces the field `createProductQuestion`. The host composes it as `{name}{ShortName}` — you never write the field name yourself. Use the release's own vocabulary for the name: `create`, `update`, `delete`, or a domain verb such as `addItem`, `applyCoupon` or `cancel`, always followed by the resource it acts on.
 
-## The processor
+Two things about mutation inputs catch people out:
+
+- **Any mutation not named `create` gets a required `id` input injected**, because API Platform assumes it acts on an existing node. If your action does not take one — it reads the caller's own record, say — declare `args:` on the mutation to replace the generated argument list, or callers will be forced to invent an IRI.
+- **An input lists only the fields the mutation reads.** A field the processor ignores is now a validation error rather than being silently dropped, so do not leave speculative properties on an input DTO.
+
+### `args:` Versus `extraArgs:`
+
+On a `QueryCollection`, `args:` **replaces** the generated argument list — including the cursor arguments (`first`, `after`, `last`, `before`), which is why a collection declaring `args:` stops paginating. To add a filter argument and keep paging, use `extraArgs:` instead. Reach for `args:` only when you genuinely want a bespoke signature, and then set `paginationEnabled: false` so the field does not advertise paging it no longer has.
+
+## The Processor
 
 ```php
 namespace Webkul\ProductQuestion\Api\Shop\State;
@@ -158,7 +167,7 @@ $question = $this->questionRepository->create($payload);
 Event::dispatch('productquestion.question.create.after', $question);
 ```
 
-## Returning a result
+## Returning a Result
 
 Return an object the operation declares — a result DTO is the usual choice for an action:
 
@@ -185,7 +194,7 @@ class QuestionResult
 
 Never return a bare `stdClass`. An object the operation does not declare serialises to an empty payload — the request succeeds and the client receives `{}`.
 
-## File uploads are REST-only
+## File Uploads Are REST-Only
 
 A binary cannot travel in a JSON GraphQL request, so an upload endpoint is declared REST-only and the GraphQL mutation, if you declare one at all, exists to point callers at the REST route.
 
@@ -228,7 +237,7 @@ Validate the extension **and** the mime type, and never trust the client-supplie
 
 If you want the field to appear in the GraphQL schema so its absence is explicit rather than mysterious, declare the mutation and have the processor reject it with a message naming the REST route. That is what the core image endpoints do.
 
-## Assigning results in camelCase
+## Assigning Results in camelCase
 
 Result properties follow the same [snake_case rule](/api/for-developers/conventions#property-names) as every other resource. That leaves one wrinkle on the write path: processors often build the result with camelCase assignments, which do not land on a snake_case property. Add the host's trait and they do:
 
@@ -246,20 +255,20 @@ class QuestionResult
 
 Without it, `$result->questionId = 7` quietly creates a **new** dynamic property and the declared one stays null — so the field is empty on both transports, not just GraphQL. The alternative is to assign the snake_case names directly and skip the trait.
 
-## Try it
+## Try It
 
 ```bash
 curl -X POST "https://your-domain.com/api/shop/product-questions" \
   -H "Content-Type: application/json" \
   -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxx" \
-  -H "Authorization: Bearer 3627|DfkAK11F8qdqtaFVJPvBxlJyNbCSMNl8TFWhWm4G" \
+  -H "Authorization: Bearer <customer accessToken>" \
   -d '{"productId": 12, "question": "Does this ship with a charger?"}'
 ```
 
 ```graphql
 mutation {
   createProductQuestion(input: { productId: 12, question: "Does this ship with a charger?" }) {
-    questionResult {
+    productQuestion {
       id
       status
       createdAt
@@ -269,4 +278,6 @@ mutation {
 }
 ```
 
-Note the GraphQL payload wrapper: the mutation returns an object named after the declared output type in lowerCamelCase, and your fields are selected inside it.
+**The payload key is the resource, not the output type.** A mutation answers under `lcfirst(shortName)` of the resource it belongs to, whatever `output:` points at. `moveToCartWishlist` declares `output: CartData::class` and still answers under `wishlist`; `initiatePaymentCart` declares a payment-session output and still answers under `cart`. So a resource with `shortName: 'ProductQuestion'` answers under `productQuestion` even when it returns a `QuestionResult`. If you are unsure, read the `…Payload` type in the generated SDL rather than inferring it.
+
+The payload's `id` is the **IRI** of the resource the mutation acted on, read from the output's property that matches the resource's identifier — so give the output that property if you want a usable `id`.

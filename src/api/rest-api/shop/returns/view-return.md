@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: view-return
-    title: View a Return
+    title: Get One of the Customer's Return Requests
     description: Retrieve a single return (RMA) request owned by the authenticated customer, including its item, images and action flags.
     request: |
       GET /api/shop/returns/12
@@ -37,7 +37,7 @@ examples:
           {
             "id": 5,
             "path": "rma/12/damage-front.png",
-            "url": "https://example.com/storage/rma/12/damage-front.png"
+            "url": "https://example.com/api/shop/return-images/5"
           }
         ],
         "customAttributes": [
@@ -65,9 +65,9 @@ examples:
         solution: Only return IDs belonging to the logged-in customer can be viewed
 ---
 
-# View Return
+# Get One of the Customer's Return Requests
 
-Retrieve a single return (RMA) request **owned by the authenticated customer**, with the full detail — the returned item, attached images, status and the action flags (`canClose`, `canReopen`, `isExpired`). If the return does not exist or belongs to a different customer, the endpoint returns HTTP 404.
+Retrieve a single return (RMA) request **owned by the authenticated customer**, with the full detail — the returned item, attached images, status and the action flags (`canClose`, `canReopen`, `isExpired`), none of which the listing carries. If the return does not exist or belongs to a different customer, the endpoint returns HTTP 404.
 
 ## Endpoint
 
@@ -121,7 +121,7 @@ This endpoint requires an authenticated customer — send the storefront key and
 | `images` | array | Attached images. |
 | `images[].id` | integer | Image id. |
 | `images[].path` | string | Stored file path. |
-| `images[].url` | string | Public URL of the image. |
+| `images[].url` | string | URL of the image — `GET /api/shop/return-images/{id}`, which needs the customer token. It is not a public storage URL. |
 | `customAttributes` | array | Answers to the return's custom fields — `field_id`, `code`, `label`, `type`, `value`. Empty when the store has no custom fields. |
 | `customAttributes[].field_id` | integer | Id of the custom field that was answered. |
 | `customAttributes[].code` | string | Machine name of the custom field. |
@@ -143,7 +143,7 @@ This endpoint requires an authenticated customer — send the storefront key and
 
 ## Related Resources
 
-- [List Returns](/api/rest-api/shop/returns/list-returns) — the customer's own return requests
-- [List Return Messages](/api/rest-api/shop/returns/list-return-messages) — the conversation thread on a return
-- [Cancel a Return](/api/rest-api/shop/returns/cancel-return) — withdraw a return the customer raised
-- [Returns Overview](/api/rest-api/shop/returns/) — the returns menu overview, including the settings that gate it
+- [List the Customer's Return Requests](/api/rest-api/shop/returns/list-returns)
+- [List the Conversation Messages of a Return Request](/api/rest-api/shop/returns/list-return-messages)
+- [Cancel a Return Request](/api/rest-api/shop/returns/cancel-return) — withdraw a return the customer raised
+- [Returns (RMA)](/api/rest-api/shop/returns/) — the menu overview, including the settings that gate it

@@ -5,9 +5,9 @@ examples:
     title: Update Customer Profile
     description: Update the authenticated customer's profile information.
     query: |
-      mutation updateCustomerProfile($input: createCustomerProfileUpdateInput!) {
-        createCustomerProfileUpdate(input: $input) {
-          customerProfileUpdate {
+      mutation updateCustomerProfile($input: updateCustomerProfileInput!) {
+        updateCustomerProfile(input: $input) {
+          customerProfile {
             id
             firstName
             lastName
@@ -43,8 +43,8 @@ examples:
     response: |
       {
         "data": {
-          "createCustomerProfileUpdate": {
-            "customerProfileUpdate": {
+          "updateCustomerProfile": {
+            "customerProfile": {
               "id": "1",
               "firstName": "Jane",
               "lastName": "Doe",
@@ -68,9 +68,9 @@ examples:
     title: Update Customer Password
     description: Change the authenticated customer's password by providing the current password and a new password.
     query: |
-      mutation updateCustomerProfile($input: createCustomerProfileUpdateInput!) {
-        createCustomerProfileUpdate(input: $input) {
-          customerProfileUpdate {
+      mutation updateCustomerProfile($input: updateCustomerProfileInput!) {
+        updateCustomerProfile(input: $input) {
+          customerProfile {
             id
             success
             message
@@ -88,8 +88,8 @@ examples:
     response: |
       {
         "data": {
-          "createCustomerProfileUpdate": {
-            "customerProfileUpdate": {
+          "updateCustomerProfile": {
+            "customerProfile": {
               "id": "1",
               "success": true,
               "message": "Password updated successfully"
@@ -102,9 +102,9 @@ examples:
     title: Update Profile Image
     description: Upload a new profile image (base64 encoded) or remove the existing one.
     query: |
-      mutation updateCustomerProfile($input: createCustomerProfileUpdateInput!) {
-        createCustomerProfileUpdate(input: $input) {
-          customerProfileUpdate {
+      mutation updateCustomerProfile($input: updateCustomerProfileInput!) {
+        updateCustomerProfile(input: $input) {
+          customerProfile {
             id
             image
             success
@@ -121,8 +121,8 @@ examples:
     response: |
       {
         "data": {
-          "createCustomerProfileUpdate": {
-            "customerProfileUpdate": {
+          "updateCustomerProfile": {
+            "customerProfile": {
               "id": "1",
               "image": "/storage/customer/1/profile.jpg",
               "success": true,
@@ -133,7 +133,7 @@ examples:
       }
 ---
 
-# Update Customer Profile
+# Update the Customer Profile
 
 Update the authenticated customer's profile information. All input fields are optional — send only the fields you want to change.
 
@@ -152,9 +152,9 @@ Authorization: Bearer <accessToken>
 ## Mutation
 
 ```graphql
-mutation updateCustomerProfile($input: createCustomerProfileUpdateInput!) {
-  createCustomerProfileUpdate(input: $input) {
-    customerProfileUpdate {
+mutation updateCustomerProfile($input: updateCustomerProfileInput!) {
+  updateCustomerProfile(input: $input) {
+    customerProfile {
       id
       firstName
       lastName
@@ -188,15 +188,14 @@ mutation updateCustomerProfile($input: createCustomerProfileUpdateInput!) {
 | `password` | String | ⚠️ Conditional | New password |
 | `confirmPassword` | String | ⚠️ Conditional | New password confirmation (must match `password`) |
 | `subscribedToNewsLetter` | Boolean | ❌ No | Newsletter subscription flag |
-| `status` | String | ❌ No | Customer status (admin-controlled fields) |
-| `isVerified` | String | ❌ No | Verification status |
-| `isSuspended` | String | ❌ No | Suspension status |
 | `image` | String | ❌ No | Profile image as a base64 data URI (e.g. `data:image/jpeg;base64,...`) |
 | `deleteImage` | Boolean | ❌ No | Set to `true` to remove the existing profile image |
 
+The input accepts nothing else. `status`, `isVerified`, `isSuspended`, `_id`, `message` and `success` were accepted in v2.4.4 and ignored; in v3.0.0 they are gone from `updateCustomerProfileInput`, and sending one is a validation error. They remain readable in the response, where the server decides them.
+
 ## Response Fields
 
-The mutation returns the updated profile under `createCustomerProfileUpdate.customerProfileUpdate`.
+The mutation returns the updated profile under `updateCustomerProfile.customerProfile`.
 
 | Field | Type | Description |
 |-------|------|-------------|

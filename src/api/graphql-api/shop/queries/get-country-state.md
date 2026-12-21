@@ -138,7 +138,7 @@ examples:
             "_id": 16,
             "code": "DC",
             "defaultName": "District of Columbia",
-            "countryId": "244",
+            "countryId": 244,
             "countryCode": "US"
           }
         }
@@ -229,7 +229,7 @@ examples:
 
 ---
 
-# Get Country State
+# Get a Country State by ID
 
 ## About
 
@@ -262,9 +262,9 @@ This query returns comprehensive details about a single state including all tran
 | `defaultName` | `String!` | State name in default language. |
 | `countryId` | `Int!` | Associated country ID. |
 | `countryCode` | `String!` | Associated country code (e.g., 'US', 'CA'). |
-| `translations` | `StateTranslationCollection!` | All state translations. |
-| `translations.edges` | `[Edge!]!` | Translation edges. |
-| `translations.edges.node` | `StateTranslation!` | Individual translation. |
+| `translations` | `CountryStateTranslationCursorConnection` | All state translations. |
+| `translations.edges` | `[CountryStateTranslationEdge]` | Translation edges. |
+| `translations.edges.node` | `CountryStateTranslation` | Individual translation. |
 | `translations.edges.node.id` | `ID!` | Translation ID. |
 | `translations.edges.node.locale` | `String!` | Language locale code (e.g., 'en', 'ar', 'fr'). |
 | `translations.edges.node.defaultName` | `String!` | Translated state name. |

@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: delete-customer-address
-    title: Delete Customer Address
+    title: Delete a Customer Address
     description: Remove an address from the customer's address book.
     request: |
       DELETE /api/shop/customer-addresses/1
@@ -16,25 +16,25 @@ examples:
         solution: Provide valid Bearer token
       - error: 404 Not Found
         cause: No such address, or the address belongs to another customer — both answer the same way
-        solution: Delete only IDs returned by Get Customer Addresses for this customer
+        solution: Delete only IDs returned by Get All Customer Addresses for this customer
 
 ---
 
-# Delete Customer Address
+# Delete a Customer Address
 
 Remove an address from the customer's address book.
 
 ## Endpoint
 
 ```
-DELETE /api/shop/customer-addresses/{addressId}
+DELETE /api/shop/customer-addresses/{id}
 ```
 
 ## URL Parameters
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `addressId` | integer | Yes | Address ID to delete |
+| `id` | integer | Yes | Address ID to delete |
 
 ## Request Headers
 
@@ -50,14 +50,14 @@ DELETE /api/shop/customer-addresses/{addressId}
 ## Deletion Behaviour
 
 - The address row is removed outright and cannot be recovered.
-- Deleting the default address does **not** promote another one. The customer is left with no default until one is set explicitly, so re-set it with [Update Address](/api/rest-api/shop/customers/update-customer-address) if the flow depends on a default.
+- Deleting the default address does **not** promote another one. The customer is left with no default until one is set explicitly, so re-set it with [Update a Customer Address](/api/rest-api/shop/customers/update-customer-address) if the flow depends on a default.
 - The last remaining address can be deleted; an empty address book is allowed.
 - Addresses already captured on an order are snapshots stored with that order, so past orders keep their address after this call.
 - An ID belonging to another customer answers `404`, the same as an ID that does not exist — the endpoint never confirms that someone else's address is real.
 
 ## Use Cases
 
-- **Address-book "remove" button** — call with the row's `id`, then re-render from [Get Customer Addresses](/api/rest-api/shop/customers/get-customer-addresses); the response body carries nothing to render from.
+- **Address-book "remove" button** — call with the row's `id`, then re-render from [Get All Customer Addresses](/api/rest-api/shop/customers/get-customer-addresses); the response body carries nothing to render from.
 - **Cleaning up after a checkout** — the addresses saved during checkout carry an `addressType` of `cart_billing` or `cart_shipping`, so they can be pruned separately from the shopper's own entries.
 
 ## Best Practices
@@ -68,6 +68,6 @@ DELETE /api/shop/customer-addresses/{addressId}
 
 ## Related Resources
 
-- [Get Customer Addresses](/api/rest-api/shop/customers/get-customer-addresses) — the customer's saved address book
-- [Create Customer Address](/api/rest-api/shop/customers/create-customer-address) — add an address to the book
-- [Update Customer Address](/api/rest-api/shop/customers/update-customer-address) — patch one saved address
+- [Get All Customer Addresses](/api/rest-api/shop/customers/get-customer-addresses) — the customer's saved address book
+- [Create a Customer Address](/api/rest-api/shop/customers/create-customer-address) — add an address to the book
+- [Update a Customer Address](/api/rest-api/shop/customers/update-customer-address) — patch one saved address

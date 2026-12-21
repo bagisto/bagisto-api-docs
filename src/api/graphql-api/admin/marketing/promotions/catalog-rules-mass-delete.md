@@ -5,11 +5,11 @@ examples:
     title: Mass Delete Catalog Rules
     description: Delete several catalog rules in one call. Non-existent ids are silently skipped.
     query: |
-      mutation CreateAdminMarketingCatalogRuleMassDelete(
-        $input: createAdminMarketingCatalogRuleMassDeleteInput!
+      mutation MassDeleteAdminMarketingCatalogRule(
+        $input: massDeleteAdminMarketingCatalogRuleInput!
       ) {
-        createAdminMarketingCatalogRuleMassDelete(input: $input) {
-          adminMarketingCatalogRuleMassDelete {
+        massDeleteAdminMarketingCatalogRule(input: $input) {
+          adminMarketingCatalogRule {
             deleted
             skipped
             message
@@ -25,8 +25,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminMarketingCatalogRuleMassDelete": {
-            "adminMarketingCatalogRuleMassDelete": {
+          "massDeleteAdminMarketingCatalogRule": {
+            "adminMarketingCatalogRule": {
               "deleted": [12, 18],
               "skipped": [9999],
               "message": "Catalog rules deleted successfully."
@@ -48,7 +48,7 @@ New here? Read the [Catalog Rules overview](/api/graphql-api/admin/marketing/pro
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminMarketingCatalogRuleMassDelete` | Mutation | Delete multiple catalog rules |
+| `massDeleteAdminMarketingCatalogRule` | Mutation | Delete multiple catalog rules |
 
 ## Details
 

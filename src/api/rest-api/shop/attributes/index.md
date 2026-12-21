@@ -3,9 +3,9 @@ outline: false
 apiType: rest
 ---
 
-# Attribute
+# Attributes
 
-The Attribute menu exposes the catalog's attribute definitions — the named properties products carry (such as colour, size or brand) along with their selectable options and per-locale translations. Use it to build product filters, render variant selectors, and label attribute values in the shopper's language.
+The Attributes menu exposes the catalog's attribute definitions — the named properties products carry (such as colour, size or brand) along with their selectable options and per-locale translations. Use it to build product filters, render variant selectors, and label attribute values in the shopper's language.
 
 ## Attributes, Options and Translations
 
@@ -39,8 +39,8 @@ The product listing turns any filterable attribute code into a query parameter �
 
 | Operation | Method & Path | Description |
 |-----------|---------------|-------------|
-| [Attributes](/api/rest-api/shop/attributes/get-attributes) | `GET /api/shop/attributes` | List attribute definitions. |
+| [List Attributes and Get One by ID](/api/rest-api/shop/attributes/get-attributes) | `GET /api/shop/attributes[/{id}]` | List attribute definitions, or read one by ID. |
 | [Attribute Options](/api/rest-api/shop/attributes/get-attribute-options) | `GET /api/shop/attribute-options` | Flat collection of every option row. |
-| [Attribute Translations](/api/rest-api/shop/attributes/get-attribute-translations) | `GET /api/shop/attribute_translations` | Localised labels for an attribute. |
+| [Attribute Translations](/api/rest-api/shop/attributes/get-attribute-translations) | `GET /api/shop/attribute-translations` | Localised labels for an attribute. |
 
-All Attribute endpoints are public reads that require only the storefront key — see [Authentication](/api/rest-api/authentication).
+All Attributes endpoints are public reads that require only the storefront key — see [Authentication](/api/rest-api/authentication).

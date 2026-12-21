@@ -5,9 +5,9 @@ examples:
     title: Send Duplicate Invoice
     description: Emails a copy of the invoice. The recipient is the email you pass, or the order's customer email when omitted.
     query: |
-      mutation SendDuplicateInvoice($input: createAdminInvoiceSendDuplicateInput!) {
-        createAdminInvoiceSendDuplicate(input: $input) {
-          adminInvoiceSendDuplicate {
+      mutation SendDuplicateInvoice($input: sendDuplicateAdminInvoiceInput!) {
+        sendDuplicateAdminInvoice(input: $input) {
+          adminInvoice {
             id
             email
             success
@@ -25,8 +25,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminInvoiceSendDuplicate": {
-            "adminInvoiceSendDuplicate": {
+          "sendDuplicateAdminInvoice": {
+            "adminInvoice": {
               "id": "/api/admin/invoices/585",
               "email": "customer@example.com",
               "success": true,
@@ -45,9 +45,9 @@ GraphQL counterpart of `POST /api/admin/invoices/{id}/send-duplicate`. Emails a 
 
 | Operation | Type |
 |-----------|------|
-| `createAdminInvoiceSendDuplicate` | Mutation |
+| `sendDuplicateAdminInvoice` | Mutation |
 
-## Input (`createAdminInvoiceSendDuplicateInput`)
+## Input (`sendDuplicateAdminInvoiceInput`)
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|

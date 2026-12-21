@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-group-update-gql
-    title: Update Customer Group
+    title: Update a Customer Group
     query: |
       mutation Update($input: updateAdminCustomerGroupInput!) {
         updateAdminCustomerGroup(input: $input) {
@@ -44,7 +44,7 @@ examples:
       }
 ---
 
-# Update Customer Group (GraphQL)
+# Update a Customer Group (GraphQL)
 
 Updates a customer group. Send only the fields you want to change.
 

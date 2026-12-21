@@ -221,7 +221,7 @@ examples:
         solution: Use a valid cursor from a previous response
 ---
 
-# Get Currencies
+# List Currencies
 
 ## About
 
@@ -239,9 +239,9 @@ The query supports cursor-based pagination and allows you to fetch all currencie
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
-| `first` | `Int` | No | Number of currencies to retrieve from the start (forward pagination). Max: 100. |
+| `first` | `Int` | No | Number of currencies to retrieve from the start (forward pagination). Default: `10`, capped at `50`. |
 | `after` | `String` | No | Cursor to start after for forward pagination. |
-| `last` | `Int` | No | Number of currencies to retrieve from the end (backward pagination). Max: 100. |
+| `last` | `Int` | No | Number of currencies to retrieve from the end (backward pagination). Default: `10`, capped at `50`. |
 | `before` | `String` | No | Cursor to start before for backward pagination. |
 
 ## Possible Returns
@@ -251,7 +251,7 @@ The query supports cursor-based pagination and allows you to fetch all currencie
 | `edges` | `[CurrencyEdge!]!` | Array of currency edges containing currencies and cursors. |
 | `edges.node` | `Currency!` | The actual currency object with id, code, name, symbol, and other fields. |
 | `edges.cursor` | `String!` | Pagination cursor for this currency. Use with `after` or `before` arguments. |
-| `pageInfo` | `PageInfo!` | Pagination metadata object. |
+| `pageInfo` | `CurrencyPageInfo!` | Pagination metadata object. |
 | `pageInfo.hasNextPage` | `Boolean!` | Whether more currencies exist after the current page. |
 | `pageInfo.hasPreviousPage` | `Boolean!` | Whether currencies exist before the current page. |
 | `pageInfo.startCursor` | `String` | Cursor of the first currency on the current page. |
@@ -262,7 +262,7 @@ The query supports cursor-based pagination and allows you to fetch all currencie
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | `String!` | Unique identifier in format `/api/shop/currencies/{id}` |
+| `id` | `ID!` | Unique identifier in format `/api/shop/currencies/{id}` |
 | `_id` | `Int!` | Numeric identifier for the currency |
 | `code` | `String!` | ISO 4217 currency code (e.g., "USD", "EUR", "INR") |
 | `name` | `String!` | Display name of the currency (e.g., "US Dollar", "Euro") |

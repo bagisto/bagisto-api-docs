@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Get Section
+    title: Get a Section
     query: |
       curl -X GET "https://your-domain.com/api/admin/appearance/sections/3" \
         -H "Authorization: Bearer <token>"
@@ -30,7 +30,7 @@ examples:
       }
 ---
 
-# Get Section
+# Get a Section
 
 One section with every locale's content.
 

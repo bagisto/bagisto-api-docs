@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-group-create-gql
-    title: Create Customer Group
+    title: Create a New Customer Group
     query: |
       mutation Create($input: createAdminCustomerGroupInput!) {
         createAdminCustomerGroup(input: $input) {
@@ -44,7 +44,7 @@ examples:
       }
 ---
 
-# Create Customer Group (GraphQL)
+# Create a New Customer Group (GraphQL)
 
 Creates a new customer group. API-created groups are always user-defined (`isUserDefined: 1`) — the three built-in system groups cannot be created through the API.
 

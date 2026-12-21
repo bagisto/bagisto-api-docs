@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gql
-    title: Delete RMA status
+    title: Delete an RMA Status
     query: |
       mutation DeleteAdminRmaStatus($input: deleteAdminRmaStatusInput!) {
         deleteAdminRmaStatus(input: $input) {
@@ -35,7 +35,7 @@ examples:
       }
 ---
 
-# Delete RMA status
+# Delete an RMA Status
 
 Deletes a RMA status. Pass the resource IRI as `id`. Permission: `sales.rma.statuses.delete`.
 

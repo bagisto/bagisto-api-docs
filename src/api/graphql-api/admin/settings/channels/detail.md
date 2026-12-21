@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gql
-    title: Channel Detail
+    title: Get a Channel
     description: Fetch a single channel by id. The locale / currency / inventory-source assignments and the per-locale translations are field-selectable connections; the home-page SEO triplet is selectable as flat fields.
     query: |
       query AdminSettingsChannel($id: ID!) {
@@ -192,7 +192,7 @@ examples:
       }
 ---
 
-# Channel Detail
+# Get a Channel
 
 Returns a single channel by id. The assigned locales, currencies, inventory sources, and the per-locale translations are returned as field-selectable connections — pick exactly the node fields you need.
 

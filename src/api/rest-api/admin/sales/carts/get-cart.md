@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-cart-get
-    title: Get Cart
+    title: Get a Draft Cart
     description: Read an admin draft cart (items, totals, addresses, selected shipping/payment). Only `is_active = 0` (draft) carts are accessible; storefront carts return 403.
     query: |
       curl -X GET "https://your-domain.com/api/admin/carts/314" \
@@ -56,7 +56,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# Get Cart
+# Get a Draft Cart
 
 Returns the full draft-cart payload — line items (with type-specific
 `additional` data), totals, billing & shipping addresses, and the

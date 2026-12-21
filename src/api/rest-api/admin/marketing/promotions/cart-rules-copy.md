@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: copy
-    title: Copy Cart Rule
+    title: Copy a Cart Rule
     description: Duplicate an existing cart rule into a brand-new, inactive rule. Coupons are not copied.
     query: |
       curl -X POST "https://your-domain.com/api/admin/marketing/cart-rules/47/copy" \
@@ -37,14 +37,26 @@ examples:
         "usesAttributeConditions": 0,
         "sortOrder": 0,
         "couponCode": null,
-        "channels": [1],
-        "customerGroups": [2],
+        "channels": [
+          {
+            "id": 1,
+            "code": "default",
+            "name": "Default"
+          }
+        ],
+        "customerGroups": [
+          {
+            "id": 2,
+            "code": "general",
+            "name": "General"
+          }
+        ],
         "createdAt": "2026-06-09T14:10:55+05:30",
         "updatedAt": "2026-06-09T14:10:55+05:30"
       }
 ---
 
-# Copy Cart Rule
+# Copy a Cart Rule
 
 Duplicates an existing cart rule into a brand-new rule — the **Copy** row action on
 the admin **Marketing → Promotions → Cart Rules** datagrid.

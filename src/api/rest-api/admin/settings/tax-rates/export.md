@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Export Tax Rates (CSV)
+    title: Export Tax Rates as CSV
     query: |
       curl -X GET "https://your-domain.com/api/admin/settings/tax-rates/export?format=csv" \
         -H "Authorization: Bearer <token>" \
@@ -14,7 +14,7 @@ examples:
       3,us-ca-bay,CA,US,,94000,94999,8.25
       1,us-il-7,IL,US,62704,,,7.25
   - id: rest-xlsx
-    title: Export Tax Rates (XLSX)
+    title: Export Tax Rates as XLSX
     query: |
       curl -X GET "https://your-domain.com/api/admin/settings/tax-rates/export?format=xlsx" \
         -H "Authorization: Bearer <token>" \
@@ -26,7 +26,7 @@ examples:
       #  Content-Disposition: attachment; filename="tax-rates.xlsx").
       # Same columns as the CSV export, as the first sheet's header row plus one row per record.
   - id: rest-xls
-    title: Export Tax Rates (XLS)
+    title: Export Tax Rates as XLS
     query: |
       curl -X GET "https://your-domain.com/api/admin/settings/tax-rates/export?format=xls" \
         -H "Authorization: Bearer <token>" \
@@ -39,7 +39,7 @@ examples:
       # Same columns as the CSV export, as the first sheet's header row plus one row per record.
 ---
 
-# Export Tax Rates
+# Export Tax Rates as CSV, XLS or XLSX
 
 Downloads the Tax Rates list as a csv, xls or xlsx file — the API equivalent of the **Export** button on the Tax Rates screen.
 

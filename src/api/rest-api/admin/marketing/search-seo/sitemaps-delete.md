@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: delete
-    title: Delete Sitemap
+    title: Delete a Sitemap
     description: Delete a sitemap by id. Removes the row and its generated XML files.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/marketing/sitemaps/1" \
@@ -16,7 +16,7 @@ examples:
       }
 ---
 
-# Delete Sitemap
+# Delete a Sitemap
 
 Deletes a sitemap — the **Delete** row action on the admin **Marketing →
 Search & SEO → Sitemaps** screen. Removing a sitemap also deletes its generated

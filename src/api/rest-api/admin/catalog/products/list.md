@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-products-list
-    title: Add-Product Search (Create-Order)
+    title: Search Products
     description: The slim product search behind the admin Create-Order "Add Product" modal. Not the product listing — for the full datagrid with every column and filter use List Products. Returns all statuses by default, so disabled and draft products appear.
     query: |
       curl -X GET "https://your-domain.com/api/admin/products?sku=SP-001&type=simple&per_page=30&page=1" \
@@ -74,7 +74,7 @@ examples:
       }
 ---
 
-# Add-Product Search (Create-Order)
+# Search Products
 
 The slim product **search** behind the admin **Create Order** screen's "Add Product" modal. It answers one question — which product is the admin picking? — and returns just enough to render a picker row.
 

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: create
-    title: Create URL Rewrite
+    title: Create a URL Rewrite
     description: Create a 301 redirect from an old CMS page path to a new target path.
     query: |
       curl -X POST "https://your-domain.com/api/admin/marketing/url-rewrites" \
@@ -31,7 +31,7 @@ examples:
       }
 ---
 
-# Create URL Rewrite
+# Create a URL Rewrite
 
 Creates a URL rewrite — the **Create** action on the admin **Marketing →
 Search & SEO → URL Rewrites** screen.

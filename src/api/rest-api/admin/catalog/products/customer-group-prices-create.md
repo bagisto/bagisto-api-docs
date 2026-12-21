@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-product-cgp-create
-    title: Add a Customer-Group Price
+    title: Add a Customer-Group Price to a Product
     description: "Creates a new tier-price row. `customer_group_id: null` makes the price apply to every customer group. The combination `(qty, customer_group_id)` must be unique per product."
     query: |
       curl -X POST "https://your-domain.com/api/admin/catalog/products/1/customer-group-prices" \
@@ -37,10 +37,10 @@ examples:
         solution: Pick a unique `(qty, customer_group_id)` combo for the product
       - error: Not Found (404)
         cause: Product not found
-        solution: Verify `{productId}` exists
+        solution: Verify `{product_id}` exists
 ---
 
-# Product Customer-Group Prices — Create
+# Add a Customer-Group Price to a Product
 
 Adds a new tier-price row to a product.
 
@@ -48,7 +48,7 @@ Adds a new tier-price row to a product.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/catalog/products/{productId}/customer-group-prices` | POST |
+| `/api/admin/catalog/products/{product_id}/customer-group-prices` | POST |
 
 ## Request body
 

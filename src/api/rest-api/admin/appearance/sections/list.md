@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: List Sections
+    title: List the Sections of a Theme
     query: |
       curl -X GET "https://your-domain.com/api/admin/appearance/themes/default/sections?channel=1&locale=en" \
         -H "Authorization: Bearer <token>"
@@ -50,7 +50,7 @@ examples:
       ]
 ---
 
-# List Sections
+# List the Sections of a Theme
 
 The sections a channel holds for a theme, in the order they are drawn, with `footer_links` last. Returns a plain array — the set is one channel's page layout, so it is not paginated.
 

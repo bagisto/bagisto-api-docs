@@ -3,11 +3,11 @@ outline: false
 apiType: graphql
 examples:
   - id: basic
-    title: Stage Status
+    title: Stage the Status of a Section
     query: |
-      mutation stageStatus($input: createAdminAppearanceSectionStatusInput!) {
-        createAdminAppearanceSectionStatus(input: $input) {
-          adminAppearanceSectionStatus {
+      mutation stageStatus($input: updateStatusAdminAppearanceSectionInput!) {
+        updateStatusAdminAppearanceSection(input: $input) {
+          adminAppearanceSection {
             sectionId
             draftStatus
             hasDraft
@@ -25,8 +25,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminAppearanceSectionStatus": {
-            "adminAppearanceSectionStatus": {
+          "updateStatusAdminAppearanceSection": {
+            "adminAppearanceSection": {
               "sectionId": 15,
               "draftStatus": false,
               "hasDraft": true,
@@ -37,9 +37,15 @@ examples:
       }
 ---
 
-# createAdminAppearanceSectionStatus
+# Stage the Status of a Section (GraphQL)
 
 Stages a section on or off. Like every other edit, it reaches the storefront only when the theme is published.
+
+## Operation
+
+| Operation | Type | Purpose |
+|-----------|------|---------|
+| `updateStatusAdminAppearanceSection` | Mutation | Stage a section on or off |
 
 ## Input fields
 

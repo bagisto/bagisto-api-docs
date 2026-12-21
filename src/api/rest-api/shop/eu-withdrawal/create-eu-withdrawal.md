@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: create-eu-withdrawal
-    title: File an EU Withdrawal
+    title: File a Withdrawal Declaration as a Customer
     description: File an EU right-of-withdrawal declaration against one of the authenticated customer's own orders.
     request: |
       POST /api/shop/eu-withdrawals
@@ -48,7 +48,7 @@ examples:
         solution: File only against your own orders on an EU-withdrawal-enabled channel
 ---
 
-# File an EU Withdrawal
+# File a Withdrawal Declaration as a Customer
 
 Record an EU right-of-withdrawal declaration against one of the authenticated customer's **own** orders. The declaration is created with status `received` and the durable-medium confirmation email is triggered.
 
@@ -118,9 +118,10 @@ This endpoint requires an authenticated customer — send the storefront key and
 | `401 Unauthorized` | Missing or invalid storefront key. |
 | `403 Forbidden` | Missing or invalid customer Bearer token. |
 | `404 Not Found` | The order is not the customer's, or the channel does not have EU withdrawal enabled. |
+| `422 Unprocessable Entity` | Validation failed on the request body. |
 
 ## Related Resources
 
-- [File a Guest Withdrawal](/api/rest-api/shop/eu-withdrawal/create-guest-eu-withdrawal) — file for a guest order using its number and email
-- [List EU Withdrawals](/api/rest-api/shop/eu-withdrawal/list-eu-withdrawals) — the customer's own declarations
-- [EU Withdrawal Overview](/api/rest-api/shop/eu-withdrawal/) — the withdrawal menu overview, including the setting that gates it
+- [File a Withdrawal Declaration as a Guest](/api/rest-api/shop/eu-withdrawal/create-guest-eu-withdrawal) — file for a guest order using its number and email
+- [List the Authenticated Customer's EU Right-of-Withdrawal Declarations](/api/rest-api/shop/eu-withdrawal/list-eu-withdrawals)
+- [EU Right of Withdrawal](/api/rest-api/shop/eu-withdrawal/) — the menu overview, including the setting that gates it

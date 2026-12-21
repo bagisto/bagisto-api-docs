@@ -57,5 +57,8 @@ The three read-only helper lists — **returnable items**, **return reasons**, a
 | [List return reasons](./list-return-reasons) | `GET /api/admin/rma/requests/resolution-reasons?resolution_type=` |
 | [List return messages](./list-return-messages) | `GET /api/admin/rma/messages?return_id=` |
 | [Send a message](./send-return-message) | `POST /api/admin/rma/messages` |
+| [List the Orders a Return Can Be Opened For](./list-returnable-orders) | `GET /api/admin/rma/requests/orders` |
+| [Show an Image Attached to an RMA Request](./get-return-image) | `GET /api/admin/rma/requests/images/{id}` |
+| [Download the Attachment of an RMA Message](./get-return-message-attachment) | `GET /api/admin/rma/messages/{id}/attachment` |
 
 Permissions: `sales.rma.requests` for reads / status changes / reopen / messages, and `sales.rma.requests.create` to create a return.

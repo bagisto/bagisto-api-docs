@@ -35,7 +35,7 @@ examples:
                   "_id": 95,
                   "code": "WI",
                   "defaultName": "Wien",
-                  "countryId": "16",
+                  "countryId": 16,
                   "countryCode": "AT"
                 }
               },
@@ -45,7 +45,7 @@ examples:
                   "_id": 96,
                   "code": "NO",
                   "defaultName": "Niederösterreich",
-                  "countryId": "16",
+                  "countryId": 16,
                   "countryCode": "AT"
                 }
               },
@@ -55,7 +55,7 @@ examples:
                   "_id": 97,
                   "code": "OO",
                   "defaultName": "Oberösterreich",
-                  "countryId": "16",
+                  "countryId": 16,
                   "countryCode": "AT"
                 }
               }
@@ -322,7 +322,7 @@ examples:
 
 ---
 
-# Get Country States
+# List All Country States
 
 ## About
 
@@ -343,9 +343,9 @@ This query returns all states for a given country with optional translations and
 | Argument | Type | Description |
 |----------|------|-------------|
 | `countryId` | `Int!` | Numeric country ID to fetch states for. |
-| `first` | `Int` | Number of states to return (forward pagination). Max: 100. |
+| `first` | `Int` | Number of states to return (forward pagination). Default: `10`, capped at `50`. |
 | `after` | `String` | Pagination cursor for forward navigation. |
-| `last` | `Int` | Number of states for backward pagination. Max: 100. |
+| `last` | `Int` | Number of states for backward pagination. Default: `10`, capped at `50`. |
 | `before` | `String` | Pagination cursor for backward navigation. |
 
 ## Possible Returns
@@ -358,17 +358,17 @@ This query returns all states for a given country with optional translations and
 | `defaultName` | `String!` | State name in default language. |
 | `countryId` | `Int!` | Associated country ID. |
 | `countryCode` | `String!` | Associated country code. |
-| `translations` | `StateTranslationCollection!` | All state translations. |
-| `translations.edges` | `[Edge!]!` | Translation edges. |
-| `translations.edges.node` | `StateTranslation!` | Individual translation. |
+| `translations` | `CountryStateTranslationCursorConnection` | All state translations. |
+| `translations.edges` | `[CountryStateTranslationEdge]` | Translation edges. |
+| `translations.edges.node` | `CountryStateTranslation` | Individual translation. |
 | `translations.edges.node.id` | `ID!` | Translation ID. |
 | `translations.edges.node.locale` | `String!` | Language locale code. |
 | `translations.edges.node.defaultName` | `String!` | Translated state name. |
 | `translations.totalCount` | `Int!` | Total translations for this state. |
-| `edges` | `[Edge!]!` | State edges with cursors. |
+| `edges` | `[CountryStateEdge]` | State edges with cursors. |
 | `edges.node` | `CountryState!` | Individual state. |
 | `edges.cursor` | `String!` | Pagination cursor. |
-| `pageInfo` | `PageInfo!` | Pagination information. |
+| `pageInfo` | `CountryStatePageInfo!` | Pagination information. |
 | `pageInfo.hasNextPage` | `Boolean!` | More states available. |
 | `pageInfo.hasPreviousPage` | `Boolean!` | Previous states available. |
 | `pageInfo.startCursor` | `String` | First state cursor. |

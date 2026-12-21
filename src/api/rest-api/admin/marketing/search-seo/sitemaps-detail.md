@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: detail
-    title: Sitemap Detail
+    title: Get a Sitemap
     description: Full payload for a single sitemap, including the built index file and child sitemap paths.
     query: |
       curl -X GET "https://your-domain.com/api/admin/marketing/sitemaps/1" \
@@ -48,7 +48,7 @@ examples:
       }
 ---
 
-# Sitemap Detail
+# Get a Sitemap
 
 Returns a single sitemap with its full field set — the data behind the admin
 **Marketing → Search & SEO → Sitemaps** view screen.

@@ -2,11 +2,11 @@
 outline: false
 examples:
   - id: gql
-    title: Mass Delete RMA custom fields
+    title: Mass Delete RMA Custom Fields
     query: |
-      mutation CreateAdminRmaCustomFieldMassDelete($input: createAdminRmaCustomFieldMassDeleteInput!) {
-        createAdminRmaCustomFieldMassDelete(input: $input) {
-          adminRmaCustomFieldMassDelete {
+      mutation MassDeleteAdminRmaCustomField($input: massDeleteAdminRmaCustomFieldInput!) {
+        massDeleteAdminRmaCustomField(input: $input) {
+          adminRmaCustomField {
             deleted
             message
           }
@@ -24,8 +24,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminRmaCustomFieldMassDelete": {
-            "adminRmaCustomFieldMassDelete": {
+          "massDeleteAdminRmaCustomField": {
+            "adminRmaCustomField": {
               "deleted": [
                 4,
                 6
@@ -37,7 +37,7 @@ examples:
       }
 ---
 
-# Mass Delete RMA custom fields
+# Mass Delete RMA Custom Fields
 
 Deletes several RMA custom fields in one call. Permission: `sales.rma.custom-fields.delete`.
 
@@ -45,7 +45,7 @@ Deletes several RMA custom fields in one call. Permission: `sales.rma.custom-fie
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminRmaCustomFieldMassDelete(input:)` | Mutation | Delete multiple RMA custom fields |
+| `massDeleteAdminRmaCustomField(input:)` | Mutation | Delete multiple RMA custom fields |
 
 `deleted` is returned as a plain array of the numeric ids that were removed. An empty or missing `indices` list returns a `422` error.
 

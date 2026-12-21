@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-group-update
-    title: Update Customer Group
+    title: Update a Customer Group
     query: |
       curl -X PUT "https://your-domain.com/api/admin/customers/groups/4" \
         -H "Authorization: Bearer <token>" \
@@ -21,7 +21,7 @@ examples:
       }
 ---
 
-# Update Customer Group
+# Update a Customer Group
 
 Edits a customer group. The update is partial — send only the fields you want to change. The response is the updated group.
 

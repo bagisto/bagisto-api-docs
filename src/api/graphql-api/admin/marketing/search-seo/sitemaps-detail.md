@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: detail
-    title: Sitemap Detail
+    title: Get a Sitemap
     description: Full payload for a single sitemap, including the generated index file and per-batch sitemap paths.
     query: |
       query AdminMarketingSitemap($id: ID!) {
@@ -58,7 +58,7 @@ examples:
       }
 ---
 
-# Sitemap Detail
+# Get a Sitemap
 
 Returns a single sitemap with its full field set — the data behind the admin
 **Marketing → Search & SEO → Sitemaps** view screen.

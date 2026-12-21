@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-cart-list-payment-methods
-    title: List Payment Methods
+    title: List Supported Payment Methods for the Draft Cart
     description: List the payment methods supported for the draft cart. Requires a shipping method to be selected first.
     query: |
       curl -X GET "https://your-domain.com/api/admin/carts/314/payment-methods" \
@@ -33,17 +33,17 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# List Payment Methods
+# List Supported Payment Methods for the Draft Cart
 
 Returns the payment methods valid for the current draft cart. Only
 `cashondelivery` and `moneytransfer` are usable from
-`POST /api/admin/orders/place/{cartId}` (matches the admin Create-Order screen).
+`POST /api/admin/carts/{id}/place-order` (matches the admin Create-Order screen).
 
 ## Endpoint
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/carts/{cartId}/payment-methods` | GET |
+| `/api/admin/carts/{id}/payment-methods` | GET |
 
 ## Sequence
 

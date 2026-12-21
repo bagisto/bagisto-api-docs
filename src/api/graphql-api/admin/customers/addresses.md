@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-addresses
-    title: Get Customer Addresses
+    title: Get a Customer's Saved Addresses
     description: All saved addresses for a customer — billing/shipping picker on the Create-Order screen.
     query: |
       query adminCustomerAddresses($customerId: Int!) {
@@ -76,7 +76,7 @@ examples:
       }
 ---
 
-# Customer Addresses (GraphQL)
+# Get a Customer's Saved Addresses (GraphQL)
 
 Lists every saved address for a customer. The admin Create-Order screen uses this as the billing / shipping address picker. Returned as a GraphQL cursor connection (the REST counterpart returns a plain array).
 

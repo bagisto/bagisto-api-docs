@@ -9,7 +9,7 @@ examples:
     response: |
       { "data": [{ "id": 1, "targetCurrency": 2, "targetCurrencyCode": "EUR", "targetCurrencyName": "Euro", "rate": 0.92, "createdAt": "2026-05-22T08:15:00+00:00", "updatedAt": "2026-05-22T08:15:00+00:00" }], "meta": { "currentPage": 1, "perPage": 10, "lastPage": 1, "total": 1, "from": 1, "to": 1 } }
   - id: filtered
-    title: Filtered + Sorted
+    title: List Exchange Rates — Filtered and Sorted
     description: Narrow by target currency and rate range, sorted by rate ascending. Supplying multiple filters narrows the result (logical AND).
     query: |
       curl -X GET "https://your-domain.com/api/admin/settings/exchange-rates?target_currency=2&rate_from=0.5&rate_to=2&sort=rate&order=asc&per_page=10" \

@@ -228,7 +228,7 @@ examples:
       ]
 ---
 
-# Dashboard Statistics
+# Get the Dashboard Statistics
 
 Returns the aggregate statistics that power the Bagisto admin **Dashboard** screen — sales, orders, customers, visitors, stock alerts, top products and top customers.
 

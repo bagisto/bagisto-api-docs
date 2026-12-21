@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-cart-save-address
-    title: Save Cart Addresses
+    title: Save the Billing and Shipping Addresses
     description: Set the billing (and shipping unless billing.useForShipping is true) addresses on the draft cart and recollect totals.
     query: |
       curl -X POST "https://your-domain.com/api/admin/carts/314/addresses" \
@@ -59,7 +59,7 @@ examples:
         solution: Send every required field (see below) for billing — and for shipping when useForShipping is false
 ---
 
-# Save Cart Addresses
+# Save the Billing and Shipping Addresses
 
 Saves the billing (and optionally a separate shipping) address on the draft
 cart. CamelCase keys (`firstName`, `useForShipping`) are accepted and normalised

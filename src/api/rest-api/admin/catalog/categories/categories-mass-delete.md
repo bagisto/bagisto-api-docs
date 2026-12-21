@@ -25,7 +25,7 @@ examples:
         solution: Remove non-deletable ids before retrying — the operation is all-or-nothing
 ---
 
-# Category — Mass Delete
+# Mass Delete Categories
 
 Deletes a batch of categories in a single request. Pre-validates the entire
 batch before touching any row.

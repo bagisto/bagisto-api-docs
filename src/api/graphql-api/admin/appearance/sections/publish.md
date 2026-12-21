@@ -3,11 +3,11 @@ outline: false
 apiType: graphql
 examples:
   - id: basic
-    title: Publish
+    title: Publish Staged Section Edits
     query: |
-      mutation publish($input: createAdminAppearanceSectionPublishInput!) {
-        createAdminAppearanceSectionPublish(input: $input) {
-          adminAppearanceSectionPublish {
+      mutation publish($input: publishSectionsAdminAppearanceThemeInput!) {
+        publishSectionsAdminAppearanceTheme(input: $input) {
+          adminAppearanceTheme {
             themeCode
             channelId
             sectionIds
@@ -25,8 +25,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminAppearanceSectionPublish": {
-            "adminAppearanceSectionPublish": {
+          "publishSectionsAdminAppearanceTheme": {
+            "adminAppearanceTheme": {
               "themeCode": "default",
               "channelId": 1,
               "sectionIds": [3, 15],
@@ -37,9 +37,15 @@ examples:
       }
 ---
 
-# createAdminAppearanceSectionPublish
+# Publish Staged Section Edits (GraphQL)
 
 Promotes every staged edit of a theme and channel — content in all locales, on/off states and order — to what the storefront draws. Sections holding nothing staged are untouched.
+
+## Operation
+
+| Operation | Type | Purpose |
+|-----------|------|---------|
+| `publishSectionsAdminAppearanceTheme` | Mutation | Promote every staged edit of a theme and channel |
 
 ## Input fields
 

@@ -14,7 +14,7 @@ The Customers section is where you manage everyone who shops on the storefront a
 | [Customers](/api/rest-api/admin/customers/main/) | The shopper accounts — create, view, edit, delete, suspend, and bulk-manage them. Each customer belongs to a Customer Group and carries order/spend totals. |
 | [Addresses](/api/rest-api/admin/customers/addresses/) | A customer's address book — billing/shipping addresses, with one marked default. Used at checkout and when an admin places an order for the customer. |
 | [Notes](/api/rest-api/admin/customers/notes/) | Append-only internal notes attached to a customer, optionally emailing the customer when added. |
-| [Impersonate](/api/rest-api/admin/customers/impersonate/) | "Login as Customer" — issues a short-lived customer token so an admin can act as that customer against the storefront API. |
+| [Customer API Sessions](/api/rest-api/admin/customers/api-sessions/) | Inspect and end a customer's storefront sessions. Replaces "Login as Customer", which was removed in v3.0.0. |
 | [Customer Groups](/api/rest-api/admin/customers/groups/) | The named groups customers are sorted into (e.g. *general*, *wholesale*, *guest*). Groups drive group-specific pricing and promotions. |
 | [Reviews](/api/rest-api/admin/customers/reviews/) | Moderation queue for the product reviews customers submit on the storefront — approve, disapprove, delete. |
 | [GDPR Requests](/api/rest-api/admin/customers/gdpr/) | The privacy requests customers raise (data export or account deletion) and the workflow to action them. |

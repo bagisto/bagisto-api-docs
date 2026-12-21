@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-group-create
-    title: Create Customer Group
+    title: Create a New Customer Group
     query: |
       curl -X POST "https://your-domain.com/api/admin/customers/groups" \
         -H "Authorization: Bearer <token>" \
@@ -21,7 +21,7 @@ examples:
       }
 ---
 
-# Create Customer Group
+# Create a New Customer Group
 
 Creates a new customer group. The response is the created group.
 

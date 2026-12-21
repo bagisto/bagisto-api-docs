@@ -50,9 +50,11 @@ A customer raises a request (`pending`), can **revoke** it while it is still `pe
 
 | Operation | Method & Path | Description |
 |-----------|---------------|-------------|
-| [Check status](/api/rest-api/shop/gdpr-requests/gdpr-status) | `GET /api/shop/gdpr-status` | Whether GDPR requests are enabled on the channel. |
-| [List own requests](/api/rest-api/shop/gdpr-requests/list-gdpr-requests) | `GET /api/shop/gdpr-requests` | Paginated list of the customer's own GDPR requests. |
-| [View one request](/api/rest-api/shop/gdpr-requests/view-gdpr-request) | `GET /api/shop/gdpr-requests/{id}` | A single request the customer owns. |
-| [Raise a request](/api/rest-api/shop/gdpr-requests/create-gdpr-request) | `POST /api/shop/gdpr-requests` | Raise a new `delete` or `update` request. |
-| [Revoke a request](/api/rest-api/shop/gdpr-requests/revoke-gdpr-request) | `POST /api/shop/gdpr-requests/{id}/revoke` | Withdraw a `pending` / `processing` request. |
-| [Delete a request](/api/rest-api/shop/gdpr-requests/delete-gdpr-request) | `DELETE /api/shop/gdpr-requests/{id}` | Remove a request record. |
+| [Check Whether GDPR Requests Are Enabled](/api/rest-api/shop/gdpr-requests/gdpr-status) | `GET /api/shop/gdpr-status` | Whether GDPR requests are enabled on the channel. |
+| [List the Customer's Own GDPR Data Requests](/api/rest-api/shop/gdpr-requests/list-gdpr-requests) | `GET /api/shop/gdpr-requests` | Paginated list of the customer's own GDPR requests. |
+| [Get One of the Customer's Own GDPR Data Requests](/api/rest-api/shop/gdpr-requests/view-gdpr-request) | `GET /api/shop/gdpr-requests/{id}` | A single request the customer owns. |
+| [Raise a GDPR Data Request](/api/rest-api/shop/gdpr-requests/create-gdpr-request) | `POST /api/shop/gdpr-requests` | Raise a new `delete` or `update` request. |
+| [Revoke a GDPR Data Request](/api/rest-api/shop/gdpr-requests/revoke-gdpr-request) | `POST /api/shop/gdpr-requests/{id}/revoke` | Withdraw a `pending` / `processing` request. |
+| [Delete a GDPR Data Request](/api/rest-api/shop/gdpr-requests/delete-gdpr-request) | `DELETE /api/shop/gdpr-requests/{id}` | Remove a request record. |
+| [Export the Authenticated Customer Data](/api/rest-api/shop/gdpr-requests/export-gdpr-data) | `GET /api/shop/gdpr-data` | The customer's own data as JSON. |
+| [Download GDPR Data PDF](/api/rest-api/shop/gdpr-requests/download-gdpr-data-pdf) | `GET /api/shop/gdpr-data/pdf` | The same data as a downloadable PDF. |

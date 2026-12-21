@@ -58,7 +58,7 @@ The delete mutation returns a success acknowledgement, not the deleted coupon's
 data — `adminMarketingCartRuleCoupon` resolves to `null` on the payload. **Treat a
 response with no `errors[]` as a successful delete.** If you need a confirmation
 message in the body, use the REST endpoint
-(`DELETE /api/admin/marketing/cart-rules/{cartRuleId}/coupons/{id}`), which returns
+(`DELETE /api/admin/marketing/cart-rules/{cart_rule_id}/coupons/{id}`), which returns
 `{ "message": "Cart rule coupon deleted." }`.
 
 ## Input fields

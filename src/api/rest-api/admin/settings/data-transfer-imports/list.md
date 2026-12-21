@@ -31,7 +31,7 @@ examples:
         }
       }
   - id: filtered
-    title: Filtered + Sorted
+    title: List Imports — Filtered and Sorted
     description: Narrow by entity type, action and state, then sort by created_at descending. Supplying multiple filters narrows the result (logical AND).
     query: |
       curl -X GET "https://your-domain.com/api/admin/settings/data-transfer/imports?code=products&action=append&state=completed&created_at_from=2026-01-01&created_at_to=2026-12-31&sort=created_at&order=desc&per_page=10" \
@@ -60,7 +60,7 @@ examples:
       }
 ---
 
-# List Data Transfer Imports
+# List Imports
 
 | Endpoint | Method |
 |----------|--------|

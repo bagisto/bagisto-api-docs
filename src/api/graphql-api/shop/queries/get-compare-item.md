@@ -51,13 +51,13 @@ examples:
       }
     variables: |
       {
-        "id": "/api/shop/compare_items/37"
+        "id": "/api/shop/compare-items/37"
       }
     response: |
       {
         "data": {
           "compareItem": {
-            "id": "/api/shop/compare_items/37",
+            "id": "/api/shop/compare-items/37",
             "_id": 37,
             "product": {
               "id": "/api/shop/products/2500",
@@ -67,13 +67,13 @@ examples:
               "name": "Mint Axis Unisex Tailored Blazer",
               "description": "The Mint Axis Unisex Tailored Blazer is built for those who lead with style, not trends. Featuring a structured yet comfortable silhouette, this blazer balances precision tailoring with a contemporary mint tone.",
               "shortDescription": "A modern mint blazer with a sharp tailored fit, designed for confident, gender-neutral styling and effortless statement wear.",
-              "price": "0",
+              "price": 0,
               "formattedPrice": "$0.00",
-              "minimumPrice": "544",
+              "minimumPrice": 544,
               "formattedMinimumPrice": "$544.00",
-              "maximumPrice": "544",
+              "maximumPrice": 544,
               "formattedMaximumPrice": "$544.00",
-              "guestCheckout": "1",
+              "guestCheckout": true,
               "locale": null,
               "channel": null,
               "reviews": {
@@ -111,7 +111,7 @@ examples:
         solution: Login and provide a valid customer authentication token
 ---
 
-# Get Compare Item
+# Get a Compare Item
 
 ## About
 
@@ -135,22 +135,22 @@ Authorization: Bearer <accessToken>
 
 | Argument | Type | Description |
 |----------|------|-------------|
-| `id` | `ID!` | The IRI of the compare item (e.g. `/api/shop/compare_items/606`). |
+| `id` | `ID!` | The IRI of the compare item (e.g. `/api/shop/compare-items/606`). |
 
 ## Possible Returns
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | `ID!` | IRI identifier (e.g. `/api/shop/compare_items/606`). |
+| `id` | `ID!` | IRI identifier (e.g. `/api/shop/compare-items/606`). |
 | `_id` | `Int!` | Numeric identifier. |
-| `product` | `Product!` | Associated product with id, name, sku, price, description, etc. |
-| `product.reviews` | `ReviewCollection!` | Customer reviews left on the product. |
-| `product.reviews.edges` | `[ReviewEdge!]!` | Review edges. |
+| `product` | `Product` | Associated product with id, name, sku, price, description, etc. |
+| `product.reviews` | `ProductReviewCursorConnection` | Customer reviews left on the product. |
+| `product.reviews.edges` | `[ProductReviewEdge]` | Review edges. |
 | `product.reviews.edges.node.id` | `ID!` | Review IRI identifier. |
 | `product.reviews.edges.node.name` | `String` | Reviewer's name. |
 | `product.reviews.edges.node.title` | `String` | Review title. |
 | `product.reviews.edges.node.rating` | `Int!` | Rating value given by the customer (1–5). |
 | `product.reviews.totalCount` | `Int!` | Total number of reviews on this product. |
-| `customer` | `Customer!` | Associated customer with id, email, firstName, lastName. |
+| `customer` | `Customer` | Associated customer with id, email, firstName, lastName. |
 | `createdAt` | `String` | Timestamp when the item was added. |
 | `updatedAt` | `String` | Timestamp when the item was last updated. |

@@ -34,7 +34,7 @@ examples:
         }
       }
   - id: filtered
-    title: Filtered + Sorted
+    title: List Currencies — Filtered and Sorted
     description: Narrow by code, sorted by name ascending. Supplying multiple filters narrows the result (logical AND).
     query: |
       curl -X GET "https://your-domain.com/api/admin/settings/currencies?code=USD&sort=name&order=asc&per_page=10" \

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-note-list
-    title: List Customer Notes
+    title: List a Customer's Notes
     description: Returns the customer's notes, newest first, in the `{ data, meta }` envelope.
     query: |
       curl -X GET "https://your-domain.com/api/admin/customers/14/notes?page=1&per_page=10" \
@@ -18,11 +18,11 @@ examples:
       }
 ---
 
-# List Customer Notes
+# List a Customer's Notes
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/customers/{customerId}/notes` | GET |
+| `/api/admin/customers/{customer_id}/notes` | GET |
 
 The notes that appear on the customer's view screen, returned newest-first.
 
@@ -30,7 +30,7 @@ The notes that appear on the customer's view screen, returned newest-first.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `customerId` | integer | yes | The customer whose notes to list. Unknown customer → 404. |
+| `customer_id` | integer | yes | The customer whose notes to list. Unknown customer → 404. |
 
 ## Query Parameters
 

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-bookings-export
-    title: Export Bookings (CSV)
+    title: Export Bookings as CSV
     description: Download the bookings datagrid as a CSV file — the same data the admin Bookings "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/bookings/export?format=csv" \
@@ -17,7 +17,7 @@ examples:
       ID,"Order ID",Qty,From,To,"Booking Date"
       17,2391,1,"20 May, 2026 13:00PM","20 May, 2026 14:00PM","2026-05-19 13:11:39"
   - id: admin-bookings-export-xlsx
-    title: Export Bookings (XLSX)
+    title: Export Bookings as XLSX
     description: Download the bookings datagrid as an XLSX file — the same data the admin Bookings "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/bookings/export?format=xlsx" \
@@ -30,7 +30,7 @@ examples:
       #  Content-Disposition: attachment; filename="bookings.xlsx").
       # Same columns as the CSV export, as the first sheet's header row plus one row per record.
   - id: admin-bookings-export-xls
-    title: Export Bookings (XLS)
+    title: Export Bookings as XLS
     description: Download the bookings datagrid as an XLS file — the same data the admin Bookings "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/bookings/export?format=xls" \
@@ -44,7 +44,7 @@ examples:
       # Same columns as the CSV export, as the first sheet's header row plus one row per record.
 ---
 
-# Export Bookings
+# Export Bookings as CSV, XLS or XLSX
 
 Downloads the bookings datagrid as a **csv, xls or xlsx file** — the same data the admin **Sales → Bookings** "Export" button produces. The response is a binary file attachment, not JSON. Requires the `sales.bookings.view` permission.
 

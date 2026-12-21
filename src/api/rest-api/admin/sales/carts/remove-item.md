@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-cart-remove-item
-    title: Remove a Cart Item
+    title: Remove a Single Cart Item
     description: Remove a single line item from the draft cart. Body carries the cartItemId.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/carts/314/items" \
@@ -26,7 +26,7 @@ examples:
         solution: Send `{ cartItemId }` in the request body
 ---
 
-# Remove a Cart Item
+# Remove a Single Cart Item
 
 Removes a single line item from the draft cart. The endpoint returns the
 **full updated cart** (HTTP 200), not 204 — the client can reuse it without a

@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: detail
-    title: Campaign Detail
+    title: Get a Campaign
     description: Full payload for a single campaign, including the resolved template, event, channel, and customer-group names.
     query: |
       query AdminMarketingCampaign($id: ID!) {
@@ -72,7 +72,7 @@ examples:
       }
 ---
 
-# Campaign Detail
+# Get a Campaign
 
 Returns a single campaign with its full field set — the data behind the admin
 **Marketing → Communications → Campaigns** view screen.

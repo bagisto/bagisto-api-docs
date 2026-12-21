@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-gdpr-delete-gql
-    title: Delete GDPR Request
+    title: Delete a GDPR Request
     description: The delete response returns a snapshot of the removed request.
     query: |
       mutation Delete($input: deleteAdminCustomerGdprRequestInput!) {
@@ -36,7 +36,7 @@ examples:
       }
 ---
 
-# Delete GDPR Request (GraphQL)
+# Delete a GDPR Request (GraphQL)
 
 Deletes a GDPR request. The mutation returns a snapshot of the record that was removed.
 

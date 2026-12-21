@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: create
-    title: Create Catalog Rule
+    title: Create a Catalog Rule
     description: Create a catalog rule that reduces price by a percentage for a channel and customer group.
     query: |
       curl -X POST "https://your-domain.com/api/admin/marketing/catalog-rules" \
@@ -59,7 +59,7 @@ examples:
       }
 ---
 
-# Create Catalog Rule
+# Create a Catalog Rule
 
 Creates a catalog rule — the **Create Rule** action on the admin **Marketing →
 Promotions → Catalog Rules** screen. Saving recomputes affected product prices in

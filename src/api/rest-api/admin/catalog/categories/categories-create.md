@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-category-create
-    title: Create Category
+    title: Create a New Category
     description: Mirrors Bagisto admin Catalog → Categories → Create. Validates slug (unique), name, position, attributes. `description` is required when `display_mode` is `description_only` or `products_and_description`. File-upload for `logo_path` / `banner_path` is NOT supported in v1.
     query: |
       curl -X POST "https://your-domain.com/api/admin/catalog/categories" \
@@ -49,7 +49,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# Category — Create
+# Create a New Category
 
 Creates a new category. Mirrors **Catalog → Categories → Create** in the
 Bagisto admin panel.

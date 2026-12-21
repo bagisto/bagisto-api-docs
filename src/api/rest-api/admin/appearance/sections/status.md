@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Stage Status
+    title: Stage the Status of a Section
     query: |
       curl -X POST "https://your-domain.com/api/admin/appearance/sections/15/status" \
         -H "Authorization: Bearer <token>" \
@@ -18,7 +18,7 @@ examples:
       }
 ---
 
-# Stage Status
+# Stage the Status of a Section
 
 Stages a section on or off. Like every other edit, it reaches the storefront only when the theme is published.
 

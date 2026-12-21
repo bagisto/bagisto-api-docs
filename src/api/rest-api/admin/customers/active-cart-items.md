@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-active-cart
-    title: Get Customer's Active Cart Items
+    title: Get Items in a Customer's Active Cart
     description: Items in the customer's OWN active storefront cart (carts.is_active = 1) — the right-sidebar "Cart Items" panel on the Create-Order screen.
     query: |
       curl -X GET "https://your-domain.com/api/admin/customers/19/cart-items" \
@@ -25,7 +25,7 @@ examples:
       }
 ---
 
-# Customer Active Cart Items
+# Get Items in a Customer's Active Cart
 
 Items the customer has in their **own** active storefront cart
 (`carts.is_active = 1`) — distinct from the admin draft cart being built. The
@@ -34,7 +34,7 @@ into the draft.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/customers/{customerId}/cart-items` | GET |
+| `/api/admin/customers/{customer_id}/cart-items` | GET |
 
 ## Response Fields
 

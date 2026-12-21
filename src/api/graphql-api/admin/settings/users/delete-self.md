@@ -4,11 +4,10 @@ examples:
   - id: gql
     title: Delete My Account
     query: |
-      mutation DeleteSelf($input: createAdminSettingsUserDeleteSelfInput!) {
-        createAdminSettingsUserDeleteSelf(input: $input) {
-          adminSettingsUserDeleteSelf {
-            success
-            message
+      mutation DeleteAdminAccount($input: deleteAdminAccountInput!) {
+        deleteAdminAccount(input: $input) {
+          adminAccount {
+            id
           }
         }
       }
@@ -21,10 +20,9 @@ examples:
     response: |
       {
         "data": {
-          "createAdminSettingsUserDeleteSelf": {
-            "adminSettingsUserDeleteSelf": {
-              "success": true,
-              "message": "Your admin account has been deleted."
+          "deleteAdminAccount": {
+            "adminAccount": {
+              "id": "/api/admin/accounts/42"
             }
           }
         }
@@ -46,6 +44,10 @@ No additional permission is required beyond authentication — the password conf
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminSettingsUserDeleteSelf(input:)` | Mutation | Delete your own admin account |
+| `deleteAdminAccount(input:)` | Mutation | Delete your own admin account |
+
+## Payload
+
+The payload answers under **`adminAccount`**, and `deleteAdminAccountPayloadData` declares a single field — `id`, the IRI of the account that was removed. There is no `success` or `message` to select; a failure arrives as an `errors` entry instead. The REST counterpart, `DELETE /api/admin/account`, still answers `200` with `success` and `message`.
 
 The response above is illustrative. Running this mutation permanently deletes your account and invalidates your token, so it is not executed against the live API in these docs.

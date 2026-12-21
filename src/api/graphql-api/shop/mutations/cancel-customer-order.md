@@ -5,9 +5,9 @@ examples:
     title: Cancel a Pending Customer Order
     description: Cancel a customer order that is in pending status, restoring inventory to stock.
     query: |
-      mutation {
-        createCancelOrder(input: { orderId: 2 }) {
-          cancelOrder {
+      mutation cancelCustomerOrder {
+        cancelCustomerOrder(input: { orderId: 2 }) {
+          customerOrder {
             success
             message
             orderId
@@ -20,8 +20,8 @@ examples:
     response: |
       {
         "data": {
-          "createCancelOrder": {
-            "cancelOrder": {
+          "cancelCustomerOrder": {
+            "customerOrder": {
               "success": true,
               "message": "Order has been canceled successfully",
               "orderId": 2,
@@ -45,9 +45,9 @@ examples:
     title: Cancel Order - Already Canceled (Error)
     description: Attempt to cancel an order that is already canceled (should fail).
     query: |
-      mutation {
-        createCancelOrder(input: { orderId: 2 }) {
-          cancelOrder {
+      mutation cancelCustomerOrder {
+        cancelCustomerOrder(input: { orderId: 2 }) {
+          customerOrder {
             success
             message
             orderId
@@ -60,8 +60,8 @@ examples:
     response: |
       {
         "data": {
-          "createCancelOrder": {
-            "cancelOrder": {
+          "cancelCustomerOrder": {
+            "customerOrder": {
               "success": false,
               "message": "Order cannot be canceled. It may have already been processed, shipped, or canceled",
               "orderId": 2,
@@ -77,7 +77,7 @@ examples:
 
 ---
 
-# Cancel Customer Order
+# Cancel an Order of the Customer
 
 ## Overview
 
@@ -97,9 +97,9 @@ The Cancel Order API allows authenticated customers to cancel their pending orde
 ### GraphQL Mutation Schema
 
 ```graphql
-mutation CreateCancelOrder($input: CancelOrderInput!) {
-  createCancelOrder(input: $input) {
-    cancelOrder {
+mutation cancelCustomerOrder($input: cancelCustomerOrderInput!) {
+  cancelCustomerOrder(input: $input) {
+    customerOrder {
       success      # Boolean: true if cancel succeeded
       message      # String: response message
       orderId      # Int: the order ID
@@ -113,7 +113,9 @@ mutation CreateCancelOrder($input: CancelOrderInput!) {
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `orderId` | Integer | Yes | The numeric ID of the order to cancel |
+| `orderId` | `Int!` | Yes | The numeric ID of the order to cancel. Mandatory in v3.0.0 — the schema rejects the mutation without it |
+
+`orderId` and `clientMutationId` are the only fields `cancelCustomerOrderInput` accepts.
 
 ## Response
 
@@ -122,8 +124,8 @@ mutation CreateCancelOrder($input: CancelOrderInput!) {
 ```json
 {
   "data": {
-    "createCancelOrder": {
-      "cancelOrder": {
+    "cancelCustomerOrder": {
+      "customerOrder": {
         "success": true,
         "message": "Order has been canceled successfully",
         "orderId": 2,
@@ -141,8 +143,8 @@ When order cannot be canceled (already canceled, shipped, or completed):
 ```json
 {
   "data": {
-    "createCancelOrder": {
-      "cancelOrder": {
+    "cancelCustomerOrder": {
+      "customerOrder": {
         "success": false,
         "message": "Order cannot be canceled. It may have already been processed, shipped, or canceled",
         "orderId": 2,
@@ -175,7 +177,7 @@ When order ID doesn't exist or belongs to a different customer:
 ```json
 {
   "data": {
-    "createCancelOrder": null
+    "cancelCustomerOrder": null
   }
 }
 ```
@@ -230,9 +232,9 @@ canceled → (cannot re-cancel)
 
 **Query**:
 ```graphql
-mutation {
-  createCancelOrder(input: { orderId: 2 }) {
-    cancelOrder {
+mutation cancelCustomerOrder {
+  cancelCustomerOrder(input: { orderId: 2 }) {
+    customerOrder {
       success
       message
       orderId
@@ -267,9 +269,9 @@ SELECT order_id, qty_ordered, qty_canceled FROM order_items WHERE order_id = 2;
 
 **Query**:
 ```graphql
-mutation {
-  createCancelOrder(input: { orderId: 2 }) {
-    cancelOrder {
+mutation cancelCustomerOrder {
+  cancelCustomerOrder(input: { orderId: 2 }) {
+    customerOrder {
       success
       message
       orderId
@@ -298,7 +300,7 @@ mutation {
 curl -X POST https://api-demo.bagisto.com/api/graphql \
   -H "Content-Type: application/json" \
   -H "X-STOREFRONT-KEY: pk_storefront_qrr4vsdbs6xNpL7DN0GHUcB0XnhjnjIS" \
-  -d '{"query":"mutation { createCancelOrder(input: { orderId: 2 }) { cancelOrder { success message } } }"}'
+  -d '{"query":"mutation { cancelCustomerOrder(input: { orderId: 2 }) { customerOrder { success message } } }"}'
 ```
 
 **Expected Result**:

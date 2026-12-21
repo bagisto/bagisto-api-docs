@@ -22,6 +22,9 @@ examples:
               "https://example.com/storage/sitemaps/default/sitemap-1-1.xml"
             ],
             "generatedAt": null,
+            "generatedFiles": null,
+            "indexFile": null,
+            "generatedSitemaps": null,
             "createdAt": "2026-06-20T10:00:00+05:30",
             "updatedAt": "2026-06-20T10:00:00+05:30"
           }
@@ -48,6 +51,9 @@ examples:
               "https://example.com/storage/sitemaps/default/sitemap-1-1.xml"
             ],
             "generatedAt": null,
+            "generatedFiles": null,
+            "indexFile": null,
+            "generatedSitemaps": null,
             "createdAt": "2026-06-20T10:00:00+05:30",
             "updatedAt": "2026-06-20T10:00:00+05:30"
           }

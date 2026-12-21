@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-products-list
-    title: List Products (Datagrid)
+    title: List Catalog Products
     description: The canonical admin product listing — a cursor-paginated query mirroring the Catalog → Products datagrid, with every scalar column the listing can resolve.
     query: |
       query AdminCatalogProducts(
@@ -136,7 +136,7 @@ examples:
         }
       }
   - id: admin-catalog-products-sorted
-    title: Sorted and Price-Filtered
+    title: List Products (Sorted and Price-Filtered)
     description: Sorting takes either a column plus a direction, or a single compound token. Both forms below are equivalent.
     query: |
       query AdminCatalogProducts($first: Int, $sort: String, $order: String, $priceFrom: Float, $priceTo: Float) {
@@ -188,7 +188,7 @@ examples:
       }
 ---
 
-# List Products
+# List Catalog Products (GraphQL)
 
 The canonical admin product listing, mirroring the Bagisto admin **Catalog → Products** datagrid. Cursor-paginated, filterable, and sortable — this is the query behind a product-management screen.
 

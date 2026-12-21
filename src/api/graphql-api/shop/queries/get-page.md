@@ -56,7 +56,7 @@ examples:
             "createdAt": "2024-04-16T16:14:17+05:30",
             "updatedAt": "2024-04-16T16:14:17+05:30",
             "translation": {
-              "id": "/api/shop/page_translations/1",
+              "id": "/api/shop/page-translations/1",
               "_id": 1,
               "pageTitle": "About Us",
               "urlKey": "about-us",
@@ -65,7 +65,7 @@ examples:
               "metaDescription": "",
               "metaKeywords": "aboutus",
               "locale": "en",
-              "cmsPageId": "1"
+              "cmsPageId": 1
             },
             "translations": {
               "edges": [
@@ -95,6 +95,59 @@ examples:
                 "endCursor": "MQ=="
               },
               "totalCount": 2
+            }
+          }
+        }
+      }
+  - id: get-cms-page-by-url-key
+    title: Get a CMS Page by URL Key
+    description: Retrieve a single CMS page by its URL key, for storefront routes built from the slug rather than from an ID.
+    query: |
+      query getCmsPageByUrlKey($urlKey: String) {
+        page(urlKey: $urlKey) {
+          id
+          _id
+          layout
+          createdAt
+          updatedAt
+          translation {
+            id
+            _id
+            pageTitle
+            urlKey
+            htmlContent
+            metaTitle
+            metaDescription
+            metaKeywords
+            locale
+            cmsPageId
+          }
+        }
+      }
+    variables: |
+      {
+        "urlKey": "about-us"
+      }
+    response: |
+      {
+        "data": {
+          "page": {
+            "id": "/api/shop/pages/1",
+            "_id": 1,
+            "layout": null,
+            "createdAt": "2024-04-16T16:14:17+05:30",
+            "updatedAt": "2024-04-16T16:14:17+05:30",
+            "translation": {
+              "id": "/api/shop/page-translations/1",
+              "_id": 1,
+              "pageTitle": "About Us",
+              "urlKey": "about-us",
+              "htmlContent": "<div class=\"static-container\">\r\n<div class=\"mb-5\">We are dedicated to providing high-quality products and services to our customers. Our team is passionate about innovation and customer satisfaction. We believe in transparency, integrity, and building long-term relationships with our users.</div>\r\n</div>",
+              "metaTitle": "about us",
+              "metaDescription": "",
+              "metaKeywords": "aboutus",
+              "locale": "en",
+              "cmsPageId": 1
             }
           }
         }
@@ -136,7 +189,7 @@ examples:
             "createdAt": "2024-04-16T16:14:17+05:30",
             "updatedAt": "2024-04-16T16:14:17+05:30",
             "translation": {
-              "id": "/api/shop/page_translations/1",
+              "id": "/api/shop/page-translations/1",
               "_id": 1,
               "pageTitle": "About Us",
               "urlKey": "about-us",
@@ -145,7 +198,7 @@ examples:
               "metaDescription": "",
               "metaKeywords": "aboutus",
               "locale": "en",
-              "cmsPageId": "1"
+              "cmsPageId": 1
             }
           }
         }
@@ -157,17 +210,20 @@ examples:
       - error: Invalid ID format
         cause: The ID is neither an IRI (`/api/shop/pages/1`) nor a numeric ID
         solution: Pass either form — `"/api/shop/pages/1"` or `"1"`
+      - error: No identifier supplied
+        cause: The query was sent with neither `id` nor `urlKey`
+        solution: Pass one of them — both are optional on their own, but sending neither is an error
       - error: Missing storefront key
         cause: The request did not carry the storefront key header
         solution: Send `X-STOREFRONT-KEY` with every storefront GraphQL request
 
 ---
 
-# Single CMS Page
+# Get a CMS Page by ID or URL Key
 
 ## About
 
-The `page(id:)` query retrieves a single CMS (Content Management System) page. Use this query to:
+The `page` query retrieves a single CMS (Content Management System) page, found either by `id` or by `urlKey`. Use this query to:
 
 - Render a specific CMS page (e.g. About Us, Privacy Policy) in the storefront
 - Retrieve the full HTML content of a page for display
@@ -179,6 +235,8 @@ The `page(id:)` query retrieves a single CMS (Content Management System) page. U
 The query returns the page with `translation` — the single translation for the resolved locale — and `translations`, a cursor-paginated connection of every stored translation for that page. Use the `pages` query to list all available pages.
 
 The `id` argument accepts both the IRI form (`/api/shop/pages/1`) and a plain numeric ID (`1`); both resolve to the same page.
+
+Both `id` and `urlKey` are optional, but one of them has to be supplied — sending neither is an error. Looking a page up by its URL key is what a storefront route usually needs, so it is the slug form of the same lookup rather than a separate operation: `page(urlKey: "about-us")` returns the page itself, not a list.
 
 ## Locale Handling
 
@@ -198,7 +256,10 @@ The two translation fields then behave as follows:
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
-| `id` | `ID!` | ✅ Yes | Identifier of the page — IRI form (`/api/shop/pages/1`) or numeric (`1`). |
+| `id` | `ID` | Conditional | Identifier of the page — IRI form (`/api/shop/pages/1`) or numeric (`1`). |
+| `urlKey` | `String` | Conditional | URL key of the page (e.g. `about-us`), as stored on the translation for the resolved locale. |
+
+Supply exactly one of the two. Sending neither is an error; an unknown page, or a page belonging to another channel, is reported as not found.
 
 ## Possible Returns
 
@@ -258,7 +319,7 @@ Query a page before rendering to check whether it exists; handle a `null` page w
 Send `X-Locale` to fetch a specific language, or read the whole `translations` connection to build a language switcher without one request per locale.
 
 ### 5. Dynamic Page Routing
-Use `urlKey` to implement client-side routing so users access pages via human-readable URLs (e.g. `/about-us`).
+Use `urlKey` to implement client-side routing so users access pages via human-readable URLs (e.g. `/about-us`), and resolve the route straight to its page with `page(urlKey:)` — no ID lookup in between.
 
 ## Best Practices
 

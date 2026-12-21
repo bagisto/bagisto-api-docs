@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-list-order-comments
-    title: List Order Comments
+    title: List Comments on an Order
     description: Cursor-friendly list of an order's comments, newest first. Wrapped in the standard `{ data, meta }` admin envelope.
     query: |
       curl -X GET "https://your-domain.com/api/admin/orders/2392/comments?per_page=10&page=1" \
@@ -48,7 +48,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# List Order Comments
+# List Comments on an Order
 
 Returns all comments on an order, newest first, in the standard admin
 `{ data, meta }` envelope.
@@ -57,7 +57,7 @@ Returns all comments on an order, newest first, in the standard admin
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/orders/{orderId}/comments` | GET |
+| `/api/admin/orders/{order_id}/comments` | GET |
 
 ## Query parameters
 

@@ -5,26 +5,16 @@ examples:
     title: Generate Cart Rule Coupons
     description: Bulk-create several coupon codes from a format, prefix and suffix.
     query: |
-      mutation CreateAdminMarketingCartRuleCouponGenerate(
-        $input: createAdminMarketingCartRuleCouponGenerateInput!
+      mutation GenerateAdminMarketingCartRuleCoupon(
+        $input: generateAdminMarketingCartRuleCouponInput!
       ) {
-        createAdminMarketingCartRuleCouponGenerate(input: $input) {
-          adminMarketingCartRuleCouponGenerate {
+        generateAdminMarketingCartRuleCoupon(input: $input) {
+          adminMarketingCartRuleCoupon {
+            cartRuleId
             generated
-            coupons {
-              id
-              _id
-              cartRuleId
-              code
-              usageLimit
-              usagePerCustomer
-              timesUsed
-              type
-              isPrimary
-              expiredAt
-              createdAt
-              updatedAt
-            }
+            coupons
+            success
+            message
           }
         }
       }
@@ -36,31 +26,38 @@ examples:
           "format": "alphanumeric",
           "prefix": "SAVE-",
           "suffix": "-2026",
-          "couponQty": 5
+          "couponQty": 3
         }
       }
     response: |
       {
         "data": {
-          "createAdminMarketingCartRuleCouponGenerate": {
-            "adminMarketingCartRuleCouponGenerate": {
-              "generated": 5,
+          "generateAdminMarketingCartRuleCoupon": {
+            "adminMarketingCartRuleCoupon": {
+              "cartRuleId": 47,
+              "generated": 3,
               "coupons": [
                 {
-                  "id": "/api/admin/marketing/cart-rules/47/coupons/23",
-                  "_id": 23,
-                  "cartRuleId": 47,
+                  "id": 23,
                   "code": "SAVE-A1B2C3D4E5-2026",
-                  "usageLimit": 0,
-                  "usagePerCustomer": 0,
-                  "timesUsed": 0,
-                  "type": 1,
-                  "isPrimary": false,
-                  "expiredAt": "2026-12-31",
-                  "createdAt": "2026-06-09T13:48:29+05:30",
-                  "updatedAt": "2026-06-09T13:48:29+05:30"
+                  "cartRuleId": 47,
+                  "expiredAt": "2026-12-31"
+                },
+                {
+                  "id": 24,
+                  "code": "SAVE-F6G7H8J9K0-2026",
+                  "cartRuleId": 47,
+                  "expiredAt": "2026-12-31"
+                },
+                {
+                  "id": 25,
+                  "code": "SAVE-L1M2N3P4Q5-2026",
+                  "cartRuleId": 47,
+                  "expiredAt": "2026-12-31"
                 }
-              ]
+              ],
+              "success": true,
+              "message": "Generated 3 coupon(s) successfully."
             }
           }
         }
@@ -78,16 +75,17 @@ New here? Read the [Cart Rule Coupons overview](/api/graphql-api/admin/marketing
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminMarketingCartRuleCouponGenerate` | Mutation | Generate multiple coupon codes |
+| `generateAdminMarketingCartRuleCoupon` | Mutation | Generate multiple coupon codes |
 
 ## Details
 
 - Requires an admin Bearer token and the `marketing.promotions.cart_rules.create`
   permission.
 - Builds `couponQty` codes of the given `length`, each wrapped with the optional
-  `prefix` and `suffix`. The response returns the count plus the full list of new
+  `prefix` and `suffix`. The response returns the count plus the list of new
   coupons.
-- Generated codes are all secondary codes (`isPrimary` is `false`, `type` is `1`).
+- Each new code is a secondary code of the parent cart rule, and inherits the
+  rule's usage limits and expiry.
 
 ## Input fields
 
@@ -99,3 +97,34 @@ New here? Read the [Cart Rule Coupons overview](/api/graphql-api/admin/marketing
 | `prefix` | String | No | Prepended to every code |
 | `suffix` | String | No | Appended to every code |
 | `couponQty` | Int | Yes | Number of codes to generate, `1`–`100` |
+
+## Response fields
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `cartRuleId` | Int | Parent cart-rule id |
+| `generated` | Int | How many codes were created |
+| `coupons` | `Iterable` | The new coupons, as opaque JSON — see below |
+| `success` | Boolean | Whether the generation succeeded |
+| `message` | String | Human-readable result message |
+
+### `coupons` is a scalar — do not sub-select it
+
+`coupons` is typed **`Iterable`**, a custom scalar, not an object type. Selecting
+subfields on it (`coupons { code … }`) is invalid GraphQL and the whole document
+is rejected before it runs. Select `coupons` bare and read the JSON the server
+returns.
+
+Each entry carries exactly four keys:
+
+| Key | Type | Notes |
+|-----|------|-------|
+| `id` | Int | The new coupon's numeric id — a plain integer, not an IRI |
+| `code` | String | The generated code, including `prefix` and `suffix` |
+| `cartRuleId` | Int | Parent cart-rule id |
+| `expiredAt` | String | Expiry date inherited from the cart rule, or `null` |
+
+To read a coupon's `usageLimit`, `usagePerCustomer`, `timesUsed`, `type` or
+`isPrimary`, fetch it afterwards with the
+[list](/api/graphql-api/admin/marketing/promotions/cart-rule-coupons-list) query —
+the generate payload does not carry them.

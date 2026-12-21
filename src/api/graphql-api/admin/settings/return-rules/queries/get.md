@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gql
-    title: Get RMA rule
+    title: Get an RMA Rule
     query: |
       query AdminRmaRule($id: ID!) {
         adminRmaRule(id: $id) {
@@ -41,7 +41,7 @@ examples:
       }
 ---
 
-# Get RMA rule
+# Get an RMA Rule
 
 Returns a single RMA rule by its IRI.
 

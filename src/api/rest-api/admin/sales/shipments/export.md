@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-shipments-export
-    title: Export Shipments (CSV)
+    title: Export Shipments as CSV
     description: Download the shipments datagrid as a CSV file — the same data the admin Shipments "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/shipments/export?format=csv" \
@@ -17,7 +17,7 @@ examples:
       ID,"Order ID","Total Qty","Inventory Source","Shipped To","Shipment Date"
       15,172,1,Default,"John Doe","2026-04-23 22:06:13"
   - id: admin-shipments-export-xlsx
-    title: Export Shipments (XLSX)
+    title: Export Shipments as XLSX
     description: Download the shipments datagrid as an XLSX file — the same data the admin Shipments "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/shipments/export?format=xlsx" \
@@ -30,7 +30,7 @@ examples:
       #  Content-Disposition: attachment; filename="shipments.xlsx").
       # Same columns as the CSV export, as the first sheet's header row plus one row per record.
   - id: admin-shipments-export-xls
-    title: Export Shipments (XLS)
+    title: Export Shipments as XLS
     description: Download the shipments datagrid as an XLS file — the same data the admin Shipments "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/shipments/export?format=xls" \
@@ -44,7 +44,7 @@ examples:
       # Same columns as the CSV export, as the first sheet's header row plus one row per record.
 ---
 
-# Export Shipments
+# Export Shipments as CSV, XLS or XLSX
 
 Downloads the shipments datagrid as a **csv, xls or xlsx file** — the same data the admin **Sales → Shipments** "Export" button produces. The response is a binary file attachment, not JSON. Requires the `sales.shipments.view` permission.
 

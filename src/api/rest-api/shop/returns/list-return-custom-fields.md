@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: list-return-custom-fields
-    title: List Return Custom Fields
+    title: List the Active Custom Fields of the Return Form
     description: List the active custom fields the storefront return form asks the shopper to fill in.
     request: |
       GET /api/shop/return-custom-fields
@@ -44,7 +44,7 @@ examples:
         solution: Provide a valid X-STOREFRONT-KEY header
 ---
 
-# List Return Custom Fields
+# List the Active Custom Fields of the Return Form
 
 List the active custom fields the store asks the shopper to fill in while raising a return — the same additional questions the storefront return form renders. Answer them with `custom_attributes` when calling [`POST /api/shop/returns`](/api/rest-api/shop/returns/create-return), keyed by each field's `id`.
 
@@ -115,7 +115,7 @@ A required field left unanswered rejects the whole return with `400 Bad Request`
 
 ## Related Resources
 
-- [Raise a Return](/api/rest-api/shop/returns/create-return) — send the answers as `custom_attributes`
-- [List Return Reasons](/api/rest-api/shop/returns/list-return-reasons) — the reason ids to choose from
-- [List Returnable Items](/api/rest-api/shop/returns/list-returnable-items) — which order items are still eligible, and for how many units
-- [Returns Overview](/api/rest-api/shop/returns/) — the returns menu overview, including the settings that gate it
+- [Raise a Return Request](/api/rest-api/shop/returns/create-return) — send the answers as `custom_attributes`
+- [List Active Return Reasons for a Resolution Type](/api/rest-api/shop/returns/list-return-reasons) — the reason ids to choose from
+- [List the Return-Eligible Items of One of the Customer's Orders](/api/rest-api/shop/returns/list-returnable-items) — and for how many units
+- [Returns (RMA)](/api/rest-api/shop/returns/) — the menu overview, including the settings that gate it

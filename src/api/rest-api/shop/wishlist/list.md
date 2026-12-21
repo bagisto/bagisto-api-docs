@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: list-wishlists
-    title: Get Wishlist Items
+    title: List the Customer's Wishlist Items
     description: Retrieve the authenticated customer's wishlist items for the current channel, oldest first.
     request: |
       GET /api/shop/wishlists
@@ -13,7 +13,7 @@ examples:
       HTTP/1.1 200 OK
       X-Total-Count: 2
       X-Page: 1
-      X-Per-Page: 30
+      X-Per-Page: 10
       X-Total-Pages: 1
 
       [
@@ -43,7 +43,7 @@ examples:
         solution: The wishlist is per channel — an item saved on another channel does not appear here
 
   - id: list-wishlists-newest-first
-    title: Get Wishlist Items (newest first)
+    title: List the Customer's Wishlist Items (newest first)
     description: Sort the wishlist so the most recently added item appears first.
     request: |
       GET /api/shop/wishlists?sort=created_at&order=desc
@@ -78,7 +78,7 @@ examples:
 
 ---
 
-# Get Wishlist Items
+# List the Customer's Wishlist Items
 
 Retrieve the authenticated customer's wishlist items for the current channel.
 
@@ -102,6 +102,8 @@ GET /api/shop/wishlists
 |-----------|----------|---------|-------------|
 | `sort` | No | `id` | Column to sort by — `id` or `created_at`. The compound form `created_at-desc` (`<column>-<direction>`) is also accepted. |
 | `order` | No | `asc` | Sort direction — `asc` or `desc`. Use `desc` to return the most recently added items first. |
+| `page` | No | `1` | Collection page number. |
+| `per_page` | No | `10` | Rows per page, up to `50`. |
 
 By default the wishlist is returned oldest-first (the order items were added). To show the newest item at the top, pass `?sort=created_at&order=desc` (or the shorthand `?sort=created_at-desc`).
 
@@ -111,7 +113,7 @@ A bare JSON array of wishlist rows. Each row identifies its product, customer, a
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | integer | Wishlist row ID. Use it on [Delete](/api/rest-api/shop/wishlist/delete) and [Move to Cart](/api/rest-api/shop/wishlist/move-to-cart). |
+| `id` | integer | Wishlist row ID. Use it on [Remove a Wishlist Item](/api/rest-api/shop/wishlist/delete) and [Move a Wishlist Item to the Cart](/api/rest-api/shop/wishlist/move-to-cart). |
 | `product` | string | Path of the saved product, e.g. `/api/shop/products/126`. The trailing segment is the product ID. |
 | `customer` | string | Path of the owning customer. |
 | `channel` | string | Path of the channel the item was saved on. |
@@ -119,7 +121,7 @@ A bare JSON array of wishlist rows. Each row identifies its product, customer, a
 
 Pagination is reported in headers, not in the body: `X-Total-Count`, `X-Page`, `X-Per-Page`, `X-Total-Pages`.
 
-Over GraphQL the same rows expose `product`, `customer`, and `channel` as nested objects that can be selected in one query — see [Get Wishlist](/api/graphql-api/shop/queries/get-wishlist).
+Over GraphQL the same rows expose `product`, `customer`, and `channel` as nested objects that can be selected in one query — see [List the Customer's Wishlist Items](/api/graphql-api/shop/queries/get-wishlists) in the GraphQL reference.
 
 ## Use Cases
 
@@ -135,7 +137,7 @@ Over GraphQL the same rows expose `product`, `customer`, and `channel` as nested
 
 ## Related Resources
 
-- [Create Wishlist Item](/api/rest-api/shop/wishlist/create) — add a product; rejects one already saved
-- [Toggle Wishlist Item](/api/rest-api/shop/wishlist/toggle) — add or remove in one call, for a heart icon
-- [Move Wishlist Item to Cart](/api/rest-api/shop/wishlist/move-to-cart) — add the saved product to the cart and drop the row
+- [Create a Wishlist Item](/api/rest-api/shop/wishlist/create) — add a product; rejects one already saved
+- [Toggle a Product in Wishlist](/api/rest-api/shop/wishlist/toggle) — add or remove in one call, for a heart icon
+- [Move a Wishlist Item to the Cart](/api/rest-api/shop/wishlist/move-to-cart) — add the saved product to the cart and drop the row
 - [Delete All Wishlist Items](/api/rest-api/shop/wishlist/delete-all) — clear the whole wishlist on this channel

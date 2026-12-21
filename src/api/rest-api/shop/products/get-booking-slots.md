@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: get-default-slots
-    title: Default / Appointment / Table / Event slots
+    title: Get Default, Appointment, Table or Event Slots
     description: |
       For non-rental booking types, each entry is a flat slot with `from`, `to`, `timestamp`, `qty`. The example below is for a `default`-type booking product on a specific date.
     request: |
@@ -22,17 +22,14 @@ examples:
       ]
     commonErrors:
       - error: 400 Bad Request
-        cause: Missing or invalid `id` / `date`
-        solution: Pass `?id=<booking_product_id>&date=YYYY-MM-DD` (both required).
-      - error: 404 Not Found
-        cause: No booking product with the given `id`
-        solution: Discover IDs via `GET /api/shop/products?type=booking` then `GET /api/shop/products/{id}` (the `bookingProducts[].id` is the value to send here).
+        cause: Missing or invalid `id` / `date`, or no booking product with the given `id`
+        solution: Pass `?id=<booking_product_id>&date=YYYY-MM-DD` (both required). Discover IDs via `GET /api/shop/products?type=booking` then `GET /api/shop/products/{id}` — the `bookingProducts[].id` is the value to send here.
       - error: 401 Unauthorized
         cause: Missing or invalid `X-STOREFRONT-KEY`
         solution: Send a valid storefront API key.
 
   - id: get-rental-slots
-    title: Rental hourly slots
+    title: Get Rental Hourly Slots
     description: |
       For rental hourly products, the response is a list of **time-range groups**. Each group has a `time` label and a nested `slots[]` array of individual hourly sub-slots.
     request: |
@@ -62,9 +59,9 @@ examples:
 
 ---
 
-# Booking Slots
+# Get Available Booking Slots for a Product on a Specific Date
 
-Returns the **runtime availability** of slots for a booking product on a specific date. The Bagisto booking system supports five booking types (`default`, `appointment`, `rental`, `event`, `table`); the slot-config block lives on the parent product (see `bookingProducts[]` in [Single Product](/api/rest-api/shop/products/get-product)). This endpoint converts that config + a target date into the actual bookable time slots.
+Returns the **runtime availability** of slots for a booking product on a specific date. The Bagisto booking system supports five booking types (`default`, `appointment`, `rental`, `event`, `table`); the slot-config block lives on the parent product (see `bookingProducts[]` in [Get a Single Product by ID](/api/rest-api/shop/products/get-product)). This endpoint converts that config + a target date into the actual bookable time slots.
 
 ## Endpoint
 
@@ -159,6 +156,6 @@ A `200 OK` with an empty array `[]` means "the product is bookable in principle 
 
 ## Related Resources
 
-- [Single Product](/api/rest-api/shop/products/get-product) — embeds the `bookingProducts[]` slot config that this endpoint dereferences
-- [Products](/api/rest-api/shop/products/get-products) — discover booking products via `?type=booking`
+- [Get a Single Product by ID](/api/rest-api/shop/products/get-product) — embeds the `bookingProducts[]` slot config that this endpoint dereferences
+- [List Products with Search, Filters, Sorting and Pagination](/api/rest-api/shop/products/get-products) — discover booking products via `?type=booking`
 - [Search Products](/api/rest-api/shop/products/search-product) — the full filter, sort, and search reference

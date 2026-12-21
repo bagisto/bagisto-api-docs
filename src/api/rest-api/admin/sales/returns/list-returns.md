@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-returns-list
-    title: List Returns
+    title: List Return Requests
     description: Paginated RMA queue. Detail-only fields (item, images, availableStatuses, information, packageCondition, canReopen, messagesCount) are null on the listing rows.
     query: |
       curl -X GET "https://your-domain.com/api/admin/rma/requests?per_page=10" \
@@ -38,7 +38,7 @@ examples:
       }
 ---
 
-# List Returns
+# List Return Requests
 
 Mirrors the admin **Sales → Returns** datagrid. Each row carries the return's status and order/customer context; the detail-only fields (`item`, `images`, `availableStatuses`, `information`, `packageCondition`, `canReopen`, `messagesCount`) are `null` on the listing — fetch them with [Get Return](./get-return).
 

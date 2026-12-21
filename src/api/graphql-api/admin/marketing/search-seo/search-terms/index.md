@@ -11,8 +11,9 @@ optionally redirect a query to a fixed URL.
 
 ## How a search term works
 
-Search terms are not created by hand — the storefront records each search and
-tracks how it performed.
+Search terms are normally recorded by the storefront, which logs each search and
+tracks how it performed. The API also exposes a create operation for seeding a
+term by hand.
 
 - **`term`** — the exact phrase the shopper searched for.
 - **`results`** — how many products the search returned. Recorded automatically;
@@ -26,8 +27,9 @@ tracks how it performed.
   list rows.
 
 **What you can edit.** Only `term` and `redirectUrl` are editable. The recorded
-metrics (`results`, `uses`) reflect real shopper behaviour and cannot be changed.
-There is **no create** operation — terms originate from the storefront.
+metrics (`results`, `uses`) reflect real shopper behaviour and cannot be changed —
+a term created through the API starts with no metrics until the storefront records
+searches against it.
 
 **Relation to other menus.** Search terms reveal what shoppers want and where
 search falls short. Phrases that return few or no results are good candidates for
@@ -39,7 +41,8 @@ more products.
 | Action | Operation |
 |--------|-----------|
 | [List](/api/graphql-api/admin/marketing/search-seo/search-terms-list) | `adminMarketingSearchTerms` query |
+| Create | `createAdminMarketingSearchTerm` mutation |
 | [Detail](/api/graphql-api/admin/marketing/search-seo/search-terms-detail) | `adminMarketingSearchTerm` query |
 | [Update](/api/graphql-api/admin/marketing/search-seo/search-terms-update) | `updateAdminMarketingSearchTerm` mutation |
 | [Delete](/api/graphql-api/admin/marketing/search-seo/search-terms-delete) | `deleteAdminMarketingSearchTerm` mutation |
-| [Mass Delete](/api/graphql-api/admin/marketing/search-seo/search-terms-mass-delete) | `createAdminMarketingSearchTermMassDelete` mutation |
+| [Mass Delete](/api/graphql-api/admin/marketing/search-seo/search-terms-mass-delete) | `massDeleteAdminMarketingSearchTerm` mutation |

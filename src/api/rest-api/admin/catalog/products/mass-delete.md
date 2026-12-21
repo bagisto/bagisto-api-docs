@@ -34,7 +34,7 @@ examples:
         solution: Investigate the failing ID — usually a FK constraint violation
 ---
 
-# Catalog Products — Mass Delete
+# Mass Delete Catalog Products
 
 Deletes a batch of catalog products in a single call. Mirrors **Catalog →
 Products → Mass Delete** in the Bagisto admin panel.

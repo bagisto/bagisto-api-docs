@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-product-inventories-list
-    title: List Per-Source Inventory Rows
+    title: List the Inventory of a Product per Source
     description: Returns one row per inventory_source that has a product_inventories entry for the product. The envelope `meta.totalQty` is the sum across all sources.
     query: |
       curl "https://your-domain.com/api/admin/catalog/products/12/inventories" \
@@ -33,7 +33,7 @@ examples:
       }
 ---
 
-# Product Inventories — List
+# List the Inventory of a Product per Source
 
 Returns the per-source inventory breakdown for a product. The standard admin
 `{ data, meta }` envelope is used, with one extra `meta.totalQty` field —
@@ -43,7 +43,7 @@ the sum across all sources.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/catalog/products/{productId}/inventories` | GET |
+| `/api/admin/catalog/products/{product_id}/inventories` | GET |
 
 ## Response
 

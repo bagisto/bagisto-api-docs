@@ -71,9 +71,6 @@ examples:
               channelName
               customerName
               customerEmail
-
-              billingAddress
-              shippingAddress
             }
           }
           pageInfo {
@@ -155,36 +152,7 @@ examples:
                   "orderDate": "2026-05-19 13:13:29",
                   "channelName": "bagisto store",
                   "customerName": "John Doe",
-                  "customerEmail": "john.doe@example.com",
-
-                  "billingAddress": {
-                    "id": 268,
-                    "addressType": "order_billing",
-                    "firstName": "John",
-                    "lastName": "Doe",
-                    "companyName": "Acme Trades",
-                    "address": "21 Market Street",
-                    "city": "Los Angeles",
-                    "state": "CA",
-                    "country": "US",
-                    "postcode": "90001",
-                    "email": "john.doe@example.com",
-                    "phone": "5551234567"
-                  },
-                  "shippingAddress": {
-                    "id": 267,
-                    "addressType": "order_shipping",
-                    "firstName": "John",
-                    "lastName": "Doe",
-                    "companyName": "Acme Trades",
-                    "address": "21 Market Street",
-                    "city": "Los Angeles",
-                    "state": "CA",
-                    "country": "US",
-                    "postcode": "90001",
-                    "email": "john.doe@example.com",
-                    "phone": "5551234567"
-                  }
+                  "customerEmail": "john.doe@example.com"
                 }
               }
             ],
@@ -210,7 +178,9 @@ For the invoice `state` semantics, why a paid order can read "pending", the red 
 
 ### What's on the listing
 
-Every **column** of the invoice (state, totals, currency codes, reminders, timestamps), the order/customer context (`customerName`, `customerEmail`, `orderStatus`, `orderStatusLabel`, `orderDate`, `channelName`), **and** the `billingAddress` / `shippingAddress` objects are returned on every listing row. Only `items` (the line items) is left empty (`[]`) on the listing — it's the one heavy per-row relation; fetch it with [Get Invoice](/api/graphql-api/admin/sales/orders/get-invoice). The field set is otherwise identical to the single-invoice query.
+Every **column** of the invoice (state, totals, currency codes, reminders, timestamps) and the order/customer context (`customerName`, `customerEmail`, `orderStatus`, `orderStatusLabel`, `orderDate`, `channelName`) are returned on every listing row. Only `items` (the line items) is left empty (`[]`) on the listing — it's the one heavy per-row relation; fetch it with [Get Invoice](/api/graphql-api/admin/sales/orders/get-invoice).
+
+**There is no `billingAddress` or `shippingAddress` field on `AdminInvoice`** — on the listing or anywhere else. The invoice's addresses live on the **order**: query them as `order { addresses { edges { node { addressType city … } } } }` and read `addressType` (`order_billing` / `order_shipping`) to tell them apart. `order.addresses` is a Relay connection and is not populated by the listing query above; see [Get Invoice](/api/graphql-api/admin/sales/orders/get-invoice) for the full address shape.
 
 ## Fields
 
@@ -223,7 +193,7 @@ Same field set as [Get Invoice](/api/graphql-api/admin/sales/orders/get-invoice)
 | Totals | `subTotal*`, `grandTotal*`, `taxAmount*`, `discountAmount*`, `shippingAmount*` (each in order + base currency, with `formatted*` and incl-tax variants) | ✓ |
 | Status & timestamps | `transactionId`, `reminders`, `nextReminderAt`, `createdAt`, `updatedAt` | ✓ |
 | Order & customer | `orderStatus`, `orderStatusLabel`, `orderDate`, `channelName`, `customerName`, `customerEmail` | ✓ |
-| Addresses | `billingAddress`, `shippingAddress` (JSON objects — query bare) | ✓ |
+| Addresses | none on the invoice — `order { addresses { edges { node } } }` | **order only** |
 | Line items | `items` | **detail only** (`[]` on listing) |
 
 ### A `null` here means the DB is genuinely empty

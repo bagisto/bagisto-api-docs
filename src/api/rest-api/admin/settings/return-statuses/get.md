@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Get RMA status
+    title: Get an RMA Status
     query: |
       curl -X GET "https://your-domain.com/api/admin/rma/statuses/9" -H "Authorization: Bearer <token>"
     response: |
@@ -19,7 +19,7 @@ examples:
       }
 ---
 
-# Get RMA status
+# Get an RMA Status
 
 Returns a single RMA status by its numeric id.
 

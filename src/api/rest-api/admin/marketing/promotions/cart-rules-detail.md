@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: detail
-    title: Cart Rule Detail
+    title: Get a Cart Rule
     description: Full payload for a single cart rule, including conditions, channels, and customer groups.
     query: |
       curl -X GET "https://your-domain.com/api/admin/marketing/cart-rules/47" \
@@ -35,14 +35,26 @@ examples:
         "usesAttributeConditions": 0,
         "sortOrder": 0,
         "couponCode": "QALIVE99",
-        "channels": [1],
-        "customerGroups": [2],
+        "channels": [
+          {
+            "id": 1,
+            "code": "default",
+            "name": "Default"
+          }
+        ],
+        "customerGroups": [
+          {
+            "id": 2,
+            "code": "general",
+            "name": "General"
+          }
+        ],
         "createdAt": "2026-06-09T13:48:29+05:30",
         "updatedAt": "2026-06-09T13:48:29+05:30"
       }
 ---
 
-# Cart Rule Detail
+# Get a Cart Rule
 
 Returns a single cart rule with its full field set — the data behind the admin
 **Marketing → Promotions → Cart Rules** view screen.
@@ -89,7 +101,7 @@ New here? Read the [Cart Rules overview](/api/rest-api/admin/marketing/promotion
 | `usesAttributeConditions` | int | `1` when conditions use product attributes |
 | `sortOrder` | int | Priority — lower runs first |
 | `couponCode` | string | Primary coupon code (`null` when the rule has no coupon) |
-| `channels` | int[] | Channel ids the rule applies to |
-| `customerGroups` | int[] | Customer-group ids the rule applies to |
+| `channels` | object[] | Channels the rule applies in — each `{ id, code, name }` |
+| `customerGroups` | object[] | Customer groups the rule applies to — each `{ id, code, name }` |
 | `createdAt` | string | Creation timestamp |
 | `updatedAt` | string | Last-update timestamp |

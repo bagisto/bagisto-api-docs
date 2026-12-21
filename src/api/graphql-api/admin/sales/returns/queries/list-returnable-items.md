@@ -7,27 +7,18 @@ examples:
     query: |
       query AdminReturnableItems($orderId: Int!) {
         adminReturnableItems(orderId: $orderId) {
-          edges {
-            node {
-              orderItemId
-              productId
-              sku
-              name
-              type
-              price
-              qtyOrdered
-              currentQuantity
-              forReturnQuantity
-              forCancelQuantity
-              rmaQuantity
-              rmaReturnPeriod
-            }
-          }
-          pageInfo {
-            hasNextPage
-            endCursor
-          }
-          totalCount
+          orderItemId
+          productId
+          sku
+          name
+          type
+          price
+          qtyOrdered
+          currentQuantity
+          forReturnQuantity
+          forCancelQuantity
+          rmaQuantity
+          rmaReturnPeriod
         }
       }
     variables: |
@@ -37,31 +28,22 @@ examples:
     response: |
       {
         "data": {
-          "adminReturnableItems": {
-            "edges": [
-              {
-                "node": {
-                  "orderItemId": 78,
-                  "productId": 1,
-                  "sku": "COASTALBREEZEMENSHOODIE",
-                  "name": "Coastal Breeze Men's Blue Zipper Hoodie",
-                  "type": "simple",
-                  "price": 100,
-                  "qtyOrdered": 2,
-                  "currentQuantity": 2,
-                  "forReturnQuantity": 2,
-                  "forCancelQuantity": 0,
-                  "rmaQuantity": 0,
-                  "rmaReturnPeriod": 30
-                }
-              }
-            ],
-            "pageInfo": {
-              "hasNextPage": false,
-              "endCursor": "MA=="
-            },
-            "totalCount": 1
-          }
+          "adminReturnableItems": [
+            {
+              "orderItemId": 78,
+              "productId": 1,
+              "sku": "COASTALBREEZEMENSHOODIE",
+              "name": "Coastal Breeze Men's Blue Zipper Hoodie",
+              "type": "simple",
+              "price": 100,
+              "qtyOrdered": 2,
+              "currentQuantity": 2,
+              "forReturnQuantity": 2,
+              "forCancelQuantity": 0,
+              "rmaQuantity": 0,
+              "rmaReturnPeriod": 30
+            }
+          ]
         }
       }
 ---
@@ -70,7 +52,7 @@ examples:
 
 Returns the items of an order that can be put on a return, each with the trusted quantity caps. Use this to build the RMA create form: the caps tell you the maximum quantity you may send as `rmaQty` when creating a return.
 
-The `orderId` argument is required. There is no customer scope — the admin can open a return for any order.
+The `orderId` argument is required. There is no customer scope — the admin can open a return for any order. The query answers a plain list, not a cursor connection — there is no `edges`, `pageInfo` or `totalCount` to select.
 
 ## Field notes
 
@@ -85,4 +67,4 @@ The `orderId` argument is required. There is no customer scope — the admin can
 
 See the [Returns overview](/api/graphql-api/admin/sales/returns/) for how a return is created.
 
-Permission: `sales.rma.requests`.
+Permission: `sales.rma.requests.create`.

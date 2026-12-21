@@ -38,7 +38,7 @@ examples:
       }
 ---
 
-# Downloadable Products — Upload Link / Sample File
+# Upload Downloadable Link and Sample Files
 
 Uploads the binary file for a **file-type** downloadable link or sample and returns its stored `path`.
 
@@ -50,8 +50,8 @@ Both endpoints are REST-only. A binary file part cannot be carried in a JSON Gra
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/catalog/products/{productId}/downloadable-links/upload` | POST |
-| `/api/admin/catalog/products/{productId}/downloadable-samples/upload` | POST |
+| `/api/admin/catalog/products/{product_id}/downloadable-links/upload` | POST |
+| `/api/admin/catalog/products/{product_id}/downloadable-samples/upload` | POST |
 
 ## Content type
 

@@ -154,7 +154,7 @@ examples:
       }
 ---
 
-# List RMA reasons
+# List RMA Reasons
 
 Returns the store's return reasons. Nodes come back as a cursor-paginated connection.
 

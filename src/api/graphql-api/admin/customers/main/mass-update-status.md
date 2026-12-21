@@ -4,9 +4,9 @@ examples:
   - id: admin-customer-mass-update-status-gql
     title: Mass Update Customer Status
     query: |
-      mutation MassUpdate($input: createAdminCustomerMassUpdateStatusInput!) {
-        createAdminCustomerMassUpdateStatus(input: $input) {
-          adminCustomerMassUpdateStatus {
+      mutation MassUpdate($input: massUpdateStatusAdminCustomerInput!) {
+        massUpdateStatusAdminCustomer(input: $input) {
+          adminCustomer {
             updated
             value
             message
@@ -23,8 +23,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminCustomerMassUpdateStatus": {
-            "adminCustomerMassUpdateStatus": {
+          "massUpdateStatusAdminCustomer": {
+            "adminCustomer": {
               "updated": [12, 13],
               "value": 0,
               "message": "Status updated."

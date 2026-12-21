@@ -86,7 +86,7 @@ GraphQL counterpart of `GET /api/admin/eu-withdrawals/{id}`. Returns a single wi
 
 ## Permission
 
-`sales.eu_withdrawals`
+`sales.eu_withdrawals.view`
 
 ## Fields
 

@@ -34,7 +34,7 @@ On the single-category query, `translations` and `filterableAttributeIds` are re
 | [Create category](/api/graphql-api/admin/catalog/categories/categories-create) | `createAdminCategory` mutation |
 | [Update / move category](/api/graphql-api/admin/catalog/categories/categories-update) | `updateAdminCategory` mutation |
 | [Delete category](/api/graphql-api/admin/catalog/categories/categories-delete) | `deleteAdminCategory` mutation |
-| [Mass delete](/api/graphql-api/admin/catalog/categories/categories-mass-delete) | `createAdminCategoryMassDelete` mutation |
-| [Mass update status](/api/graphql-api/admin/catalog/categories/categories-mass-update-status) | `createAdminCategoryMassUpdateStatus` mutation |
+| [Mass delete](/api/graphql-api/admin/catalog/categories/categories-mass-delete) | `massDeleteAdminCategory` mutation |
+| [Mass update status](/api/graphql-api/admin/catalog/categories/categories-mass-update-status) | `massUpdateStatusAdminCategory` mutation |
 
 Reads require `catalog.categories.view`; writes require the matching `catalog.categories.create` / `.edit` / `.delete` permission.

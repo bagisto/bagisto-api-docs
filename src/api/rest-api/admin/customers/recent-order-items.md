@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-recent-items
-    title: Get Customer's Recent Order Items
+    title: Get a Customer's Recent Order Items
     description: Up to 5 most-recent distinct items the customer has ordered. Right-sidebar panel on the Create-Order screen.
     query: |
       curl -X GET "https://your-domain.com/api/admin/customers/19/recent-order-items" \
@@ -25,14 +25,14 @@ examples:
       }
 ---
 
-# Customer Recent Order Items
+# Get a Customer's Recent Order Items
 
 Up to **5 most-recent distinct products** the customer has ordered — the
 right-sidebar "Recent Order Items" panel on the Create-Order screen.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/customers/{customerId}/recent-order-items` | GET |
+| `/api/admin/customers/{customer_id}/recent-order-items` | GET |
 
 ## Response Fields
 

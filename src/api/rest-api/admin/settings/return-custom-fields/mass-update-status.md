@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Mass Update RMA custom fields Status
+    title: Mass Update RMA Custom Field Status
     query: |
       curl -X POST "https://your-domain.com/api/admin/rma/custom-fields/mass-update-status" \
         -H "Authorization: Bearer <token>" \
@@ -19,7 +19,7 @@ examples:
       }
 ---
 
-# Mass Update RMA custom fields Status
+# Mass Update RMA Custom Field Status
 
 Sets the active `status` flag on several RMA custom fields in one call. Permission: `sales.rma.custom-fields.edit`.
 

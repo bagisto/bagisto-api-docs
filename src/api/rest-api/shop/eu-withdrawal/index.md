@@ -54,8 +54,9 @@ A withdrawal declaration moves through these statuses:
 
 | Operation | Method & Path | Description |
 |-----------|---------------|-------------|
-| [Check status](/api/rest-api/shop/eu-withdrawal/eu-withdrawal-status) | `GET /api/shop/eu-withdrawal-status` | Whether EU withdrawal is enabled on the channel. |
-| [List own declarations](/api/rest-api/shop/eu-withdrawal/list-eu-withdrawals) | `GET /api/shop/eu-withdrawals` | Paginated list of the customer's own declarations. |
-| [View one declaration](/api/rest-api/shop/eu-withdrawal/view-eu-withdrawal) | `GET /api/shop/eu-withdrawals/{id}` | A single declaration the customer owns. |
-| [File (authenticated)](/api/rest-api/shop/eu-withdrawal/create-eu-withdrawal) | `POST /api/shop/eu-withdrawals` | File a declaration against one of the customer's own orders. |
-| [File (guest)](/api/rest-api/shop/eu-withdrawal/create-guest-eu-withdrawal) | `POST /api/shop/eu-withdrawals/guest` | File a declaration for a guest order using order id + email. |
+| [Check Whether EU Withdrawal Is Enabled](/api/rest-api/shop/eu-withdrawal/eu-withdrawal-status) | `GET /api/shop/eu-withdrawal-status` | Whether EU withdrawal is enabled on the channel. |
+| [List the Authenticated Customer's EU Right-of-Withdrawal Declarations](/api/rest-api/shop/eu-withdrawal/list-eu-withdrawals) | `GET /api/shop/eu-withdrawals` | Paginated list of the customer's own declarations. |
+| [Get One of the Customer's Withdrawal Declarations](/api/rest-api/shop/eu-withdrawal/view-eu-withdrawal) | `GET /api/shop/eu-withdrawals/{id}` | A single declaration the customer owns. |
+| [File a Withdrawal Declaration as a Customer](/api/rest-api/shop/eu-withdrawal/create-eu-withdrawal) | `POST /api/shop/eu-withdrawals` | File a declaration against one of the customer's own orders. |
+| [File a Withdrawal Declaration as a Guest](/api/rest-api/shop/eu-withdrawal/create-guest-eu-withdrawal) | `POST /api/shop/eu-withdrawals/guest` | File a declaration for a guest order using order id + email. |
+| [Read a Guest Withdrawal Confirmation](/api/rest-api/shop/eu-withdrawal/read-guest-confirmation) | `GET /api/shop/eu-withdrawals/guest/{uuid}` | Read a guest declaration back with its confirmation uuid + email. |

@@ -3,9 +3,9 @@ outline: false
 apiType: rest
 ---
 
-# Compare
+# Compare Items
 
-The Compare menu lets a logged-in customer build a side-by-side comparison list of products. A customer can list their compare items, read a single one, add a product, remove one item, or clear the whole list.
+The Compare Items menu lets a logged-in customer build a side-by-side comparison list of products. A customer can list their compare items, read a single one, add a product, remove one item, or clear the whole list.
 
 ## When a client uses this
 
@@ -25,9 +25,9 @@ The API sets no ceiling on how many products a customer may compare. A readable 
 
 ## Adding and Removing
 
-Adding a product that is already on the list is rejected with `400` and the message `This product is already in your comparison list` — expected on a double tap, and worth treating as "already added" rather than surfacing as an error. There is no toggle endpoint, so a control that both adds and removes has to track the row id and call Delete itself.
+Adding a product that is already on the list is rejected with `422` and the message `This product is already in your comparison list` — expected on a double tap, and worth treating as "already added" rather than surfacing as an error. There is no toggle endpoint, so a control that both adds and removes has to track the row id and call Delete itself.
 
-Delete addresses the **comparison row** id, not the product id. Clearing the whole list is a single call that answers `201` with a `deletedCount`, and it is safe to repeat on an already-empty list.
+Delete addresses the **comparison row** id, not the product id, and answers `204` with no body. Clearing the whole list is a single `DELETE` on the collection that answers `200` with a `deletedCount`, and it is safe to repeat on an already-empty list.
 
 ## Flags on the Catalog
 
@@ -37,12 +37,15 @@ Product listing and detail responses carry an `isInCompare` flag per product, so
 
 | Operation | Method & Path | Description |
 |-----------|---------------|-------------|
-| [Get Compare Items](/api/rest-api/shop/compare/list) | `GET /api/shop/compare_items` | List the customer's compare items. |
-| [Get Compare Item](/api/rest-api/shop/compare/get) | `GET /api/shop/compare_items/{id}` | A single compare item. |
-| [Create Compare Item](/api/rest-api/shop/compare/create) | `POST /api/shop/compare_items` | Add a product to the compare list. |
-| [Delete Compare Item](/api/rest-api/shop/compare/delete) | `DELETE /api/shop/compare_items/{id}` | Remove one item. |
-| [Delete All Compare Items](/api/rest-api/shop/compare/delete-all) | `POST /api/shop/delete-all-compare-items` | Clear the whole compare list. |
+| [List Compare Items](/api/rest-api/shop/compare/list) | `GET /api/shop/compare-items` | List the customer's compare items. |
+| [Get a Compare Item](/api/rest-api/shop/compare/get) | `GET /api/shop/compare-items/{id}` | A single compare item. |
+| [Add a Product to Compare List](/api/rest-api/shop/compare/create) | `POST /api/shop/compare-items` | Add a product to the compare list. |
+| [Remove a Compare Item](/api/rest-api/shop/compare/delete) | `DELETE /api/shop/compare-items/{id}` | Remove one item. |
+| [Delete All Compare Items](/api/rest-api/shop/compare/delete-all) | `DELETE /api/shop/compare-items` | Clear the whole compare list. |
+| [List the Comparable Attributes](/api/rest-api/shop/compare/compare-attributes) | `GET /api/shop/compare-attributes` | The attributes marked comparable — the rows of a comparison table. |
 
-The item routes use an underscore — `compare_items`, not `compare-items`. The clear-all route is the hyphenated one.
+Every route is hyphenated — `compare-items`, not `compare_items`. Clearing the list is a `DELETE` on the collection path, so it shares its URL with the listing `GET` and is told apart only by the method.
 
-All Compare endpoints require the storefront key and a customer Bearer token — see [Authentication](/api/rest-api/authentication).
+The last of these, `GET /api/shop/compare-attributes`, returns the attributes marked comparable — the rows of a comparison table — in the requested locale.
+
+All Compare Items endpoints require the storefront key and a customer Bearer token — see [Authentication](/api/rest-api/authentication).

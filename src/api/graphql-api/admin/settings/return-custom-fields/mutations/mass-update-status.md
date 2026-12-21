@@ -2,11 +2,11 @@
 outline: false
 examples:
   - id: gql
-    title: Mass Update RMA custom fields Status
+    title: Mass Update RMA Custom Field Status
     query: |
-      mutation CreateAdminRmaCustomFieldMassUpdateStatus($input: createAdminRmaCustomFieldMassUpdateStatusInput!) {
-        createAdminRmaCustomFieldMassUpdateStatus(input: $input) {
-          adminRmaCustomFieldMassUpdateStatus {
+      mutation MassUpdateStatusAdminRmaCustomField($input: massUpdateStatusAdminRmaCustomFieldInput!) {
+        massUpdateStatusAdminRmaCustomField(input: $input) {
+          adminRmaCustomField {
             updated
             message
           }
@@ -25,8 +25,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminRmaCustomFieldMassUpdateStatus": {
-            "adminRmaCustomFieldMassUpdateStatus": {
+          "massUpdateStatusAdminRmaCustomField": {
+            "adminRmaCustomField": {
               "updated": [
                 4,
                 6
@@ -38,7 +38,7 @@ examples:
       }
 ---
 
-# Mass Update RMA custom fields Status
+# Mass Update RMA Custom Field Status
 
 Sets the active `status` flag on several RMA custom fields in one call. Permission: `sales.rma.custom-fields.edit`.
 
@@ -46,7 +46,7 @@ Sets the active `status` flag on several RMA custom fields in one call. Permissi
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminRmaCustomFieldMassUpdateStatus(input:)` | Mutation | Update the status of multiple RMA custom fields |
+| `massUpdateStatusAdminRmaCustomField(input:)` | Mutation | Update the status of multiple RMA custom fields |
 
 `updated` is returned as a plain array of the numeric ids that changed. An empty `indices` list or an out-of-range `value` returns a `422` error.
 

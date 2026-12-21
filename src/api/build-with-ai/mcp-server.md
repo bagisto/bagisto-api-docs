@@ -52,13 +52,13 @@ An **optional** [MCP](https://modelcontextprotocol.io) server that lets an AI ag
 
 It is optional: [`/llms.txt`](/llms.txt) and [`/llms-full.txt`](/llms-full.txt) cover the same knowledge statically. Add the MCP server when you want the agent to pull the *exact* current page for an endpoint mid-task instead of ingesting the whole index.
 
-## Why use it
+## Why Use It
 
 - **Live lookup while coding.** The agent fetches the precise request/response shape for an endpoint the moment it needs it — no copy-pasting docs into the chat.
 - **Always current.** It indexes the published docs, not a stale snapshot from training data.
 - **Smaller context.** The agent pulls only the page it is working on, leaving room for your code.
 
-## Tools it exposes
+## Tools it Exposes
 
 | Tool | What it does |
 |---|---|
@@ -79,10 +79,10 @@ Requires **Node 18+**. Then register it with your agent — the panel on the rig
 
 - **Repository:** [`bagisto/mcp`](https://github.com/bagisto/mcp)
 
-## Docs source
+## Docs Source
 
 By default the server fetches `https://api-docs.bagisto.com/llms-full.txt` and caches it locally. To pin a local snapshot or point at a mirror, set `BAGISTO_DOCS_LLMS` to a URL or file path when registering. Call `refresh_api_docs` to pull newly-published docs mid-session.
 
-## Do you need it?
+## Do You Need it?
 
 No — it is a convenience, not a requirement. With the [Agent Skills](/api/build-with-ai/agent-skills) installed and [`/llms.txt`](/llms.txt) reachable, you already have everything needed to build. Add the MCP server for on-demand, in-editor doc search on top of that.

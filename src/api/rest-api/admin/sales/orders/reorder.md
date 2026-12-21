@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-reorder
-    title: Reorder
+    title: Reorder an Order
     description: Build a fresh admin draft cart from a previous order's items. Returns the new cart ID — the admin can then finalise the order in /admin/sales/orders/create.
     query: |
       curl -X POST "https://your-domain.com/api/admin/orders/2392/reorder" \
@@ -38,7 +38,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# Reorder
+# Reorder an Order
 
 Build a fresh admin draft cart from a previous order's items, ready for the
 admin to finalise on the customer's behalf — the same flow as the **Reorder**

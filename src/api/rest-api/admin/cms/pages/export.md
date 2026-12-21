@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-cms-pages-export
-    title: Export CMS Pages (CSV)
+    title: Export CMS Pages as CSV
     description: Download the CMS pages datagrid as a CSV file — the same data the admin CMS → Pages "Export" button produces. Honours the same filters as the listing and exports every matching row (not just the current page).
     query: |
       curl -X GET "https://your-domain.com/api/admin/cms/pages/export?format=csv" \
@@ -20,7 +20,7 @@ examples:
       13,"What's new",whats-new1,default,en
       1,"About Us",about-us,default,en
   - id: admin-cms-pages-export-xlsx
-    title: Export CMS Pages (XLSX)
+    title: Export CMS Pages as XLSX
     description: Download the CMS pages datagrid as an XLSX file — the same data the admin CMS → Pages "Export" button produces. Honours the same filters as the listing and exports every matching row (not just the current page).
     query: |
       curl -X GET "https://your-domain.com/api/admin/cms/pages/export?format=xlsx" \
@@ -33,7 +33,7 @@ examples:
       #  Content-Disposition: attachment; filename="cms-pages.xlsx").
       # Same columns as the CSV export, as the first sheet's header row plus one row per record.
   - id: admin-cms-pages-export-xls
-    title: Export CMS Pages (XLS)
+    title: Export CMS Pages as XLS
     description: Download the CMS pages datagrid as an XLS file — the same data the admin CMS → Pages "Export" button produces. Honours the same filters as the listing and exports every matching row (not just the current page).
     query: |
       curl -X GET "https://your-domain.com/api/admin/cms/pages/export?format=xls" \
@@ -72,7 +72,7 @@ examples:
       }
 ---
 
-# Export CMS Pages
+# Export CMS Pages as CSV, XLS or XLSX
 
 Downloads the CMS pages datagrid as a **csv, xls or xlsx file** — the same data the admin **CMS → Pages** "Export" button produces. The response is a binary file attachment, not JSON.
 

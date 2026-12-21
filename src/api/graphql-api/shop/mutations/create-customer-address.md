@@ -5,9 +5,9 @@ examples:
     title: Create Customer Address
     description: Create a new address for the authenticated customer.
     query: |
-      mutation createCustomerAddress($input: createAddUpdateCustomerAddressInput!) {
-        createAddUpdateCustomerAddress(input: $input) {
-          addUpdateCustomerAddress{
+      mutation createCustomerAddress($input: createCustomerAddressInput!) {
+        createCustomerAddress(input: $input) {
+          customerAddress {
             id
             firstName
             lastName
@@ -47,8 +47,8 @@ examples:
     response: |
       {
         "data": {
-          "createAddUpdateCustomerAddress": {
-            "addUpdateCustomerAddress": {
+          "createCustomerAddress": {
+            "customerAddress": {
               "id": "2851",
               "firstName": "John",
               "lastName": "Doe",
@@ -70,9 +70,11 @@ examples:
       }
 ---
 
-# Create Customer Address
+# Create a Customer Address
 
 Create a new address for the authenticated customer.
+
+In v2.4.4 a single `createAddUpdateCustomerAddress` mutation both created and updated an address, deciding which from whether `addressId` was sent. v3.0.0 splits it in two: `createCustomerAddress` only creates, and its input has no `addressId`. To change an existing address, use [Update Customer Address](/api/graphql-api/shop/mutations/update-customer-address).
 
 ## Authentication
 
@@ -104,7 +106,8 @@ Authorization: Bearer <accessToken>
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `addUpdateCustomerAddress` | Address | Created address object |
+| `customerAddress` | createCustomerAddressPayloadData | The created address |
+| `addressId` | Int | Numeric ID of the created address — pass it to the update and delete mutations |
 
 ## Validation Rules
 

@@ -549,7 +549,7 @@ examples:
 
 ---
 
-# Get Countries
+# List Countries
 
 ## About
 
@@ -570,9 +570,9 @@ This query returns comprehensive country data including all states, translations
 
 | Argument | Type | Description |
 |----------|------|-------------|
-| `first` | `Int` | Number of countries to return (forward pagination). Max: 100. |
+| `first` | `Int` | Number of countries to return (forward pagination). Default: `10`, capped at `50`. |
 | `after` | `String` | Pagination cursor for forward navigation. |
-| `last` | `Int` | Number of countries for backward pagination. Max: 100. |
+| `last` | `Int` | Number of countries for backward pagination. Default: `10`, capped at `50`. |
 | `before` | `String` | Pagination cursor for backward navigation. |
 
 ## Possible Returns
@@ -583,8 +583,8 @@ This query returns comprehensive country data including all states, translations
 | `_id` | `Int!` | Numeric country ID. |
 | `code` | `String!` | ISO 3166-1 alpha-2 country code (e.g., 'US', 'GB', 'AE'). |
 | `name` | `String!` | Country name in default language. |
-| `states` | `CountryStateCollection!` | States/provinces for this country. |
-| `states.edges` | `[Edge!]!` | State edges with cursors. |
+| `states` | `CountryStateCursorConnection` | States/provinces for this country. |
+| `states.edges` | `[CountryStateEdge]` | State edges with cursors. |
 | `states.edges.node` | `CountryState!` | Individual state information. |
 | `states.edges.node.id` | `ID!` | State API identifier. |
 | `states.edges.node._id` | `Int!` | Numeric state ID. |
@@ -598,19 +598,19 @@ This query returns comprehensive country data including all states, translations
 | `states.edges.node.translation.countryStateId` | `Int!` | Associated state ID. |
 | `states.edges.node.translation.locale` | `String!` | Language locale code. |
 | `states.edges.node.translation.defaultName` | `String!` | State name in locale language. |
-| `states.edges.node.translations` | `StateTranslationCollection!` | All state translations. |
-| `states.edges.node.translations.edges` | `[Edge!]!` | Translation edges. |
+| `states.edges.node.translations` | `CountryStateTranslationCursorConnection` | All state translations. |
+| `states.edges.node.translations.edges` | `[CountryStateTranslationEdge]` | Translation edges. |
 | `states.edges.node.translations.edges.node.id` | `ID!` | Translation ID. |
 | `states.edges.node.translations.edges.node.locale` | `String!` | Locale code. |
 | `states.edges.node.translations.edges.node.defaultName` | `String!` | Translated state name. |
-| `states.pageInfo` | `PageInfo!` | Pagination info for states. |
+| `states.pageInfo` | `CountryStatePageInfo!` | Pagination info for states. |
 | `states.pageInfo.hasNextPage` | `Boolean!` | More states available. |
 | `states.pageInfo.hasPreviousPage` | `Boolean!` | Previous states available. |
 | `states.pageInfo.startCursor` | `String` | First state cursor. |
 | `states.pageInfo.endCursor` | `String` | Last state cursor. |
 | `states.totalCount` | `Int!` | Total states for this country. |
-| `translations` | `CountryTranslationCollection!` | All country translations. |
-| `translations.edges` | `[Edge!]!` | Translation edges with cursors. |
+| `translations` | `CountryTranslationCursorConnection` | All country translations. |
+| `translations.edges` | `[CountryTranslationEdge]` | Translation edges with cursors. |
 | `translations.edges.node` | `CountryTranslation!` | Individual translation. |
 | `translations.edges.node.id` | `ID!` | Translation identifier. |
 | `translations.edges.node._id` | `Int!` | Numeric translation ID. |
@@ -618,9 +618,9 @@ This query returns comprehensive country data including all states, translations
 | `translations.edges.node.locale` | `String!` | Language locale code (e.g., 'en', 'ar', 'fr'). |
 | `translations.edges.node.name` | `String!` | Country name in locale language. |
 | `translations.edges.cursor` | `String!` | Pagination cursor for this translation. |
-| `translations.pageInfo` | `PageInfo!` | Pagination information for translations. |
+| `translations.pageInfo` | `CountryTranslationPageInfo!` | Pagination information for translations. |
 | `translations.totalCount` | `Int!` | Total translations for this country. |
-| `pageInfo` | `PageInfo!` | Pagination information. |
+| `pageInfo` | `CountryPageInfo!` | Pagination information. |
 | `pageInfo.hasNextPage` | `Boolean!` | More countries available. |
 | `pageInfo.hasPreviousPage` | `Boolean!` | Previous countries available. |
 | `pageInfo.startCursor` | `String` | First country cursor. |

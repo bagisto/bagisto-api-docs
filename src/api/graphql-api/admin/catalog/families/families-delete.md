@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-family-delete
-    title: Delete Attribute Family
+    title: Delete an Attribute Family
     description: Delete a family. Refused if it is the default family or any product still uses it.
     query: |
       mutation DeleteAdminAttributeFamily($input: deleteAdminAttributeFamilyInput!) {
@@ -36,7 +36,7 @@ examples:
       }
 ---
 
-# Attribute Family — Delete (GraphQL)
+# Delete an Attribute Family (GraphQL)
 
 Deletes an attribute family. The `id` argument is the family IRI (`/api/admin/catalog/families/{id}`). The mutation returns a snapshot of the deleted family.
 

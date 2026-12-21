@@ -54,7 +54,7 @@ examples:
       }
 ---
 
-# Role Detail (GraphQL)
+# Get a Role (GraphQL)
 
 Fetches a single role by its IRI id, returning its full permission set.
 

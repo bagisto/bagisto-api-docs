@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: detail
-    title: Event Detail
+    title: Get a Marketing Event
     description: Full payload for a single marketing event.
     query: |
       curl -X GET "https://your-domain.com/api/admin/marketing/events/14" \
@@ -21,7 +21,7 @@ examples:
       }
 ---
 
-# Event Detail
+# Get a Marketing Event
 
 Returns a single marketing event with its full field set — the data behind the
 admin **Marketing → Communications → Events** view screen.

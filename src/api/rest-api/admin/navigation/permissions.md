@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-permissions-all
-    title: Full Access Token
+    title: Get Permissions — Full Access Token
     description: A token whose role grants full access returns the `all` permission type and a single wildcard.
     query: |
       curl -X GET "https://your-domain.com/api/admin/permissions" \
@@ -17,7 +17,7 @@ examples:
         }
       ]
   - id: admin-permissions-custom
-    title: Custom Access Token
+    title: Get Permissions — Custom Access Token
     description: A token with a restricted role returns the `custom` permission type and the explicit list of granted ACL keys.
     query: |
       curl -X GET "https://your-domain.com/api/admin/permissions" \
@@ -32,7 +32,7 @@ examples:
       ]
 ---
 
-# Get Admin Permissions
+# Get the Permissions of the Authenticated Admin
 
 | Endpoint | Method |
 |----------|--------|

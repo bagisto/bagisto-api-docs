@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-cart-apply-coupon
-    title: Apply a Coupon
+    title: Apply a Coupon Code
     description: Apply a cart-rule coupon code to the draft cart and recollect totals. Returns 404 for an unknown / inactive code, 422 if the same coupon is already applied.
     query: |
       curl -X POST "https://your-domain.com/api/admin/carts/314/coupon" \
@@ -33,7 +33,7 @@ examples:
         solution: Remove first (DELETE /api/admin/carts/{id}/coupon) if you want to re-apply
 ---
 
-# Apply a Coupon
+# Apply a Coupon Code
 
 Apply a cart-rule coupon to the draft cart.
 

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-cms-pages-update
-    title: Update a CMS Page (locale-nested)
+    title: Update a CMS Page
     description: Mirrors Bagisto admin CMS → Pages → Edit. Validation is LOCALE-NESTED — `<locale>.url_key`, `<locale>.page_title`, `<locale>.html_content` are required. Top-level `channels` and `locale` are also required.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/cms/pages/7" \
@@ -73,7 +73,7 @@ examples:
         solution: Verify `{id}` exists
 ---
 
-# CMS Page — Update
+# Update a CMS Page
 
 Updates a CMS page using a locale-nested payload.
 

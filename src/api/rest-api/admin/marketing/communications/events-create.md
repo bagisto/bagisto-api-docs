@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: create
-    title: Create Event
+    title: Create a Marketing Event
     description: Create a dated marketing event.
     query: |
       curl -X POST "https://your-domain.com/api/admin/marketing/events" \
@@ -27,7 +27,7 @@ examples:
       }
 ---
 
-# Create Event
+# Create a Marketing Event
 
 Creates a marketing event — the **Create Event** action on the admin **Marketing →
 Communications → Events** screen.

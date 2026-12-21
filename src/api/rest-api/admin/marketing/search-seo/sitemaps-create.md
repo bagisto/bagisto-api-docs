@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: create
-    title: Create Sitemap
+    title: Create a Sitemap
     description: Create a sitemap definition. The XML is not built on save — call generate explicitly.
     query: |
       curl -X POST "https://your-domain.com/api/admin/marketing/sitemaps" \
@@ -34,7 +34,7 @@ examples:
       }
 ---
 
-# Create Sitemap
+# Create a Sitemap
 
 Creates a sitemap definition — the **Create Sitemap** action on the admin
 **Marketing → Search & SEO → Sitemaps** screen.

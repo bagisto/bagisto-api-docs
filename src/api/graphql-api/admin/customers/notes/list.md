@@ -2,13 +2,12 @@
 outline: false
 examples:
   - id: admin-customer-notes-list-gql
-    title: List Customer Notes
+    title: List a Customer's Notes
     query: |
       query AdminCustomerNotes($customerId: Int!) {
         adminCustomerNotes(customerId: $customerId) {
           edges {
             node {
-              id
               _id
               note
               customerId
@@ -31,7 +30,6 @@ examples:
             "edges": [
               {
                 "node": {
-                  "id": "/api/admin/customer_notes/7",
                   "_id": 7,
                   "note": "Called the customer about delivery.",
                   "customerId": 14,
@@ -41,7 +39,6 @@ examples:
               },
               {
                 "node": {
-                  "id": "/api/admin/customer_notes/5",
                   "_id": 5,
                   "note": "Followed up about return RMA-1023",
                   "customerId": 14,
@@ -56,7 +53,7 @@ examples:
       }
 ---
 
-# List Customer Notes (GraphQL)
+# List a Customer's Notes (GraphQL)
 
 Returns the customer's notes, newest-first, as a cursor-paginated connection.
 
@@ -66,6 +63,6 @@ Returns the customer's notes, newest-first, as a cursor-paginated connection.
 |----------|------|----------|-------------|
 | `customerId` | Int! | yes | The customer whose notes to list. Unknown customer → error. |
 
-Each node carries `id`, `_id`, `note`, `customerId`, `customerNotified`, and `createdAt`.
+Each node carries `id`, `_id`, `note`, `customerId`, `customerNotified`, and `createdAt`. The note resource declares only the collection endpoint, so `id` is an IRI that resolves to nothing — read `_id`.
 
 See the [Customer Notes overview](/api/graphql-api/admin/customers/) for how notes appear on the customer screen.

@@ -37,7 +37,7 @@ examples:
               "title": "Updated: Excellent quality and very stylish",
               "rating": 5,
               "comment": "After using this for a few weeks, I can confirm it's one of the best purchases. Very durable and comfortable.",
-              "status": 0,
+              "status": "pending"
             }
           }
         }
@@ -88,7 +88,7 @@ examples:
               "title": "Great Product with Excellent Service",
               "rating": 5,
               "comment": "Received the product on time. Packaging was excellent. Product quality is top-notch. Highly satisfied!",
-              "status": 1,
+              "status": "1"
             }
           }
         }
@@ -149,7 +149,7 @@ examples:
               "title": "Excellent quality and very stylish",
               "rating": 5,
               "comment": "Very impressed with the EleganceKnits cardigan sweatercoat. The fabric feels premium and soft, the fitting is perfect, and the collar design adds a classy look. Suitable for office wear as well as casual outings. Lightweight yet warm. Highly recommended.",
-              "status": 1
+              "status": "1"
             },
             "clientMutationId": "demo-review-update-001"
           }
@@ -177,7 +177,7 @@ examples:
 
 ---
 
-# Update Product Review
+# Update an Existing Product Review
 
 ## About
 

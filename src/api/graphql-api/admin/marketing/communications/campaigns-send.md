@@ -5,11 +5,11 @@ examples:
     title: Send Campaign
     description: Queue a campaign's email template to every subscribed member of its customer group, right now.
     query: |
-      mutation CreateAdminMarketingCampaignSend(
-        $input: createAdminMarketingCampaignSendInput!
+      mutation SendAdminMarketingCampaign(
+        $input: sendAdminMarketingCampaignInput!
       ) {
-        createAdminMarketingCampaignSend(input: $input) {
-          adminMarketingCampaignSend {
+        sendAdminMarketingCampaign(input: $input) {
+          adminMarketingCampaign {
             campaignId
             queued
             message
@@ -19,14 +19,14 @@ examples:
     variables: |
       {
         "input": {
-          "id": "/api/admin/marketing/campaigns/5"
+          "campaignId": 5
         }
       }
     response: |
       {
         "data": {
-          "createAdminMarketingCampaignSend": {
-            "adminMarketingCampaignSend": {
+          "sendAdminMarketingCampaign": {
+            "adminMarketingCampaign": {
               "campaignId": 5,
               "queued": 124,
               "message": "Campaign queued for 124 recipient(s)."
@@ -48,13 +48,13 @@ New here? Read the [Campaigns overview](/api/graphql-api/admin/marketing/communi
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminMarketingCampaignSend` | Mutation | Queue a campaign's email to its audience |
+| `sendAdminMarketingCampaign` | Mutation | Queue a campaign's email to its audience |
 
 ## Details
 
 - Requires an admin Bearer token and the `marketing.communications.campaigns.edit`
   permission.
-- Pass the campaign's IRI (e.g. `/api/admin/marketing/campaigns/5`) as `id`.
+- Pass the campaign's numeric id as `campaignId`. REST takes it from the URL; GraphQL takes it from this field.
 - The send queues the campaign's email template to all subscribed members of its
   customer group right now, skipping any event-date gate. For a guest group it
   queues to the guest newsletter subscribers.
@@ -71,7 +71,7 @@ An inactive campaign (`status` = `0`) cannot be sent — the mutation returns a
 
 | Field | Type | Required | Notes |
 |-------|------|----------|-------|
-| `id` | ID | Yes | The campaign's IRI |
+| `campaignId` | Int | Yes | The campaign to send |
 
 ## Response fields
 

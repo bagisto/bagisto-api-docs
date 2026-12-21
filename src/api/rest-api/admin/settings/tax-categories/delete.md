@@ -3,14 +3,14 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Delete Tax Category
+    title: Delete a Tax Category
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/settings/tax-categories/1" -H "Authorization: Bearer <token>"
     response: |
       { "message": "Tax category deleted." }
 ---
 
-# Delete Tax Category
+# Delete a Tax Category
 
 ### Guard
 

@@ -209,7 +209,7 @@ examples:
       ]
 
   - id: rest-customers-view
-    title: View Details (table form)
+    title: Get the Customers Report Details
     description: The expanded, row-by-row table behind a panel's "View Details" link. Honors the same `type` — here `customers-with-most-sales`. `statistics` carries `columns` + `records`.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/customers/view?type=customers-with-most-sales&start=2026-05-10&end=2026-06-09&channel=default" \
@@ -240,7 +240,7 @@ examples:
       ]
 
   - id: rest-customers-export
-    title: Export (CSV)
+    title: Export the Customers Report as CSV
     description: Streams the View Details table as a text/csv attachment (the Export button). Header row is built from the column labels; honors the same `type`. CSV only — any other format returns 422.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/customers/export?type=customers-with-most-sales&format=csv&start=2026-05-10&end=2026-06-09&channel=default" \
@@ -254,7 +254,7 @@ examples:
       Arlene McCoy,arlene@example.com,"$2,940.25"
 
   - id: rest-customers-export-xlsx
-    title: Export (XLSX)
+    title: Export the Customers Report as XLSX
     description: Streams the View Details table as a text/csv attachment (the Export button). Header row is built from the column labels; honors the same `type`. CSV only — any other format returns 422.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/customers/export?type=customers-with-most-sales&format=xlsx&start=2026-05-10&end=2026-06-09&channel=default" \
@@ -354,7 +354,7 @@ This panel is chart-only — there is **no View Details / Export** table for `cu
 
 `statistics` is an **array**. Each row: `id`, `group_name`, `total`, `progress`.
 
-## View Details
+## Get the Customers Report Details
 
 `GET /api/admin/reporting/customers/view` returns the same statistics as the summary `stats` endpoint, but in a detailed table form — the full list that sits behind a panel's **View Details** link. It honors the same `?type=` parameter. The `statistics` object carries:
 
@@ -373,7 +373,7 @@ The table columns per `type`:
 
 `customers-traffic` is chart-only and has no table form.
 
-## Export (CSV)
+## Export the Customers Report
 
 `GET /api/admin/reporting/customers/export` streams the same detailed table as a csv, xls or xlsx attachment (the **Export** button). It honors the same `?type=`. The header row is built from the column labels, followed by one line per record. Send the `Accept` header matching the requested format and save the response to a file.
 

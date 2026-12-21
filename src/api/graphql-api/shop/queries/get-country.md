@@ -366,7 +366,7 @@ examples:
 
 ---
 
-# Get Country
+# Get a Country by ID
 
 ## About
 
@@ -396,8 +396,8 @@ This query returns comprehensive country data including all states with translat
 | `_id` | `Int!` | Numeric country ID. |
 | `code` | `String!` | ISO 3166-1 alpha-2 country code (e.g., 'US', 'GB', 'AE'). |
 | `name` | `String!` | Country name in default language. |
-| `states` | `CountryStateCollection!` | States/provinces for this country. |
-| `states.edges` | `[Edge!]!` | State edges with cursors. |
+| `states` | `CountryStateCursorConnection` | States/provinces for this country. |
+| `states.edges` | `[CountryStateEdge]` | State edges with cursors. |
 | `states.edges.node` | `CountryState!` | Individual state information. |
 | `states.edges.node.id` | `ID!` | State API identifier. |
 | `states.edges.node._id` | `Int!` | Numeric state ID. |
@@ -405,24 +405,24 @@ This query returns comprehensive country data including all states with translat
 | `states.edges.node.defaultName` | `String!` | State name in default language. |
 | `states.edges.node.countryId` | `Int!` | Associated country ID. |
 | `states.edges.node.countryCode` | `String!` | Associated country code. |
-| `states.edges.node.translations` | `StateTranslationCollection!` | All state translations. |
-| `states.edges.node.translations.edges` | `[Edge!]!` | Translation edges. |
+| `states.edges.node.translations` | `CountryStateTranslationCursorConnection` | All state translations. |
+| `states.edges.node.translations.edges` | `[CountryStateTranslationEdge]` | Translation edges. |
 | `states.edges.node.translations.edges.node.id` | `ID!` | Translation ID. |
 | `states.edges.node.translations.edges.node.locale` | `String!` | Language locale code. |
 | `states.edges.node.translations.edges.node.defaultName` | `String!` | Translated state name. |
-| `states.pageInfo` | `PageInfo!` | Pagination info for states. |
+| `states.pageInfo` | `CountryStatePageInfo!` | Pagination info for states. |
 | `states.pageInfo.hasNextPage` | `Boolean!` | More states available. |
 | `states.pageInfo.endCursor` | `String` | Last state cursor. |
 | `states.totalCount` | `Int!` | Total states for this country. |
-| `translations` | `CountryTranslationCollection!` | All country translations. |
-| `translations.edges` | `[Edge!]!` | Translation edges with cursors. |
+| `translations` | `CountryTranslationCursorConnection` | All country translations. |
+| `translations.edges` | `[CountryTranslationEdge]` | Translation edges with cursors. |
 | `translations.edges.node` | `CountryTranslation!` | Individual translation. |
 | `translations.edges.node.id` | `ID!` | Translation identifier. |
 | `translations.edges.node._id` | `Int!` | Numeric translation ID. |
 | `translations.edges.node.locale` | `String!` | Language locale code. |
 | `translations.edges.node.name` | `String!` | Country name in locale language. |
 | `translations.edges.cursor` | `String!` | Pagination cursor. |
-| `translations.pageInfo` | `PageInfo!` | Pagination info for translations. |
+| `translations.pageInfo` | `CountryTranslationPageInfo!` | Pagination info for translations. |
 | `translations.totalCount` | `Int!` | Total translations for this country. |
 
 ## Use Cases

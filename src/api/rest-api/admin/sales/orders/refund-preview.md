@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-refund-preview
-    title: Refund Preview
+    title: Preview Refund Totals Without Saving
     description: Computes refund totals (subtotal, discount, tax, shipping, grandTotal) for a hypothetical refund body without saving anything. Same body as Create Refund.
     query: |
       curl -X POST "https://your-domain.com/api/admin/orders/2392/refunds/preview" \
@@ -50,7 +50,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# Refund Preview
+# Preview Refund Totals Without Saving
 
 Computes the refund totals (subtotal, discount, tax, shipping, grandTotal, plus
 pre-formatted variants) for a hypothetical refund body **without saving
@@ -61,7 +61,7 @@ anything**. Same request body as Create Refund — useful for live-updating the
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/orders/{orderId}/refunds/preview` | POST |
+| `/api/admin/orders/{order_id}/refunds/preview` | POST |
 
 Eligibility gates fire here too — if the order cannot be refunded at all
 (closed / fraud / no permission / nothing-to-refund), preview rejects with the

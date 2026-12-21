@@ -5,11 +5,11 @@ examples:
     title: Mass Delete Cart Rules
     description: Delete several cart rules in one call. Non-existent ids are silently skipped.
     query: |
-      mutation CreateAdminMarketingCartRuleMassDelete(
-        $input: createAdminMarketingCartRuleMassDeleteInput!
+      mutation MassDeleteAdminMarketingCartRule(
+        $input: massDeleteAdminMarketingCartRuleInput!
       ) {
-        createAdminMarketingCartRuleMassDelete(input: $input) {
-          adminMarketingCartRuleMassDelete {
+        massDeleteAdminMarketingCartRule(input: $input) {
+          adminMarketingCartRule {
             deleted
             skipped
             message
@@ -25,8 +25,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminMarketingCartRuleMassDelete": {
-            "adminMarketingCartRuleMassDelete": {
+          "massDeleteAdminMarketingCartRule": {
+            "adminMarketingCartRule": {
               "deleted": [12, 18],
               "skipped": [],
               "message": "Cart rules deleted."
@@ -47,7 +47,7 @@ New here? Read the [Cart Rules overview](/api/graphql-api/admin/marketing/promot
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminMarketingCartRuleMassDelete` | Mutation | Delete multiple cart rules |
+| `massDeleteAdminMarketingCartRule` | Mutation | Delete multiple cart rules |
 
 ## Details
 

@@ -5,7 +5,7 @@ examples:
     title: GDPR Status
     description: Whether customers can raise GDPR data requests on the current channel.
     query: |
-      query {
+      query gdprStatus {
         gdprStatus {
           channel
           enabled

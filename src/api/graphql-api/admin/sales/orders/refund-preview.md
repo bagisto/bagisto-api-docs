@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-refund-preview
-    title: Refund Preview
+    title: Preview Refund Totals Without Saving
     description: Compute refund totals (subtotal, discount, tax, shipping, grandTotal) without saving anything.
     query: |
       mutation RefundPreview($input: previewAdminRefundInput!) {
@@ -42,7 +42,7 @@ examples:
       }
 ---
 
-# Refund Preview
+# Preview Refund Totals Without Saving
 
 Computes refund totals (subtotal, discount, tax, shipping, grandTotal, plus
 pre-formatted variants) for a hypothetical refund body without saving anything.

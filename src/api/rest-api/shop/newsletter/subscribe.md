@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: subscribe-newsletter
-    title: Subscribe to Newsletter
+    title: Subscribe the Authenticated Customer to the Newsletter
     description: Subscribe an email address to the newsletter on the current channel. A customer token is optional — send it only to link the subscription to that account.
     request: |
       POST /api/shop/newsletters
@@ -32,7 +32,7 @@ examples:
 
 ---
 
-# Subscribe to Newsletter
+# Subscribe the Authenticated Customer to the Newsletter
 
 Subscribe an email address to the store newsletter for the current channel.
 
@@ -62,7 +62,7 @@ POST /api/shop/newsletters
 |-------|------|----------|-------------|
 | `customerEmail` | string | Yes | Email address to subscribe. Must be a valid email and unique in the subscribers list. |
 
-## Response Fields (200 OK)
+## Response Fields (201 Created)
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -93,5 +93,5 @@ Uniqueness is checked across the whole subscribers list, not per channel, so an 
 
 ## Related Resources
 
-- [Get Customer Profile](/api/rest-api/shop/customers/get-customer-profile) — read the authenticated customer's account details
-- [Create Newsletter (GraphQL)](/api/graphql-api/shop/mutations/create-newsletter) — the same subscription over GraphQL
+- [Get the Customer Profile](/api/rest-api/shop/customers/get-customer-profile) — read the authenticated customer's account details
+- [Subscribe to the Newsletter](/api/graphql-api/shop/mutations/create-newsletter) — the same subscription over GraphQL

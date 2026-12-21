@@ -2,15 +2,13 @@
 outline: false
 examples:
   - id: get-cart
-    title: Get Cart
+    title: Get the Cart
     description: Read the current cart with its items and recalculated totals. The cart is identified by the token sent in the Authorization header.
     request: |
-      curl -X POST "http://localhost/api/shop/cart" \
-        -H "Content-Type: application/json" \
+      curl -X GET "http://localhost/api/shop/cart" \
         -H "Accept: application/json" \
         -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
-        -H "Authorization: Bearer 62f2b3f5-a455-4c78-93ba-eabca63d32ec" \
-        -d '{}'
+        -H "Authorization: Bearer 62f2b3f5-a455-4c78-93ba-eabca63d32ec"
     response: |
       HTTP/1.1 200 OK
 
@@ -64,40 +62,33 @@ examples:
       }
     commonErrors:
       - error: 404 Not Found
-        cause: No cart exists for the supplied token, or the cart is empty and was cleared
-        solution: Create a cart and add an item before reading it.
+        cause: The bearer token names no cart
+        solution: Create a cart with POST /api/shop/cart and send the cartToken it returns.
       - error: 401 Unauthorized
-        cause: Missing or invalid `X-STOREFRONT-KEY`
-        solution: Send a valid storefront API key.
+        cause: Missing `X-STOREFRONT-KEY`, or no bearer token was sent
+        solution: Send a valid storefront API key and the cart or customer token.
 
 ---
 
-# Get Cart
+# Get the Cart
 
-Read the current cart with its line items and recalculated totals.
+Read the current cart with its line items, totals, coupon, addresses and selected shipping and payment method. The totals are recollected on every read.
 
 ## Endpoint
 
 ```
-POST /api/shop/cart
+GET /api/shop/cart
 ```
 
-Reading the cart is a **POST**, not a GET. The cart is identified by the token in the `Authorization` header rather than by a path parameter, and the endpoint takes an empty JSON body.
+The cart is identified by the token in the `Authorization` header rather than by a path parameter, so the call takes no path or query parameters and no request body.
 
 ## Request Headers
 
 | Header | Required | Description |
 |--------|----------|-------------|
-| `Content-Type` | Yes | `application/json` |
 | `Accept` | Yes | `application/json` |
 | `X-STOREFRONT-KEY` | Yes | Your storefront API key |
 | `Authorization` | Yes | `Bearer <cartToken>` for a guest, or the customer's Bearer token when signed in |
-
-## Request Body
-
-```json
-{}
-```
 
 ## Response Fields
 
@@ -125,7 +116,7 @@ The response is the cart itself, returned as a bare object with no wrapper.
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | integer | Cart item ID. **This is what the update and remove endpoints expect.** |
+| `id` | integer | Cart item ID. **This is the `{id}` the update and remove endpoints take in their path.** |
 | `cartId` | integer | Parent cart ID. |
 | `productId` | integer | Product on this line. |
 | `name` / `sku` | string | Product name and SKU as added. |
@@ -148,14 +139,14 @@ The response is the cart itself, returned as a bare object with no wrapper.
 
 ## Best Practices
 
-1. **Treat `404 Cart not found` as "no cart yet"** — a cart only exists once an item has been added, and it is cleared again when the last item is removed
+1. **Treat `404` as "no cart yet"** — the bearer token names no cart, so create one with [Create a Cart](/api/rest-api/shop/cart/create-cart) and read again
 2. **Read the totals from the response, not from your own arithmetic** — discounts and tax are recalculated server-side on every change
 3. **Use the `formatted*` fields for display** — they carry the active currency's symbol and formatting
-4. **Keep the numeric item `id`** — update and remove both key off it
+4. **Keep the numeric item `id`** — update and remove both take it in the path
 
 ## Related Resources
 
-- [Create Cart](/api/rest-api/shop/cart/create-cart) — obtain the cart token every other cart call needs
-- [Add to Cart](/api/rest-api/shop/cart/add-to-cart) — add a product of any type to the cart
-- [Update Cart Item](/api/rest-api/shop/cart/update-cart-item) — change a line's quantity
+- [Create a Cart](/api/rest-api/shop/cart/create-cart) — obtain the cart token every other cart call needs
+- [Add a Product to the Cart](/api/rest-api/shop/cart/add-to-cart) — add a product of any type to the cart
+- [Change the Quantity of a Cart Item](/api/rest-api/shop/cart/update-cart-item) — change a line's quantity
 - [Remove Cart Item](/api/rest-api/shop/cart/remove-cart-item) — remove one line, or several in one call

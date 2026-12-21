@@ -5,20 +5,20 @@ examples:
     title: Customer Login
     description: Authenticate a customer with email and password.
     query: |
-      mutation createCustomerLogin(
+      mutation createCustomerSession(
         $email: String!
         $password: String!
       ) {
-        createCustomerLogin(
+        createCustomerSession(
           input: {
             email: $email
             password: $password
           }
         ) {
-          customerLogin {
+          customerSession {
             id
             _id
-            apiToken
+            accessToken
             token
             success
             message
@@ -33,11 +33,11 @@ examples:
     response: |
       {
         "data": {
-          "createCustomerLogin": {
-            "customerLogin": {
+          "createCustomerSession": {
+            "customerSession": {
               "id": "1",
               "_id": 1,
-              "apiToken": "OOxDk2s06JCndg5FHb8WbfF6ZR8jGq23168m9gm37J9Cmz4xah8B8AFK0Cp95x...",
+              "accessToken": "OOxDk2s06JCndg5FHb8WbfF6ZR8jGq23168m9gm37J9Cmz4xah8B8AFK0Cp95x...",
               "token": "1|xy56RHXcttcDnimTHVEGIeyxzMKAWX6MyICCsZTA7dc...",
               "success": true,
               "message": "You have logged in successfully"
@@ -50,22 +50,22 @@ examples:
     title: Customer Login with Device Token
     description: Authenticate a customer with email, password and an FCM device token. Only applicable if the Bagisto Push Notification package is installed.
     query: |
-      mutation createCustomerLogin(
+      mutation createCustomerSession(
         $email: String!
         $password: String!
         $deviceToken: String!
       ) {
-        createCustomerLogin(
+        createCustomerSession(
           input: {
             email: $email
             password: $password
             deviceToken: $deviceToken
           }
         ) {
-          customerLogin {
+          customerSession {
             id
             _id
-            apiToken
+            accessToken
             token
             success
             message
@@ -81,11 +81,11 @@ examples:
     response: |
       {
         "data": {
-          "createCustomerLogin": {
-            "customerLogin": {
+          "createCustomerSession": {
+            "customerSession": {
               "id": "1",
               "_id": 1,
-              "apiToken": "OOxDk2s06JCndg5FHb8WbfF6ZR8jGq23168m9gm37J9Cmz4xah8B8AFK0Cp95x...",
+              "accessToken": "OOxDk2s06JCndg5FHb8WbfF6ZR8jGq23168m9gm37J9Cmz4xah8B8AFK0Cp95x...",
               "token": "1|xy56RHXcttcDnimTHVEGIeyxzMKAWX6MyICCsZTA7dc...",
               "success": true,
               "message": "You have logged in successfully"
@@ -95,7 +95,7 @@ examples:
       }
 ---
 
-# Customer Login
+# Log In with Email and Password
 
 Authenticate a customer account with email and password.
 
@@ -108,16 +108,30 @@ The `deviceToken` field applies only when the [Bagisto Push Notification](https:
 | `email` | String | ✅ Yes | Customer's email address |
 | `password` | String | ✅ Yes | Customer's password |
 | `deviceToken` | String | ❌ No | FCM device token for push notifications. Only required if the [Bagisto Push Notification](https://bagisto.com/en/extensions/push-notifications-for-bagisto/) package is installed. |
+| `deviceName` | String | ❌ No | Label stored against the issued token, to identify the device later |
+| `clientType` | String | ❌ No | Client the session is created for |
+| `guestCartToken` | String | ❌ No | Token of a guest cart to merge into the customer's cart on login |
 
 ## Response
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `createCustomerLogin` | Customer | The authenticated customer login object |
+| `customerSession` | createCustomerSessionPayloadData | The session created for the authenticated customer |
 | `token` | String | **The authentication credential** (format `<id>\|<secret>`). Send as `Authorization: Bearer <token>` |
-| `apiToken` | String | Legacy field, kept for backward compatibility. **Not** an auth Bearer — sending it in the `Authorization` header returns `Unauthenticated` |
+| `accessToken` | String | Access token issued for the session |
+| `accessTokenExpiresAt` | String | When the access token stops being accepted |
+| `refreshToken` | String | Token used to obtain a new access token |
+| `refreshTokenExpiresAt` | String | When the refresh token stops being accepted |
+| `expiresIn` | Int | Lifetime of the access token in seconds |
+| `tokenType` | String | Token scheme to use in the `Authorization` header |
+| `cartId` | String | Cart merged into the customer account at login, when a guest cart token was sent |
+| `customer` | Customer | The authenticated customer |
 | `message` | String | Success or error message |
 | `success` | Boolean | Login success status |
+
+::: warning Removed in v3.0.0
+`apiToken` is gone from the login payload and from the `Customer` type. Selecting it now fails validation — use `accessToken` or `token` instead.
+:::
 
 ## Token Usage
 

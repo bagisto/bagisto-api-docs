@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Update Rates (auto-sync)
+    title: Update Exchange Rates from the Rate Provider
     query: |
       curl -X POST "https://your-domain.com/api/admin/settings/exchange-rates/update-rates" \
         -H "Authorization: Bearer <token>" \
@@ -12,7 +12,7 @@ examples:
       { "success": true, "updated": 3, "message": "Exchange rates updated successfully." }
 ---
 
-# Update Rates (auto-sync)
+# Update Exchange Rates from the Rate Provider
 
 Refreshes every non-base currency's exchange rate from the store's configured external rate provider — the API equivalent of the **Update Rates** button on the Exchange Rates screen.
 

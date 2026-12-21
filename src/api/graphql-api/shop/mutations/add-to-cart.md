@@ -5,17 +5,17 @@ examples:
     title: Add Simple Product to Cart
     description: Add a simple product to the cart. Simple products only require `productId` and `quantity` — no additional options are needed.
     query: |
-      mutation createAddProductInCart(
+      mutation addItemCart(
           $productId: Int!
           $quantity: Int!
       ) {
-        createAddProductInCart(
+        addItemCart(
           input: {
             productId: $productId
             quantity: $quantity
           }
         ) {
-          addProductInCart {
+          cart {
             id
             _id
             cartToken
@@ -104,8 +104,8 @@ examples:
     response: |
       {
         "data": {
-          "createAddProductInCart": {
-            "addProductInCart": {
+          "addItemCart": {
+            "cart": {
               "id": "4635",
               "_id": 4635,
               "cartToken": "4635",
@@ -202,17 +202,17 @@ examples:
     description: |
       Add a virtual product (e.g., a subscription, service, or digital access) to the cart. Virtual products are added the same way as simple products — only `productId` and `quantity` are required. Virtual products have no physical shipment, so `haveStockableItems` will be `false` and no shipping step is needed during checkout.
     query: |
-      mutation createAddProductInCart(
+      mutation addItemCart(
           $productId: Int!
           $quantity: Int!
       ) {
-        createAddProductInCart(
+        addItemCart(
           input: {
             productId: $productId
             quantity: $quantity
           }
         ) {
-          addProductInCart {
+          cart {
             id
             _id
             cartToken
@@ -301,8 +301,8 @@ examples:
     response: |
       {
         "data": {
-          "createAddProductInCart": {
-            "addProductInCart": {
+          "addItemCart": {
+            "cart": {
               "id": "4645",
               "_id": 4645,
               "cartToken": "4645",
@@ -399,13 +399,13 @@ examples:
     description: |
       Add a configurable product (e.g., a product with color/size options) to the cart. Requires `selectedConfigurableOption` (the child variant product ID) and `superAttribute` (an array mapping attribute IDs to their selected option IDs).
     query: |
-      mutation createAddProductInCart(
+      mutation addItemCart(
         $productId: Int!
         $quantity: Int!
         $selectedConfigurableOption: Int!
         $superAttribute: Iterable
       ) {
-        createAddProductInCart(
+        addItemCart(
           input: {
             productId: $productId
             quantity: $quantity
@@ -413,7 +413,7 @@ examples:
             superAttribute: $superAttribute
           }
         ) {
-          addProductInCart {
+          cart {
             id
             _id
             cartToken
@@ -472,8 +472,8 @@ examples:
     response: |
       {
         "data": {
-          "createAddProductInCart": {
-            "addProductInCart": {
+          "addItemCart": {
+            "cart": {
               "id": "4634",
               "_id": 4634,
               "cartToken": "4634",
@@ -555,19 +555,19 @@ examples:
     description: |
       Add a downloadable product to the cart. Requires `links` — an array of downloadable link IDs that the customer has selected to purchase. Link IDs can be retrieved from the product query.
     query: |
-      mutation createAddProductInCart(
+      mutation addItemCart(
         $productId: Int!
         $quantity: Int!
         $links: Iterable
       ) {
-        createAddProductInCart(
+        addItemCart(
           input: {
             productId: $productId
             quantity: $quantity
             links: $links
           }
         ) {
-          addProductInCart {
+          cart {
             id
             _id
             cartToken
@@ -618,8 +618,8 @@ examples:
     response: |
       {
         "data": {
-          "createAddProductInCart": {
-            "addProductInCart": {
+          "addItemCart": {
+            "cart": {
               "id": "4638",
               "_id": 4638,
               "cartToken": "4638",
@@ -687,19 +687,19 @@ examples:
     description: |
       Add a grouped product to the cart. Requires `groupedQty` — a JSON string mapping each associated product ID to its desired quantity. All associated products in the group must be included in the map.
     query: |
-      mutation createAddProductInCart(
+      mutation addItemCart(
         $productId: Int!
         $quantity: Int!
         $groupedQty: String
       ) {
-        createAddProductInCart(
+        addItemCart(
           input: {
             productId: $productId
             quantity: $quantity
             groupedQty: $groupedQty
           }
         ) {
-          addProductInCart {
+          cart {
             id
             _id
             cartToken
@@ -749,8 +749,8 @@ examples:
     response: |
       {
         "data": {
-          "createAddProductInCart": {
-            "addProductInCart": {
+          "addItemCart": {
+            "cart": {
               "id": "4641",
               "_id": 4641,
               "cartToken": "4641",
@@ -849,13 +849,13 @@ examples:
     description: |
       Add a bundle product to the cart. Requires `bundleOptions` (a JSON string mapping bundle option IDs to arrays of selected product IDs) and `bundleOptionQty` (a JSON string mapping bundle option IDs to their quantities). For checkbox/multiselect options, quantities are fixed by admin; for radio/select options, customers can specify quantities.
     query: |
-      mutation createAddProductInCart(
+      mutation addItemCart(
         $productId: Int!
         $quantity: Int!
         $bundleOptions: String
         $bundleOptionQty: String
       ) {
-        createAddProductInCart(
+        addItemCart(
           input: {
             productId: $productId
             quantity: $quantity
@@ -863,7 +863,7 @@ examples:
             bundleOptionQty: $bundleOptionQty
           }
         ) {
-          addProductInCart {
+          cart {
             id
             _id
             cartToken
@@ -915,8 +915,8 @@ examples:
     response: |
       {
         "data": {
-          "createAddProductInCart": {
-            "addProductInCart": {
+          "addItemCart": {
+            "cart": {
               "id": "4643",
               "_id": 4643,
               "cartToken": "4643",
@@ -1016,19 +1016,19 @@ examples:
     description: |
       Add a default booking product to the cart. The `booking` input is a JSON string containing `type`, `date` (YYYY-MM-DD), and `slot` (a time range string like "12:00 PM - 08:00 PM"). The API automatically converts the time range to Unix timestamps.
     query: |
-      mutation createAddProductInCart(
+      mutation addItemCart(
         $productId: Int!
         $booking: String!
         $quantity: Int
       ) {
-        createAddProductInCart(
+        addItemCart(
           input: {
             productId: $productId
             quantity: $quantity
             booking: $booking
           }
         ) {
-          addProductInCart {
+          cart {
             id
             _id
             cartToken
@@ -1078,8 +1078,8 @@ examples:
     response: |
       {
         "data": {
-          "createAddProductInCart": {
-            "addProductInCart": {
+          "addItemCart": {
+            "cart": {
               "id": "4663",
               "_id": 4663,
               "cartToken": "4663",
@@ -1156,17 +1156,17 @@ examples:
     description: |
       Add an appointment booking product to the cart. The `booking` input is a JSON string with `type` set to "appointment", a `date` (YYYY-MM-DD), and a `slot` (time range string). Appointment slots are generated based on the product's configured duration and break time.
     query: |
-      mutation createAddProductInCart(
+      mutation addItemCart(
         $productId: Int!
         $booking: String!
       ) {
-        createAddProductInCart(
+        addItemCart(
           input: {
             productId: $productId
             booking: $booking
           }
         ) {
-          addProductInCart {
+          cart {
             id
             _id
             cartToken
@@ -1215,8 +1215,8 @@ examples:
     response: |
       {
         "data": {
-          "createAddProductInCart": {
-            "addProductInCart": {
+          "addItemCart": {
+            "cart": {
               "id": "4666",
               "_id": 4666,
               "cartToken": "4666",
@@ -1290,19 +1290,19 @@ examples:
     description: |
       Add a rental booking product with daily renting to the cart. For daily rentals, the `booking` JSON requires `renting_type` set to "daily", `date_from` (start date), and `date_to` (end date). The price is calculated based on the number of rental days.
     query: |
-      mutation createAddProductInCart(
+      mutation addItemCart(
         $productId: Int!
         $booking: String!
         $quantity: Int
       ) {
-        createAddProductInCart(
+        addItemCart(
           input: {
             productId: $productId
             quantity: $quantity
             booking: $booking
           }
         ) {
-          addProductInCart {
+          cart {
             id
             _id
             cartToken
@@ -1350,8 +1350,8 @@ examples:
     response: |
       {
         "data": {
-          "createAddProductInCart": {
-            "addProductInCart": {
+          "addItemCart": {
+            "cart": {
               "id": "4677",
               "_id": 4677,
               "cartToken": "4677",
@@ -1470,19 +1470,19 @@ examples:
     description: |
       Add a rental booking product with hourly renting to the cart. For hourly rentals, the `booking` JSON requires `renting_type` set to "hourly", a `date`, and a `slot` (time range string). The API converts the time range to timestamps automatically.
     query: |
-      mutation createAddProductInCart(
+      mutation addItemCart(
         $productId: Int!
         $booking: String!
         $quantity: Int
       ) {
-        createAddProductInCart(
+        addItemCart(
           input: {
             productId: $productId
             quantity: $quantity
             booking: $booking
           }
         ) {
-          addProductInCart {
+          cart {
             id
             _id
             cartToken
@@ -1531,8 +1531,8 @@ examples:
     response: |
       {
         "data": {
-          "createAddProductInCart": {
-            "addProductInCart": {
+          "addItemCart": {
+            "cart": {
               "id": "4676",
               "_id": 4676,
               "cartToken": "4676",
@@ -1608,19 +1608,19 @@ examples:
     description: |
       Add an event booking product to the cart. The `booking` JSON requires `type` set to "event" and `qty` — an object mapping ticket type IDs to their quantities. At least one ticket must have a quantity greater than 0.
     query: |
-      mutation createAddProductInCart(
+      mutation addItemCart(
         $productId: Int!
         $booking: String!
         $quantity: Int
       ) {
-        createAddProductInCart(
+        addItemCart(
           input: {
             productId: $productId
             quantity: $quantity
             booking: $booking
           }
         ) {
-          addProductInCart {
+          cart {
             id
             _id
             cartToken
@@ -1668,8 +1668,8 @@ examples:
     response: |
       {
         "data": {
-          "createAddProductInCart": {
-            "addProductInCart": {
+          "addItemCart": {
+            "cart": {
               "id": "4680",
               "_id": 4680,
               "cartToken": "4680",
@@ -1791,13 +1791,13 @@ examples:
     description: |
       Add a table booking product to the cart. The `booking` JSON requires `type` set to "table", a `date`, and a `slot`. Table bookings also require a `bookingNote` (or `specialNote`) for special requests — this is mandatory for table reservations.
     query: |
-      mutation createAddProductInCart(
+      mutation addItemCart(
         $productId: Int!
         $booking: String!
         $quantity: Int
         $specialNote: String
       ) {
-        createAddProductInCart(
+        addItemCart(
           input: {
             productId: $productId
             quantity: $quantity
@@ -1805,7 +1805,7 @@ examples:
             bookingNote: $specialNote
           }
         ) {
-          addProductInCart {
+          cart {
             id
             _id
             cartToken
@@ -1854,8 +1854,8 @@ examples:
     response: |
       {
         "data": {
-          "createAddProductInCart": {
-            "addProductInCart": {
+          "addItemCart": {
+            "cart": {
               "id": "4682",
               "_id": 4682,
               "cartToken": "4682",
@@ -1930,11 +1930,11 @@ examples:
         solution: Choose a different time slot or date
   - id: add-product-with-customizable-options
     title: Simple Product - Customizable Options
-    description: Add a product with customizable options. Options 9 and 10 are selects (value ids). Option 11 is a file type — its value is a token from the upload endpoint (upload the file over REST first, then pass the token here). See the Customizable Options section below.
+    description: Add a product with customizable options. Options 9 and 10 are selects (value ids). Option 11 is a file type — its value is a token from `createCustomizableOptionFile` (upload the file first, then pass the token here). See the Customizable Options section below.
     query: |
-      mutation createAddProductInCart($input: createAddProductInCartInput!) {
-        createAddProductInCart(input: $input) {
-          addProductInCart {
+      mutation addItemCart($input: addItemCartInput!) {
+        addItemCart(input: $input) {
+          cart {
             id
             grandTotal
             formattedGrandTotal
@@ -1971,8 +1971,8 @@ examples:
     response: |
       {
         "data": {
-          "createAddProductInCart": {
-            "addProductInCart": {
+          "addItemCart": {
+            "cart": {
               "id": "6895",
               "grandTotal": 54,
               "formattedGrandTotal": "$54.00",
@@ -2020,11 +2020,11 @@ examples:
         solution: Include every option whose `isRequired` is `"1"` in `customizableOptions`
 ---
 
-# Add to Cart
+# Add a Product to the Cart
 
 ## About
 
-The `createAddProductInCart` mutation adds a product to a customer's shopping cart. Use this mutation to:
+The `addItemCart` mutation adds a product to a customer's shopping cart. Use this mutation to:
 
 - Add products from product detail pages to cart
 - Implement "Add to Cart" buttons and flows
@@ -2095,13 +2095,13 @@ Here option `9` (Weight) → value `9` (1kg), option `10` (Flavour) → value `1
 
 ### File-type options
 
-A `file`-type option needs a file upload, which cannot travel over GraphQL. Upload the file over REST first (it returns a token), then pass the token here as that option's value:
+A `file`-type option needs the file uploaded before the product is added. Upload it with the `createCustomizableOptionFile` mutation (it returns a token), then pass the token here as that option's value:
 
 ```json
 "customizableOptions": { "9": [9], "10": [12], "11": ["<upload-token>"] }
 ```
 
-The full flow, the upload endpoint, and the allowed file formats are on the **[Upload Customizable File](/api/graphql-api/shop/mutations/upload-customizable-file)** page.
+The full flow, the upload mutation, and the allowed file formats are on the **[Upload Customizable File](/api/graphql-api/shop/mutations/upload-customizable-file)** page.
 
 ## Booking Input Reference
 
@@ -2146,13 +2146,13 @@ The `options` field on each cart item contains product-specific selection detail
 | `cartToken` | `String!` | Cart session token for guest users. |
 | `customerId` | `Int` | Customer ID (null for guest users). |
 | `channelId` | `Int!` | Channel the cart belongs to. |
-| `subtotal` | `String!` | Cart subtotal before tax and shipping. |
-| `grandTotal` | `String!` | Final cart total including tax and discounts. |
-| `discountAmount` | `String` | Total discount applied. |
-| `taxAmount` | `String` | Total tax amount. |
-| `shippingAmount` | `String` | Shipping cost. |
+| `subtotal` | `Float` | Cart subtotal before tax and shipping. |
+| `grandTotal` | `Float` | Final cart total including tax and discounts. |
+| `discountAmount` | `Float` | Total discount applied. |
+| `taxAmount` | `Float` | Total tax amount. |
+| `shippingAmount` | `Float` | Shipping cost. |
 | `couponCode` | `String` | Applied coupon code, if any. |
-| `items` | `CartItemConnection!` | Paginated collection of cart items. |
+| `items` | `CartItemCursorConnection` | Paginated collection of cart items. |
 | `items.totalCount` | `Int!` | Total number of items in cart. |
 | `items.edges.node` | `CartItem!` | Individual cart item with product details, pricing, and options. |
 | `success` | `Boolean!` | Whether the product was added successfully. |
@@ -2179,4 +2179,4 @@ The `options` field on each cart item contains product-specific selection detail
 - [Remove Cart Item](/api/graphql-api/shop/mutations/remove-cart-item) - Remove items from cart
 - [Get Cart](/api/graphql-api/shop/queries/get-cart) - Retrieve current cart state
 - [Single Product](/api/graphql-api/shop/queries/get-product) - Get product details and available options
-- [Upload Customizable File](/api/graphql-api/shop/mutations/upload-customizable-file) - The file-option flow: upload over REST, then reference the token in this mutation
+- [Upload Customizable File](/api/graphql-api/shop/mutations/upload-customizable-file) - The file-option flow: upload with `createCustomizableOptionFile`, then reference the token in this mutation

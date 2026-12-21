@@ -112,7 +112,7 @@ examples:
 
   - id: get-booking-product
     title: Get a Booking Product
-    description: For `booking` products, `bookingProducts[]` carries the slot-config block. Use [Booking Slots](/api/rest-api/shop/products/get-booking-slots) for runtime availability on a specific date.
+    description: For `booking` products, `bookingProducts[]` carries the slot-config block. Use [Get Available Booking Slots for a Product on a Specific Date](/api/rest-api/shop/products/get-booking-slots) for runtime availability on a specific date.
     request: |
       curl -X GET "http://localhost/api/shop/products/110" \
         -H "Accept: application/json" \
@@ -214,7 +214,7 @@ examples:
 
 ---
 
-# Single Product
+# Get a Single Product by ID
 
 Returns the **full PDP-ready document** for a product — categories, channels, attribute family, images, videos, super-attributes (configurable parents), variants, bundle options, booking config, grouped members, downloadable links / samples, customizable options, related/up-sell/cross-sell products — all embedded inline. **No follow-up requests are needed** to render a complete product detail page.
 
@@ -246,7 +246,7 @@ GET /api/shop/products/{id}
 
 ### Card-level fields
 
-Same shape as items in [Products](/api/rest-api/shop/products/get-products#card-level-fields) — see that page for the field table. This includes the per-customer `isInWishlist` and `isInCompare` booleans.
+Same shape as items in [List Products with Search, Filters, Sorting and Pagination](/api/rest-api/shop/products/get-products#card-level-fields) — see that page for the field table. This includes the per-customer `isInWishlist` and `isInCompare` booleans.
 
 The `isInWishlist` and `isInCompare` flags report whether the signed-in customer already has this product saved, so the product page can highlight both icons without a separate lookup. `isInWishlist` is scoped to the active channel. Send the customer Bearer token alongside the storefront key; for guests both are `0`. REST returns them as the integers `1` / `0`, where GraphQL returns the strings `"1"` / `"0"`.
 
@@ -297,18 +297,18 @@ Blocks that do not apply to the product's type come back as an empty array rathe
 ## What this endpoint deliberately omits
 
 - **`attributeValues`** — the raw EAV table is not returned. Use the typed fields (`name`, `description`, `price`, `color`, …) instead.
-- **Reviews** — fetched separately via the [Product Reviews](/api/rest-api/shop/product-reviews/get-product-reviews) endpoint, paginated.
+- **Reviews** — fetched separately via the [List Reviews for a Product](/api/rest-api/shop/product-reviews/get-product-reviews) endpoint, paginated.
 
 ## Sub-resource endpoints
 
-Each embedded relation is also available as its own URL — useful when you only need one slice without re-fetching the entire PDP. These are tagged **`Product`** or **`Product Types`** in Swagger UI:
+Each embedded relation is also available as its own URL — useful when you only need one slice without re-fetching the entire PDP. These are tagged **`Products`** or **`Product Types`** in Swagger UI:
 
 | URL                                                  | Returns                                       |
 |------------------------------------------------------|-----------------------------------------------|
-| `GET /api/shop/products/{productId}/variants`        | Variants for a configurable product           |
-| `GET /api/shop/products/{productId}/booking-products`| Booking config row(s) for a booking product   |
+| `GET /api/shop/products/{product_id}/variants`        | Variants for a configurable product           |
+| `GET /api/shop/products/{product_id}/booking-products`| Booking config row(s) for a booking product   |
 | `GET /api/shop/booking-products/{id}`                | Single booking config (with type-specific `slots`) |
-| `GET /api/shop/booking-slots?id={bp}&date=YYYY-MM-DD`| Runtime slot availability — see [Booking Slots](/api/rest-api/shop/products/get-booking-slots) |
+| `GET /api/shop/booking-slots?id={bp}&date=YYYY-MM-DD`| Runtime slot availability — see [Get Available Booking Slots for a Product on a Specific Date](/api/rest-api/shop/products/get-booking-slots) |
 
 ### Booking "starting from" price
 
@@ -335,13 +335,13 @@ The extra is the **cheapest event ticket** (`event`) or the **minimum rental uni
 - **Look up by numeric id** — the path takes the product ID only; a slug answers `404`. Resolve a storefront slug through the GraphQL `product(urlKey:)` lookup, or match `urlKey` from the listing.
 - **Render blocks conditionally on length, not on type** — every relation key is present on every product, so `variants` and `bundleOptions` exist as empty arrays on a simple product.
 - **Check `isSaleable` before enabling add-to-cart** — a product can be published yet out of stock, and only this flag combines the checks.
-- **Read booking slots separately** — `bookingProducts` describes the configuration; the bookable times for a date come from [Booking Slots](/api/rest-api/shop/products/get-booking-slots).
+- **Read booking slots separately** — `bookingProducts` describes the configuration; the bookable times for a date come from [Get Available Booking Slots for a Product on a Specific Date](/api/rest-api/shop/products/get-booking-slots).
 - **Send the customer token** — without it `isInWishlist` and `isInCompare` are `0`, and the product page renders both icons as unset.
 
 ## Related Resources
 
-- [Products](/api/rest-api/shop/products/get-products) — paginated card-level list
+- [List Products with Search, Filters, Sorting and Pagination](/api/rest-api/shop/products/get-products) — paginated card-level list
 - [Search Products](/api/rest-api/shop/products/search-product) — full filter / sort / search reference
-- [Booking Slots](/api/rest-api/shop/products/get-booking-slots) — runtime availability for booking products
-- [Categories](/api/rest-api/shop/categories/get-categories) — category ids and slugs for filtering the catalog
-- [Attributes](/api/rest-api/shop/attributes/get-attributes) — attribute definitions with their options inlined
+- [Get Available Booking Slots for a Product on a Specific Date](/api/rest-api/shop/products/get-booking-slots) — runtime availability for booking products
+- [List Categories and Get One by ID](/api/rest-api/shop/categories/get-categories) — category ids and slugs for filtering the catalog
+- [List Attributes and Get One by ID](/api/rest-api/shop/attributes/get-attributes) — attribute definitions with their options inlined

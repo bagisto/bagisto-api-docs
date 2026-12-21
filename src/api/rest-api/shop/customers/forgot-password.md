@@ -2,10 +2,10 @@
 outline: false
 examples:
   - id: forgot-password
-    title: Forgot Password
+    title: Request a Password Reset Link
     description: Request a password reset email.
     request: |
-      POST /api/shop/forgot-passwords
+      POST /api/shop/customer/forgot-password
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
 
@@ -13,27 +13,33 @@ examples:
         "email": "john@example.com"
       }
     response: |
+      HTTP/1.1 201 Created
+
       {
-        "message": "Reset password link has been sent to your email"
+        "success": true,
+        "message": "Reset link sent successfully to your email"
       }
     commonErrors:
-      - error: 404 Not Found
-        cause: Email address not found
-        solution: Verify the email is associated with an account
+      - error: 422 Unprocessable Entity
+        cause: The email field is missing
+        solution: Send an email address in the body
       - error: 400 Bad Request
         cause: Invalid email format
         solution: Provide valid email address
+      - error: 401 Unauthorized
+        cause: The X-STOREFRONT-KEY header is missing
+        solution: Send the storefront key on the request
 
 ---
 
-# Forgot Password
+# Request a Password Reset Link
 
-Request a password reset email. A reset link will be sent to the customer's email address.
+Sends a password reset email when the address belongs to a customer of the current channel. The answer is the same whether or not it does, so the endpoint cannot be used to discover registered addresses.
 
 ## Endpoint
 
 ```
-POST /api/shop/forgot-passwords
+POST /api/shop/customer/forgot-password
 ```
 
 ## Request Headers
@@ -59,14 +65,14 @@ This endpoint is public — it takes the storefront key but no customer token, s
 |-----------|------|----------|-------------|
 | `email` | string | Yes | Email address associated with account |
 
-## Response Fields (200 OK)
+## Response Fields (201 Created)
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `success` | boolean | `true` when the reset mail was queued. `false` when the address is unregistered or the request was throttled. |
-| `message` | string | `Reset link sent successfully to your email`, or `Email address not found` on either failure path. |
+| `success` | boolean | `true` when the request was accepted. |
+| `message` | string | `Reset link sent successfully to your email`. |
 
-Both outcomes answer with HTTP `200` — read `success`, not the status code.
+An address that belongs to no customer of this channel gets the same `201` and the same body — the endpoint deliberately does not reveal whether it is registered.
 
 ## The Reset Link
 
@@ -76,30 +82,30 @@ The mail carries a storefront URL of the form:
 https://yourstore.com/reset-password/{token}
 ```
 
-Opening it renders the store's reset form; submitting that form sets the new password. The token is single-use, is invalidated once the reset completes, and is superseded when a newer reset request is made for the same address.
+Opening it renders the store's reset form; submitting that form sets the new password. A headless client can instead redeem the same token itself by posting `token`, `email`, `password` and `password_confirmation` to `POST /api/shop/customer/reset-password`. The token is single-use, is invalidated once the reset completes, and is superseded when a newer reset request is made for the same address.
 
 ## Use Cases
 
-- **Reset link from a login screen** — post the email the shopper typed; a `success` of `true` means the mail was queued, and the shopper completes the reset on the storefront web page the link points to.
-- **Distinguish "sent" from "not sent" in the UI** — the endpoint always answers `200`; branch on the `success` field, never on the status code.
+- **Reset link from a login screen** — post the email the shopper typed and show one neutral confirmation; the shopper completes the reset from the mail, either on the storefront page or in-app.
+- **In-app reset in a native client** — deep-link the emailed token into the app and finish the flow with `POST /api/shop/customer/reset-password`, so the shopper never leaves it.
 
 ## Behaviour
 
 1. The endpoint is public — it takes the storefront key and no customer token.
-2. A reset link is mailed to the address when it belongs to a registered customer. The link is valid for **60 minutes**.
+2. A reset link is mailed to the address when it belongs to a registered customer of the current channel. The link is valid for **60 minutes**.
 3. Repeating the request for the same address inside **60 seconds** is throttled and no second mail goes out.
-4. A throttled repeat and an unregistered address return the same body — `success: false` with the message `Email address not found`. The message does not distinguish the two, so do not surface it as proof that an address is unregistered.
-5. The reset itself happens on the storefront web page carried in the mail. The API exposes no endpoint that consumes the reset token, so a headless client cannot complete the flow in-app.
+4. A registered address, an unregistered one and a throttled repeat all answer the same way, so nothing in the response tells a caller which case it hit.
+5. The emailed token is redeemed either on the storefront reset page or through `POST /api/shop/customer/reset-password`, which takes `token`, `email`, `password` and `password_confirmation`.
 
 ## Best Practices
 
-- **Show one neutral confirmation whatever the response says** — the two failure paths are indistinguishable, and echoing "not found" tells an attacker which addresses are registered.
-- **Back off for a minute before retrying** — a resend inside the throttle window silently returns the failure message rather than sending a second mail.
-- **Send the customer to the web reset page** — a native app has to open the emailed link in a browser; there is no API counterpart.
-- **Use [Change Password](/api/rest-api/shop/customers/change-password) when the customer is logged in** — that path takes the current password and needs no email round-trip.
+- **Show one neutral confirmation whatever the response says** — the answer is identical in every case, and inventing a "not found" message tells an attacker which addresses are registered.
+- **Back off for a minute before retrying** — a resend inside the throttle window answers the same way without sending a second mail.
+- **Carry the token into the app rather than the browser** — a native client can deep-link the emailed token and finish on `POST /api/shop/customer/reset-password`.
+- **Go through [Change the Customer Password](/api/rest-api/shop/customers/change-password) when the customer is logged in** — that path takes the current password and needs no email round-trip.
 
 ## Related Resources
 
-- [Change Password](/api/rest-api/shop/customers/change-password) — rotate the password of a logged-in customer
-- [Customer Login](/api/rest-api/shop/customers/customer-login) — authenticate and receive a customer token
-- [Customer Registration](/api/rest-api/shop/customers/customer-registration) — create an account and receive a token
+- [Change the Customer Password](/api/rest-api/shop/customers/change-password) — rotate the password of a logged-in customer
+- [Log In with Email and Password](/api/rest-api/shop/customers/customer-login) — authenticate and receive a customer token
+- [Register a New Customer](/api/rest-api/shop/customers/customer-registration) — create an account and receive a token

@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-address-create-gql
-    title: Create Customer Address
+    title: Create Address for a Customer
     query: |
       mutation CreateAddress($input: createAdminCustomerAddressInput!) {
         createAdminCustomerAddress(input: $input) {
@@ -71,7 +71,7 @@ examples:
       }
 ---
 
-# Create Customer Address (GraphQL)
+# Create Address for a Customer (GraphQL)
 
 Adds a new address to a customer's address book. When `defaultAddress` is `true`, the customer's previous default address has its flag cleared in the same call.
 

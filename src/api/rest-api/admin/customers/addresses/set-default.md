@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-address-set-default
-    title: Set Address as Default
+    title: Set a Customer Address as the Default
     description: Sets the chosen address as the customer's default and clears the default flag on all their other addresses. Empty body.
     query: |
       curl -X POST "https://your-domain.com/api/admin/customers/14/addresses/27/set-default" \
@@ -29,11 +29,11 @@ examples:
       }
 ---
 
-# Set Customer Address as Default
+# Set a Customer Address as the Default
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/customers/{customerId}/addresses/{id}/set-default` | POST |
+| `/api/admin/customers/{customer_id}/addresses/{id}/set-default` | POST |
 
 Marks the chosen address as the customer's default. All the customer's other addresses have their default flag cleared in the same call. The request body is empty.
 
@@ -41,8 +41,8 @@ Marks the chosen address as the customer's default. All the customer's other add
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `customerId` | integer | yes | The customer who owns the address. |
-| `id` | integer | yes | The address to make default. Must belong to `customerId` (otherwise 403). Unknown address → 404. |
+| `customer_id` | integer | yes | The customer who owns the address. |
+| `id` | integer | yes | The address to make default. Must belong to `customer_id` (otherwise 403). Unknown address → 404. |
 
 ## Response
 

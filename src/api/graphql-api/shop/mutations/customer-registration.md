@@ -21,7 +21,6 @@ examples:
             name
             firstName
             lastName
-            rememberToken
             subscribedToNewsLetter
             status
             phone
@@ -52,8 +51,8 @@ examples:
             "customer": {
               "id": "/api/shop/customers/1",
               "_id": 1,
-              "channelId": "1",
-              "customerGroupId": "2",
+              "channelId": 1,
+              "customerGroupId": 2,
               "dateOfBirth": "1990-01-15",
               "email": "john.doe@example.com",
               "gender": "Male",
@@ -62,7 +61,6 @@ examples:
               "name": "John Doe",
               "firstName": "John",
               "lastName": "Doe",
-              "rememberToken": null,
               "subscribedToNewsLetter": true,
               "status": "1",
               "token": "1535|cusalnrd79pvOpEDorYMISQOwQh3P22DrAzcMvE7835a8e31",
@@ -72,86 +70,13 @@ examples:
         }
       }
 
-  - id: customer-registration-with-device-token
-    title: Customer Registration with Device Token
-    description: Register a new customer account and associate an FCM device token for push notifications. Only applicable if the Bagisto Push Notification package is installed.
-    query: |
-      mutation registerCustomer($input: createCustomerInput!) {
-        createCustomer(input: $input) {
-          customer {
-            id
-            _id
-            token
-            channelId
-            customerGroupId
-            dateOfBirth
-            email
-            gender
-            isSuspended
-            isVerified
-            name
-            firstName
-            lastName
-            rememberToken
-            subscribedToNewsLetter
-            status
-            phone
-            deviceToken
-          }
-        }
-      }
-    variables: |
-      {
-        "input": {
-          "firstName": "John",
-          "lastName": "Doe",
-          "gender": "Male",
-          "dateOfBirth": "01/15/1990",
-          "phone": "5550123",
-          "status": "1",
-          "isVerified": "1",
-          "isSuspended": "0",
-          "email": "john.doe@example.com",
-          "password": "SecurePass@123",
-          "confirmPassword": "SecurePass@123",
-          "subscribedToNewsLetter": true,
-          "deviceToken": "your_fcm_device_token"
-        }
-      }
-    response: |
-      {
-        "data": {
-          "createCustomer": {
-            "customer": {
-              "id": "/api/shop/customers/1",
-              "_id": 1,
-              "channelId": "1",
-              "customerGroupId": "2",
-              "dateOfBirth": "1990-01-15",
-              "email": "john.doe@example.com",
-              "gender": "Male",
-              "isSuspended": "0",
-              "isVerified": "1",
-              "name": "John Doe",
-              "firstName": "John",
-              "lastName": "Doe",
-              "rememberToken": null,
-              "subscribedToNewsLetter": true,
-              "status": "1",
-              "token": "1535|cusalnrd79pvOpEDorYMISQOwQh3P22DrAzcMvE7835a8e31",
-              "phone": "5550123",
-              "deviceToken": "your_fcm_device_token"
-            }
-          }
-        }
-      }
 ---
 
-# Customer Registration
+# Register a New Customer
 
 Register a new customer account with Bagisto.
 
-The `deviceToken` field applies only when the [Bagisto Push Notification](https://bagisto.com/en/extensions/push-notifications-for-bagisto/) package is installed. Pass the FCM device token here during registration to immediately associate the device with the new customer account for push notification delivery. If the package is not installed, this field can be omitted.
+Registration does not take an FCM device token. A device is associated with the customer on sign-in instead — send `deviceToken` to [Customer Login](/api/graphql-api/shop/mutations/customer-login) or [Social Login](/api/graphql-api/shop/mutations/social-login), which both accept it when the [Bagisto Push Notification](https://bagisto.com/en/extensions/push-notifications-for-bagisto/) package is installed.
 
 ## Arguments
 
@@ -166,7 +91,6 @@ The `deviceToken` field applies only when the [Bagisto Push Notification](https:
 | `gender` | String | ❌ No | Customer's gender (e.g. `Male`, `Female`) |
 | `dateOfBirth` | String | ❌ No | Date of birth in `MM/DD/YYYY` format |
 | `subscribedToNewsLetter` | Boolean | ❌ No | Opt-in to marketing emails. Default: `false` |
-| `deviceToken` | String | ❌ No | FCM device token for push notifications. Only required if the [Bagisto Push Notification](https://bagisto.com/en/extensions/push-notifications-for-bagisto/) package is installed. |
 
 `status`, `isVerified` and `isSuspended` are optional and the value sent for them is not used. The server decides the account's state the way the web storefront sign-up does: `status` is `1` and `isSuspended` is `0`, and `isVerified` follows the store's **email verification** setting under Configuration → Customers → Settings → Email — `1` while it is switched off, `0` while it is switched on and the address has not been confirmed. An account with `isVerified` of `0` cannot sign in until the customer follows the link in the verification email.
 
@@ -176,7 +100,7 @@ The account's **channel** and **customer group** are not arguments. The server a
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | ID | IRI-style unique identifier (e.g. `/api/shop/customers/1`) |
+| `id` | ID | IRI-style unique identifier of the customer resource |
 | `_id` | Int | Numeric database ID |
 | `email` | String | Registered email address |
 | `firstName` | String | Customer's first name |
@@ -190,9 +114,17 @@ The account's **channel** and **customer group** are not arguments. The server a
 | `gender` | String | Customer's gender |
 | `dateOfBirth` | String | Customer's date of birth |
 | `phone` | String | Customer's phone number |
+| `accessToken` | String | Access token issued for the new account |
+| `accessTokenExpiresAt` | String | When the access token stops being accepted |
+| `refreshToken` | String | Token used to obtain a new access token |
+| `refreshTokenExpiresAt` | String | When the refresh token stops being accepted |
+| `expiresIn` | Int | Lifetime of the access token in seconds |
 | `channelId` | String | Channel the account is registered under. Assigned automatically from the request's storefront — not a client argument. |
 | `customerGroupId` | String | Customer group the account is placed in (the store's default group). Assigned automatically — not a client argument. |
-| `deviceToken` | String | Associated FCM device token (if Push Notification package is installed) |
+
+::: warning Removed in v3.0.0
+The `Customer` type no longer carries `apiToken` or `rememberToken`. Selecting either now fails validation — use `token` or `accessToken` instead.
+:::
 
 ## Token Usage
 

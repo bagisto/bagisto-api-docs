@@ -5,14 +5,12 @@ examples:
     title: Delete All Wishlist Items
     description: Remove every wishlist item for the authenticated customer.
     request: |
-      POST /api/shop/delete-all-wishlists
-      Content-Type: application/json
+      DELETE /api/shop/wishlists
+      Accept: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
       Authorization: Bearer <accessToken>
-
-      {}
     response: |
-      HTTP/1.1 201 Created
+      HTTP/1.1 200 OK
 
       {
         "message": "All wishlist items have been removed successfully",
@@ -35,26 +33,24 @@ Remove every item from the authenticated customer's wishlist in a single request
 ## Endpoint
 
 ```
-POST /api/shop/delete-all-wishlists
+DELETE /api/shop/wishlists
 ```
+
+The collection path is shared with [List the Customer's Wishlist Items](/api/rest-api/shop/wishlist/list) — the method is what separates reading the list from clearing it.
 
 ## Request Headers
 
 | Header | Required | Description |
 |--------|----------|-------------|
-| `Content-Type` | Yes | application/json |
+| `Accept` | No | application/json |
 | `X-STOREFRONT-KEY` | Yes | Your storefront API key |
 | `Authorization` | Yes | Customer Bearer token (`Bearer <accessToken>`) |
 
 ## Request Body
 
-No fields are required. Send an empty JSON object:
+None. The call takes no body and no parameters.
 
-```json
-{}
-```
-
-## Response Fields (201 Created)
+## Response Fields (200 OK)
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -64,13 +60,13 @@ No fields are required. Send an empty JSON object:
 ## Behaviour
 
 - Clears only the authenticated customer's rows, and only on the **current channel** — items saved on another channel survive.
-- Repeating the call is safe; the second one answers `201` with `deletedCount: 0`.
+- Repeating the call is safe; the second one answers `200` with `deletedCount: 0`.
 - The message is the same whether rows were removed or not, so read `deletedCount` to know what happened.
 
 ## Use Cases
 
 - **"Clear wishlist" button** — one call empties the list, and `deletedCount` tells the UI how many rows to drop without a re-fetch.
-- **Reset after a bulk move to cart** — [Move to Cart](/api/rest-api/shop/wishlist/move-to-cart) removes rows one at a time; this clears whatever remains in a single request.
+- **Reset after a bulk move to cart** — [Move a Wishlist Item to the Cart](/api/rest-api/shop/wishlist/move-to-cart) removes rows one at a time; this clears whatever remains in a single request.
 
 ## Best Practices
 
@@ -80,5 +76,5 @@ No fields are required. Send an empty JSON object:
 
 ## Related Resources
 
-- [Get Wishlist Items](/api/rest-api/shop/wishlist/list) — the customer's saved products
-- [Delete Wishlist Item](/api/rest-api/shop/wishlist/delete) — remove one saved row by its id
+- [List the Customer's Wishlist Items](/api/rest-api/shop/wishlist/list) — the customer's saved products
+- [Remove a Wishlist Item](/api/rest-api/shop/wishlist/delete) — remove one saved row by its id

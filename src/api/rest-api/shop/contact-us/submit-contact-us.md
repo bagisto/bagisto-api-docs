@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: submit-contact-us
-    title: Submit an Enquiry
+    title: Submit a Contact Us Inquiry
     description: Send a contact-form enquiry. Public — the storefront key is the only credential needed, and a customer token is not used.
     request: |
       POST /api/shop/contact-us
@@ -58,7 +58,7 @@ examples:
       }
 ---
 
-# Submit an Enquiry
+# Submit a Contact Us Inquiry
 
 Send a message through the storefront contact form. The store emails the enquiry to its configured contact address.
 
@@ -121,7 +121,7 @@ Read `success` before showing a confirmation — the status code alone does not 
 
 ## Validation
 
-The required fields are validated server-side and a failure returns **`400`**, not the `422` used by most other write endpoints. All failures are reported together in one message, space-separated, so a body missing both `name` and `message` returns `"The name field is required. The message field is required."`
+The required fields are validated server-side. A missing `name`, `email` or `message`, or a malformed email, answers **`422`**; `400` covers input the endpoint cannot read at all. All failures are reported together in one message, space-separated, so a body missing both `name` and `message` returns `"The name field is required. The message field is required."`
 
 ## This Endpoint Is Public
 
@@ -129,4 +129,4 @@ The storefront key is the only credential, which means an unprotected form invit
 
 ## Same Operation Over GraphQL
 
-The [`createContactUs`](/api/graphql-api/shop/mutations/create-contact-us) mutation takes the same four fields and returns the same `success` and `message`. Only the request shape differs.
+The [Submit a Contact Us Inquiry](/api/graphql-api/shop/mutations/create-contact-us) mutation, `createContactUs`, takes the same four fields and returns the same `success` and `message`. Only the request shape differs.

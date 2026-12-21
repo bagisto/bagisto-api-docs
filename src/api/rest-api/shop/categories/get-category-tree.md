@@ -2,10 +2,10 @@
 outline: false
 examples:
   - id: get-category-tree
-    title: Get Category Tree
+    title: Get Hierarchical Category Tree Structure
     description: Retrieve the active category tree as a nested structure, scoped to a parent.
     request: |
-      curl -X GET "http://localhost/api/shop/category-trees?parentId=1&depth=2" \
+      curl -X GET "http://localhost/api/shop/categories/tree?parentId=1&depth=2" \
         -H "Accept: application/json" \
         -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
     response: |
@@ -88,20 +88,20 @@ examples:
 
 ---
 
-# Get Category Tree
+# Get Hierarchical Category Tree Structure
 
 Retrieve the **active** category tree as a nested structure. Children are inlined recursively up to the requested depth, so a single request renders the full menu/sidebar without follow-up calls.
 
 Three things decide what this endpoint returns:
 
-- **The URL is plural and hyphenated** — `/category-trees`.
+- **The tree is a sub-resource of the collection** — `/api/shop/categories/tree`, not a resource of its own.
 - **Only active categories appear.** The tree is filtered to `status = 1` at every level, so a disabled category and everything under it is absent.
 - **`parentId` is optional.** Supplying it returns that category's children; omitting it returns the root categories instead. An unknown `parentId` returns an empty array.
 
 ## Endpoint
 
 ```
-GET /api/shop/category-trees
+GET /api/shop/categories/tree
 ```
 
 ## Request Headers
@@ -117,7 +117,7 @@ GET /api/shop/category-trees
 
 | Parameter   | Type    | Default | Description                                                                 |
 |-------------|---------|---------|-----------------------------------------------------------------------------|
-| `parentId`  | integer | —       | **Required.** Return descendants of this category. Use the root category ID (e.g. `1`) for the full menu. |
+| `parentId`  | integer | —       | Return the children of this category. Omit it to start from the root categories. |
 | `depth`     | integer | 4       | Maximum nesting depth — how many child levels to inline                     |
 
 Pagination headers are not emitted on this endpoint. The whole tree comes back in one response, however deep it runs.
@@ -128,7 +128,7 @@ Pagination headers are not emitted on this endpoint. The whole tree comes back i
 
 ### Tree Node Fields
 
-Each node carries a slimmer shape than the flat-list category endpoint — `parent`, `translations[]`, `filterableAttributes`, and image URLs are **not** included. Use [Get Categories](/api/rest-api/shop/categories/get-categories) when you need those.
+Each node carries a slimmer shape than the flat-list category endpoint — `parent`, `translations[]`, `filterableAttributes`, and image URLs are **not** included. Use [List Categories and Get One by ID](/api/rest-api/shop/categories/get-categories) when you need those.
 
 | Field          | Type              | Description                                                |
 |----------------|-------------------|------------------------------------------------------------|
@@ -153,10 +153,10 @@ The inline `translation` contains the same fields as the inline translation on [
 
 ## Differences vs `/categories`
 
-| Concern                  | `/categories` (flat)                           | `/category-trees` (nested)             |
+| Concern                  | `/categories` (flat)                           | `/categories/tree` (nested)            |
 |--------------------------|------------------------------------------------|----------------------------------------|
 | Shape                    | Flat array, paginated                          | Nested tree, no pagination             |
-| `parent_id` / `parentId` | Optional                                       | **Required** (else returns `[]`)       |
+| `parent_id` / `parentId` | Optional                                       | Optional — omitted, the tree starts at the roots |
 | Depth control            | n/a (one level at a time via `?parent_id`)     | `?depth=N`                             |
 | Embeds                   | `parent`, `translations[]`, `filterableAttributes`, `logoUrl`, `children` (inline 1 level) | Recursive `children[]`, single `translation` |
 
@@ -168,6 +168,6 @@ The inline `translation` contains the same fields as the inline translation on [
 
 ## Related Resources
 
-- [Get Categories](/api/rest-api/shop/categories/get-categories) — flat collection
-- [Get Categories](/api/rest-api/shop/categories/get-categories) — the flat listing, and the single-category endpoint with full detail
-- [Get Products](/api/rest-api/shop/products/get-products) — `?category_id=N` to scope products
+- [List Categories and Get One by ID](/api/rest-api/shop/categories/get-categories) — flat collection
+- [List Categories and Get One by ID](/api/rest-api/shop/categories/get-categories) — the flat listing, and the single-category endpoint with full detail
+- [List Products with Search, Filters, Sorting and Pagination](/api/rest-api/shop/products/get-products) — `?category_id=N` to scope products

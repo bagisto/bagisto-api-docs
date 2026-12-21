@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-transactions-create
-    title: Create Transaction
+    title: Record a Payment
     description: Record a full or partial payment against an invoice. Returns the created transaction. When the recorded payments reach the invoice total the invoice is marked paid and the order status advances.
     query: |
       curl -X POST "https://your-domain.com/api/admin/transactions" \
@@ -43,7 +43,7 @@ examples:
       }
 ---
 
-# Create Transaction
+# Record a Payment
 
 The API equivalent of the admin **Sales → Transactions → Create** ("Record Payment") action. Records a manual payment against an invoice and returns the created transaction, which then appears in the [Transactions listing](/api/rest-api/admin/sales/transactions/list).
 

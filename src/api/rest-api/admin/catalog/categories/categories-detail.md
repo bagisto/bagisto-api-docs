@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-category-detail
-    title: Category Detail (with all translations)
+    title: Get a Category
     description: Single category record including the full translations array (all locales present in the DB) and the list of filterable attribute IDs.
     query: |
       curl -X GET "https://your-domain.com/api/admin/catalog/categories/7" \
@@ -59,7 +59,7 @@ examples:
 
 ---
 
-# Catalog Category — Detail
+# Get a Category
 
 Returns a single category record by ID, including the **full translations array**
 (every locale present in the database) and the list of **filterable attribute IDs**

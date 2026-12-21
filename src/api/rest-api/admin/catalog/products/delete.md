@@ -21,7 +21,7 @@ examples:
         solution: Grant the permission to the admin role
 ---
 
-# Catalog Product — Delete
+# Delete a Catalog Product
 
 Deletes a catalog product. Fires `catalog.product.delete.before` /
 `catalog.product.delete.after`.

@@ -5,9 +5,9 @@ examples:
     title: Subscribe to Newsletter
     description: Subscribe an email address to the newsletter on the current channel. A customer token is optional and only links the subscription to that account.
     query: |
-      mutation createNewsletter($input: createNewsletterInput!) {
-        createNewsletter(input: $input) {
-          newsletter {
+      mutation createNewsletterSubscription($input: createNewsletterSubscriptionInput!) {
+        createNewsletterSubscription(input: $input) {
+          newsletterSubscription {
             success
             message
           }
@@ -22,8 +22,8 @@ examples:
     response: |
       {
         "data": {
-          "createNewsletter": {
-            "newsletter": {
+          "createNewsletterSubscription": {
+            "newsletterSubscription": {
               "success": true,
               "message": "You have subscribed to the newsletter successfully."
             }
@@ -45,9 +45,9 @@ examples:
     title: Subscribe to Newsletter - With Client Mutation ID
     description: Subscribe and track the mutation with a client-side identifier.
     query: |
-      mutation createNewsletter($input: createNewsletterInput!) {
-        createNewsletter(input: $input) {
-          newsletter {
+      mutation createNewsletterSubscription($input: createNewsletterSubscriptionInput!) {
+        createNewsletterSubscription(input: $input) {
+          newsletterSubscription {
             success
             message
           }
@@ -64,8 +64,8 @@ examples:
     response: |
       {
         "data": {
-          "createNewsletter": {
-            "newsletter": {
+          "createNewsletterSubscription": {
+            "newsletterSubscription": {
               "success": true,
               "message": "You have subscribed to the newsletter successfully."
             },
@@ -82,11 +82,11 @@ examples:
         solution: Provide a valid, non-empty, unique email address
 ---
 
-# Create Newsletter
+# Subscribe to the Newsletter
 
 ## About
 
-The `createNewsletter` mutation subscribes an email address to the store newsletter on the current channel. Use this mutation to:
+The `createNewsletterSubscription` mutation subscribes an email address to the store newsletter on the current channel. Use this mutation to:
 
 - Add newsletter opt-in to the storefront footer or account page
 - Re-subscribe a customer who previously unsubscribed
@@ -94,6 +94,8 @@ The `createNewsletter` mutation subscribes an email address to the store newslet
 - Track submissions using `clientMutationId`
 
 The subscription is scoped to the current channel.
+
+Removing a subscription is a separate mutation, `unsubscribeNewsletterSubscription`, which takes the `token` from the unsubscribe link rather than an email address.
 
 ## Authentication
 
@@ -109,21 +111,23 @@ Authorization: Bearer <accessToken>
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
-| `input` | `createNewsletterInput!` | ✅ Yes | Input object containing the subscription fields. |
+| `input` | `createNewsletterSubscriptionInput!` | ✅ Yes | Input object containing the subscription fields. |
 
-### Input Fields (`createNewsletterInput`)
+### Input Fields (`createNewsletterSubscriptionInput`)
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `customerEmail` | `String!` | ✅ Yes | Email address to subscribe. Must be valid and unique in the subscribers list. |
+| `customerEmail` | `String` | ✅ Yes | Email address to subscribe. Nullable in the schema but enforced server-side, so it must be valid and unique in the subscribers list. |
 | `clientMutationId` | `String` | ❌ No | Optional client-side identifier for tracking the mutation request. |
 
 ## Possible Returns
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `newsletter.success` | `Boolean!` | `true` if the subscription was created successfully. |
-| `newsletter.message` | `String!` | Human-readable confirmation or error message. |
+| `newsletterSubscription` | `createNewsletterSubscriptionPayloadData` | Result of the subscription attempt. |
+| `newsletterSubscription.id` | `ID!` | Identifier of the operation result. |
+| `newsletterSubscription.success` | `Boolean!` | `true` if the subscription was created successfully. |
+| `newsletterSubscription.message` | `String!` | Human-readable confirmation or error message. |
 | `clientMutationId` | `String` | Echoed back from the input if provided. |
 
 ## Use Cases

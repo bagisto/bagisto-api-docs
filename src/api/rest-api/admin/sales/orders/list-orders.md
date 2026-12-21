@@ -18,17 +18,23 @@ examples:
             "incrementId": "2392",
             "status": "processing",
             "statusLabel": "Processing",
+            "channelId": 1,
             "channelName": "bagisto store",
             "isGuest": false,
+            "customerId": 19,
             "customerEmail": "admin@example.com",
             "customerName": "Test User",
             "paymentTitle": "Money Transfer",
+            "couponCode": null,
             "totalItemCount": 1,
             "totalQtyOrdered": 1,
+            "orderCurrencyCode": "USD",
             "grandTotal": 4000,
+            "baseGrandTotal": 4000,
             "formattedGrandTotal": "$4,000.00",
             "location": "New York, NY, US",
             "createdAt": "2026-05-19 13:13:29",
+            "updatedAt": "2026-05-19 13:13:30",
             "items": [
               { "id": 2694, "sku": "test65", "name": "Classic Watch Hand", "qtyOrdered": 1, "productImage": "http://localhost:8000/storage/product/2358/example.webp" }
             ]

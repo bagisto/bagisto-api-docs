@@ -5,9 +5,9 @@ examples:
     title: Customer Logout
     description: Logout a customer and invalidate their authentication tokens.
     query: |
-      mutation createLogout {
-        createLogout(input: {}) {
-          logout {
+      mutation deleteCurrentCustomerSession {
+        deleteCurrentCustomerSession(input: {}) {
+          customerSession {
             success
             message
           }
@@ -18,8 +18,8 @@ examples:
     response: |
       {
         "data": {
-          "createLogout": {
-            "logout": {
+          "deleteCurrentCustomerSession": {
+            "customerSession": {
               "success": true,
               "message": "Logged out successfully"
             }
@@ -31,9 +31,9 @@ examples:
     title: Customer Logout with Device Token
     description: Logout a customer and deregister the FCM device token to stop push notifications. Only applicable if the Bagisto Push Notification package is installed.
     query: |
-      mutation createLogout($deviceToken: String) {
-        createLogout(input: { deviceToken: $deviceToken }) {
-          logout {
+      mutation deleteCurrentCustomerSession($deviceToken: String) {
+        deleteCurrentCustomerSession(input: { deviceToken: $deviceToken }) {
+          customerSession {
             success
             message
           }
@@ -46,8 +46,8 @@ examples:
     response: |
       {
         "data": {
-          "createLogout": {
-            "logout": {
+          "deleteCurrentCustomerSession": {
+            "customerSession": {
               "success": true,
               "message": "Logged out successfully"
             }
@@ -56,7 +56,7 @@ examples:
       }
 ---
 
-# Customer Logout
+# Log Out of the Current Session
 
 Logout a customer and invalidate their authentication tokens.
 

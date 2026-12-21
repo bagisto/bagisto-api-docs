@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-families-list
-    title: List Attribute Families (Datagrid)
+    title: List Attribute Families
     description: Cursor-paginated query returning the flat attribute family list — the GraphQL equivalent of the admin Catalog → Attribute Families datagrid. Supports filtering by code and name. Returns only 3 fields per node (id, code, name) because the underlying table carries no timestamps.
     query: |
       query AdminAttributeFamilies(
@@ -81,7 +81,7 @@ examples:
       }
 ---
 
-# Catalog Attribute Families — Datagrid Listing (GraphQL)
+# List Attribute Families (GraphQL)
 
 Cursor-paginated GraphQL query that mirrors the Bagisto admin **Catalog →
 Attribute Families** datagrid. Returns the flat family list with filtering,

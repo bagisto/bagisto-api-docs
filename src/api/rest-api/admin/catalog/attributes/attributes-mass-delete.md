@@ -28,7 +28,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# Catalog Attribute — Mass Delete
+# Mass Delete Attributes
 
 Deletes multiple user-defined attributes in a single request. The whole batch
 is pre-validated before any row is touched — if any id is a system attribute,

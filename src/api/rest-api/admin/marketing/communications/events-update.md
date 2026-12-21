@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: update
-    title: Update Event
+    title: Update a Marketing Event
     description: Update an event's date. Update is a partial merge — send only the fields you change.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/marketing/events/14" \
@@ -25,7 +25,7 @@ examples:
       }
 ---
 
-# Update Event
+# Update a Marketing Event
 
 Updates an existing marketing event — the **Edit Event** action on the admin
 **Marketing → Communications → Events** screen.

@@ -2,10 +2,10 @@
 outline: false
 examples:
   - id: get-shipping-methods
-    title: Get Available Shipping Methods
+    title: Get the Available Shipping Methods
     description: Retrieve available shipping methods for checkout.
     request: |
-      curl -X GET "http://localhost/api/shop/checkout-shipping-methods" \
+      curl -X GET "http://localhost/api/shop/cart/shipping-methods" \
         -H "Accept: application/json" \
         -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
         -H "Authorization: Bearer 62f2b3f5-a455-4c78-93ba-eabca63d32ec"
@@ -46,25 +46,30 @@ examples:
       ]
     commonErrors:
       - error: Empty array
-        cause: No checkout address is saved on the cart yet, or no carrier serves the saved address
-        solution: Save the address first with Set Checkout Address; an empty list is a 200, not an error
-      - error: 401 Unauthorized — Authentication token is required
-        cause: No cart or customer token was sent as the Bearer token
-        solution: Send the cartToken from Create Cart, or a logged-in customer's token
+        cause: No address is saved on the cart yet, or no carrier serves the saved address
+        solution: Save the address first with Save the Billing and Shipping Addresses; an empty list is a 200, not an error
+      - error: 401 Unauthorized
+        cause: The X-STOREFRONT-KEY header is missing, or no bearer token was sent
+        solution: Send the storefront key, and the cartToken from Create a Cart or a logged-in customer's token
+      - error: 403 Forbidden
+        cause: The storefront key is invalid or inactive, or the bearer may not act on this cart
+        solution: Send a valid storefront key and the token of a cart you own
 
 ---
 
-# Get Shipping Methods
+# Get the Available Shipping Methods
 
 Retrieve available shipping methods based on address and cart contents.
 
 ## Endpoint
 
 ```
-GET /api/shop/checkout-shipping-methods
+GET /api/shop/cart/shipping-methods
 ```
 
-Listing the rates is a **GET with no body**. The same path also accepts a `POST`, but that is the setter — see [Set Shipping Method](/api/rest-api/shop/checkout/set-shipping-method). A `POST` sent here without a `shippingMethod` fails.
+Listing the rates is a **GET with no body**. The same path also accepts a `POST`, but that is the setter — see [Select the Shipping Method](/api/rest-api/shop/checkout/set-shipping-method). A `POST` sent here without a `shippingMethod` fails.
+
+The rates are computed for the cart the bearer token names, so the cart needs its shipping address saved first.
 
 ## Request Headers
 
@@ -83,7 +88,7 @@ A bare array of rates.
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | string | Rate identifier, e.g. `flatrate_flatrate_flatrate`. |
-| `method` | string | **The value to send to [Set Shipping Method](/api/rest-api/shop/checkout/set-shipping-method)**, e.g. `flatrate_flatrate`. Note it differs from `id`. |
+| `method` | string | **The value to send to [Select the Shipping Method](/api/rest-api/shop/checkout/set-shipping-method)**, e.g. `flatrate_flatrate`. Note it differs from `id`. |
 | `code` | string | Short carrier code. |
 | `label` / `methodTitle` | string | Display name for the rate. |
 | `description` / `methodDescription` | string | Description shown alongside it. |
@@ -107,6 +112,6 @@ There is no delivery estimate — the payload carries no `estimatedDays` or deli
 
 ## Related Resources
 
-- [Set Shipping Method](/api/rest-api/shop/checkout/set-shipping-method) — save the chosen rate on the cart
-- [Get Payment Methods](/api/rest-api/shop/checkout/get-payment-methods) — the payment methods the store offers
-- [Get Checkout Addresses](/api/rest-api/shop/checkout/get-addresses) — read back the addresses saved on the cart
+- [Select the Shipping Method](/api/rest-api/shop/checkout/set-shipping-method) — save the chosen rate on the cart
+- [Get the Available Payment Methods](/api/rest-api/shop/checkout/get-payment-methods) — the payment methods the store offers
+- [Get the Billing and Shipping Addresses](/api/rest-api/shop/checkout/get-addresses) — read back the addresses saved on the cart

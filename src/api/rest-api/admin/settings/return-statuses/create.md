@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Create RMA status
+    title: Create an RMA Status
     query: |
       curl -X POST "https://your-domain.com/api/admin/rma/statuses" \
         -H "Authorization: Bearer <token>" \
@@ -22,7 +22,7 @@ examples:
       }
 ---
 
-# Create RMA status
+# Create an RMA Status
 
 Creates a new RMA status. Permission: `sales.rma.statuses.create`.
 

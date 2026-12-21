@@ -31,6 +31,6 @@ A sitemap has three parts: a **definition** (where its files go), the **channels
 | [Create](/api/graphql-api/admin/marketing/search-seo/sitemaps-create) | `createAdminMarketingSitemap` mutation |
 | [Update](/api/graphql-api/admin/marketing/search-seo/sitemaps-update) | `updateAdminMarketingSitemap` mutation |
 | [Delete](/api/graphql-api/admin/marketing/search-seo/sitemaps-delete) | `deleteAdminMarketingSitemap` mutation |
-| [Generate](/api/graphql-api/admin/marketing/search-seo/sitemaps-generate) | `createAdminMarketingSitemapGenerate` mutation |
+| [Generate](/api/graphql-api/admin/marketing/search-seo/sitemaps-generate) | `generateAdminMarketingSitemap` mutation |
 
 `generatedFiles` resolves only on the **detail** query — list rows carry the definition fields, the channels and their `urls`.

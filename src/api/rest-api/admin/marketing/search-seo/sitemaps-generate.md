@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: generate
-    title: Generate Sitemap
+    title: Regenerate a Sitemap
     description: Build the XML files for a sitemap. Send an empty body — the id comes from the URL.
     query: |
       curl -X POST "https://your-domain.com/api/admin/marketing/sitemaps/1/generate" \
@@ -34,7 +34,7 @@ examples:
       }
 ---
 
-# Generate Sitemap
+# Regenerate a Sitemap
 
 Builds the XML files for a sitemap — the **Generate** row action on the admin
 **Marketing → Search & SEO → Sitemaps** screen. Saving a sitemap does not build

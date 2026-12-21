@@ -47,6 +47,6 @@ In a single delete the guard surfaces as an `errors[]` entry; in mass delete the
 | [Create Group](./create.md) | `createAdminCustomerGroup` mutation |
 | [Update Group](./update.md) | `updateAdminCustomerGroup` mutation |
 | [Delete Group](./delete.md) | `deleteAdminCustomerGroup` mutation |
-| [Mass Delete](./mass-delete.md) | `createAdminCustomerGroupMassDelete` mutation |
+| [Mass Delete](./mass-delete.md) | `massDeleteAdminCustomerGroup` mutation |
 
 Permissions: `customers.groups.create` / `.edit` / `.delete`.

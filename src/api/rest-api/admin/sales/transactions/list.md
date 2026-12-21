@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-transactions-list
-    title: List Transactions (Datagrid)
+    title: List Order Transactions
     description: One row per payment transaction. Every column plus the raw gateway data blob and the linked order summary is populated on each row.
     query: |
       curl -X GET "https://your-domain.com/api/admin/transactions?per_page=10" \
@@ -42,7 +42,7 @@ examples:
       }
 ---
 
-# List Transactions
+# List Order Transactions
 
 Mirrors the admin **Sales → Transactions** datagrid. Every transaction **column** plus the raw gateway `data` blob and the linked `order` summary are populated on each row.
 

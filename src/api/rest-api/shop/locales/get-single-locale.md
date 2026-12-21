@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: get-single-locale
-    title: Get Single Locale
+    title: Get a Locale by ID
     description: Retrieve detailed information for a specific language locale.
     request: |
       GET /api/shop/locales/1
@@ -27,7 +27,7 @@ examples:
 
 ---
 
-# Get Single Locale
+# Get a Locale by ID
 
 Retrieve detailed information for a specific language locale.
 
@@ -91,7 +91,7 @@ fetch('https://your-domain.com/api/shop/locales/1', {
 | `Content-Type` | `application/json; charset=utf-8` |
 | `X-RateLimit-Limit` | Maximum requests allowed per minute (e.g., `100`) |
 | `X-RateLimit-Remaining` | Remaining requests in current window (e.g., `94`) |
-| `X-RateLimit-Reset` | Unix timestamp when limit resets |
+| `X-RateLimit-Reset` | Seconds remaining until the window resets |
 | `X-Built-With` | `Bagisto` |
 | `Cache-Control` | `no-cache,private` |
 
@@ -142,8 +142,8 @@ fetch('https://your-domain.com/api/shop/locales/1', {
 - `1` - English (en)
 - `2` - French (fr)
 - `3` - Arabic (ar)
-- Check [Get All Locales](/api/rest-api/shop/locales/get-locales) for complete list
+- Check [List Store Locales](/api/rest-api/shop/locales/get-locales) for complete list
 
 ## Related Resources
 
-- [Get All Locales](/api/rest-api/shop/locales/get-locales) — every locale with its code and text direction
+- [List Store Locales](/api/rest-api/shop/locales/get-locales) — every locale with its code and text direction

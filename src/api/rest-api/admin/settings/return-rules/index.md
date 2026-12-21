@@ -29,7 +29,7 @@ List responses are wrapped in the standard `{ data, meta }` envelope.
 | `status` | `1` active, `0` inactive. |
 | `returnPeriod` | The return window in **days** for products this rule matches. |
 | `default` | `1` if this is the default rule, `0` otherwise. |
-| `message` | `null` on create / update / read; populated only on the delete confirmation. |
+| `message` | `null` on create / update / read; populated on the mass-action confirmation. A single delete answers `204` with no body at all. |
 
 ## How RMA settings fit together
 

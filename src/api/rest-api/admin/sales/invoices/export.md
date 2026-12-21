@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-invoices-export
-    title: Export Invoices (CSV)
+    title: Export Invoices as CSV
     description: Download the invoices datagrid as a CSV file — the same data the admin Invoices "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/invoices/export?format=csv" \
@@ -17,7 +17,7 @@ examples:
       ID,"Order ID",Status,"Grand Total","Invoice Date"
       587,2413,paid,$554.00,"2026-06-04 18:34:43"
   - id: admin-invoices-export-xlsx
-    title: Export Invoices (XLSX)
+    title: Export Invoices as XLSX
     description: Download the invoices datagrid as an XLSX file — the same data the admin Invoices "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/invoices/export?format=xlsx" \
@@ -30,7 +30,7 @@ examples:
       #  Content-Disposition: attachment; filename="invoices.xlsx").
       # Same columns as the CSV export, as the first sheet's header row plus one row per record.
   - id: admin-invoices-export-xls
-    title: Export Invoices (XLS)
+    title: Export Invoices as XLS
     description: Download the invoices datagrid as an XLS file — the same data the admin Invoices "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/invoices/export?format=xls" \
@@ -44,7 +44,7 @@ examples:
       # Same columns as the CSV export, as the first sheet's header row plus one row per record.
 ---
 
-# Export Invoices
+# Export Invoices as CSV, XLS or XLSX
 
 Downloads the invoices datagrid as a **csv, xls or xlsx file** — the same data the admin **Sales → Invoices** "Export" button produces. The response is a binary file attachment, not JSON. Requires the `sales.invoices.view` permission.
 

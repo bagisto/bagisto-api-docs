@@ -31,7 +31,7 @@ flowchart LR
 
 Shop resources live under `src/{Models,Dto,State}`. New collection/item providers extend the shared abstract base providers — reuse, don't re-scaffold.
 
-## Admin resources are different
+## Admin Resources Are Different
 
 Admin uses the same file roles, but everything lives under `src/Admin/**` and every class is prefixed `Admin` (e.g. `AdminAttributeProcessor`). Two differences to know:
 
@@ -46,7 +46,10 @@ Admin uses the same file roles, but everything lives under `src/Admin/**` and ev
 
 **Admin has extra folders** shop doesn't:
 
-- `src/Admin/Rules/` — validation rule classes (shop keeps these in `src/Validators/`).
 - `src/Admin/DataGrids/` — list filter/sort/pagination definitions backing the collection providers.
+- `src/Admin/Security/` — the ACL map that says which permission key each admin resource needs. It is a closed list of the package's own resources, which is why a resource added from outside the package has to declare its own key rather than rely on the map.
+- `src/Admin/Audit/` — the audit trail behind *Settings → API Audit*.
+
+Validation rule classes live in `src/Validators/` for both trees; there is no admin-only rules folder.
 
 Keep the shop and admin trees separate.

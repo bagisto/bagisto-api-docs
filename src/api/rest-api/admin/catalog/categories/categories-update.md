@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-category-update
-    title: Update (or Move) Category
+    title: Update a Category
     description: "Mirrors Bagisto admin Catalog → Categories → Edit. Validation is LOCALE-NESTED — `<locale>.slug`, `<locale>.name`, `<locale>.description` (when display_mode requires it) are required. Moving a category is done by sending `parent_id` + `position` on this same endpoint — there is NO separate /move endpoint."
     query: |
       curl -X PUT "https://your-domain.com/api/admin/catalog/categories/7" \
@@ -39,7 +39,7 @@ examples:
         solution: Verify the id with the listing endpoint
 ---
 
-# Category — Update (and Move)
+# Update a Category
 
 Updates an existing category. Mirrors **Catalog → Categories → Edit** in the
 Bagisto admin panel.

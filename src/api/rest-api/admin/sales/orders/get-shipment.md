@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-get-shipment
-    title: Get Shipment
+    title: Get Shipment Detail
     description: A single shipment — every column, the order/customer context, both addresses, and the shipped line items.
     query: |
       curl -X GET "https://your-domain.com/api/admin/shipments/7" \
@@ -73,7 +73,7 @@ examples:
       }
 ---
 
-# Get Shipment
+# Get Shipment Detail
 
 Returns a single shipment by id — every column, the order/customer context, both the billing and shipping addresses, and the shipped line `items` so clients can render without a follow-up fetch. Requires the `sales.shipments.view` permission.
 

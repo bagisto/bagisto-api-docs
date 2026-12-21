@@ -5,19 +5,19 @@ examples:
     title: Set Shipping Method
     description: Set the shipping method for a checkout.
     query: |
-      mutation createCheckoutShippingMethod(
+      mutation setShippingMethodCart(
           $shippingMethod: String!
       ) {
-        createCheckoutShippingMethod(
+        setShippingMethodCart(
           input: {
             shippingMethod: $shippingMethod
           }
         ) {
-          checkoutShippingMethod {
+          cart {
             success
             id
             message
-
+            shippingMethod
           }
         }
       }
@@ -28,20 +28,23 @@ examples:
     response: |
       {
           "data": {
-              "createCheckoutShippingMethod": {
-                  "checkoutShippingMethod": {
+              "setShippingMethodCart": {
+                  "cart": {
                       "success": true,
                       "id": "4813",
-                      "message": "Shipping method saved successfully"
+                      "message": "Shipping method saved successfully",
+                      "shippingMethod": "flatrate_flatrate"
                   }
               }
           }
       }
 ---
 
-# Set Shipping Method
+# Select the Shipping Method
 
 Set the shipping method for a cart.
+
+The `setShippingMethodCart` mutation accepts only `shippingMethod` and answers under the `cart` payload key. Address fields are no longer part of this mutation — set them first with [Set Checkout Address](/api/graphql-api/shop/mutations/set-billing-address).
 
 ## Authentication
 
@@ -65,8 +68,11 @@ Authorization: Bearer <accessToken>
 | Field | Type | Description |
 |-------|------|-------------|
 | `success` | Boolean | Success status |
-| `id` | String | Shipping method ID |
+| `id` | String | API resource identifier |
 | `message` | String | Success or error message |
+| `shippingMethod` | String | Shipping method code saved on the cart |
+| `cartToken` | String | Token of the cart the method was saved on |
+| `_id` | Int | Cart identifier |
 
 ## Common Shipping Method Codes
 

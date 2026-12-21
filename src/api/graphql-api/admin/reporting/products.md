@@ -450,7 +450,7 @@ examples:
       }
 ---
 
-# Reporting — Products (GraphQL)
+# Get the Products Report (GraphQL)
 
 Returns the aggregate statistics that power the Bagisto admin **Reporting → Products** screen — sold quantities, wishlist additions, top sellers, review counts, visit counts and search-term analytics.
 

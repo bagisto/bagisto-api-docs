@@ -22,7 +22,7 @@ The full order-building flow lives under [Sales → Orders](/api/rest-api/admin/
 
 | Action | Endpoint |
 |--------|----------|
-| [Active Cart Items](../active-cart-items.md) | `GET /api/admin/customers/{customerId}/cart-items` |
-| [Wishlist Items](../wishlist-items.md) | `GET /api/admin/customers/{customerId}/wishlist-items` |
-| [Recent Order Items](../recent-order-items.md) | `GET /api/admin/customers/{customerId}/recent-order-items` |
-| [Create Draft Cart](../create-draft-cart.md) | `POST /api/admin/customers/{customerId}/draft-carts` |
+| [Active Cart Items](../active-cart-items.md) | `GET /api/admin/customers/{customer_id}/cart-items` |
+| [Wishlist Items](../wishlist-items.md) | `GET /api/admin/customers/{customer_id}/wishlist-items` |
+| [Recent Order Items](../recent-order-items.md) | `GET /api/admin/customers/{customer_id}/recent-order-items` |
+| [Create Draft Cart](../create-draft-cart.md) | `POST /api/admin/customers/{customer_id}/draft-carts` |

@@ -21,4 +21,4 @@ See the [Customer Reviews overview](/api/rest-api/admin/customers/reviews/) for 
 |----------|--------|
 | `/api/admin/customers/reviews/mass-update-status` | POST |
 
-Body: `{ "indices": int[], "value": "pending"|"approved"|"disapproved" }`. `value` is a **string** (unlike Customers where it is `0|1`). Invalid `value` → 422. Permission: `customers.reviews.edit`.
+Body: `{ "indices": int[], "value": "pending"|"approved"|"disapproved" }`. `value` is a **string** (unlike Customers where it is `0|1`). Missing `indices` or an invalid `value` → 422. Permission: `customers.reviews.edit`.

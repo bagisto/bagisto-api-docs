@@ -59,3 +59,4 @@ A withdrawal declaration moves through these statuses:
 | View one declaration | [`euWithdrawal`](/api/graphql-api/shop/eu-withdrawal/queries/view-eu-withdrawal) | A single declaration the customer owns. |
 | File (authenticated) | [`createEuWithdrawal`](/api/graphql-api/shop/eu-withdrawal/mutations/create-eu-withdrawal) | File a declaration against one of the customer's own orders. |
 | File (guest) | [`createGuestEuWithdrawal`](/api/graphql-api/shop/eu-withdrawal/mutations/create-guest-eu-withdrawal) | File a declaration for a guest order using order id + email. |
+| Read a guest confirmation | [`guestEuWithdrawalConfirmation`](/api/graphql-api/shop/eu-withdrawal/queries/view-guest-eu-withdrawal) | The confirmation of a guest declaration, read by its uuid. |

@@ -16,7 +16,7 @@ examples:
             slug
             urlPath
           }
-          children(first: 100) {
+          children(first: 50) {
             edges {
               node {
                 id
@@ -43,7 +43,7 @@ examples:
               "id": "/api/shop/categories/8",
               "_id": 8,
               "position": 2,
-              "status": "1",
+              "status": true,
               "translation": {
                 "name": "Electronics",
                 "slug": "electronics",
@@ -57,7 +57,7 @@ examples:
               "id": "/api/shop/categories/23",
               "_id": 23,
               "position": 3,
-              "status": "1",
+              "status": true,
               "translation": {
                 "name": "Furniture",
                 "slug": "furniture",
@@ -70,7 +70,7 @@ examples:
                       "id": "/api/shop/categories/19",
                       "_id": 19,
                       "position": 7,
-                      "status": "1",
+                      "status": true,
                       "translation": {
                         "name": "Plastic Sofa",
                         "slug": "plastic-sofa",
@@ -155,7 +155,7 @@ examples:
             slug
             urlPath
           }
-          children(first: 100) {
+          children(first: 50) {
             edges {
               node {
                 id
@@ -208,11 +208,11 @@ examples:
               "id": "/api/shop/categories/8",
               "_id": 8,
               "position": 2,
-              "status": "1",
+              "status": true,
               "logoPath": "category/8/Vk59z6w128ExCrY3lwlSYWhVrYenucFhTuick0VD.webp",
               "displayMode": "products_and_description",
-              "_lft": "14",
-              "_rgt": "15",
+              "_lft": 14,
+              "_rgt": 15,
               "additional": null,
               "bannerPath": null,
               "createdAt": "2024-04-19T13:36:12+05:30",
@@ -232,9 +232,9 @@ examples:
                 "edges": [
                   {
                     "node": {
-                      "id": "/api/shop/category_translations/60",
+                      "id": "/api/shop/category-translations/60",
                       "_id": 60,
-                      "categoryId": "8",
+                      "categoryId": 8,
                       "name": "Electronics",
                       "slug": "electronics",
                       "urlPath": "electronics",
@@ -242,7 +242,7 @@ examples:
                       "metaTitle": "Electronics",
                       "metaDescription": "",
                       "metaKeywords": "electronics, electronics-keyboard",
-                      "localeId": "1",
+                      "localeId": 1,
                       "locale": "en"
                     },
                     "cursor": "MA=="
@@ -261,11 +261,11 @@ examples:
               "id": "/api/shop/categories/23",
               "_id": 23,
               "position": 3,
-              "status": "1",
+              "status": true,
               "logoPath": "category/23/GuIZOJY3oW09ku4zqxIfKvtXho9gOnq4eCl0HmOW.webp",
               "displayMode": "products_and_description",
-              "_lft": "18",
-              "_rgt": "25",
+              "_lft": 18,
+              "_rgt": 25,
               "additional": null,
               "bannerPath": null,
               "createdAt": "2025-09-03T12:43:50+05:30",
@@ -285,7 +285,7 @@ examples:
                       "id": "/api/shop/categories/19",
                       "_id": 19,
                       "position": 7,
-                      "status": "1",
+                      "status": true,
                       "translation": {
                         "name": "Plastic Sofa",
                         "slug": "plastic-sofa",
@@ -325,9 +325,9 @@ examples:
                 "edges": [
                   {
                     "node": {
-                      "id": "/api/shop/category_translations/195",
+                      "id": "/api/shop/category-translations/195",
                       "_id": 195,
-                      "categoryId": "23",
+                      "categoryId": 23,
                       "name": "Furniture",
                       "slug": "furniture",
                       "urlPath": "",
@@ -335,7 +335,7 @@ examples:
                       "metaTitle": "",
                       "metaDescription": "",
                       "metaKeywords": "",
-                      "localeId": "1",
+                      "localeId": 1,
                       "locale": "en"
                     },
                     "cursor": "MA=="
@@ -357,8 +357,8 @@ examples:
               "status": "1",
               "logoPath": "category/22/MDbnYET88gzG1ipz3ClxiKSO2wOybEzESa0o0jHc.webp",
               "displayMode": "products_and_description",
-              "_lft": "16",
-              "_rgt": "17",
+              "_lft": 16,
+              "_rgt": 17,
               "additional": null,
               "bannerPath": null,
               "createdAt": "2025-08-28T18:52:22+05:30",
@@ -378,9 +378,9 @@ examples:
                 "edges": [
                   {
                     "node": {
-                      "id": "/api/shop/category_translations/186",
+                      "id": "/api/shop/category-translations/186",
                       "_id": 186,
-                      "categoryId": "22",
+                      "categoryId": 22,
                       "name": "Fashion",
                       "slug": "fashion",
                       "urlPath": "",
@@ -388,7 +388,7 @@ examples:
                       "metaTitle": "",
                       "metaDescription": "",
                       "metaKeywords": "",
-                      "localeId": "1",
+                      "localeId": 1,
                       "locale": "en"
                     },
                     "cursor": "MA=="
@@ -455,7 +455,7 @@ examples:
               "id": "/api/shop/categories/21",
               "_id": 21,
               "position": 5,
-              "status": "1",
+              "status": true,
               "logoPath": "category/21/Q8Z5RUYiBwPVKVkJNJ0XOfWitDiqP7admksTYxKm.webp",
               "displayMode": "products_and_description",
               "translation": {
@@ -471,7 +471,7 @@ examples:
               "id": "/api/shop/categories/20",
               "_id": 20,
               "position": 6,
-              "status": "1",
+              "status": true,
               "logoPath": "category/20/WO71UuFFtbSRbjZVr7QUbNuMZM4PRSIAjHSLqUUY.webp",
               "displayMode": "products_and_description",
               "translation": {
@@ -487,7 +487,7 @@ examples:
               "id": "/api/shop/categories/19",
               "_id": 19,
               "position": 7,
-              "status": "1",
+              "status": true,
               "logoPath": "category/19/pmfWVVuhj7VK4dXFZG1ZlBeaUPwLrE4Ua99oer9l.webp",
               "displayMode": "products_and_description",
               "translation": {
@@ -508,7 +508,7 @@ examples:
         solution: Provide a valid parent category ID that exists in the system
 ---
 
-# Tree Categories
+# Get Hierarchical Category Tree Structure
 
 ## About
 
@@ -539,24 +539,24 @@ The query returns an array of categories (not a paginated connection) with neste
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | `String!` | Unique identifier in format `/api/shop/categories/{id}` |
+| `id` | `ID!` | Unique identifier in format `/api/shop/categories/{id}` |
 | `_id` | `Int!` | Numeric identifier for the category |
 | `position` | `Int!` | Display order position of the category |
 | `status` | `String!` | Status of the category ("1" for active, "0" for inactive) |
 | `logoPath` | `String` | File path to the category logo |
 | `displayMode` | `String` | Display mode (e.g., "products_and_description", "products_only") |
-| `_lft` | `String` | Left pointer for nested set tree structure |
-| `_rgt` | `String` | Right pointer for nested set tree structure |
-| `additional` | `Mixed` | Additional category attributes |
+| `_lft` | `Int!` | Left pointer for nested set tree structure |
+| `_rgt` | `Int!` | Right pointer for nested set tree structure |
+| `additional` | `String` | Additional category attributes |
 | `bannerPath` | `String` | File path to the category banner |
-| `createdAt` | `String!` | Creation timestamp (ISO 8601 format) |
-| `updatedAt` | `String!` | Last update timestamp (ISO 8601 format) |
+| `createdAt` | `String` | Creation timestamp (ISO 8601 format) |
+| `updatedAt` | `String` | Last update timestamp (ISO 8601 format) |
 | `url` | `String` | Full URL to the category page |
 | `logoUrl` | `String` | Full URL to the category logo image |
 | `bannerUrl` | `String` | Full URL to the category banner image |
 | `translation` | `CategoryTranslation` | Default translation object with name, slug, and urlPath |
-| `translations` | `Connection` | Paginated translations for all locales |
-| `children` | `Connection` | Paginated child categories with their details |
+| `translations` | `CategoryTranslationCursorConnection` | Paginated translations for all locales |
+| `children` | `CategoryCursorConnection` | Paginated child categories with their details |
 
 ## Common Use Cases
 
@@ -610,7 +610,7 @@ query GetCategoryTree {
       slug
       description
     }
-    children(first: 100) {
+    children(first: 50) {
       edges {
         node {
           id
@@ -678,7 +678,7 @@ query GetCategoriesWithTranslations {
       }
       totalCount
     }
-    children(first: 100) {
+    children(first: 50) {
       edges {
         node {
           id
@@ -732,7 +732,7 @@ query GetCategoriesWithTranslations {
 ## Best Practices
 
 1. **Always Provide parentId** - The parentId parameter is required
-2. **Use First for Children Pagination** - Limit child categories with the `first` argument (e.g., `first: 100`)
+2. **Use First for Children Pagination** - Limit child categories with the `first` argument (e.g., `first: 50`, the maximum the API accepts)
 3. **Request Only Needed Fields** - Reduce payload by selecting specific fields
 4. **Cache Navigation Data** - Categories change infrequently; implement caching
 5. **Handle Status Filtering** - Filter by status="1" on client side if needed

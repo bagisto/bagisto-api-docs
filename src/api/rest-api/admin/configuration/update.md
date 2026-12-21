@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: update-json
-    title: Update — JSON (scalars)
+    title: Update Values — JSON (Scalars)
     description: Bulk-upsert a code → value map under a slug. Returns the re-resolved values.
     query: |
       curl -X POST "https://your-domain.com/api/admin/configuration" \
@@ -31,7 +31,7 @@ examples:
         }
       }
   - id: update-multipart
-    title: Update — multipart (file upload)
+    title: Update Values — Multipart (File Upload)
     description: Image / file fields must be sent as multipart/form-data. Mixed scalars + files are allowed in one request.
     query: |
       curl -X POST "https://your-domain.com/api/admin/configuration" \
@@ -53,7 +53,7 @@ examples:
       }
 ---
 
-# Configuration Update
+# Update the Configuration Values of a Slug
 
 | Endpoint | Method |
 |----------|--------|

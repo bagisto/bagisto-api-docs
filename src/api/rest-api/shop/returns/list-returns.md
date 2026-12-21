@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: list-returns
-    title: List Own Returns
+    title: List the Customer's Return Requests
     description: Retrieve the authenticated customer's own return (RMA) requests, newest first.
     request: |
       GET /api/shop/returns?status=1
@@ -20,9 +20,9 @@ examples:
           "statusColor": "#FDB022",
           "packageCondition": "open",
           "information": "Item arrived damaged.",
-          "canClose": true,
-          "canReopen": false,
-          "isExpired": false,
+          "canClose": null,
+          "canReopen": null,
+          "isExpired": null,
           "item": {
             "id": 30,
             "order_item_id": 78,
@@ -34,7 +34,7 @@ examples:
             "reason": "Damaged product",
             "variant_id": null
           },
-          "images": [],
+          "images": null,
           "customAttributes": [
             {
               "field_id": 1,
@@ -58,9 +58,9 @@ examples:
         solution: Provide a valid X-STOREFRONT-KEY header
 ---
 
-# List Returns
+# List the Customer's Return Requests
 
-Retrieve the authenticated customer's **own** return (RMA) requests, newest first. Requests are always scoped to the logged-in customer — a customer can never see another customer's returns. Every row carries the full return — the action flags (`canClose`, `canReopen`, `isExpired`), the `images` array and the `customAttributes` answers included — so a listing is enough to render the returns screen without a follow-up call per row.
+Retrieve the authenticated customer's **own** return (RMA) requests, newest first. Requests are always scoped to the logged-in customer — a customer can never see another customer's returns. A row carries the return's status, its item and its `customAttributes` answers, but the detail-only fields — the action flags (`canClose`, `canReopen`, `isExpired`) and the `images` array — come back as `null` here. Call [Get One of the Customer's Return Requests](/api/rest-api/shop/returns/view-return) for a row whose flags or photos you need.
 
 ## Endpoint
 
@@ -85,6 +85,8 @@ This endpoint requires an authenticated customer — send the storefront key and
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `status` | integer | No | Filter by return status id. |
+| `page` | integer | No | The collection page number. Defaults to `1`. |
+| `per_page` | integer | No | Items per page, up to a maximum of 50. Defaults to `10`. |
 
 ## Response Fields (200 OK)
 
@@ -100,11 +102,11 @@ The response is a plain JSON array. Each item is a return object.
 | `statusColor` | string | Hex color for the status badge. |
 | `packageCondition` | string | Reported package condition — `open` or `packed`. |
 | `information` | string | Free-text note supplied when the return was raised. |
-| `canClose` | boolean | Whether the return can be closed. |
-| `canReopen` | boolean | Whether the return can be reopened. |
-| `isExpired` | boolean | Whether the return is past its action window. |
+| `canClose` | boolean | Whether the return can be closed. Always `null` on the listing — read it from [Get One of the Customer's Return Requests](/api/rest-api/shop/returns/view-return). |
+| `canReopen` | boolean | Whether the return can be reopened. Always `null` on the listing. |
+| `isExpired` | boolean | Whether the return is past its action window. Always `null` on the listing. |
 | `item` | object | The returned item — `id`, `order_item_id`, `sku`, `name`, `quantity`, `resolution`, `reason_id`, `reason`, `variant_id`. |
-| `images` | array | Attached images (`id`, `path`, `url`). Empty when none were attached. |
+| `images` | array | Attached images. Always `null` on the listing — read them from [Get One of the Customer's Return Requests](/api/rest-api/shop/returns/view-return). |
 | `customAttributes` | array | Answers to the return's custom fields — `field_id`, `code`, `label`, `type`, `value`. Empty when the store has no custom fields. |
 | `messagesCount` | integer | Number of conversation messages on the return. |
 | `createdAt` | string | ISO 8601 creation timestamp. |
@@ -120,6 +122,6 @@ The response is a plain JSON array. Each item is a return object.
 
 ## Related Resources
 
-- [View Return](/api/rest-api/shop/returns/view-return) — one return with its status flags
-- [Raise a Return](/api/rest-api/shop/returns/create-return) — raise a return against one order item
-- [Returns Overview](/api/rest-api/shop/returns/) — the returns menu overview, including the settings that gate it
+- [Get One of the Customer's Return Requests](/api/rest-api/shop/returns/view-return) — one return with its status flags
+- [Raise a Return Request](/api/rest-api/shop/returns/create-return) — raise a return against one order item
+- [Returns (RMA)](/api/rest-api/shop/returns/) — the menu overview, including the settings that gate it

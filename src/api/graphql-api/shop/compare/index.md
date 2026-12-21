@@ -18,7 +18,7 @@ The compare list is per-customer. A customer can add a product to the list, list
 | View one entry | [`compareItem`](/api/graphql-api/shop/queries/get-compare-item) | A single comparison entry. |
 | Add a product | [`createCompareItem`](/api/graphql-api/shop/mutations/create-compare-item) | Put a product on the comparison list. |
 | Remove a product | [`deleteCompareItem`](/api/graphql-api/shop/mutations/delete-compare-item) | Drop one product from the list. |
-| Clear the list | [`createDeleteAllCompareItems`](/api/graphql-api/shop/mutations/delete-all-compare-items) | Remove every product in one call. |
+| Clear the list | [`deleteAllCompareItem`](/api/graphql-api/shop/mutations/delete-all-compare-items) | Remove every product in one call. |
 
 Each entry carries the whole `product` object, so a compare table can be rendered from one request — there is no need to fetch each product separately. Catalog products also carry an `isInCompare` flag, which lets a listing page show the added state without reading this list.
 

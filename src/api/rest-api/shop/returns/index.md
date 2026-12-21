@@ -44,7 +44,7 @@ Each return carries three action flags that tell a client which operations are c
 | `canReopen` | The return can be reopened back to pending. |
 | `isExpired` | The return is past its allowed action window. |
 
-These flags are populated on every return the API returns — the listing included — so a client can decide which buttons to show without a call per row.
+The flags are detail-only: [`GET /api/shop/returns/{id}`](/api/rest-api/shop/returns/view-return) and the cancel, close and reopen responses carry them, while [the listing](/api/rest-api/shop/returns/list-returns) returns them — and `images` — as `null`. Fetch the return itself before deciding which buttons to show.
 
 ## Quantity caps are enforced by the store
 
@@ -56,12 +56,12 @@ A store can add its own questions to the return form — an invoice number, a pr
 
 ## Attaching files
 
-There is no separate upload endpoint. A file rides along with the request that creates the record, on one of two endpoints, and both are REST-only — a JSON GraphQL request cannot carry a binary part.
+There is no separate upload endpoint. A file rides along with the request that creates the record, on one of two endpoints. A `multipart/form-data` body is REST-only, since a JSON GraphQL request cannot carry a binary part; return photos have a JSON equivalent, message attachments do not.
 
 | What | Endpoint | Field | Limits |
 |------|----------|-------|--------|
-| Evidence photos on the return | [`POST /api/shop/returns`](/api/rest-api/shop/returns/create-return) | `images[]`, several per return | Only the mime types the store allows (Configuration → Sales → RMA → *Allowed file extension*) |
-| An attachment on a conversation message | [`POST /api/shop/return-messages`](/api/rest-api/shop/returns/send-return-message) | `file`, one per message | Any type the store accepts; not restricted to the configured image types |
+| Evidence photos on the return | [`POST /api/shop/returns`](/api/rest-api/shop/returns/create-return) | `images[]`, several per return — or `images` as base64 data URIs in a JSON body | Only the mime types the store allows (Configuration → Sales → RMA → *Allowed file extension*) |
+| An attachment on a conversation message | [`POST /api/shop/return-messages`](/api/rest-api/shop/returns/send-return-message) | `file`, one per message, multipart only | Any type the store accepts; not restricted to the configured image types |
 
 Send the request as `multipart/form-data` with the rest of the fields as ordinary form fields:
 
@@ -76,6 +76,7 @@ curl -X POST "https://your-store.com/api/shop/returns" \
   -F "resolution_type=return" \
   -F "rma_reason_id=2" \
   -F "agreement=true" \
+  -F 'custom_attributes={"1":"INV-9921"}' \
   -F "images[]=@/home/john/Pictures/damage-front.jpg" \
   -F "images[]=@/home/john/Pictures/damage-back.jpg"
 
@@ -90,19 +91,23 @@ curl -X POST "https://your-store.com/api/shop/return-messages" \
 
 Evidence photos can only be attached while raising the return; there is no way to add them to an existing one. A message attachment has no such limit — post another message whenever the customer has another file.
 
+Both kinds of file are stored privately and read back through an endpoint that needs the customer token, not through a public storage URL: `GET /api/shop/return-images/{id}` for a return photo (the `url` on each `images[]` row) and `GET /api/shop/return-messages/{id}/attachment` for a message attachment (its `attachmentUrl`).
+
 ## Endpoints
 
 | Operation | Method & Path | Description |
 |-----------|---------------|-------------|
-| [List own returns](/api/rest-api/shop/returns/list-returns) | `GET /api/shop/returns` | The customer's own returns, newest first. |
-| [View one return](/api/rest-api/shop/returns/view-return) | `GET /api/shop/returns/{id}` | A single return the customer owns. |
-| [Raise a return](/api/rest-api/shop/returns/create-return) | `POST /api/shop/returns` | Create a new return for one order item. |
-| [Cancel a return](/api/rest-api/shop/returns/cancel-return) | `POST /api/shop/returns/{id}/cancel` | Cancel the customer's own return. |
-| [Reopen a return](/api/rest-api/shop/returns/reopen-return) | `POST /api/shop/returns/{id}/reopen` | Reopen a canceled/declined return. |
-| [Close a return](/api/rest-api/shop/returns/close-return) | `POST /api/shop/returns/{id}/close` | Mark a return solved. |
-| [List returnable orders](/api/rest-api/shop/returns/list-returnable-orders) | `GET /api/shop/returnable-orders` | Orders a return can still be raised against. |
-| [List returnable items](/api/rest-api/shop/returns/list-returnable-items) | `GET /api/shop/returnable-items` | Return-eligible items of one of the customer's orders. |
-| [List return reasons](/api/rest-api/shop/returns/list-return-reasons) | `GET /api/shop/return-reasons` | Active reasons for a resolution type. |
-| [List return custom fields](/api/rest-api/shop/returns/list-return-custom-fields) | `GET /api/shop/return-custom-fields` | The store's extra questions on the return form. |
-| [List return messages](/api/rest-api/shop/returns/list-return-messages) | `GET /api/shop/return-messages` | The conversation thread of a return. |
-| [Send a message](/api/rest-api/shop/returns/send-return-message) | `POST /api/shop/return-messages` | Add a message to the return conversation. |
+| [List the Customer's Return Requests](/api/rest-api/shop/returns/list-returns) | `GET /api/shop/returns` | The customer's own returns, newest first. |
+| [Get One of the Customer's Return Requests](/api/rest-api/shop/returns/view-return) | `GET /api/shop/returns/{id}` | A single return the customer owns. |
+| [Raise a Return Request](/api/rest-api/shop/returns/create-return) | `POST /api/shop/returns` | Create a new return for one order item. |
+| [Cancel a Return Request](/api/rest-api/shop/returns/cancel-return) | `POST /api/shop/returns/{id}/cancel` | Cancel the customer's own return. |
+| [Reopen a Return Request](/api/rest-api/shop/returns/reopen-return) | `POST /api/shop/returns/{id}/reopen` | Reopen a canceled/declined return. |
+| [Close a Return Request](/api/rest-api/shop/returns/close-return) | `POST /api/shop/returns/{id}/close` | Mark a return solved. |
+| [List the Orders a Return Can Still Be Raised Against](/api/rest-api/shop/returns/list-returnable-orders) | `GET /api/shop/returnable-orders` | Orders a return can still be raised against. |
+| [List the Return-Eligible Items of One of the Customer's Orders](/api/rest-api/shop/returns/list-returnable-items) | `GET /api/shop/returnable-items` | Return-eligible items of one of the customer's orders. |
+| [List Active Return Reasons for a Resolution Type](/api/rest-api/shop/returns/list-return-reasons) | `GET /api/shop/return-reasons` | Active reasons for a resolution type. |
+| [List the Active Custom Fields of the Return Form](/api/rest-api/shop/returns/list-return-custom-fields) | `GET /api/shop/return-custom-fields` | The store's extra questions on the return form. |
+| [List the Conversation Messages of a Return Request](/api/rest-api/shop/returns/list-return-messages) | `GET /api/shop/return-messages` | The conversation thread of a return. |
+| [Send a Message on a Return Request](/api/rest-api/shop/returns/send-return-message) | `POST /api/shop/return-messages` | Add a message to the return conversation. |
+| [Show a Return Image](/api/rest-api/shop/returns/get-return-image) | `GET /api/shop/return-images/{id}` | Read back an evidence photo attached to the return. |
+| [Download a Return Message Attachment](/api/rest-api/shop/returns/get-return-message-attachment) | `GET /api/shop/return-messages/{id}/attachment` | Download the file attached to a conversation message. |

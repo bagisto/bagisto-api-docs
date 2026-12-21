@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-transactions-export
-    title: Export Transactions (CSV)
+    title: Export Transactions as CSV
     description: Download the transactions datagrid as a CSV file — the same data the admin Transactions "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/transactions/export?format=csv" \
@@ -17,7 +17,7 @@ examples:
       ID,"Transaction ID","Invoice ID","Order ID",Status,Date
       6,605a2919e8a49b907e98f3cc8f71397d,585,41,paid,"2026-06-04 17:52:47"
   - id: admin-transactions-export-xlsx
-    title: Export Transactions (XLSX)
+    title: Export Transactions as XLSX
     description: Download the transactions datagrid as an XLSX file — the same data the admin Transactions "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/transactions/export?format=xlsx" \
@@ -30,7 +30,7 @@ examples:
       #  Content-Disposition: attachment; filename="transactions.xlsx").
       # Same columns as the CSV export, as the first sheet's header row plus one row per record.
   - id: admin-transactions-export-xls
-    title: Export Transactions (XLS)
+    title: Export Transactions as XLS
     description: Download the transactions datagrid as an XLS file — the same data the admin Transactions "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/transactions/export?format=xls" \
@@ -44,7 +44,7 @@ examples:
       # Same columns as the CSV export, as the first sheet's header row plus one row per record.
 ---
 
-# Export Transactions
+# Export Transactions as CSV, XLS or XLSX
 
 Downloads the transactions datagrid as a **csv, xls or xlsx file** — the same data the admin **Sales → Transactions** "Export" button produces. The response is a binary file attachment, not JSON. Requires the `sales.transactions.view` permission.
 

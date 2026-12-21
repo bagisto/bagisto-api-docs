@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-inventory-source-detail-gql
-    title: Inventory Source Detail
+    title: Get an Inventory Source
     description: Fetch a single inventory source by its IRI id. Returns every field.
     query: |
       query AdminSettingsInventorySource($id: ID!) {
@@ -62,7 +62,7 @@ examples:
       }
 ---
 
-# Inventory Source Detail
+# Get an Inventory Source
 
 Fetches a single inventory source by its IRI `id`. Returns every field for the source.
 
