@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: register-customer
-    title: Customer Registration
+    title: Register a New Customer
     description: Create a new customer account with complete profile information.
     request: |
       POST /api/shop/customers
@@ -13,17 +13,16 @@ examples:
         "firstName": "John",
         "lastName": "Doe",
         "gender": "Male",
-        "dateOfBirth": "01/15/1990",
+        "dateOfBirth": "1990-01-15",
         "phone": "5550123",
-        "status": "1",
-        "isVerified": "1",
-        "isSuspended": "0",
         "email": "john.doe@example.com",
         "password": "SecurePass@123",
         "confirmPassword": "SecurePass@123",
         "subscribedToNewsLetter": true
       }
     response: |
+      HTTP/1.1 201 Created
+
       {
         "id": 12,
         "firstName": "John",
@@ -33,15 +32,18 @@ examples:
         "email": "john@example.com",
         "phone": "1234567890",
         "status": 1,
-        "apiToken": "LXrSaQRvrKfSNz5CtHr2r2hBZQ7HtWGVKvNoORHOcsmo0aYpSi7MVPk5dOV3Kjcqjr57MSSQ2eM2lcrg",
         "customerGroupId": 2,
         "channelId": 1,
         "subscribedToNewsLetter": true,
         "isVerified": 1,
         "isSuspended": 0,
-        "token": "1535|cusalnrd79pvOpEDorYMISQOwQh3P22DrAzcMvE7835a8e31",
-        "rememberToken": null,
-        "deviceToken": null,
+        "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "message": null,
+        "accessToken": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "expiresIn": 900,
+        "accessTokenExpiresAt": "2026-10-23T10:15:00+00:00",
+        "refreshToken": "90|5c48eaa15b597db3...",
+        "refreshTokenExpiresAt": "2026-11-22T10:00:00+00:00",
         "name": "John Doe"
       }
     commonErrors:
@@ -72,6 +74,8 @@ examples:
         "subscribedToNewsLetter": true
       }
     response: |
+      HTTP/1.1 201 Created
+
       {
         "id": 13,
         "firstName": "Jane",
@@ -81,24 +85,27 @@ examples:
         "email": "jane@example.com",
         "phone": "9876543210",
         "status": 1,
-        "apiToken": "aBcDeFgHiJkLmNoPqRsTuVwXyZ1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9",
         "customerGroupId": 2,
         "channelId": 1,
         "subscribedToNewsLetter": true,
         "isVerified": 1,
         "isSuspended": 0,
-        "token": "1536|hZq2YJGjxgcB1NHnAVGPHlUURp1SK5PnO5Btk4c7d1a90",
-        "rememberToken": null,
-        "deviceToken": null,
+        "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "message": null,
+        "accessToken": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "expiresIn": 900,
+        "accessTokenExpiresAt": "2026-10-23T10:15:00+00:00",
+        "refreshToken": "91|9ad31f7c04be28a5...",
+        "refreshTokenExpiresAt": "2026-11-22T10:00:00+00:00",
         "name": "Jane Smith"
       }
     commonErrors:
-      - error: 409 Conflict
+      - error: 422 Validation Error
         cause: Customer email already exists on this channel
         solution: Use unique email or reset password instead
 ---
 
-# Register Customer
+# Register a New Customer
 
 Create a new customer account with email, password, and optional profile information.
 
@@ -139,11 +146,12 @@ POST /api/shop/customers
 | `password` | string | Yes | Password (min 8 chars, mixed case, numbers, special) |
 | `confirmPassword` | string | Yes | Password confirmation (must match) |
 | `phone` | string | No | Phone number |
-| `gender` | string | No | Customer gender (Male/Female) |
+| `gender` | string | No | One of `Male`, `Female`, `Other` |
 | `dateOfBirth` | string | No | Date of birth (YYYY-MM-DD) |
 | `subscribedToNewsLetter` | boolean | No | Newsletter subscription (default: false) |
+| `deviceToken` | string | No | FCM device token to register push in the same call |
 
-`status`, `isVerified` and `isSuspended` are optional and the value sent for them is not used. The server decides the account's state the way the web storefront sign-up does: `status` is `1` and `isSuspended` is `0`, and `isVerified` follows the store's **email verification** setting under Configuration → Customers → Settings → Email — `1` while it is switched off, `0` while it is switched on and the address has not been confirmed. An account with `isVerified` of `0` cannot sign in until the customer follows the link in the verification email.
+`status`, `isVerified` and `isSuspended` are not request fields and are rejected if sent. The server decides the account's state the way the web storefront sign-up does: `status` is `1` and `isSuspended` is `0`, and `isVerified` follows the store's **email verification** setting under Configuration → Customers → Settings → Email — `1` while it is switched off, `0` while it is switched on and the address has not been confirmed. An account with `isVerified` of `0` cannot sign in until the customer follows the link in the verification email; `POST /api/shop/customer/verification-email` sends that mail again and `POST /api/shop/customer/verify-account` redeems the token it carries.
 
 The account's **channel** and **customer group** are not part of the request body. The server assigns them automatically — the channel from the request's storefront, and the store's default customer group — exactly as the web storefront sign-up does. They come back in the response as `channelId` and `customerGroupId`.
 
@@ -158,8 +166,12 @@ The account's **channel** and **customer group** are not part of the request bod
 | `phone` | string | Customer phone |
 | `gender` | string | Customer gender |
 | `dateOfBirth` | string | Customer date of birth |
-| `apiToken` | string | Legacy field, kept for backward compatibility. **Not** an auth Bearer — authenticate with `token` instead |
-| `token` | string | **The authentication credential** — send as `Authorization: Bearer <token>` |
+| `accessToken` | string | **The authentication credential** — send as `Authorization: Bearer <accessToken>` |
+| `expiresIn` | integer | Lifetime of the access token in seconds — 900, or 15 minutes, by default |
+| `accessTokenExpiresAt` | string | When the access token expires, as an ISO-8601 timestamp |
+| `refreshToken` | string | Exchange it at `POST /api/shop/customer/refresh` for a new pair. It works once |
+| `refreshTokenExpiresAt` | string | When the refresh token expires, as an ISO-8601 timestamp |
+| `token` | string | The same value as `accessToken`, kept for clients of the older flow. It is scheduled for removal, so read `accessToken` in new code |
 | `status` | integer | Account status — `1` active, `0` inactive. An inactive account cannot sign in |
 | `subscribedToNewsLetter` | boolean | Newsletter subscription status |
 | `isVerified` | integer | Email verification state — `1` verified, `0` awaiting confirmation. An unverified account cannot sign in |
@@ -167,7 +179,9 @@ The account's **channel** and **customer group** are not part of the request bod
 | `name` | string | Full customer name |
 | `customerGroupId` | integer | Customer group the account is placed in. Assigned automatically by the server (the store's default customer group) — not sent by the client. |
 | `channelId` | integer | Channel the account is registered under. Assigned automatically from the request's storefront channel — not sent by the client. |
-| `rememberToken` | mixed | Remember token |
+| `message` | string | `null` on an ordinary sign-up. When email verification is switched on, the token fields are `null` and this field asks the customer to verify the address |
+
+Unlike [login](/api/rest-api/shop/customers/customer-login), the answer carries no `tokenType` and no `session` object.
 
 ## Password Requirements
 
@@ -180,6 +194,6 @@ Passwords must contain:
 
 ## Related Resources
 
-- [Customer Login](/api/rest-api/shop/customers/customer-login) — authenticate and receive a customer token
-- [Update Profile](/api/rest-api/shop/customers/update-customer-profile) — patch name, email, phone, and other profile fields
-- [Get Profile](/api/rest-api/shop/customers/get-customer-profile) — read the authenticated customer's account details
+- [Log In with Email and Password](/api/rest-api/shop/customers/customer-login) — authenticate and receive a customer token
+- [Update the Customer Profile](/api/rest-api/shop/customers/update-customer-profile) — patch name, email, phone, and other profile fields
+- [Get the Customer Profile](/api/rest-api/shop/customers/get-customer-profile) — read the authenticated customer's account details

@@ -28,7 +28,7 @@ List responses are wrapped in the standard `{ data, meta }` envelope.
 | `status` | `1` active, `0` inactive. |
 | `color` | Hex color of the status badge (e.g. `#FDB022`). |
 | `default` | `1` for a built-in system status (cannot be deleted), `0` for a custom one. |
-| `message` | `null` on create / update / read; populated only on the delete confirmation. |
+| `message` | `null` on create / update / read; populated on the mass-action confirmation. A single delete answers `204` with no body at all. |
 
 ## How RMA settings fit together
 

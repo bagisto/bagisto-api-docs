@@ -3,7 +3,7 @@ outline: false
 apiType: graphql
 examples:
   - id: basic
-    title: List Sections
+    title: List the Sections of a Theme
     query: |
       query sections($code: String!, $channel: Int, $locale: String) {
         adminAppearanceSections(code: $code, channel: $channel, locale: $locale) {
@@ -104,9 +104,15 @@ examples:
       }
 ---
 
-# adminAppearanceSections
+# List the Sections of a Theme (GraphQL)
 
 The sections a channel holds for a theme, in the order they are drawn, with `footer_links` last. Returns a plain list — one channel's page layout is not paginated.
+
+## Operation
+
+| Operation | Type | Purpose |
+|-----------|------|---------|
+| `adminAppearanceSections` | Query | Sections of a theme and channel, in render order |
 
 ## Arguments
 

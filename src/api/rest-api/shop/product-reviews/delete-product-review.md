@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: delete-product-review
-    title: Delete Product Review
+    title: Delete a Product Review
     description: Delete an existing product review.
     request: |
       DELETE /api/shop/reviews/1
@@ -24,14 +24,14 @@ examples:
 
 ---
 
-# Delete Product Review
+# Delete a Product Review
 
 Delete an existing product review. Only the review author can delete their own review.
 
 ## Endpoint
 
 ```
-DELETE /api/shop/reviews/{reviewId}
+DELETE /api/shop/reviews/{id}
 ```
 
 ## Request Headers
@@ -46,7 +46,7 @@ DELETE /api/shop/reviews/{reviewId}
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `reviewId` | integer | Yes | The review to remove. No product ID is part of the path. |
+| `id` | integer | Yes | The review to remove. No product ID is part of the path. |
 
 ## Response
 
@@ -68,11 +68,11 @@ A review may only be removed by the customer who wrote it, checked against the s
 ## Best Practices
 
 - **Confirm before calling** — the removal is immediate and irreversible.
-- **Prefer [Update](/api/rest-api/shop/product-reviews/update-product-review) for corrections** — editing keeps an approved review live, while deleting and recreating sends it back into moderation.
+- **Prefer [Update an Existing Product Review](/api/rest-api/shop/product-reviews/update-product-review) for corrections** — editing keeps an approved review live, while deleting and recreating sends it back into moderation.
 - **Do not parse a body** — a `204` carries none.
 
 ## Related Resources
 
-- [Get Product Review](/api/rest-api/shop/product-reviews/get-product-review) — one review by id, whatever its status
-- [Create Product Review](/api/rest-api/shop/product-reviews/create-product-review) — submit a review; it starts as pending
-- [Update Product Review](/api/rest-api/shop/product-reviews/update-product-review) — edit the customer's own review
+- [Get a Single Product Review by ID](/api/rest-api/shop/product-reviews/get-product-review) — approved reviews only
+- [Create a Product Review](/api/rest-api/shop/product-reviews/create-product-review) — submit a review; it starts as pending
+- [Update an Existing Product Review](/api/rest-api/shop/product-reviews/update-product-review) — edit the customer's own review

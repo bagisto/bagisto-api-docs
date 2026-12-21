@@ -47,12 +47,12 @@ Poll [stats](./stats.md) between [start](./start.md) / [link](./link.md) / [inde
 | [List imports](./list.md) | `adminSettingsDataTransferImports` query |
 | [Get a single import](./detail.md) | `adminSettingsDataTransferImport(id:)` query |
 | [Create import](./create.md) | REST only (multipart upload) |
-| [Validate import](./validate.md) | `validateAdminSettingsDataTransferImportValidate` mutation |
-| [Start import](./start.md) | `startAdminSettingsDataTransferImportStart` mutation |
-| [Link import](./link.md) | `linkAdminSettingsDataTransferImportLink` mutation |
-| [Index import](./index.md) | `indexAdminSettingsDataTransferImportIndex` mutation |
+| [Validate import](./validate.md) | `validateAdminSettingsDataTransferImport` mutation |
+| [Start import](./start.md) | `startAdminSettingsDataTransferImport` mutation |
+| [Link import](./link.md) | `linkAdminSettingsDataTransferImport` mutation |
+| [Index import](./index.md) | `indexAdminSettingsDataTransferImport` mutation |
 | [Import stats](./stats.md) | `adminSettingsDataTransferImportStats(id:)` query |
 | [Delete import](./delete.md) | `deleteAdminSettingsDataTransferImport` mutation |
-| [Cancel import](./cancel.md) | `cancelAdminSettingsDataTransferImportCancel` mutation |
+| [Cancel import](./cancel.md) | `cancelAdminSettingsDataTransferImport` mutation |
 
 Permissions: `settings.data_transfer.imports.create` / `.edit` / `.delete` / `.view`.

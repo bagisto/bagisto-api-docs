@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: update
-    title: Update Campaign
+    title: Update a Marketing Campaign
     description: Update a campaign's subject and status. Update is a partial merge — send only the fields you change.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/marketing/campaigns/5" \
@@ -46,7 +46,7 @@ examples:
       }
 ---
 
-# Update Campaign
+# Update a Marketing Campaign
 
 Updates an existing campaign — the **Edit Campaign** action on the admin
 **Marketing → Communications → Campaigns** screen.

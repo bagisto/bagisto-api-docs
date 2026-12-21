@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: exchange-rate-detail
-    title: Exchange Rate Detail
+    title: Get an Exchange Rate
     description: Fetch a single exchange rate by its IRI.
     query: |
       query AdminSettingsExchangeRate($id: ID!) {
@@ -38,7 +38,7 @@ examples:
       }
 ---
 
-# Exchange Rate Detail
+# Get an Exchange Rate
 
 Fetches a single exchange rate by its IRI, returning every field including the resolved target currency code/name.
 

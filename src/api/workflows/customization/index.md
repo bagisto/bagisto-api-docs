@@ -6,7 +6,7 @@ outline: false
 
 For developers extending the Bagisto API itself — adding or changing REST/GraphQL endpoints. The agent skills and machine index teach an agent to CONSUME the API; this section teaches a human to EXTEND it.
 
-## Install the build skills first
+## Install the Build Skills First
 
 ```bash
 npx skills add bagisto/agent-skills --skill "bagisto-api-develop"
@@ -20,7 +20,7 @@ npx skills add bagisto/agent-skills --skill "pest-testing"
 - **One resource = five files** — see [Folder Structure](/api/workflows/customization/folder-structure).
 - **Both transports, always** — every Provider/Processor serves REST AND GraphQL, so a REST change needs the GraphQL test green. See [Testing](/api/workflows/customization/testing).
 
-## The build sequence
+## The Build Sequence
 
 ```mermaid
 flowchart TD

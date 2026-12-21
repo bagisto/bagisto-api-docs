@@ -41,7 +41,7 @@ examples:
         solution: Check remainingDownloads via the Get Downloadable Products query
 ---
 
-# Download Downloadable Product
+# Download Purchased Downloadable Product
 
 ## About
 
@@ -55,10 +55,10 @@ After a customer purchases a downloadable product and the order is completed, th
 
 **Endpoint:**
 ```
-GET /api/shop/customer-downloadable-products/{purchase_id}/download
+GET /api/shop/customer-downloadable-products/{id}/download
 ```
 
-The `{purchase_id}` is the `_id` field from the [Get Downloadable Products](/api/graphql-api/shop/queries/get-customer-downloadable-products) query.
+The `{id}` is the `_id` field from the [Get Downloadable Products](/api/graphql-api/shop/queries/get-customer-downloadable-products) query.
 
 ### Authentication
 

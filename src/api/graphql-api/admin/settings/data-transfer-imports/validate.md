@@ -5,9 +5,9 @@ examples:
     title: Validate Import
     description: Runs the validation pass over the uploaded file. The field name follows API Platform naming — clients typically alias it.
     query: |
-      mutation ValidateImport($input: validateAdminSettingsDataTransferImportValidateInput!) {
-        validateAdminSettingsDataTransferImportValidate(input: $input) {
-          adminSettingsDataTransferImportValidate {
+      mutation ValidateImport($input: validateAdminSettingsDataTransferImportInput!) {
+        validateAdminSettingsDataTransferImport(input: $input) {
+          adminSettingsDataTransferImport {
             _id
             state
             isValid
@@ -19,15 +19,14 @@ examples:
     variables: |
       {
         "input": {
-          "id": "/api/admin/settings/data-transfer/imports/12/validate",
           "importId": 12
         }
       }
     response: |
       {
         "data": {
-          "validateAdminSettingsDataTransferImportValidate": {
-            "adminSettingsDataTransferImportValidate": {
+          "validateAdminSettingsDataTransferImport": {
+            "adminSettingsDataTransferImport": {
               "_id": 12,
               "state": "validated",
               "isValid": true,
@@ -47,11 +46,11 @@ Runs validation over the uploaded file **without importing any data**. This is t
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `validateAdminSettingsDataTransferImportValidate` | Mutation | Validate the uploaded file |
+| `validateAdminSettingsDataTransferImport` | Mutation | Validate the uploaded file |
 
 ## Quirks
 
-- The input takes the import's `importId` **and** an `id` (the validate IRI) — API Platform requires the `id` field on every non-create mutation.
+- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0; sending it is now a validation error.
 - The response carries an `isValid` flag. When `isValid` is `false`, read `errorsCount` / `invalidRowsCount`, or download the error report over REST to see which rows failed.
 - Select `_id` for the numeric import id; the payload `id` IRI does not resolve on mutation results.
 

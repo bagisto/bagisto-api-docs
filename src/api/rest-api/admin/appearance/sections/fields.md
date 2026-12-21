@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Section Fields
+    title: Get the Editable Fields of a Section
     query: |
       curl -X GET "https://your-domain.com/api/admin/appearance/sections/15/fields?locale=en" \
         -H "Authorization: Bearer <token>"
@@ -20,7 +20,7 @@ examples:
       }
 ---
 
-# Section Fields
+# Get the Editable Fields of a Section
 
 The field set a section's type is built from, together with the values it currently holds. This is what makes a client-side editor possible without knowing the six types in advance: render the `schema`, fill it from `options`, and post the result back to [Stage edits](/api/rest-api/admin/appearance/sections/draft).
 

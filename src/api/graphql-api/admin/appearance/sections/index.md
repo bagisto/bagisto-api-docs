@@ -31,11 +31,11 @@ Nothing a client writes through the draft endpoints reaches shoppers until it is
 
 | Staged | Endpoint | Held in |
 |--------|----------|---------|
-| Content, per locale | [createAdminAppearanceSectionDraft](/api/graphql-api/admin/appearance/sections/draft) | `draftOptions` on the translation |
-| On/off | [createAdminAppearanceSectionStatus](/api/graphql-api/admin/appearance/sections/status) | `draftStatus` |
-| Render order | [createAdminAppearanceSectionReorder](/api/graphql-api/admin/appearance/sections/reorder) | `draftSortOrder` |
+| Content, per locale | [saveDraftAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/draft) | `draftOptions` on the translation |
+| On/off | [updateStatusAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/status) | `draftStatus` |
+| Render order | [reorderAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/reorder) | `draftSortOrder` |
 
-`hasDraft` on a section is `true` while any of the three is set. [createAdminAppearanceSectionPublish](/api/graphql-api/admin/appearance/sections/publish) promotes every staged edit of a theme and channel at once; [createAdminAppearanceSectionDiscard](/api/graphql-api/admin/appearance/sections/discard) throws them all away. [adminAppearanceSectionPreview](/api/graphql-api/admin/appearance/sections/preview) returns the theme as those staged edits would leave it.
+`hasDraft` on a section is `true` while any of the three is set. [publishSectionsAdminAppearanceTheme](/api/graphql-api/admin/appearance/sections/publish) promotes every staged edit of a theme and channel at once; [discardSectionsAdminAppearanceTheme](/api/graphql-api/admin/appearance/sections/discard) throws them all away. [adminAppearanceSectionPreview](/api/graphql-api/admin/appearance/sections/preview) returns the theme as those staged edits would leave it.
 
 Creating a section stages it switched off, so an unbuilt section is never shown. Writing published values directly — without the draft cycle — is what [updateAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/update) does.
 
@@ -52,12 +52,12 @@ Images and videos are uploaded through the REST endpoint [Upload media](/api/res
 | [createAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/create) | Add a section |
 | [updateAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/update) | Write published values |
 | [deleteAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/delete) | Remove a section |
-| [createAdminAppearanceSectionDraft](/api/graphql-api/admin/appearance/sections/draft) | Hold options as a draft |
-| [createAdminAppearanceSectionStatus](/api/graphql-api/admin/appearance/sections/status) | Stage on/off |
-| [createAdminAppearanceSectionReorder](/api/graphql-api/admin/appearance/sections/reorder) | Stage render order |
-| [createAdminAppearanceSectionDuplicate](/api/graphql-api/admin/appearance/sections/duplicate) | Copy a section |
-| [createAdminAppearanceSectionPublish](/api/graphql-api/admin/appearance/sections/publish) | Promote staged edits |
-| [createAdminAppearanceSectionDiscard](/api/graphql-api/admin/appearance/sections/discard) | Throw staged edits away |
+| [saveDraftAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/draft) | Hold options as a draft |
+| [updateStatusAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/status) | Stage on/off |
+| [reorderAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/reorder) | Stage render order |
+| [duplicateAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/duplicate) | Copy a section |
+| [publishSectionsAdminAppearanceTheme](/api/graphql-api/admin/appearance/sections/publish) | Promote staged edits |
+| [discardSectionsAdminAppearanceTheme](/api/graphql-api/admin/appearance/sections/discard) | Throw staged edits away |
 | [adminAppearanceSectionFields](/api/graphql-api/admin/appearance/sections/fields) | Field schema and current options |
 | [adminAppearanceSectionPreview](/api/graphql-api/admin/appearance/sections/preview) | Theme with staged edits applied |
 

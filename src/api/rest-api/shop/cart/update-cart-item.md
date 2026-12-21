@@ -2,20 +2,19 @@
 outline: false
 examples:
   - id: update-cart-item
-    title: Update Cart Item
-    description: Change the quantity of a cart line. Both cartItemId and quantity are required.
+    title: Change the Quantity of a Cart Item
+    description: Change the quantity of a cart line. The line id goes in the path; quantity is the only body field.
     request: |
-      curl -X POST "http://localhost/api/shop/update-cart-item" \
+      curl -X PUT "http://localhost/api/shop/cart/items/358" \
         -H "Content-Type: application/json" \
         -H "Accept: application/json" \
         -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
         -H "Authorization: Bearer 62f2b3f5-a455-4c78-93ba-eabca63d32ec" \
         -d '{
-              "cartItemId": 358,
               "quantity": 3
             }'
     response: |
-      HTTP/1.1 201 Created
+      HTTP/1.1 200 OK
 
       {
         "id": 495,
@@ -48,27 +47,30 @@ examples:
         "isGuest": true
       }
     commonErrors:
-      - error: 400 Bad Request — Cart item ID and quantity are required
-        cause: One of the two fields was missing, or quantity was sent as 0
-        solution: Send both; use Remove Cart Item to take the line out entirely
+      - error: 400 Bad Request — Missing quantity, or item not in cart
+        cause: quantity was missing or sent as 0, or the id in the path names no line on this cart — often a product id was sent instead
+        solution: Send a quantity of 1 or more, and take the id from items[].id on the cart payload. Use Remove Cart Item to take the line out entirely
       - error: 401 Unauthorized — Authentication token is required
         cause: No cart or customer token was sent as the Bearer token
         solution: Send the cartToken from Create Cart, or a logged-in customer's token
-      - error: success true but nothing changed
-        cause: cartItemId does not match a line on this cart — often a product id was sent instead
-        solution: Read items[].id from the cart payload and compare the line back after the call
 
 ---
 
-# Update Cart Item
+# Change the Quantity of a Cart Item
 
 Change the quantity of a line already in the cart.
 
 ## Endpoint
 
 ```
-POST /api/shop/update-cart-item
+PUT /api/shop/cart/items/{id}
 ```
+
+## Path Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `id` | integer | Yes | The **cart line** id from `items[].id` — not the product id. |
 
 ## Request Headers
 
@@ -82,23 +84,21 @@ POST /api/shop/update-cart-item
 
 ```json
 {
-  "cartItemId": 372,
   "quantity": 4
 }
 ```
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `cartItemId` | integer | Yes | The **cart line** id from `items[].id` — not the product id. |
 | `quantity` | integer | Yes | New quantity. Must be 1 or more. |
 
-Both fields are required together, and the check rejects `0` as well as a missing value — the shared message is `Cart item ID and quantity are required`. Removing a line is a separate call, [Remove Cart Item](/api/rest-api/shop/cart/remove-cart-item), not a quantity of zero.
+`quantity` is the only field the endpoint reads, and the check rejects `0` as well as a missing value. Removing a line is a separate call, [Remove Cart Item](/api/rest-api/shop/cart/remove-cart-item), not a quantity of zero.
 
 Product options cannot be changed here. To switch a variant or an option selection, remove the line and add the product again with the new choice.
 
 ## Response
 
-`201 Created` carrying the whole recalculated cart — the same object [Get Cart](/api/rest-api/shop/cart/get-cart) returns, plus `success` and `message`.
+`200 OK` carrying the whole recalculated cart — the same object [Get the Cart](/api/rest-api/shop/cart/get-cart) returns, plus `success` and `message`.
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -107,30 +107,30 @@ Product options cannot be changed here. To switch a variant or an option selecti
 | `items[].quantity` | integer | The new quantity on the updated line. |
 | `subtotal` / `grandTotal` and their `formatted*` twins | number / string | Recalculated totals. |
 
-An unknown `cartItemId` also answers `201` with `success: true` and an unchanged cart — the call is a silent no-op rather than a `404`. Verify by reading the line back from `items`.
+An id that names no line on this cart is rejected with `400`, so a wrong id is reported rather than silently ignored.
 
 ## Validation
 
 | Rule | Result |
 |------|--------|
-| `cartItemId` and `quantity` both present, quantity at least 1 | Otherwise `400 Cart item ID and quantity are required`. |
+| `quantity` present and at least 1, and the `{id}` names a line on the cart | Otherwise `400 Missing quantity, or item not in cart`. |
 | A Bearer token identifies the cart | Otherwise `401 Authentication token is required`. |
 | Requested quantity is available | Stock is enforced by the cart, which trims the line and reports the change in the returned totals. |
 
 ## Use Cases
 
-- **Quantity stepper on the cart page** — post the new quantity and re-render from the returned cart.
+- **Quantity stepper on the cart page** — send the new quantity and re-render from the returned cart.
 - **"Move to 1 before checkout" flows** — the same call handles both increase and decrease.
 
 ## Best Practices
 
-- **Confirm the change from `items`, not from `success`** — a wrong line id reports success while changing nothing.
-- **Send the line id, not the product id** — a product id normally matches no line and is silently ignored.
+- **Re-render the line from `items`** — the response carries the quantity the cart settled on, which stock limits can lower.
+- **Put the line id in the path, not the product id** — a product id normally matches no line and is rejected with `400`.
 - **Use the remove endpoint for zero** — quantity `0` is rejected as a missing value.
 - **Re-render totals from the response** — the payload is the full recalculated cart, so no follow-up fetch is needed.
 
 ## Related Resources
 
-- [Get Cart](/api/rest-api/shop/cart/get-cart) — read the current items and recalculated totals
-- [Add to Cart](/api/rest-api/shop/cart/add-to-cart) — add a product of any type to the cart
+- [Get the Cart](/api/rest-api/shop/cart/get-cart) — read the current items and recalculated totals
+- [Add a Product to the Cart](/api/rest-api/shop/cart/add-to-cart) — add a product of any type to the cart
 - [Remove Cart Item](/api/rest-api/shop/cart/remove-cart-item) — remove one line, or several in one call

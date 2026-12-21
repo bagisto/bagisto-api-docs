@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-product-inventories-update
-    title: Bulk-Update Per-Source Inventory
+    title: Update a Product's Inventory per Source
     description: Parent-scoped mutation. Pass a source id with a positive qty to set it, qty 0 to zero it out; sources not in the payload are left untouched. The mutation returns the updated source as a single node.
     query: |
       mutation UpdateInventories($input: updateAdminCatalogProductInventoryInput!) {
@@ -42,13 +42,13 @@ examples:
       }
 ---
 
-# Product Inventories — Bulk Update (GraphQL)
+# Update a Product's Inventory per Source (GraphQL)
 
 Sets the on-hand quantity per inventory source for a product. This is a parent-scoped mutation — pass the product as `productId` inside the input. A source id with a positive quantity is set to that value, a source id with `0` is zeroed out, and any source you leave out of the map is untouched.
 
-The `inventories` field is a map of `inventory_source_id` (as a string key) to integer quantity. The `id` field must be a placeholder IRI (`/api/admin/catalog/products/{productId}/inventories`) — it is ignored; the product is resolved from `productId`. Select `_id` on the returned node (not `id`, since this is a parent-scoped resource with no standalone route).
+The `inventories` field is a map of `inventory_source_id` (as a string key) to integer quantity. The `id` field must be a placeholder IRI (`/api/admin/catalog/products/{product_id}/inventories`) — it is ignored; the product is resolved from `productId`. Select `_id` on the returned node (not `id`, since this is a parent-scoped resource with no standalone route).
 
-The mutation returns the updated source as a single node. To read the full per-source list together with the aggregate `totalQty`, query [`adminCatalogProductInventories(productId:)`](/api/graphql-api/admin/catalog/products/inventories-list) (a connection — `edges { node { _id sourceId sourceCode sourceName qty } }`); `totalQty` is not available on the mutation result.
+The mutation returns the updated source as a single node. To read the full per-source list, query [`adminCatalogProductInventories(productId:)`](/api/graphql-api/admin/catalog/products/inventories-list), a connection selected through `edges { node { _id sourceId sourceCode sourceName qty } }` with `totalCount` beside it.
 
 See the [Products overview](/api/graphql-api/admin/catalog/products/) for how the catalog product menu fits together.
 

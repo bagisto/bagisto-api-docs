@@ -5,7 +5,7 @@ examples:
     title: EU Withdrawal Status
     description: Whether customers can file an EU withdrawal on the current channel.
     query: |
-      query {
+      query euWithdrawalStatus {
         euWithdrawalStatus {
           channel
           enabled

@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gql
-    title: Get RMA reason
+    title: Get an RMA Reason
     query: |
       query AdminRmaReason($id: ID!) {
         adminRmaReason(id: $id) {
@@ -44,7 +44,7 @@ examples:
       }
 ---
 
-# Get RMA reason
+# Get an RMA Reason
 
 Returns a single RMA reason by its IRI.
 

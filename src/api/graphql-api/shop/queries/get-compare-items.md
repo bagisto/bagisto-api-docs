@@ -74,7 +74,7 @@ examples:
               {
                 "cursor": "MA==",
                 "node": {
-                  "id": "/api/shop/compare_items/36",
+                  "id": "/api/shop/compare-items/36",
                   "_id": 36,
                   "product": {
                     "id": "/api/shop/products/2495",
@@ -84,13 +84,13 @@ examples:
                     "name": "Ivory Frost Classic Overcoat",
                     "description": "The Ivory Frost Classic Overcoat blends modern simplicity with timeless winter design. Crafted in a smooth, insulating fabric, it offers dependable warmth while maintaining a lightweight, structured feel.",
                     "shortDescription": "A sleek ivory overcoat with a tailored fit and soft warmth, designed to elevate everyday winter styling with minimal effort.",
-                    "price": "0",
+                    "price": 0,
                     "formattedPrice": "$0.00",
-                    "minimumPrice": "500",
+                    "minimumPrice": 500,
                     "formattedMinimumPrice": "$500.00",
-                    "maximumPrice": "500",
+                    "maximumPrice": 500,
                     "formattedMaximumPrice": "$500.00",
-                    "guestCheckout": "1",
+                    "guestCheckout": true,
                     "locale": null,
                     "channel": null,
                     "reviews": {
@@ -121,7 +121,7 @@ examples:
               {
                 "cursor": "MQ==",
                 "node": {
-                  "id": "/api/shop/compare_items/37",
+                  "id": "/api/shop/compare-items/37",
                   "_id": 37,
                   "product": {
                     "id": "/api/shop/products/2500",
@@ -131,13 +131,13 @@ examples:
                     "name": "Mint Axis Unisex Tailored Blazer",
                     "description": "The Mint Axis Unisex Tailored Blazer is built for those who lead with style, not trends. Featuring a structured yet comfortable silhouette, this blazer balances precision tailoring with a contemporary mint tone.",
                     "shortDescription": "A modern mint blazer with a sharp tailored fit, designed for confident, gender-neutral styling and effortless statement wear.",
-                    "price": "0",
+                    "price": 0,
                     "formattedPrice": "$0.00",
-                    "minimumPrice": "544",
+                    "minimumPrice": 544,
                     "formattedMinimumPrice": "$544.00",
-                    "maximumPrice": "544",
+                    "maximumPrice": 544,
                     "formattedMaximumPrice": "$544.00",
-                    "guestCheckout": "1",
+                    "guestCheckout": true,
                     "locale": null,
                     "channel": null,
                     "reviews": {
@@ -228,7 +228,7 @@ examples:
         solution: Use a valid cursor from a previous response's pageInfo
 ---
 
-# Get Compare Items
+# List Compare Items
 
 ## About
 
@@ -257,26 +257,28 @@ Authorization: Bearer <accessToken>
 |----------|------|-------------|
 | `first` | `Int` | Number of items to return per page. |
 | `after` | `String` | Cursor for pagination. Use `endCursor` from previous response. |
+| `last` | `Int` | Number of items to return from the end. |
+| `before` | `String` | Cursor for backward pagination. Use `startCursor` from previous response. |
 
 ## Possible Returns
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `edges` | `[CompareItemEdge!]` | Array of compare item edges with cursor and node. |
+| `edges` | `[CompareItemEdge]` | Array of compare item edges with cursor and node. |
 | `edges.cursor` | `String!` | Cursor for this edge, used in pagination. |
-| `edges.node` | `CompareItem!` | The compare item object. |
-| `edges.node.id` | `ID!` | IRI identifier (e.g. `/api/shop/compare_items/606`). |
+| `edges.node` | `CompareItem` | The compare item object. |
+| `edges.node.id` | `ID!` | IRI identifier (e.g. `/api/shop/compare-items/606`). |
 | `edges.node._id` | `Int!` | Numeric identifier. |
-| `edges.node.product` | `Product!` | Associated product with id, name, sku, price, etc. |
-| `edges.node.product.reviews` | `ReviewCollection!` | Customer reviews left on the product. |
-| `edges.node.product.reviews.edges` | `[ReviewEdge!]!` | Review edges. |
+| `edges.node.product` | `Product` | Associated product with id, name, sku, price, etc. |
+| `edges.node.product.reviews` | `ProductReviewCursorConnection` | Customer reviews left on the product. |
+| `edges.node.product.reviews.edges` | `[ProductReviewEdge]` | Review edges. |
 | `edges.node.product.reviews.edges.node.id` | `ID!` | Review IRI identifier. |
 | `edges.node.product.reviews.edges.node.name` | `String` | Reviewer's name. |
 | `edges.node.product.reviews.edges.node.title` | `String` | Review title. |
 | `edges.node.product.reviews.edges.node.rating` | `Int!` | Rating value given by the customer (1–5). |
 | `edges.node.product.reviews.totalCount` | `Int!` | Total number of reviews on this product. |
-| `edges.node.customer` | `Customer!` | Associated customer with id, email, firstName, lastName. |
+| `edges.node.customer` | `Customer` | Associated customer with id, email, firstName, lastName. |
 | `edges.node.createdAt` | `String` | Timestamp when the item was added. |
 | `edges.node.updatedAt` | `String` | Timestamp when the item was last updated. |
-| `pageInfo` | `PageInfo!` | Pagination metadata. |
+| `pageInfo` | `CompareItemPageInfo!` | Pagination metadata. |
 | `totalCount` | `Int!` | Total number of compare items. |

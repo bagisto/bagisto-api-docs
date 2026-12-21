@@ -49,7 +49,7 @@ examples:
       }
 ---
 
-# Import Stats (GraphQL)
+# Get the Statistics of an Import (GraphQL)
 
 Returns the current progress of an import **without advancing it**. Poll this between [start](./start.md) / [link](./link.md) / [index](./index.md) calls to drive a progress bar.
 

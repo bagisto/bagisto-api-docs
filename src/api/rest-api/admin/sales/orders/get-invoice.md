@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-get-invoice
-    title: Get Invoice
+    title: Get Invoice Detail
     description: Fetch a single invoice with the full totals breakdown, order/customer context, billing & shipping addresses, and embedded line items.
     query: |
       curl -X GET "https://your-domain.com/api/admin/invoices/1" \
@@ -15,6 +15,7 @@ examples:
       {
         "id": 1,
         "incrementId": "1",
+        "orderId": 58,
         "orderIncrementId": "58",
         "state": "paid",
         "emailSent": true,
@@ -146,7 +147,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# Get Invoice
+# Get Invoice Detail
 
 Returns a single invoice with the full totals breakdown, the order/customer context, the billing & shipping addresses, and the invoiced line items — no follow-up calls required. Requires the `sales.invoices.view` permission.
 
@@ -162,7 +163,8 @@ Returns a single invoice with the full totals breakdown, the order/customer cont
 |-------|------|-------------|
 | `id` | Integer | Numeric invoice id. |
 | `incrementId` | String | Human-facing invoice number. |
-| `orderIncrementId` | String | Human-facing number of the parent order. (Numeric order id is `order.id`.) |
+| `orderId` | Integer | Numeric id of the parent order. |
+| `orderIncrementId` | String | Human-facing number of the parent order. |
 | `state` | String | Invoice state — `pending`, `pending_payment`, `paid`, `overdue`. |
 | `emailSent` | Boolean | Whether the invoice email was sent to the customer. |
 | `totalQty` | Integer | Total quantity invoiced. |

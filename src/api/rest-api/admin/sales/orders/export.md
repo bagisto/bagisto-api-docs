@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-orders-export
-    title: Export Orders (CSV)
+    title: Export Orders as CSV
     description: Download the orders datagrid as a CSV file — the same data the admin Orders "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/orders/export?format=csv" \
@@ -17,7 +17,7 @@ examples:
       ID,Status,"Grand Total","Payment Method",Channel,Customer,Email,"Order Date"
       2413,processing,$554.00,"Money Transfer","Default Channel","John Doe",john@example.com,"2026-06-04 18:34:43"
   - id: admin-orders-export-xlsx
-    title: Export Orders (XLSX)
+    title: Export Orders as XLSX
     description: Download the orders datagrid as an XLSX file — the same data the admin Orders "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/orders/export?format=xlsx" \
@@ -30,7 +30,7 @@ examples:
       #  Content-Disposition: attachment; filename="orders.xlsx").
       # Same columns as the CSV export, as the first sheet's header row plus one row per record.
   - id: admin-orders-export-xls
-    title: Export Orders (XLS)
+    title: Export Orders as XLS
     description: Download the orders datagrid as an XLS file — the same data the admin Orders "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/orders/export?format=xls" \
@@ -44,7 +44,7 @@ examples:
       # Same columns as the CSV export, as the first sheet's header row plus one row per record.
 ---
 
-# Export Orders
+# Export Orders as CSV, XLS or XLSX
 
 Downloads the orders datagrid as a **csv, xls or xlsx file** — the same data the admin **Sales → Orders** "Export" button produces. The response is a binary file attachment, not JSON. Requires the `sales.orders.view` permission.
 

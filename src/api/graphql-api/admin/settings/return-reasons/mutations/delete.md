@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gql
-    title: Delete RMA reason
+    title: Delete an RMA Reason
     query: |
       mutation DeleteAdminRmaReason($input: deleteAdminRmaReasonInput!) {
         deleteAdminRmaReason(input: $input) {
@@ -35,7 +35,7 @@ examples:
       }
 ---
 
-# Delete RMA reason
+# Delete an RMA Reason
 
 Deletes a RMA reason. Pass the resource IRI as `id`. Permission: `sales.rma.reasons.delete`.
 

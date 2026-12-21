@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Activate Theme
+    title: Activate a Theme on Channels
     query: |
       curl -X POST "https://your-domain.com/api/admin/appearance/themes/default/activate" \
         -H "Authorization: Bearer <token>" \
@@ -17,7 +17,7 @@ examples:
       }
 ---
 
-# Activate Theme
+# Activate a Theme on Channels
 
 Points one or more channels at a theme. Each channel keeps its own theme, so activating on one channel leaves the others alone.
 

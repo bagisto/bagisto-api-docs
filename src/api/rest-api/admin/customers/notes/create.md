@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-note-create
-    title: Add Note to Customer
+    title: Add a Note to a Customer
     description: Append-only — every POST inserts a new row into `customer_notes` (the legacy `customers.notes` text column was dropped in 2023).
     query: |
       curl -X POST "https://your-domain.com/api/admin/customers/14/notes" \
@@ -14,13 +14,13 @@ examples:
       { "id": 5, "customerId": 14, "note": "Followed up about return RMA-1023", "customerNotified": false, "createdAt": "2026-05-25 10:00:00" }
 ---
 
-# Add Customer Note
+# Add a Note to a Customer
 
 Appends an internal note to a customer's record. The response is the created note.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/customers/{customerId}/notes` | POST |
+| `/api/admin/customers/{customer_id}/notes` | POST |
 
 ## Response Fields
 

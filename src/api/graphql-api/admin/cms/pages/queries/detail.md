@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-cms-pages-detail
-    title: CMS Page Detail
+    title: Get a CMS Page
     description: Returns a single CMS page with the full htmlContent body, all translations, and channels. translations and channels are field-selectable connections — query them via edges { node { … } }. The id argument is the IRI from the listing node.
     query: |
       query CmsPage($id: ID!) {
@@ -105,7 +105,7 @@ examples:
       }
 ---
 
-# CMS Page — Detail
+# Get a CMS Page (GraphQL)
 
 Equivalent to [`GET /api/admin/cms/pages/{id}`](/api/rest-api/admin/cms/pages-detail).
 

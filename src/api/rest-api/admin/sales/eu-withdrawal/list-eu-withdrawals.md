@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 ---
 
-# List EU Withdrawals
+# List EU Right-of-Withdrawal Declarations
 
 Mirrors the admin **Sales → EU Withdrawal** datagrid — a paginated list of every right-of-withdrawal declaration filed across all orders. The response is wrapped in a `{ data, meta }` envelope.
 

@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: detail
-    title: Newsletter Subscriber Detail
+    title: Get a Newsletter Subscription
     description: Full payload for a single newsletter subscriber.
     query: |
       query AdminMarketingSubscriber($id: ID!) {
@@ -50,7 +50,7 @@ examples:
       }
 ---
 
-# Newsletter Subscriber Detail
+# Get a Newsletter Subscription
 
 Returns a single newsletter subscriber with its full field set — the data behind
 the admin **Marketing → Communications → Newsletter Subscribers** view screen.

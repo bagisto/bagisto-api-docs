@@ -28,7 +28,7 @@ Each target currency may have **at most one** exchange rate. Trying to create a 
 
 ## Auto-sync — the "Update Rates" action
 
-Instead of typing every rate by hand, the **Update Rates** action fetches live rates for all target currencies in one call from your store's **configured external rate provider** (set under the store's currency/API configuration). This is the `createAdminSettingsExchangeRateUpdateRates` mutation. It takes an empty input and refreshes every existing target currency's rate. Because it reaches out to an external service, it can fail when no provider is configured or the provider's credentials/network are unavailable — in that case the response carries an `errors` entry with the provider's message and no rates change.
+Instead of typing every rate by hand, the **Update Rates** action fetches live rates for all target currencies in one call from your store's **configured external rate provider** (set under the store's currency/API configuration). This is the `updateRatesAdminSettingsExchangeRate` mutation. It takes an empty input and refreshes every existing target currency's rate. Because it reaches out to an external service, it can fail when no provider is configured or the provider's credentials/network are unavailable — in that case the response carries an `errors` entry with the provider's message and no rates change.
 
 ## Creating, updating, deleting
 
@@ -47,7 +47,7 @@ Deleting a rate does not delete the currency — only the conversion entry. A ta
 | [Create an exchange rate](/api/graphql-api/admin/settings/exchange-rates/create) | `createAdminSettingsExchangeRate` mutation |
 | [Update an exchange rate](/api/graphql-api/admin/settings/exchange-rates/update) | `updateAdminSettingsExchangeRate` mutation |
 | [Delete an exchange rate](/api/graphql-api/admin/settings/exchange-rates/delete) | `deleteAdminSettingsExchangeRate` mutation |
-| [Mass delete exchange rates](/api/graphql-api/admin/settings/exchange-rates/mass-delete) | `createAdminSettingsExchangeRateMassDelete` mutation |
-| [Update rates (auto-sync)](/api/graphql-api/admin/settings/exchange-rates/update-rates) | `createAdminSettingsExchangeRateUpdateRates` mutation |
+| [Mass delete exchange rates](/api/graphql-api/admin/settings/exchange-rates/mass-delete) | `massDeleteAdminSettingsExchangeRate` mutation |
+| [Update rates (auto-sync)](/api/graphql-api/admin/settings/exchange-rates/update-rates) | `updateRatesAdminSettingsExchangeRate` mutation |
 
 Permissions: `settings.exchange_rates.create` / `.edit` / `.delete` (`update-rates` uses `.edit`).

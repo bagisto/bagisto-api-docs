@@ -5,9 +5,9 @@ examples:
     title: Update Customer Address
     description: Update an existing customer address.
     query: |
-      mutation updateCustomerAddress($input: createAddUpdateCustomerAddressInput!) {
-        createAddUpdateCustomerAddress(input: $input) {
-          addUpdateCustomerAddress{
+      mutation updateCustomerAddress($input: updateCustomerAddressInput!) {
+        updateCustomerAddress(input: $input) {
+          customerAddress {
             id
             firstName
             lastName
@@ -47,8 +47,8 @@ examples:
     response: |
       {
         "data": {
-          "createAddUpdateCustomerAddress": {
-            "addUpdateCustomerAddress": {
+          "updateCustomerAddress": {
+            "customerAddress": {
               "id": "2851",
               "firstName": "John",
               "lastName": "Doe",
@@ -70,9 +70,11 @@ examples:
       }
 ---
 
-# Update Customer Address
+# Update a Customer Address
 
 Update an existing customer address.
+
+In v2.4.4 a single `createAddUpdateCustomerAddress` mutation both created and updated an address, deciding which from whether `addressId` was sent. v3.0.0 splits it in two: `updateCustomerAddress` only updates, and `addressId` is now a mandatory `Int!` on its input. To add an address, use [Create Customer Address](/api/graphql-api/shop/mutations/create-customer-address).
 
 ## Authentication
 
@@ -86,7 +88,7 @@ Authorization: Bearer <accessToken>
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `addressId` | Int | ✅ Yes | Address ID to update |
+| `addressId` | Int! | ✅ Yes | Address to update. Mandatory in v3.0.0 — the schema rejects the mutation without it |
 | `firstName` | String | ❌ No | First name |
 | `lastName` | String | ❌ No | Last name |
 | `companyName` | String | ❌ No | Company name |
@@ -105,7 +107,7 @@ Authorization: Bearer <accessToken>
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `addUpdateCustomerAddress` | Address | Updated address object |
+| `customerAddress` | updateCustomerAddressPayloadData | The updated address |
 
 ## Validation Rules
 

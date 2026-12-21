@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-send-return-message
-    title: Send Return Message
+    title: Send an Admin Message on an RMA Request
     description: Add an admin message to the RMA conversation. The customer is notified. Optional file attachment via multipart file.
     query: |
       curl -X POST "https://your-domain.com/api/admin/rma/messages" \
@@ -30,7 +30,7 @@ examples:
       }
 ---
 
-# Send Return Message
+# Send an Admin Message on an RMA Request
 
 Adds an admin reply to an RMA request's conversation thread and notifies the customer.
 

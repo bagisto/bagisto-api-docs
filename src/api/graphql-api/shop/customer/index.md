@@ -26,13 +26,13 @@ A customer registers, then logs in to receive a **Bearer token**. That token is 
 | Operation | GraphQL field | Description |
 |-----------|---------------|-------------|
 | Register | [`createCustomer`](/api/graphql-api/shop/mutations/customer-registration) | Create a customer account. |
-| Log in | [`createCustomerLogin`](/api/graphql-api/shop/mutations/customer-login) | Exchange credentials for a Bearer token. |
-| Verify a token | [`createVerifyToken`](/api/graphql-api/shop/mutations/customer-verify-token) | Check whether a stored token is still valid. |
-| Log out | [`createLogout`](/api/graphql-api/shop/mutations/customer-logout) | Invalidate the current token. |
-| Start a password reset | [`createForgotPassword`](/api/graphql-api/shop/mutations/forgot-password) | Email the customer a reset link. |
-| Read the profile | [`readCustomerProfile`](/api/graphql-api/shop/queries/get-customer-profile) | The signed-in customer's account details. |
-| Update the profile | [`createCustomerProfileUpdate`](/api/graphql-api/shop/mutations/update-customer-profile) | Change name, email, phone, or password. |
-| Delete the account | [`createCustomerProfileDelete`](/api/graphql-api/shop/mutations/delete-customer-profile) | Close the customer's own account. |
+| Log in | [`createCustomerSession`](/api/graphql-api/shop/mutations/customer-login) | Exchange credentials for a Bearer token. |
+| Verify a token | [`verifyCustomerSession`](/api/graphql-api/shop/mutations/customer-verify-token) | Check whether a stored token is still valid. |
+| Log out | [`deleteCurrentCustomerSession`](/api/graphql-api/shop/mutations/customer-logout) | Invalidate the current token. |
+| Start a password reset | [`requestResetCustomerPassword`](/api/graphql-api/shop/mutations/forgot-password) | Email the customer a reset link. |
+| Read the profile | [`customerProfile`](/api/graphql-api/shop/queries/get-customer-profile) | The signed-in customer's account details. Takes no arguments. |
+| Update the profile | [`updateCustomerProfile`](/api/graphql-api/shop/mutations/update-customer-profile) | Change name, email, phone, or password. |
+| Delete the account | [`deleteCustomerProfile`](/api/graphql-api/shop/mutations/delete-customer-profile) | Close the customer's own account. |
 
 ### Orders
 
@@ -42,8 +42,8 @@ A customer registers, then logs in to receive a **Bearer token**. That token is 
 | View one order | [`customerOrder`](/api/graphql-api/shop/queries/get-customer-order) | Full order detail with items, addresses, and payment. |
 | List shipments | [`customerOrderShipments`](/api/graphql-api/shop/queries/get-customer-order-shipments) | Shipments across the customer's orders. |
 | View one shipment | [`customerOrderShipment`](/api/graphql-api/shop/queries/get-customer-order-shipment) | A single shipment with its items. |
-| Cancel an order | [`createCancelOrder`](/api/graphql-api/shop/mutations/cancel-customer-order) | Cancel an order that is still cancellable. |
-| Reorder | [`createReorderOrder`](/api/graphql-api/shop/mutations/reorder-customer-order) | Rebuild a cart from a past order. |
+| Cancel an order | [`cancelCustomerOrder`](/api/graphql-api/shop/mutations/cancel-customer-order) | Cancel an order that is still cancellable. |
+| Reorder | [`reorderCustomerOrder`](/api/graphql-api/shop/mutations/reorder-customer-order) | Rebuild a cart from a past order. |
 
 ### Invoices
 
@@ -65,10 +65,10 @@ A customer registers, then logs in to receive a **Bearer token**. That token is 
 
 | Operation | GraphQL field | Description |
 |-----------|---------------|-------------|
-| List addresses | [`getCustomerAddresses`](/api/graphql-api/shop/queries/get-customer-addresses) | The customer's saved address book. |
-| Create an address | [`createAddUpdateCustomerAddress`](/api/graphql-api/shop/mutations/create-customer-address) | Add a new address. |
-| Update an address | [`createAddUpdateCustomerAddress`](/api/graphql-api/shop/mutations/update-customer-address) | The same mutation — supplying an existing address ID updates it instead of adding one. |
-| Delete an address | [`createDeleteCustomerAddress`](/api/graphql-api/shop/mutations/delete-customer-address) | Remove an address from the book. |
+| List addresses | [`customerAddresses`](/api/graphql-api/shop/queries/get-customer-addresses) | The customer's saved address book. |
+| Create an address | [`createCustomerAddress`](/api/graphql-api/shop/mutations/create-customer-address) | Add a new address. |
+| Update an address | [`updateCustomerAddress`](/api/graphql-api/shop/mutations/update-customer-address) | Change a saved address; `addressId` is required and names the address to change. |
+| Delete an address | [`deleteCustomerAddress`](/api/graphql-api/shop/mutations/delete-customer-address) | Remove an address from the book. |
 
 ### Reviews
 

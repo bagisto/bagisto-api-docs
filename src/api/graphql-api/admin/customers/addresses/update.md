@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-address-update-gql
-    title: Update Customer Address
+    title: Update Address
     query: |
       mutation UpdateAddress($input: updateAdminCustomerAddressInput!) {
         updateAdminCustomerAddress(input: $input) {
@@ -62,7 +62,7 @@ examples:
       }
 ---
 
-# Update Customer Address (GraphQL)
+# Update Address (GraphQL)
 
 Updates an existing customer address. Send only the fields you want to change. `customerId` is **required** and must own the address — omitting it or passing a different customer returns `errors[]`.
 

@@ -31,8 +31,8 @@ Locales are configured per channel, so the set enabled on one storefront may dif
 
 | Operation | Method & Path | Description |
 |-----------|---------------|-------------|
-| [Get All Locales](/api/rest-api/shop/locales/get-locales) | `GET /api/shop/locales` | Paginated list of every available locale. |
-| [Get Single Locale](/api/rest-api/shop/locales/get-single-locale) | `GET /api/shop/locales/{id}` | A single locale by id. |
+| [List Store Locales](/api/rest-api/shop/locales/get-locales) | `GET /api/shop/locales` | Paginated list of every available locale. |
+| [Get a Locale by ID](/api/rest-api/shop/locales/get-single-locale) | `GET /api/shop/locales/{id}` | A single locale by id. |
 
 The list is static reference data — cache it and refresh only when the store adds a language.
 

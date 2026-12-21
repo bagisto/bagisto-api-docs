@@ -5,9 +5,9 @@ examples:
     title: Delete Customer Address
     description: Delete a customer address.
     query: |
-      mutation deleteCustomerAddress($input: createDeleteCustomerAddressInput!) {
-        createDeleteCustomerAddress(input: $input) {
-          deleteCustomerAddress {
+      mutation deleteCustomerAddress($input: deleteCustomerAddressInput!) {
+        deleteCustomerAddress(input: $input) {
+          customerAddress {
             id
           }
         }
@@ -21,8 +21,8 @@ examples:
     response: |
       {
         "data": {
-          "createDeleteCustomerAddress": {
-            "deleteCustomerAddress": {
+          "deleteCustomerAddress": {
+            "customerAddress": {
               "id": "2858"
             }
           }
@@ -30,7 +30,7 @@ examples:
       }
 ---
 
-# Delete Customer Address
+# Delete a Customer Address
 
 Delete a customer address.
 
@@ -46,13 +46,16 @@ Authorization: Bearer <accessToken>
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `addressId` | String | ✅ Yes | Address ID to delete |
+| `addressId` | Int! | ✅ Yes | Address to delete. Mandatory in v3.0.0 — the schema rejects the mutation without it |
 
 ## Response
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `createDeleteCustomerAddress` | String | Return deleted customer address object |
+| `customerAddress` | deleteCustomerAddressPayloadData | The deleted address |
+| `id` | ID | Identifier of the deleted address |
+
+`customerAddress` is typed `deleteCustomerAddressPayloadData`, which declares `id` and nothing else — unlike the create and update mutations, this payload carries no address fields, so `id` is the only selection the schema allows.
 
 ## Important Notes
 

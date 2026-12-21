@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: detail
-    title: Newsletter Subscriber Detail
+    title: Get a Newsletter Subscription
     description: Full payload for a single newsletter subscriber, including the resolved channel and linked customer.
     query: |
       curl -X GET "https://your-domain.com/api/admin/marketing/subscribers/26" \
@@ -27,7 +27,7 @@ examples:
       }
 ---
 
-# Newsletter Subscriber Detail
+# Get a Newsletter Subscription
 
 Returns a single newsletter subscriber with its full field set — the data behind
 the admin **Marketing → Communications → Newsletter Subscribers** view screen.

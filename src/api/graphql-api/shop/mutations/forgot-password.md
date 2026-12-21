@@ -5,11 +5,11 @@ examples:
     title: Forgot Password
     description: Request a password reset email for an account.
     query: |
-      mutation createForgotPassword($email: String!) {
-        createForgotPassword(input: {
+      mutation requestResetCustomerPassword($email: String!) {
+        requestResetCustomerPassword(input: {
           email: $email
         }) {
-          forgotPassword {
+          customerPassword {
             success
             message
           }
@@ -22,15 +22,17 @@ examples:
     response: |
       {
         "data": {
-          "forgotPassword": {
-            "message": "Password reset link sent to your email",
-            "success": true
+          "requestResetCustomerPassword": {
+            "customerPassword": {
+              "message": "Password reset link sent to your email",
+              "success": true
+            }
           }
         }
       }
 ---
 
-# Forgot Password
+# Request a Password Reset Link
 
 Request a password reset email for an account.
 
@@ -44,6 +46,7 @@ Request a password reset email for an account.
 
 | Field | Type | Description |
 |-------|------|-------------|
+| `customerPassword` | requestResetCustomerPasswordPayloadData | The result of the reset request |
 | `message` | String | Success or error message |
 | `success` | Boolean | Request success status |
 

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-invoices-list
-    title: List Invoices (Datagrid)
+    title: List Invoices
     description: Paginated invoices listing. Every invoice column is populated on each row. Returns a `{ data, meta }` envelope.
     query: |
       curl -X GET "https://your-domain.com/api/admin/invoices?per_page=10&state=paid" \

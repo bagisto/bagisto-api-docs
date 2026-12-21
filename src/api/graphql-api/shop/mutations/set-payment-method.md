@@ -5,13 +5,13 @@ examples:
     title: Set Payment Method
     description: Set the payment method for a cart.
     query: |
-      mutation createCheckoutPaymentMethod(
+      mutation setPaymentMethodCart(
           $paymentMethod: String!,
           $successUrl: String,
           $failureUrl: String,
           $cancelUrl: String
       ) {
-        createCheckoutPaymentMethod(
+        setPaymentMethodCart(
           input: {
               paymentMethod: $paymentMethod,
               paymentSuccessUrl: $successUrl,
@@ -19,7 +19,7 @@ examples:
               paymentCancelUrl: $cancelUrl
           }
         ) {
-          checkoutPaymentMethod {
+          cart {
             success
             message
             paymentGatewayUrl
@@ -37,8 +37,8 @@ examples:
     response: |
       {
           "data": {
-              "createCheckoutPaymentMethod": {
-                  "checkoutPaymentMethod": {
+              "setPaymentMethodCart": {
+                  "cart": {
                       "success": true,
                       "message": "Payment method saved successfully",
                       "paymentGatewayUrl": null,
@@ -49,9 +49,11 @@ examples:
       }
 ---
 
-# Set Payment Method
+# Select the Payment Method
 
 Set the payment method for a cart.
+
+The `setPaymentMethodCart` mutation accepts only the payment method code and its redirect URLs, and answers under the `cart` payload key. Address and shipping-method fields are no longer part of this mutation — set them with [Set Checkout Address](/api/graphql-api/shop/mutations/set-billing-address) and [Set Shipping Method](/api/graphql-api/shop/mutations/set-shipping-method) first.
 
 ## Authentication
 
@@ -82,6 +84,11 @@ Authorization: Bearer <accessToken>
 | `message` | String | Success or error message |
 | `paymentGatewayUrl` | String \| null | Payment gateway URL for external payment processing |
 | `paymentData` | String \| null | Additional payment data if required |
+| `paymentMethod` | String | Payment method code saved on the cart |
+| `paymentRedirectUrl` | String \| null | URL the customer is redirected to for payment |
+| `cartToken` | String | Token of the cart the method was saved on |
+| `id` | String | API resource identifier |
+| `_id` | Int | Cart identifier |
 
 ## Common Payment Method Codes
 

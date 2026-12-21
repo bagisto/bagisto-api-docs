@@ -2,11 +2,11 @@
 outline: false
 examples:
   - id: gql
-    title: Mass Update RMA reasons Status
+    title: Mass Update RMA Reason Status
     query: |
-      mutation CreateAdminRmaReasonMassUpdateStatus($input: createAdminRmaReasonMassUpdateStatusInput!) {
-        createAdminRmaReasonMassUpdateStatus(input: $input) {
-          adminRmaReasonMassUpdateStatus {
+      mutation MassUpdateStatusAdminRmaReason($input: massUpdateStatusAdminRmaReasonInput!) {
+        massUpdateStatusAdminRmaReason(input: $input) {
+          adminRmaReason {
             updated
             message
           }
@@ -25,8 +25,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminRmaReasonMassUpdateStatus": {
-            "adminRmaReasonMassUpdateStatus": {
+          "massUpdateStatusAdminRmaReason": {
+            "adminRmaReason": {
               "updated": [
                 2,
                 3
@@ -38,7 +38,7 @@ examples:
       }
 ---
 
-# Mass Update RMA reasons Status
+# Mass Update RMA Reason Status
 
 Sets the active `status` flag on several RMA reasons in one call. Permission: `sales.rma.reasons.edit`.
 
@@ -46,7 +46,7 @@ Sets the active `status` flag on several RMA reasons in one call. Permission: `s
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminRmaReasonMassUpdateStatus(input:)` | Mutation | Update the status of multiple RMA reasons |
+| `massUpdateStatusAdminRmaReason(input:)` | Mutation | Update the status of multiple RMA reasons |
 
 `updated` is returned as a plain array of the numeric ids that changed. An empty `indices` list or an out-of-range `value` returns a `422` error.
 

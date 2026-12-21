@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 ---
 
-# Get EU Withdrawal
+# Get a Withdrawal Declaration
 
 Returns a single withdrawal declaration with its full evidence timeline — the received / confirmation / outcome record for one declaration.
 

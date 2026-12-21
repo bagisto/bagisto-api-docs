@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-attribute-option-create
-    title: Create Attribute Option
+    title: Add an Option to an Attribute
     description: Adds a new option to a `select`, `multiselect`, or `checkbox` attribute. Returns the full updated attribute detail.
     query: |
       curl -X POST "https://your-domain.com/api/admin/catalog/attributes/12/options" \
@@ -18,7 +18,7 @@ examples:
           }
         }'
     variables: |
-      attributeId=12
+      attribute_id=12
     response: |
       {
         "id": 12,
@@ -43,7 +43,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 
   - id: admin-catalog-attribute-option-update
-    title: Update Attribute Option
+    title: Update an Attribute Option
     description: Partially update an existing option. Only supplied fields are changed; translations merge per locale.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/catalog/attributes/12/options/45" \
@@ -58,8 +58,8 @@ examples:
           }
         }'
     variables: |
-      attributeId=12
-      optionId=45
+      attribute_id=12
+      option_id=45
     response: |
       {
         "id": 12,
@@ -68,14 +68,14 @@ examples:
       }
 
   - id: admin-catalog-attribute-option-delete
-    title: Delete Attribute Option
+    title: Delete an Attribute Option
     description: Removes an option. Refused (HTTP 409) when one or more products still reference the option.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/catalog/attributes/12/options/45" \
         -H "Authorization: Bearer <token>"
     variables: |
-      attributeId=12
-      optionId=45
+      attribute_id=12
+      option_id=45
     response: |
       {
         "message": "Attribute option deleted successfully."
@@ -89,7 +89,7 @@ examples:
         solution: Verify the ids
 ---
 
-# Catalog Attribute Options — Create / Update / Delete
+# Add, Update and Delete Attribute Options
 
 CRUD for individual options on `select`, `multiselect`, and `checkbox` attributes.
 Options for other attribute types do not exist (the attribute payload returns
@@ -99,11 +99,11 @@ Options for other attribute types do not exist (the attribute payload returns
 
 | Endpoint | Method | Purpose |
 |----------|--------|---------|
-| `/api/admin/catalog/attributes/{attributeId}/options` | POST | Add a new option |
-| `/api/admin/catalog/attributes/{attributeId}/options/{optionId}` | PUT | Partially update an option |
-| `/api/admin/catalog/attributes/{attributeId}/options/{optionId}` | DELETE | Remove an option |
+| `/api/admin/catalog/attributes/{attribute_id}/options` | POST | Add a new option |
+| `/api/admin/catalog/attributes/{attribute_id}/options/{option_id}` | PUT | Partially update an option |
+| `/api/admin/catalog/attributes/{attribute_id}/options/{option_id}` | DELETE | Remove an option |
 
-Both `{attributeId}` and `{optionId}` are constrained to digits (`\d+`).
+Both `{attribute_id}` and `{option_id}` are constrained to digits (`\d+`).
 
 ## Request body — Create / Update
 
@@ -125,7 +125,7 @@ Both `{attributeId}` and `{optionId}` are constrained to digits (`\d+`).
 | HTTP | Cause |
 |------|-------|
 | `401 Unauthorized` | Missing or invalid Bearer token |
-| `404 Not Found` | Unknown `attributeId` or `optionId` |
+| `404 Not Found` | Unknown `attribute_id` or `option_id` |
 | `409 Conflict` | (delete only) Option is referenced by product attribute values |
 | `422 Unprocessable Entity` | (create) Attribute type does not support options, or `admin_name` missing |
 

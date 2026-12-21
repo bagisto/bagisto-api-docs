@@ -336,7 +336,7 @@ examples:
       }
 ---
 
-# Reporting — Customers (GraphQL)
+# Get the Customers Report (GraphQL)
 
 Returns the aggregate statistics that power the Bagisto admin **Reporting → Customers** report — new customers, traffic, top spenders, most orders, most reviews and top customer groups.
 

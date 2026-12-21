@@ -2,14 +2,15 @@
 outline: false
 examples:
   - id: remove-coupon
-    title: Remove Coupon from Cart
+    title: Remove the Coupon from the Cart
     description: Remove a discount coupon code from the shopping cart.
     request: |
-      POST /api/shop/remove-coupon
-      Content-Type: application/json
+      DELETE /api/shop/cart/coupon
+      Accept: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
+      Authorization: Bearer 62f2b3f5-a455-4c78-93ba-eabca63d32ec
     response: |
-      HTTP/1.1 201 Created
+      HTTP/1.1 200 OK
 
       {
         "id": 506,
@@ -33,31 +34,31 @@ examples:
 
 ---
 
-# Remove Coupon
+# Remove the Coupon from the Cart
 
 Remove a discount coupon code from the shopping cart.
 
 ## Endpoint
 
 ```
-POST /api/shop/remove-coupon
+DELETE /api/shop/cart/coupon
 ```
 
 ## Request Headers
 
 | Header | Required | Description |
 |--------|----------|-------------|
-| `Content-Type` | Yes | application/json |
+| `Accept` | Yes | application/json |
 | `X-STOREFRONT-KEY` | Yes | Your storefront API key |
 | `Authorization` | Yes | The cart's own token as a Bearer token, or a logged-in customer's token. |
 
 ## Request Body
 
-Send `{}`. The cart is identified by the token, and the coupon by whatever is currently on that cart — there is no code to name.
+None. The cart is identified by the token, and the coupon by whatever is currently on that cart — there is no code to name.
 
 ## Response
 
-`201 Created` carrying the whole recalculated cart, the same object [Get Cart](/api/rest-api/shop/cart/get-cart) returns, with `couponCode` back to `null`.
+`200 OK` carrying the whole recalculated cart, the same object [Get the Cart](/api/rest-api/shop/cart/get-cart) returns, with `couponCode` back to `null`.
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -66,7 +67,7 @@ Send `{}`. The cart is identified by the token, and the coupon by whatever is cu
 | `couponCode` | string | `null` after removal. |
 | `discountAmount` / `grandTotal` | number | Recalculated without the discount. |
 
-The call is idempotent — running it on a cart with no coupon still answers `201` with `success: true`, so it is safe to call before applying a new code.
+The call is idempotent — running it on a cart with no coupon still answers `200` with `success: true`, so it is safe to call before applying a new code. A token that names no cart answers `404`.
 
 ## Effects
 
@@ -77,7 +78,7 @@ The call is idempotent — running it on a cart with no coupon still answers `20
 ## Use Cases
 
 - **"Remove" next to an applied coupon** — one call, then re-render from the returned cart.
-- **Reset before trying another code** — optional, since [Apply Coupon](/api/rest-api/shop/cart/apply-coupon) overwrites the existing one.
+- **Reset before trying another code** — optional, since [Apply a Coupon to the Cart](/api/rest-api/shop/cart/apply-coupon) overwrites the existing one.
 
 ## Best Practices
 
@@ -87,5 +88,5 @@ The call is idempotent — running it on a cart with no coupon still answers `20
 
 ## Related Resources
 
-- [Apply Coupon](/api/rest-api/shop/cart/apply-coupon) — apply a discount code to the cart
-- [Get Cart](/api/rest-api/shop/cart/get-cart) — read the current items and recalculated totals
+- [Apply a Coupon to the Cart](/api/rest-api/shop/cart/apply-coupon) — apply a discount code to the cart
+- [Get the Cart](/api/rest-api/shop/cart/get-cart) — read the current items and recalculated totals

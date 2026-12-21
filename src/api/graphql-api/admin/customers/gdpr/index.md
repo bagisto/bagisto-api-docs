@@ -34,8 +34,8 @@ Processing refuses to re-run on a request that is already approved or revoked.
 | [List Requests](./list.md) | `adminCustomerGdprRequests` query |
 | [Request Detail](./detail.md) | `adminCustomerGdprRequest(id:)` query |
 | [Update Request](./update.md) | `updateAdminCustomerGdprRequest` mutation |
-| [Process (Approve + Execute)](./process.md) | `createAdminCustomerGdprProcess` mutation |
+| [Process (Approve + Execute)](./process.md) | `processAdminCustomerGdprRequest` mutation |
 | [Delete Request](./delete.md) | `deleteAdminCustomerGdprRequest` mutation |
-| [Download Data Export](./download-data.md) | `createAdminCustomerGdprDownloadData` mutation |
+| [Download Data Export](./download-data.md) | `downloadGdprDataAdminCustomer` mutation |
 
 Permissions: `customers.gdpr_requests.view` / `.edit` / `.delete`.

@@ -1,56 +1,99 @@
 # Shop API Resources
 
-The Shop API provides comprehensive endpoints for customer-facing e-commerce operations. This resource covers product browsing, catalog management, and basic shop information.
+This page is the reference for the **store-data resources** of the Shop API: the catalog and the
+settings a storefront reads before it can render anything — products, categories, attributes,
+attribute options, channels, currencies, locales, countries and states, the store configuration and
+the active theme.
 
-## Authentication
+Every resource here is **read-only**. The storefront API exposes no way to create or change catalog
+data; that belongs to the [Admin Catalog API](/api/rest-api/admin/catalog/products/). The operations
+a shopper performs — cart, checkout, account, orders, reviews, wishlist — live under their own
+sections, linked at the bottom of this page.
 
-All Shop API endpoints require the `X-STOREFRONT-KEY` header for authentication.
+All examples are complete as written: send them against a running store and they work.
 
-### Getting Your Storefront Key
+## Before You Start
 
-To use the Shop APIs, you need a Storefront Key. Generate one using the Artisan command:
+### Getting a Storefront Key
+
+Every Shop API endpoint requires the `X-STOREFRONT-KEY` header. Generate a key with the Artisan
+command:
 
 ```bash
 php artisan bagisto-api:generate-key --name="Web Storefront"
 ```
 
-This will output a key in the format: `pk_storefront_xxxxx`
+The command prints a `pk_storefront_…` key once, so store it immediately. Rotate or deactivate keys
+with `php artisan bagisto-api:key:manage`.
 
-### Headers Required
+### Required Headers
 
-All requests must include:
 ```
 X-STOREFRONT-KEY: pk_storefront_xxxxx
-Content-Type: application/json
+Accept: application/json
 ```
+
+Four optional headers scope the response. `X-Channel` selects the channel (an unknown code is refused
+with `400 invalid_channel`), `X-Locale` the translation locale, and `X-Currency` the currency used
+for the `formatted…` fields. See [the introduction](/api/rest-api/introduction#common-headers) for
+the full table.
+
+### Pagination
+
+Collections return a **JSON array**, with the paging totals in the `X-Total-Count`, `X-Page`,
+`X-Per-Page` and `X-Total-Pages` response headers. Page with `page` and `per_page`:
+
+| Resource | Default `per_page` | Maximum |
+|----------|--------------------|---------|
+| `/api/shop/products` | 30 | 50 |
+| `/api/shop/categories` | 10 | 50 |
+| `/api/shop/attributes`, `/api/shop/attribute-options` | 10 | 50 |
+| `/api/shop/channels`, `/api/shop/currencies`, `/api/shop/locales` | 10 | 50 |
+| `/api/shop/countries`, `/api/shop/country-states` | 10 | 300 |
+| `/api/shop/sections` | 50 | 100 |
+
+The legacy `itemsPerPage` parameter is not accepted.
 
 ### Rate Limiting
 
-- **Default limit**: 100 requests per minute per key
-- **Response headers**: Each response includes rate limit information
-  - `X-RateLimit-Limit`: Total requests allowed
-  - `X-RateLimit-Remaining`: Remaining requests this minute
-  - `X-RateLimit-Reset`: Unix timestamp when limit resets
+Each storefront key carries its own limit — **100 requests per minute by default**, counted per
+client IP so a single shopper cannot spend the budget the whole storefront shares. Successful
+responses report where you stand:
 
-### Error Responses
+- `X-RateLimit-Limit` — requests allowed per minute for this key
+- `X-RateLimit-Remaining` — requests left in the current window
+- `X-RateLimit-Reset` — seconds left in the current window, not a Unix timestamp
 
-**401 - Missing Key**
+Set a key's own limit when you create it, with `--rate-limit=`.
+
+### Key Errors
+
+**401 — Missing Key**
+
 ```json
 {
   "message": "X-STOREFRONT-KEY header is required",
-  "error": "missing_key"
+  "error": "missing_key",
+  "header_name": "X-STOREFRONT-KEY",
+  "key_type": "shop"
 }
 ```
 
-**403 - Invalid Key**
+**403 — Invalid Key**
+
+Returned when the key is unknown, inactive, or used from an IP address it does not allow.
+
 ```json
 {
-  "message": "Invalid storefront key",
+  "message": "Invalid or inactive shop API key",
   "error": "invalid_key"
 }
 ```
 
-**429 - Rate Limit Exceeded**
+**429 — Rate Limit Exceeded**
+
+Also carries a `Retry-After` header with the same number of seconds.
+
 ```json
 {
   "message": "Rate limit exceeded",
@@ -61,859 +104,326 @@ Content-Type: application/json
 
 ## Products
 
+The Product resource is the store catalog as a shopper sees it. A product is returned only when the
+storefront would show it: in the current channel, enabled, and visible individually.
+
 ### List Products
 
-Retrieve a paginated collection of products.
+Search, filter, sort and page the catalog.
 
 **Endpoint:**
 ```
 GET /api/shop/products
 ```
 
-**Headers:**
-```
-X-STOREFRONT-KEY: pk_storefront_xxxxx
-Content-Type: application/json
-```
+**Query parameters:**
 
-**Parameters:**
-- `page`: Page number (default: 1)
-- `itemsPerPage`: Items per page (default: 30, max: 100)
-- `name`: Filter by product name
-- `status`: Filter by status (true/false)
+| Parameter | Description |
+|-----------|-------------|
+| `query` | Search term; matches SKU or product name |
+| `sort` | `name-asc`, `name-desc`, `price-asc`, `price-desc`, `created_at-desc`, `created_at-asc`, `updated_at-desc`, `updated_at-asc`, `id-asc`, `id-desc` |
+| `order` | `asc` or `desc`, when `sort` is a bare key such as `sort=name` |
+| `page`, `per_page` | Paging; `per_page` defaults to 30 and caps at 50 |
+| `type` | `simple`, `configurable`, `virtual`, `downloadable`, `bundle`, `grouped`, `booking` |
+| `category_id` | Only products in this category |
+| `price`, `price_from`, `price_to` | Price range — `price=10,200`, or the two bounds separately |
+| `new`, `featured` | Only products carrying the flag |
+| `filter[<code>]` | Attribute filter by attribute code and option id, e.g. `filter[color]=3`; comma-separate ids for multi-select |
 
-:::tabs
+Any query parameter outside that reserved set is treated as a filterable attribute, so a new
+attribute works without a schema change.
 
-== cURL
+::: code-group
 
-```bash
-curl -X GET "https://your-domain.com/api/shop/products?page=1&itemsPerPage=10" \
-  -H "Content-Type: application/json" \
+```bash [cURL]
+curl -X GET "https://your-domain.com/api/shop/products?page=1&per_page=10&sort=name-asc" \
+  -H "Accept: application/json" \
   -H "X-STOREFRONT-KEY: pk_storefront_xxxxx"
 ```
 
-== Node.js
+```javascript [Node.js]
+const params = new URLSearchParams({ page: 1, per_page: 10, sort: 'name-asc' });
 
-```javascript
-const response = await fetch('https://your-domain.com/api/shop/products?page=1&itemsPerPage=10', {
-  method: 'GET',
+const response = await fetch(`https://your-domain.com/api/shop/products?${params}`, {
   headers: {
-    'Content-Type': 'application/json',
+    'Accept': 'application/json',
     'X-STOREFRONT-KEY': 'pk_storefront_xxxxx'
   }
 });
 
-const data = await response.json();
-console.log(data);
+const products = await response.json();
+console.log(products, response.headers.get('X-Total-Count'));
 ```
 
-== Python
-
-```python
+```python [Python]
 import requests
 
 response = requests.get(
     'https://your-domain.com/api/shop/products',
-    params={'page': 1, 'itemsPerPage': 10},
+    params={'page': 1, 'per_page': 10, 'sort': 'name-asc'},
     headers={
-        'Content-Type': 'application/json',
+        'Accept': 'application/json',
         'X-STOREFRONT-KEY': 'pk_storefront_xxxxx'
     }
 )
 
-data = response.json()
-print(data)
+products = response.json()
+print(products, response.headers['X-Total-Count'])
 ```
 
-== PHP
-
-```php
+```php [PHP]
 <?php
 $client = new GuzzleHttp\Client();
 
 $response = $client->request('GET', 'https://your-domain.com/api/shop/products', [
     'query' => [
-        'page' => 1,
-        'itemsPerPage' => 10
+        'page'     => 1,
+        'per_page' => 10,
+        'sort'     => 'name-asc',
     ],
     'headers' => [
-        'Content-Type' => 'application/json',
-        'X-STOREFRONT-KEY' => 'pk_storefront_xxxxx'
-    ]
+        'Accept'           => 'application/json',
+        'X-STOREFRONT-KEY' => 'pk_storefront_xxxxx',
+    ],
 ]);
 
-$data = json_decode($response->getBody(), true);
-print_r($data);
+$products = json_decode($response->getBody(), true);
+print_r($products);
 ```
 
 :::
 
 **Response (200 OK):**
 
-```json
-{
-  "@context": "/api/contexts/Product",
-  "@id": "/api/shop/products",
-  "@type": "hydra:Collection",
-  "hydra:member": [
-    {
-      "@id": "/api/shop/products/1",
-      "@type": "Product",
-      "id": 1,
-      "sku": "SKU-001",
-      "name": "Premium Wireless Headphones",
-      "price": "199.99",
-      "status": true,
-      "url_key": "premium-wireless-headphones"
-    }
-  ],
-  "hydra:totalItems": 150,
-  "hydra:view": {
-    "hydra:first": "/api/shop/products?page=1",
-    "hydra:next": "/api/shop/products?page=2",
-    "hydra:last": "/api/shop/products?page=8"
-  }
-}
-```
-
-### Get Product Details
-
-Retrieve comprehensive information about a specific product.
-
-**Endpoint:**
-```
-GET /api/shop/products/{id}
-```
-
-:::tabs
-
-== cURL
-
-```bash
-curl -X GET "https://your-domain.com/api/shop/products/1" \
-  -H "Content-Type: application/json"
-```
-
-== Node.js
-
-```javascript
-const productId = 1;
-const response = await fetch(`https://your-domain.com/api/shop/products/${productId}`, {
-  method: 'GET',
-  headers: {
-    'Content-Type': 'application/json'
-  }
-});
-
-const product = await response.json();
-console.log(product);
-```
-
-== Python
-
-```python
-import requests
-
-product_id = 1
-response = requests.get(
-    f'https://your-domain.com/api/shop/products/{product_id}',
-    headers={'Content-Type': 'application/json'}
-)
-
-product = response.json()
-print(product)
-```
-
-:::
-
-**Response (200 OK):**
+A JSON array of product summaries — enough to draw a listing card without a second call.
 
 ```json
-{
-  "@context": "/api/contexts/Product",
-  "@id": "/api/shop/products/1",
-  "@type": "Product",
-  "id": 1,
-  "sku": "SKU-001",
-  "name": "Premium Wireless Headphones",
-  "description": "High-quality wireless headphones with noise cancellation",
-  "short_description": "Best in class wireless audio",
-  "price": "199.99",
-  "cost": "100.00",
-  "status": true,
-  "type": "simple",
-  "weight": "0.25",
-  "url_key": "premium-wireless-headphones"
-}
-```
-
-### Create Product
-
-Create a new product in the catalog (admin only).
-
-**Endpoint:**
-```
-POST /api/shop/products
-```
-
-:::tabs
-
-== cURL
-
-```bash
-curl -X POST "https://your-domain.com/api/shop/products" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_ADMIN_TOKEN" \
-  -d '{
-    "sku": "NEW-PRODUCT-001",
-    "name": "New Product",
-    "description": "Product description",
-    "price": "99.99",
-    "cost": "50.00",
-    "status": true
-  }'
-```
-
-== Node.js
-
-```javascript
-const response = await fetch('https://your-domain.com/api/shop/products', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer YOUR_ADMIN_TOKEN'
-  },
-  body: JSON.stringify({
-    sku: 'NEW-PRODUCT-001',
-    name: 'New Product',
-    description: 'Product description',
-    price: '99.99',
-    cost: '50.00',
-    status: true
-  })
-});
-
-const product = await response.json();
-console.log(product);
-```
-
-== Python
-
-```python
-import requests
-
-response = requests.post(
-    'https://your-domain.com/api/shop/products',
-    headers={
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer YOUR_ADMIN_TOKEN'
-    },
-    json={
-        'sku': 'NEW-PRODUCT-001',
-        'name': 'New Product',
-        'description': 'Product description',
-        'price': '99.99',
-        'cost': '50.00',
-        'status': True
-    }
-)
-
-product = response.json()
-print(product)
-```
-
-:::
-
-**Response (201 Created):**
-
-```json
-{
-  "@context": "/api/contexts/Product",
-  "@id": "/api/shop/products/100",
-  "@type": "Product",
-  "id": 100,
-  "sku": "NEW-PRODUCT-001",
-  "name": "New Product",
-  "price": "99.99",
-  "status": true
-}
-```
-
-### Update Product
-
-Modify an existing product (admin only).
-
-**Endpoint:**
-```
-PATCH /api/shop/products/{id}
-```
-
-:::tabs
-
-== cURL
-
-```bash
-curl -X PATCH "https://your-domain.com/api/shop/products/1" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_ADMIN_TOKEN" \
-  -d '{
-    "name": "Updated Product Name",
-    "price": "249.99"
-  }'
-```
-
-== Node.js
-
-```javascript
-const response = await fetch('https://your-domain.com/api/shop/products/1', {
-  method: 'PATCH',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer YOUR_ADMIN_TOKEN'
-  },
-  body: JSON.stringify({
-    name: 'Updated Product Name',
-    price: '249.99'
-  })
-});
-
-const product = await response.json();
-console.log(product);
-```
-
-== Python
-
-```python
-import requests
-
-response = requests.patch(
-    'https://your-domain.com/api/shop/products/1',
-    headers={
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer YOUR_ADMIN_TOKEN'
-    },
-    json={
-        'name': 'Updated Product Name',
-        'price': '249.99'
-    }
-)
-
-product = response.json()
-print(product)
-```
-
-:::
-
-## Categories
-
-### List Categories
-
-Retrieve all product categories.
-
-**Endpoint:**
-```
-GET /api/shop/categories
-```
-
-:::tabs
-
-== cURL
-
-```bash
-curl -X GET "https://your-domain.com/api/shop/categories" \
-  -H "Content-Type: application/json"
-```
-
-== Node.js
-
-```javascript
-const response = await fetch('https://your-domain.com/api/shop/categories', {
-  method: 'GET',
-  headers: {
-    'Content-Type': 'application/json'
-  }
-});
-
-const categories = await response.json();
-console.log(categories);
-```
-
-== Python
-
-```python
-import requests
-
-response = requests.get(
-    'https://your-domain.com/api/shop/categories',
-    headers={'Content-Type': 'application/json'}
-)
-
-categories = response.json()
-print(categories)
-```
-
-:::
-
-**Response (200 OK):**
-
-```json
-{
-  "@context": "/api/contexts/Category",
-  "@id": "/api/shop/categories",
-  "@type": "hydra:Collection",
-  "hydra:member": [
-    {
-      "@id": "/api/shop/categories/1",
-      "@type": "Category",
-      "id": 1,
-      "name": "Electronics",
-      "status": true,
-      "url_key": "electronics"
-    }
-  ],
-  "hydra:totalItems": 8
-}
-```
-
-## Attributes
-
-### List Attributes
-
-Retrieve all product attributes.
-
-**Endpoint:**
-```
-GET /api/shop/attributes
-```
-
-:::tabs
-
-== cURL
-
-```bash
-curl -X GET "https://your-domain.com/api/shop/attributes" \
-  -H "Content-Type: application/json"
-```
-
-== Node.js
-
-```javascript
-const response = await fetch('https://your-domain.com/api/shop/attributes', {
-  method: 'GET',
-  headers: {
-    'Content-Type': 'application/json'
-  }
-});
-
-const attributes = await response.json();
-console.log(attributes);
-```
-
-== Python
-
-```python
-import requests
-
-response = requests.get(
-    'https://your-domain.com/api/shop/attributes',
-    headers={'Content-Type': 'application/json'}
-)
-
-attributes = response.json()
-print(attributes)
-```
-
-:::
-
-## Attribute Options
-
-### List Attribute Options
-
-Retrieve options for attributes.
-
-**Endpoint:**
-```
-GET /api/shop/attribute-options
-```
-
-:::tabs
-
-== cURL
-
-```bash
-curl -X GET "https://your-domain.com/api/shop/attribute-options" \
-  -H "Content-Type: application/json"
-```
-
-== Node.js
-
-```javascript
-const response = await fetch('https://your-domain.com/api/shop/attribute-options', {
-  method: 'GET'
-});
-
-const options = await response.json();
-console.log(options);
-```
-
-:::
-
-## Channels
-
-### List Channels
-
-Retrieve all available channels.
-
-**Endpoint:**
-```
-GET /api/shop/channels
-```
-
-:::tabs
-
-== cURL
-
-```bash
-curl -X GET "https://your-domain.com/api/shop/channels" \
-  -H "Content-Type: application/json"
-```
-
-== Node.js
-
-```javascript
-const response = await fetch('https://your-domain.com/api/shop/channels');
-const channels = await response.json();
-console.log(channels);
-```
-
-:::
-
-## Countries & States
-
-### List Countries
-
-Retrieve all available countries.
-
-**Endpoint:**
-```
-GET /api/shop/countries
-```
-
-:::tabs
-
-== cURL
-
-```bash
-curl -X GET "https://your-domain.com/api/shop/countries" \
-  -H "Content-Type: application/json"
-```
-
-== Node.js
-
-```javascript
-const response = await fetch('https://your-domain.com/api/shop/countries');
-const countries = await response.json();
-console.log(countries);
-```
-
-:::
-
-### List Country States
-
-Retrieve states for a specific country.
-
-**Endpoint:**
-```
-GET /api/shop/countries/{country_id}/states
-```
-
-:::tabs
-
-== cURL
-
-```bash
-curl -X GET "https://your-domain.com/api/shop/countries/1/states" \
-  -H "Content-Type: application/json"
-```
-
-== Node.js
-
-```javascript
-const countryId = 1;
-const response = await fetch(`https://your-domain.com/api/shop/countries/${countryId}/states`);
-const states = await response.json();
-console.log(states);
-```
-
-:::
-
-## Locales
-
-### List Locales
-
-Retrieve all available locales.
-
-**Endpoint:**
-```
-GET /api/shop/locales
-```
-
-:::tabs
-
-== cURL
-
-```bash
-curl -X GET "https://your-domain.com/api/shop/locales" \
-  -H "Content-Type: application/json"
-```
-
-== Node.js
-
-```javascript
-const response = await fetch('https://your-domain.com/api/shop/locales');
-const locales = await response.json();
-console.log(locales);
-```
-
-:::
-
-## Related Resources
-
-- [Cart & Checkout](/api/rest-api/shop/cart/) — the cart menu overview
-- [Customer Management](/api/rest-api/shop/customers/) — the account menu overview
-- [Products](/api/rest-api/shop/products/) — the catalog menu overview
-- [Best Practices](/api/rest-api/best-practices) — conventions to follow across the REST API
-
-## Products
-
-The Product resource represents items in your store catalog.
-
-### List Products
-
-Retrieve a collection of products with optional filtering and pagination.
-
-**Endpoint:**
-```
-GET /api/shop/products
-```
-
-**Query Parameters:**
-- `page`: Page number (default: 1)
-- `itemsPerPage`: Items per page (default: 30, max: 100)
-- `name`: Filter by product name
-- `status`: Filter by status (true/false)
-- `order[name]`: Sort by name (asc/desc)
-- `order[price]`: Sort by price (asc/desc)
-
-**Request:**
-```bash
-curl -X GET "https://your-domain.com/api/shop/products?page=1&itemsPerPage=10" \
-  -H "Content-Type: application/json"
-```
-
-**Response (200 OK):**
-```json
-{
-  "@context": "/api/contexts/Product",
-  "@id": "/api/shop/products",
-  "@type": "hydra:Collection",
-  "hydra:member": [
-    {
-      "@id": "/api/shop/products/1",
-      "@type": "Product",
-      "id": 1,
-      "name": "Premium Wireless Headphones",
-      "description": "High-quality wireless headphones with noise cancellation",
-      "price": "199.99",
-      "status": true,
-      "url_key": "premium-wireless-headphones",
-      "short_description": "Best in class wireless audio"
-    }
-  ],
-  "hydra:totalItems": 150,
-  "hydra:view": {
-    "@id": "/api/shop/products?page=1&itemsPerPage=10",
-    "@type": "hydra:PartialCollectionView",
-    "hydra:first": "/api/shop/products?page=1&itemsPerPage=10",
-    "hydra:next": "/api/shop/products?page=2&itemsPerPage=10",
-    "hydra:last": "/api/shop/products?page=15&itemsPerPage=10"
-  }
-}
-```
-
-### Get Product Details
-
-Retrieve detailed information about a specific product.
-
-**Endpoint:**
-```
-GET /api/shop/products/{id}
-```
-
-**Path Parameters:**
-- `id`: Product ID (required)
-
-**Request:**
-```bash
-curl -X GET "https://your-domain.com/api/shop/products/1" \
-  -H "Content-Type: application/json"
-```
-
-**Response (200 OK):**
-```json
-{
-  "@context": "/api/contexts/Product",
-  "@id": "/api/shop/products/1",
-  "@type": "Product",
-  "id": 1,
-  "name": "Premium Wireless Headphones",
-  "description": "High-quality wireless headphones with noise cancellation",
-  "price": "199.99",
-  "status": true,
-  "url_key": "premium-wireless-headphones",
-  "short_description": "Best in class wireless audio",
-  "attribute_family_id": 1,
-  "created_at": "2024-01-15T10:30:00Z",
-  "updated_at": "2024-01-20T15:45:00Z"
-}
-```
-
-### Create Product
-
-Create a new product in the catalog.
-
-**Endpoint:**
-```
-POST /api/shop/products
-```
-
-**Request Body:**
-```json
-{
-  "name": "New Smartphone",
-  "description": "Latest model smartphone with advanced features",
-  "short_description": "Premium smartphone",
-  "price": "899.99",
-  "status": true,
-  "url_key": "new-smartphone"
-}
-```
-
-**Request:**
-```bash
-curl -X POST "https://your-domain.com/api/shop/products" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_ADMIN_TOKEN" \
-  -d '{
-    "name": "New Smartphone",
-    "description": "Latest model smartphone",
-    "price": "899.99",
+[
+  {
+    "id": 1,
+    "sku": "COASTALBREEZEMENSHOODIE",
+    "type": "simple",
+    "bookingType": null,
+    "name": "Coastal Breeze Men's Blue Zipper Hoodie",
+    "urlKey": "coastal-breeze-mens-blue-zipper-hoodie",
     "status": true,
-    "url_key": "new-smartphone"
-  }'
+    "shortDescription": "Stay warm and stylish with the Coastal Breeze Men's Blue Zipper Hoodie.",
+    "price": 100,
+    "specialPrice": null,
+    "new": true,
+    "featured": true,
+    "minimumPrice": 100,
+    "maximumPrice": 100,
+    "formattedPrice": "$100.00",
+    "formattedSpecialPrice": null,
+    "formattedMinimumPrice": "$100.00",
+    "formattedMaximumPrice": "$100.00",
+    "isInWishlist": 0,
+    "isInCompare": 0,
+    "baseImageUrl": "http://localhost:8000/storage/product/1/zKcWZTLDjcawJmaNg8g1cpARqwVONgEKEflabstT.webp"
+  }
+]
 ```
 
-**Response (201 Created):**
-```json
-{
-  "@context": "/api/contexts/Product",
-  "@id": "/api/shop/products/5",
-  "@type": "Product",
-  "id": 5,
-  "name": "New Smartphone",
-  "description": "Latest model smartphone with advanced features",
-  "price": "899.99",
-  "status": true,
-  "url_key": "new-smartphone"
-}
+Response headers carry the totals:
+
+```
+X-Total-Count: 137
+X-Page: 1
+X-Per-Page: 10
+X-Total-Pages: 14
 ```
 
-### Update Product
+### Get a Product
 
-Update an existing product.
+Returns one product with every relation embedded inline — categories, channels, images, videos,
+variants, bundle, grouped and downloadable options, customizable options, and the related, up-sell and
+cross-sell products. No follow-up call is needed to render a product page.
 
 **Endpoint:**
 ```
-PUT /api/shop/products/{id}
-PATCH /api/shop/products/{id}
+GET /api/shop/products/{id}
 ```
 
-**Request:**
-```bash
-curl -X PATCH "https://your-domain.com/api/shop/products/1" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_ADMIN_TOKEN" \
-  -d '{
-    "name": "Updated Product Name",
-    "price": "249.99"
-  }'
+| Parameter | In | Description |
+|-----------|-----|-------------|
+| `id` | path | Product ID |
+
+::: code-group
+
+```bash [cURL]
+curl -X GET "https://your-domain.com/api/shop/products/1" \
+  -H "Accept: application/json" \
+  -H "X-STOREFRONT-KEY: pk_storefront_xxxxx"
 ```
+
+```javascript [Node.js]
+const productId = 1;
+
+const response = await fetch(`https://your-domain.com/api/shop/products/${productId}`, {
+  headers: {
+    'Accept': 'application/json',
+    'X-STOREFRONT-KEY': 'pk_storefront_xxxxx'
+  }
+});
+
+const product = await response.json();
+console.log(product);
+```
+
+```python [Python]
+import requests
+
+BASE_URL = 'https://your-domain.com/api/shop'
+product_id = 1
+
+response = requests.get(
+    f'{BASE_URL}/products/{product_id}',
+    headers={
+        'Accept': 'application/json',
+        'X-STOREFRONT-KEY': 'pk_storefront_xxxxx'
+    }
+)
+
+product = response.json()
+print(product)
+```
+
+:::
 
 **Response (200 OK):**
+
 ```json
 {
-  "@context": "/api/contexts/Product",
-  "@id": "/api/shop/products/1",
-  "@type": "Product",
   "id": 1,
-  "name": "Updated Product Name",
-  "price": "249.99",
-  "status": true
+  "sku": "COASTALBREEZEMENSHOODIE",
+  "type": "simple",
+  "name": "Coastal Breeze Men's Blue Zipper Hoodie",
+  "urlKey": "coastal-breeze-mens-blue-zipper-hoodie",
+  "status": true,
+  "description": "The Coastal Breeze Men's Blue Zipper Hoodie is your reliable companion for staying warm, comfortable, and stylish.",
+  "shortDescription": "Stay warm and stylish with the Coastal Breeze Men's Blue Zipper Hoodie.",
+  "price": 100,
+  "specialPrice": null,
+  "new": true,
+  "featured": true,
+  "minimumPrice": 100,
+  "maximumPrice": 100,
+  "formattedPrice": "$100.00",
+  "formattedSpecialPrice": null,
+  "formattedMinimumPrice": "$100.00",
+  "formattedMaximumPrice": "$100.00",
+  "baseImageUrl": "http://localhost:8000/storage/product/1/zKcWZTLDjcawJmaNg8g1cpARqwVONgEKEflabstT.webp",
+  "createdAt": "2024-04-16T21:44:20+05:30",
+  "updatedAt": "2026-04-08T17:23:40+05:30",
+  "isSaleable": true,
+  "isInWishlist": 0,
+  "isInCompare": 0,
+  "categories": [{ "id": 24, "slug": "men", "name": "Men" }],
+  "channels": ["/api/shop/channels/1"],
+  "images": [
+    {
+      "id": 967,
+      "type": "images",
+      "path": "product/1/zKcWZTLDjcawJmaNg8g1cpARqwVONgEKEflabstT.webp",
+      "productId": 1,
+      "position": 1,
+      "publicPath": "http://localhost:8000/storage/product/1/zKcWZTLDjcawJmaNg8g1cpARqwVONgEKEflabstT.webp"
+    }
+  ],
+  "videos": [],
+  "superAttributes": [],
+  "variants": [],
+  "bundleOptions": [],
+  "groupedProducts": [],
+  "downloadableLinks": [],
+  "downloadableSamples": [],
+  "customizableOptions": [],
+  "relatedProducts": [],
+  "upSells": [],
+  "crossSells": []
 }
 ```
 
+`404` means the product does not exist, or the storefront would not show it in this channel.
+
+::: warning The internal `cost` field is no longer returned
+The purchase cost was removed from every storefront product payload — it is merchant data, not
+shopper data. Read it from the Admin API if an integration needs it.
+:::
+
+A product's sub-resources can also be read on their own, which is cheaper than the full detail call
+when you need only one of them: `GET /api/shop/products/{product_id}/images`,
+`/api/shop/products/{product_id}/variants`, `/api/shop/products/{product_id}/reviews`,
+`/api/shop/products/{product_id}/customer-group-prices` and the rest. See
+[Product Sub-resources](/api/rest-api/shop/products/product-subresources).
+
+### Writing to the Catalog
+
+There is no storefront write operation for products, categories or attributes — the Shop API declares
+`GET` only on all three. Catalog writes are Admin API operations:
+
+| Operation | Endpoint | Page |
+|-----------|----------|------|
+| Create a product | `POST /api/admin/catalog/products` | [Create a Product](/api/rest-api/admin/catalog/products/create) |
+| Update a product | `PUT /api/admin/catalog/products/{id}` | [Update a Product](/api/rest-api/admin/catalog/products/update) |
+| Delete a product | `DELETE /api/admin/catalog/products/{id}` | [Delete a Product](/api/rest-api/admin/catalog/products/delete) |
+| Create a category | `POST /api/admin/catalog/categories` | [Create a Category](/api/rest-api/admin/catalog/categories/categories-create) |
+| Update a category | `PUT /api/admin/catalog/categories/{id}` | [Update a Category](/api/rest-api/admin/catalog/categories/categories-update) |
+
+They authenticate with an admin access token or an API token, never with a storefront key.
+
 ## Categories
 
-The Category resource represents product categories for organizing your catalog.
+The Category resource organizes the catalog. Disabled categories are never returned.
 
 ### List Categories
 
-Retrieve all product categories.
+Returns a flat list of active categories. Each item embeds its `translation`, its direct `children`
+as IRIs, and its `filterableAttributes`.
 
 **Endpoint:**
 ```
 GET /api/shop/categories
 ```
 
+| Parameter | In | Description |
+|-----------|-----|-------------|
+| `parent_id` | query | Only the direct children of this category. `parentId` is accepted as an alias |
+| `page`, `per_page` | query | Paging; `per_page` defaults to 10 and caps at 50 |
+
 **Request:**
 ```bash
-curl -X GET "https://your-domain.com/api/shop/categories" \
-  -H "Content-Type: application/json"
+curl -X GET "https://your-domain.com/api/shop/categories?parent_id=1" \
+  -H "Accept: application/json" \
+  -H "X-STOREFRONT-KEY: pk_storefront_xxxxx"
 ```
 
 **Response (200 OK):**
 ```json
-{
-  "@context": "/api/contexts/Category",
-  "@id": "/api/shop/categories",
-  "@type": "hydra:Collection",
-  "hydra:member": [
-    {
-      "@id": "/api/shop/categories/1",
-      "@type": "Category",
-      "id": 1,
-      "name": "Electronics",
-      "description": "Electronic devices and accessories",
-      "status": true,
-      "url_key": "electronics"
-    },
-    {
-      "@id": "/api/shop/categories/2",
-      "@type": "Category",
-      "id": 2,
-      "name": "Clothing",
-      "description": "Fashion and apparel",
-      "status": true,
-      "url_key": "clothing"
-    }
-  ],
-  "hydra:totalItems": 8
-}
+[
+  {
+    "id": 24,
+    "position": 1,
+    "status": 1,
+    "displayMode": "products_and_description",
+    "_lft": 27,
+    "_rgt": 32,
+    "createdAt": "2026-05-21T12:53:40+05:30",
+    "updatedAt": "2026-05-21T12:53:40+05:30",
+    "url": "",
+    "filterableAttributes": [],
+    "translations": [],
+    "children": ["/api/shop/categories/25", "/api/shop/categories/26"]
+  }
+]
 ```
 
-### Get Category Details
+The localized name and slug come from the category's translation: `translation` is the one for the
+current locale (set it with `X-Locale`), and `translations` lists the others. `children` holds IRIs —
+`GET` one to read that child, or use the tree endpoint below to fetch the whole branch at once.
 
-Retrieve detailed information about a specific category.
+### Get a Category
 
 **Endpoint:**
 ```
@@ -922,33 +432,120 @@ GET /api/shop/categories/{id}
 
 **Request:**
 ```bash
-curl -X GET "https://your-domain.com/api/shop/categories/1" \
-  -H "Content-Type: application/json"
+curl -X GET "https://your-domain.com/api/shop/categories/24" \
+  -H "Accept: application/json" \
+  -H "X-STOREFRONT-KEY: pk_storefront_xxxxx"
+```
+
+The response is a single category object, shaped exactly like one element of the list above. `404`
+means it does not exist or is not active.
+
+### Get the Category Tree
+
+Returns the categories already nested, which is what a navigation menu needs.
+
+**Endpoint:**
+```
+GET /api/shop/categories/tree
+```
+
+| Parameter | In | Description |
+|-----------|-----|-------------|
+| `parentId` | query | Return the children of this category; omit for the root categories |
+| `depth` | query | Maximum nesting depth, 4 by default |
+
+**Request:**
+```bash
+curl -X GET "https://your-domain.com/api/shop/categories/tree?depth=2" \
+  -H "Accept: application/json" \
+  -H "X-STOREFRONT-KEY: pk_storefront_xxxxx"
 ```
 
 **Response (200 OK):**
 ```json
-{
-  "@context": "/api/contexts/Category",
-  "@id": "/api/shop/categories/1",
-  "@type": "Category",
-  "id": 1,
-  "name": "Electronics",
-  "description": "Electronic devices and accessories",
-  "status": true,
-  "url_key": "electronics",
-  "parent_id": null,
-  "created_at": "2024-01-01T10:00:00Z"
-}
+[
+  {
+    "id": 24,
+    "position": 1,
+    "status": 1,
+    "displayMode": "products_and_description",
+    "url": "",
+    "children": [
+      {
+        "id": 25,
+        "position": 1,
+        "status": 1,
+        "displayMode": "products_and_description",
+        "url": "",
+        "children": []
+      },
+      {
+        "id": 26,
+        "position": 2,
+        "status": 1,
+        "displayMode": "products_and_description",
+        "url": "",
+        "children": []
+      }
+    ]
+  }
+]
 ```
+
+Here `children` holds nested category objects rather than the IRIs the flat list returns.
+
+### List a Category's Filterable Attributes
+
+Returns the attributes a category's listing page can filter on, with their options and the price
+range of its products in the requested currency — everything a filter sidebar needs in one call.
+
+**Endpoint:**
+```
+GET /api/shop/categories/attributes
+```
+
+| Parameter | In | Description |
+|-----------|-----|-------------|
+| `category_id` | query | Category ID. `404` when the category does not exist |
+| `category_slug` | query | Category slug, used when `category_id` is not sent |
+
+With neither, every attribute marked filterable is returned.
+
+**Request:**
+```bash
+curl -X GET "https://your-domain.com/api/shop/categories/attributes?category_id=24" \
+  -H "Accept: application/json" \
+  -H "X-STOREFRONT-KEY: pk_storefront_xxxxx" \
+  -H "X-Currency: USD"
+```
+
+**Response (200 OK):**
+```json
+[
+  {
+    "id": 23,
+    "code": "color",
+    "adminName": "Color",
+    "type": "select",
+    "isFilterable": true,
+    "swatchType": "color",
+    "minPrice": 0,
+    "maxPrice": 120,
+    "options": [
+      { "id": 1, "adminName": "Red", "sortOrder": 1, "swatchValue": "#ff0000" }
+    ]
+  }
+]
+```
+
+Feed each option's `id` back as `filter[color]=1` on `GET /api/shop/products`.
 
 ## Attributes
 
-The Attribute resource represents product attributes for filtering and product characteristics.
+The Attribute resource describes the product characteristics a store keeps — what can be filtered on,
+compared, or shown on a product page.
 
 ### List Attributes
-
-Retrieve all product attributes.
 
 **Endpoint:**
 ```
@@ -957,44 +554,46 @@ GET /api/shop/attributes
 
 **Request:**
 ```bash
-curl -X GET "https://your-domain.com/api/shop/attributes?page=1&itemsPerPage=20" \
-  -H "Content-Type: application/json"
+curl -X GET "https://your-domain.com/api/shop/attributes?page=1&per_page=20" \
+  -H "Accept: application/json" \
+  -H "X-STOREFRONT-KEY: pk_storefront_xxxxx"
 ```
 
 **Response (200 OK):**
 ```json
-{
-  "@context": "/api/contexts/Attribute",
-  "@id": "/api/shop/attributes",
-  "@type": "hydra:Collection",
-  "hydra:member": [
-    {
-      "@id": "/api/shop/attributes/1",
-      "@type": "Attribute",
-      "id": 1,
-      "name": "Color",
-      "code": "color",
-      "type": "select",
-      "is_filterable": true,
-      "is_searchable": true
-    },
-    {
-      "@id": "/api/shop/attributes/2",
-      "@type": "Attribute",
-      "id": 2,
-      "name": "Size",
-      "code": "size",
-      "type": "select",
-      "is_filterable": true
-    }
-  ],
-  "hydra:totalItems": 12
-}
+[
+  {
+    "id": 1,
+    "code": "sku",
+    "adminName": "SKU",
+    "type": "text",
+    "position": 1,
+    "isRequired": 1,
+    "isUnique": 1,
+    "isFilterable": 0,
+    "isComparable": 0,
+    "isConfigurable": 0,
+    "isUserDefined": 0,
+    "isVisibleOnFront": 0,
+    "valuePerLocale": 0,
+    "valuePerChannel": 0,
+    "enableWysiwyg": 0,
+    "createdAt": "2024-04-16T21:44:17+05:30",
+    "updatedAt": "2024-04-16T21:44:17+05:30",
+    "columnName": "text_value",
+    "validations": "{ required: true }",
+    "options": [],
+    "translation": { "id": 1, "attributeId": 1, "locale": "en", "name": "SKU" },
+    "translations": ["/api/shop/attribute-translations/1"]
+  }
+]
 ```
 
-### Get Attribute Details
+A select or multiselect attribute carries its selectable values inline in `options`. `translation`
+is the current-locale label; `translations` are IRIs you can dereference for the other locales, or
+read as a collection from `GET /api/shop/attribute-translations`.
 
-Retrieve a specific attribute with its options.
+### Get an Attribute
 
 **Endpoint:**
 ```
@@ -1004,33 +603,23 @@ GET /api/shop/attributes/{id}
 **Request:**
 ```bash
 curl -X GET "https://your-domain.com/api/shop/attributes/1" \
-  -H "Content-Type: application/json"
+  -H "Accept: application/json" \
+  -H "X-STOREFRONT-KEY: pk_storefront_xxxxx"
 ```
 
-**Response (200 OK):**
-```json
-{
-  "@context": "/api/contexts/Attribute",
-  "@id": "/api/shop/attributes/1",
-  "@type": "Attribute",
-  "id": 1,
-  "name": "Color",
-  "code": "color",
-  "type": "select",
-  "is_filterable": true,
-  "is_searchable": true,
-  "is_comparable": false,
-  "is_visible_on_front": true
-}
-```
+The response is a single attribute object with the same fields as a list element, `options` included.
 
 ## Attribute Options
 
-The AttributeOption resource represents available values for attributes.
+The AttributeOption resource holds the selectable values of a select, multiselect or swatch
+attribute.
 
 ### List Attribute Options
 
-Retrieve the selectable options across attributes. The collection is flat and cannot be narrowed to one attribute — read an attribute's own inline `options` from [Attributes](/api/rest-api/shop/attributes/get-attributes) when you need just that set.
+The collection is flat and cannot be narrowed to one attribute. When you need just one attribute's
+values, read them from the attribute's own inline `options` — see
+[Attributes](/api/rest-api/shop/attributes/get-attributes) — or from
+`GET /api/shop/categories/attributes` when you are building a filter sidebar.
 
 **Endpoint:**
 ```
@@ -1039,52 +628,41 @@ GET /api/shop/attribute-options
 
 **Request:**
 ```bash
-# All attribute options
-curl -X GET "https://your-domain.com/api/shop/attribute-options" \
-  -H "Content-Type: application/json"
-
-# Options for specific attribute
-curl -X GET "https://your-domain.com/api/shop/attributes/1/options" \
-  -H "Content-Type: application/json"
+curl -X GET "https://your-domain.com/api/shop/attribute-options?per_page=50" \
+  -H "Accept: application/json" \
+  -H "X-STOREFRONT-KEY: pk_storefront_xxxxx"
 ```
 
 **Response (200 OK):**
 ```json
-{
-  "@context": "/api/contexts/AttributeOption",
-  "@id": "/api/shop/attribute-options",
-  "@type": "hydra:Collection",
-  "hydra:member": [
-    {
-      "@id": "/api/shop/attribute-options/1",
-      "@type": "AttributeOption",
-      "id": 1,
-      "attribute_id": 1,
-      "label": "Red",
-      "code": "red",
-      "position": 1
-    },
-    {
-      "@id": "/api/shop/attribute-options/2",
-      "@type": "AttributeOption",
-      "id": 2,
-      "attribute_id": 1,
-      "label": "Blue",
-      "code": "blue",
-      "position": 2
-    }
-  ],
-  "hydra:totalItems": 5
-}
+[
+  {
+    "id": 1,
+    "adminName": "Red",
+    "sortOrder": 0,
+    "translation": { "id": 1, "attributeOptionId": 1, "locale": "en", "label": "Red" },
+    "translations": [
+      { "id": 86, "attributeOptionId": 1, "locale": "de", "label": "" },
+      { "id": 1, "attributeOptionId": 1, "locale": "en", "label": "Red" }
+    ]
+  }
+]
+```
+
+### Get an Attribute Option
+
+**Endpoint:**
+```
+GET /api/shop/attribute-options/{id}
 ```
 
 ## Channels
 
-The Channel resource represents different sales channels (e.g., desktop, mobile).
+A channel is one storefront: its theme, its hostname, its SEO defaults, and the locales and
+currencies it offers. Read it to discover which values `X-Channel`, `X-Locale` and `X-Currency`
+accept.
 
 ### List Channels
-
-Retrieve all available channels.
 
 **Endpoint:**
 ```
@@ -1094,70 +672,122 @@ GET /api/shop/channels
 **Request:**
 ```bash
 curl -X GET "https://your-domain.com/api/shop/channels" \
-  -H "Content-Type: application/json"
+  -H "Accept: application/json" \
+  -H "X-STOREFRONT-KEY: pk_storefront_xxxxx"
 ```
 
 **Response (200 OK):**
 ```json
-{
-  "@context": "/api/contexts/Channel",
-  "@id": "/api/shop/channels",
-  "@type": "hydra:Collection",
-  "hydra:member": [
-    {
-      "@id": "/api/shop/channels/1",
-      "@type": "Channel",
-      "id": 1,
-      "name": "Default Channel",
-      "code": "default",
-      "description": "Default sales channel",
-      "is_active": true,
-      "base_currency_code": "USD"
-    }
-  ],
-  "hydra:totalItems": 1
-}
+[
+  {
+    "id": 1,
+    "code": "default",
+    "timezone": null,
+    "theme": "default",
+    "hostname": "https://api-demo.bagisto.com",
+    "logo": null,
+    "favicon": null,
+    "homeSeo": {
+      "meta_title": "Demo store",
+      "meta_keywords": "Demo store meta keyword",
+      "meta_description": "Demo store meta description"
+    },
+    "isMaintenanceOn": 0,
+    "createdAt": null,
+    "updatedAt": "2026-04-08T17:23:40+05:30",
+    "logoUrl": null,
+    "faviconUrl": null,
+    "locales": ["/api/shop/locales/1", "/api/shop/locales/10"],
+    "currencies": ["/api/shop/currencies/1"],
+    "defaultLocale": "/api/shop/locales/1",
+    "baseCurrency": "/api/shop/currencies/1",
+    "translation": "/api/shop/channel-translations/1",
+    "translations": ["/api/shop/channel-translations/1", "/api/shop/channel-translations/5"]
+  }
+]
 ```
 
-### Get Channel Details
+`code` is the value to send in `X-Channel`. The locale and currency references are IRIs — dereference
+them, or read the full lists from `/api/shop/locales` and `/api/shop/currencies`.
 
-Retrieve specific channel configuration.
+::: warning `allowedIps` is no longer returned
+A channel's IP allowlist was removed from the storefront payload; it is infrastructure
+configuration, not something a storefront needs.
+:::
+
+### Get a Channel
 
 **Endpoint:**
 ```
 GET /api/shop/channels/{id}
 ```
 
-**Request:**
-```bash
-curl -X GET "https://your-domain.com/api/shop/channels/1" \
-  -H "Content-Type: application/json"
+## Currencies
+
+### List Currencies
+
+Every currency the store keeps, with the formatting rules a client needs to render an amount itself.
+
+**Endpoint:**
+```
+GET /api/shop/currencies
 ```
 
 **Response (200 OK):**
 ```json
-{
-  "@context": "/api/contexts/Channel",
-  "@id": "/api/shop/channels/1",
-  "@type": "Channel",
-  "id": 1,
-  "name": "Default Channel",
-  "code": "default",
-  "description": "Default sales channel",
-  "is_active": true,
-  "base_currency_code": "USD",
-  "base_url": "https://your-domain.com",
-  "hostname": "your-domain.com"
-}
+[
+  {
+    "id": 1,
+    "code": "USD",
+    "name": "US Dollar",
+    "symbol": "$",
+    "decimal": 2,
+    "groupSeparator": ",",
+    "decimalSeparator": "."
+  }
+]
 ```
 
-## Countries & States
+`code` is the value to send in `X-Currency`. A single currency is `GET /api/shop/currencies/{id}`.
 
-The Country resource represents available countries for shipping and billing.
+## Locales
+
+### List Locales
+
+Every active store locale, with its reading direction and flag.
+
+**Endpoint:**
+```
+GET /api/shop/locales
+```
+
+**Response (200 OK):**
+```json
+[
+  {
+    "id": 1,
+    "code": "en",
+    "name": "English",
+    "direction": "ltr",
+    "logoPath": "locales/en.png",
+    "createdAt": null,
+    "updatedAt": null,
+    "logoUrl": "http://localhost:8000/storage/locales/en.png"
+  }
+]
+```
+
+`code` is the value to send in `X-Locale`, and `direction` tells a client whether to lay the page out
+right-to-left. A single locale is `GET /api/shop/locales/{id}`.
+
+## Countries and States
+
+Address forms need both: the countries, and the states of whichever country the shopper picks.
 
 ### List Countries
 
-Retrieve all available countries.
+Each country embeds its `states` and its per-locale `translations`. `per_page` accepts up to 300, so
+the whole world fits in one request.
 
 **Endpoint:**
 ```
@@ -1166,190 +796,191 @@ GET /api/shop/countries
 
 **Request:**
 ```bash
-curl -X GET "https://your-domain.com/api/shop/countries" \
-  -H "Content-Type: application/json"
+curl -X GET "https://your-domain.com/api/shop/countries?per_page=300" \
+  -H "Accept: application/json" \
+  -H "X-STOREFRONT-KEY: pk_storefront_xxxxx"
 ```
 
 **Response (200 OK):**
 ```json
-{
-  "@context": "/api/contexts/Country",
-  "@id": "/api/shop/countries",
-  "@type": "hydra:Collection",
-  "hydra:member": [
-    {
-      "@id": "/api/shop/countries/1",
-      "@type": "Country",
-      "id": 1,
-      "name": "United States",
-      "code": "US"
-    },
-    {
-      "@id": "/api/shop/countries/2",
-      "@type": "Country",
-      "id": 2,
-      "name": "Canada",
-      "code": "CA"
-    }
-  ],
-  "hydra:totalItems": 195
-}
+[
+  {
+    "id": 1,
+    "code": "AF",
+    "name": "Afghanistan",
+    "states": [],
+    "translations": [
+      { "id": 1, "countryId": 1, "locale": "ar", "name": "أفغانستان" },
+      { "id": 256, "countryId": 1, "locale": "es", "name": "Afganistán" }
+    ]
+  }
+]
 ```
 
-### Get Country Details
-
-Retrieve a specific country.
+### Get a Country
 
 **Endpoint:**
 ```
 GET /api/shop/countries/{id}
 ```
 
-**Request:**
-```bash
-curl -X GET "https://your-domain.com/api/shop/countries/1" \
-  -H "Content-Type: application/json"
-```
-
-**Response (200 OK):**
-```json
-{
-  "@context": "/api/contexts/Country",
-  "@id": "/api/shop/countries/1",
-  "@type": "Country",
-  "id": 1,
-  "name": "United States",
-  "code": "US"
-}
-```
-
-### List Country States
-
-Retrieve states for a specific country.
+### List the States of a Country
 
 **Endpoint:**
 ```
-GET /api/shop/country-states
 GET /api/shop/countries/{country_id}/states
 ```
 
 **Request:**
 ```bash
-# All country states
-curl -X GET "https://your-domain.com/api/shop/country-states" \
-  -H "Content-Type: application/json"
-
-# States for specific country
-curl -X GET "https://your-domain.com/api/shop/countries/1/states" \
-  -H "Content-Type: application/json"
+curl -X GET "https://your-domain.com/api/shop/countries/244/states" \
+  -H "Accept: application/json" \
+  -H "X-STOREFRONT-KEY: pk_storefront_xxxxx"
 ```
 
 **Response (200 OK):**
 ```json
-{
-  "@context": "/api/contexts/CountryState",
-  "@id": "/api/shop/country-states",
-  "@type": "hydra:Collection",
-  "hydra:member": [
-    {
-      "@id": "/api/shop/country-states/1",
-      "@type": "CountryState",
-      "id": 1,
-      "country_id": 1,
-      "name": "California",
-      "code": "CA"
-    },
-    {
-      "@id": "/api/shop/country-states/2",
-      "@type": "CountryState",
-      "id": 2,
-      "country_id": 1,
-      "name": "Texas",
-      "code": "TX"
-    }
-  ],
-  "hydra:totalItems": 50
-}
+[
+  {
+    "id": 1,
+    "countryId": 244,
+    "countryCode": "US",
+    "code": "AL",
+    "defaultName": "Alabama",
+    "translations": [
+      "/api/shop/country-state-translations/1",
+      "/api/shop/country-state-translations/569"
+    ]
+  }
+]
 ```
 
-## Locales
+`defaultName` is the untranslated name. The entries in `translations` are the IRIs of the state's
+per-locale names, but the Shop API declares no item operation for them: send `X-Locale` and read
+`defaultName`, or take the localized names from the country, whose `translations` come back expanded.
 
-The Locale resource represents available languages and locales.
+### List Every State
 
-### List Locales
-
-Retrieve all available locales.
+The same states across all countries, for a client that caches the whole set.
 
 **Endpoint:**
 ```
-GET /api/shop/locales
+GET /api/shop/country-states
+```
+
+A single state is `GET /api/shop/country-states/{id}`, or
+`GET /api/shop/countries/{country_id}/states/{id}` within its country.
+
+## Store Configuration and Theme
+
+### Get the Store Configuration
+
+The settings a storefront needs before the shopper has done anything: whether guest checkout is on,
+the minimum order amount, review and wishlist rules, which social login providers are configured, how
+prices display. Only non-secret settings are returned.
+
+**Endpoint:**
+```
+GET /api/shop/store-config
 ```
 
 **Request:**
 ```bash
-curl -X GET "https://your-domain.com/api/shop/locales" \
-  -H "Content-Type: application/json"
+curl -X GET "https://your-domain.com/api/shop/store-config" \
+  -H "Accept: application/json" \
+  -H "X-STOREFRONT-KEY: pk_storefront_xxxxx" \
+  -H "X-Channel: default"
 ```
 
 **Response (200 OK):**
 ```json
-{
-  "@context": "/api/contexts/Locale",
-  "@id": "/api/shop/locales",
-  "@type": "hydra:Collection",
-  "hydra:member": [
-    {
-      "@id": "/api/shop/locales/1",
-      "@type": "Locale",
-      "id": 1,
-      "name": "English",
-      "code": "en",
-      "language": "English",
-      "script": "Latn"
-    },
-    {
-      "@id": "/api/shop/locales/2",
-      "@type": "Locale",
-      "id": 2,
-      "name": "French",
-      "code": "fr",
-      "language": "French",
-      "script": "Latn"
-    }
-  ],
-  "hydra:totalItems": 10
-}
+[
+  {
+    "id": "default",
+    "channel": "default",
+    "locale": "en",
+    "guestCheckoutEnabled": true,
+    "cartCrossSellEnabled": true,
+    "estimateShippingEnabled": true,
+    "reorderEnabled": true,
+    "minimumOrderEnabled": true,
+    "minimumOrderAmount": 25,
+    "minimumOrderMessage": "The minimum order amount is 25.",
+    "customerReviewEnabled": true,
+    "guestReviewEnabled": false,
+    "compareEnabled": true,
+    "wishlistEnabled": true,
+    "buyNowEnabled": true,
+    "imageSearchEnabled": true,
+    "cartSummary": "display_number_of_items_in_cart",
+    "relatedProductsLimit": 4,
+    "upSellProductsLimit": 4,
+    "crossSellProductsLimit": 4,
+    "loginRedirectTo": "home"
+  }
+]
 ```
+
+Send `X-Channel` and `X-Locale` to read another channel's or locale's settings.
+
+### Get the Active Theme
+
+Returns the theme the current channel's storefront is drawn with, and the section types it can hold.
+The sections themselves are read from `GET /api/shop/sections`, which is already scoped to this
+theme.
+
+**Endpoint:**
+```
+GET /api/shop/theme
+```
+
+**Response (200 OK):**
+```json
+[
+  {
+    "code": "default",
+    "name": "Default",
+    "sectionTypes": [
+      "image_carousel",
+      "product_carousel",
+      "category_carousel",
+      "footer_links",
+      "static_content",
+      "services_content"
+    ]
+  }
+]
+```
+
+Each value in `sectionTypes` is accepted as `?type=` on `GET /api/shop/sections`.
 
 ## Error Handling
 
-### 404 Not Found
+Branch on the HTTP status, not on the message text — messages are localized and may change.
+
+| Status | Meaning | What to do |
+|--------|---------|------------|
+| `400` | Bad request, including an unknown `X-Channel` (`invalid_channel`) | Fix the request |
+| `401` | `missing_key`, or a missing or expired bearer token on a scoped route | Send the key, or renew the token |
+| `403` | `invalid_key` — unknown, inactive, or blocked by IP | Check the key |
+| `404` | The resource does not exist, or the storefront would not show it | Verify the id and the channel |
+| `429` | `rate_limit_exceeded` | Wait out `Retry-After` |
+
+A `4xx` body carries the reason in `detail`, falling back to `message`:
 
 ```json
 {
-  "@context": "/api/contexts/Error",
-  "@type": "hydra:Error",
-  "hydra:title": "An error occurred",
-  "hydra:description": "Not Found",
+  "detail": "Not Found",
   "status": 404
 }
 ```
 
-### 400 Bad Request
-
-```json
-{
-  "@context": "/api/contexts/Error",
-  "@type": "hydra:Error",
-  "hydra:title": "An error occurred",
-  "hydra:description": "Invalid request",
-  "status": 400
-}
-```
+The full table is on [Status Codes](/api/errors).
 
 ## Related Resources
 
-- [Cart & Checkout](/api/rest-api/shop/cart/) — the cart menu overview
-- [Customer Management](/api/rest-api/shop/customers/) — the account menu overview
-- [Products](/api/rest-api/shop/products/) — the catalog menu overview
+- [REST API Introduction](/api/rest-api/introduction) — base URLs, headers, pagination and IRIs
+- [Products](/api/rest-api/shop/products/) — the catalog menu, including search and sub-resources
+- [Cart & Checkout](/api/rest-api/shop/cart/) — cart, coupons, addresses and order placement
+- [Customer Management](/api/rest-api/shop/customers/) — registration, profiles and addresses
 - [Best Practices](/api/rest-api/best-practices) — conventions to follow across the REST API

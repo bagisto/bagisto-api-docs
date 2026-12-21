@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-settings-currency-update
-    title: Update Currency
+    title: Update a Currency
     query: |
       curl -X PUT "https://your-domain.com/api/admin/settings/currencies/2" \
         -H "Authorization: Bearer <token>" \
@@ -13,7 +13,7 @@ examples:
       { "id": 2, "code": "EUR", "name": "Euro (EU)" }
 ---
 
-# Update Currency
+# Update a Currency
 
 | Endpoint | Method |
 |----------|--------|

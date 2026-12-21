@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-category-detail
-    title: Category Detail (with all translations)
+    title: Get a Category
     description: Fetch a single category by ID including the full translations array (all locales present in the DB) and the list of filterable attribute IDs.
     query: |
       query AdminCatalogCategory($id: ID!) {
@@ -73,7 +73,7 @@ examples:
       }
 ---
 
-# Catalog Category — Detail (GraphQL)
+# Get a Category (GraphQL)
 
 GraphQL item query that returns a single category by its IRI, including the
 **full translations array** (every locale present in the database) and the list
@@ -94,7 +94,7 @@ e.g. when pre-populating the edit form in Catalog → Categories.
 |----------|------|----------|-------------|
 | `id` | `ID!` | Yes | API Platform IRI of the category (e.g. `"/api/admin/catalog/categories/7"`) |
 
-Take the IRI straight from the `id` of an [`adminCategories`](/api/graphql-api/admin/catalog/categories/categories-listing) edge node, or build it as `/api/admin/catalog/categories/<numericId>`. A tree node's `id` will not work — that one resolves to `/api/admin/admin_category_trees/<id>`, so use its `_id` to build the path.
+Take the IRI straight from the `id` of an [`adminCategories`](/api/graphql-api/admin/catalog/categories/categories-listing) edge node, or build it as `/api/admin/catalog/categories/<numericId>`. A tree node's `id` will not work — the tree resource has no item route, so use the node's `_id` to build the path.
 
 ## Node Fields
 

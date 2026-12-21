@@ -43,7 +43,7 @@ examples:
       }
 ---
 
-# Get Admin User
+# Get an Admin User
 
 Returns a single admin user by id, including the assigned role (`roleId` / `roleName`), active `status`, and profile image (`image` path / `imageUrl`).
 

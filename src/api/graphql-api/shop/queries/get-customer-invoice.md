@@ -107,7 +107,7 @@ examples:
 
 ---
 
-# Get Customer Invoice
+# Get an Invoice of the Customer
 
 ## About
 
@@ -141,34 +141,34 @@ X-STOREFRONT-KEY: <storefrontKey>
 | Field | Type | Description |
 |-------|------|-------------|
 | `_id` | `Int!` | Numeric invoice ID. |
-| `incrementId` | `String!` | Human-readable invoice number (e.g. `INV-001`). |
-| `state` | `String!` | Invoice state: `pending`, `pending_payment`, `paid`, `overdue`, `refunded`. |
-| `totalQty` | `Int!` | Total quantity of items in the invoice. |
-| `emailSent` | `Boolean` | Whether the invoice email was sent. |
-| `grandTotal` | `Float!` | Grand total. |
-| `baseGrandTotal` | `Float!` | Base grand total. |
-| `subTotal` | `Float!` | Sub total. |
-| `baseSubTotal` | `Float!` | Base sub total. |
+| `incrementId` | `String` | Human-readable invoice number (e.g. `INV-001`). |
+| `state` | `String` | Invoice state: `pending`, `pending_payment`, `paid`, `overdue`, `refunded`. |
+| `totalQty` | `Int` | Total quantity of items in the invoice. |
+| `emailSent` | `Boolean!` | Whether the invoice email was sent. |
+| `grandTotal` | `Float` | Grand total. |
+| `baseGrandTotal` | `Float` | Base grand total. |
+| `subTotal` | `Float` | Sub total. |
+| `baseSubTotal` | `Float` | Base sub total. |
 | `shippingAmount` | `Float` | Shipping amount. |
 | `baseShippingAmount` | `Float` | Base shipping amount. |
 | `taxAmount` | `Float` | Tax amount. |
 | `baseTaxAmount` | `Float` | Base tax amount. |
 | `discountAmount` | `Float` | Discount amount. |
 | `baseDiscountAmount` | `Float` | Base discount amount. |
-| `shippingTaxAmount` | `Float` | Shipping tax amount. |
-| `baseShippingTaxAmount` | `Float` | Base shipping tax amount. |
-| `subTotalInclTax` | `Float` | Sub total including tax. |
-| `baseSubTotalInclTax` | `Float` | Base sub total including tax. |
-| `shippingAmountInclTax` | `Float` | Shipping amount including tax. |
-| `baseShippingAmountInclTax` | `Float` | Base shipping amount including tax. |
-| `baseCurrencyCode` | `String!` | Base currency code (e.g. `USD`). |
+| `shippingTaxAmount` | `Float!` | Shipping tax amount. |
+| `baseShippingTaxAmount` | `Float!` | Base shipping tax amount. |
+| `subTotalInclTax` | `Float!` | Sub total including tax. |
+| `baseSubTotalInclTax` | `Float!` | Base sub total including tax. |
+| `shippingAmountInclTax` | `Float!` | Shipping amount including tax. |
+| `baseShippingAmountInclTax` | `Float!` | Base shipping amount including tax. |
+| `baseCurrencyCode` | `String` | Base currency code (e.g. `USD`). |
 | `channelCurrencyCode` | `String` | Channel currency code. |
-| `orderCurrencyCode` | `String!` | Order currency code. |
+| `orderCurrencyCode` | `String` | Order currency code. |
 | `transactionId` | `String` | Payment transaction ID. |
-| `reminders` | `Int` | Number of reminders sent. |
-| `nextReminderAt` | `DateTime` | Next reminder scheduled date. |
-| `createdAt` | `DateTime!` | Invoice creation timestamp. |
-| `updatedAt` | `DateTime!` | Invoice last update timestamp. |
+| `reminders` | `Int!` | Number of reminders sent. |
+| `nextReminderAt` | `String` | Next reminder scheduled date. |
+| `createdAt` | `String` | Invoice creation timestamp. |
+| `updatedAt` | `String` | Invoice last update timestamp. |
 | `downloadUrl` | `String` | URL to download the invoice as PDF. |
 
 ## Error Handling

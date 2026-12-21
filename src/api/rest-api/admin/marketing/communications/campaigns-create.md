@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: create
-    title: Create Campaign
+    title: Create a Marketing Campaign
     description: Create a campaign that pairs an email template with a customer group for a channel.
     query: |
       curl -X POST "https://your-domain.com/api/admin/marketing/campaigns" \
@@ -47,7 +47,7 @@ examples:
       }
 ---
 
-# Create Campaign
+# Create a Marketing Campaign
 
 Creates a campaign — the **Create Campaign** action on the admin **Marketing →
 Communications → Campaigns** screen.

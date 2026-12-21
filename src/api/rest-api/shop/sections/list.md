@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: List Sections
+    title: List Storefront Sections
     query: |
       curl -X GET "https://your-domain.com/api/shop/sections" \
         -H "X-STOREFRONT-KEY: <storefront-key>"
@@ -70,7 +70,7 @@ examples:
       ]
 ---
 
-# List Sections
+# List Storefront Sections
 
 The published sections of the current channel's active theme, in the order they are drawn.
 
@@ -86,7 +86,7 @@ The published sections of the current channel's active theme, in the order they 
 |-----------|-------------|
 | `type` | Exact match on the section type. |
 | `page` | Page number (1-based). |
-| `per_page` | Items per page (default `10`, max `100`). |
+| `per_page` | Items per page (default `50` — one page worth of sections — max `100`). |
 
 ## Response fields
 

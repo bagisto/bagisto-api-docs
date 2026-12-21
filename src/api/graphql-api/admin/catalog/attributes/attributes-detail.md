@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-attribute-detail
-    title: Attribute Detail (with translations and options)
+    title: Get an Attribute
     description: Fetch a single attribute by IRI including all locale translations and — for select/multiselect/checkbox types — all options with their own translations.
     query: |
       query AdminCatalogAttribute($id: ID!) {
@@ -98,7 +98,7 @@ examples:
       }
 ---
 
-# Catalog Attribute — Detail (GraphQL)
+# Get an Attribute (GraphQL)
 
 GraphQL item query that returns a single attribute by its IRI, including the
 **full translations array** (every locale present in the database) and — for

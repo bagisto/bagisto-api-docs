@@ -22,4 +22,10 @@ See the [Customers menu overview](/api/rest-api/admin/customers/main/) for the f
 |----------|--------|
 | `/api/admin/customers/mass-update-status` | POST |
 
-Body: `{ "indices": int[], "value": 0|1 }`. Invalid `value` → 400. Permission: `customers.customers.edit`.
+Body: `{ "indices": int[], "value": 0|1 }`. Permission: `customers.customers.edit`.
+
+## Errors
+
+| HTTP | Cause |
+|------|-------|
+| `422 Unprocessable Entity` | Missing `indices`, or `value` is not `0` or `1`. |

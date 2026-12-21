@@ -2,10 +2,10 @@
 outline: false
 examples:
   - id: delete-compare-item
-    title: Delete Compare Item
+    title: Remove a Compare Item
     description: Remove a single product from the authenticated customer's comparison list by ID.
     request: |
-      DELETE /api/shop/compare_items/38
+      DELETE /api/shop/compare-items/38
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
       Authorization: Bearer <accessToken>
@@ -14,21 +14,21 @@ examples:
     commonErrors:
       - error: 404 Not Found — Compare item not found
         cause: No such row, or it belongs to another customer
-        solution: Use an ID returned by Get Compare Items for this customer
+        solution: Use an ID returned by List Compare Items for this customer
       - error: 403 Forbidden
         cause: No customer Bearer token was sent
         solution: Log the customer in; guests hold no comparison list
 
 ---
 
-# Delete Compare Item
+# Remove a Compare Item
 
 Remove a single product from the authenticated customer's comparison list.
 
 ## Endpoint
 
 ```
-DELETE /api/shop/compare_items/{id}
+DELETE /api/shop/compare-items/{id}
 ```
 
 ## Request Headers
@@ -58,15 +58,15 @@ DELETE /api/shop/compare_items/{id}
 ## Use Cases
 
 - **Remove one column from a comparison table** — call with the row's `id`, then drop that column locally; the empty body leaves nothing to re-render from.
-- **Undo an accidental add** — the `400` returned by a duplicate [Create](/api/rest-api/shop/compare/create) means the row is already there, and this removes it.
+- **Undo an accidental add** — a duplicate [Add a Product to Compare List](/api/rest-api/shop/compare/create) answers `422`, which means the row is already there, and this removes it.
 
 ## Best Practices
 
 - **Address the row, not the product** — the path takes the comparison row ID; there is no remove-by-product-ID endpoint here.
 - **Do not parse a body** — a `204` carries none.
-- **Use [Delete All](/api/rest-api/shop/compare/delete-all) to clear the set** — one call beats a loop over the rows.
+- **Use [Delete All Compare Items](/api/rest-api/shop/compare/delete-all) to clear the set** — one call beats a loop over the rows.
 
 ## Related Resources
 
-- [Get Compare Items](/api/rest-api/shop/compare/list) — the customer's comparison rows
+- [List Compare Items](/api/rest-api/shop/compare/list) — the customer's comparison rows
 - [Delete All Compare Items](/api/rest-api/shop/compare/delete-all) — clear the whole comparison list

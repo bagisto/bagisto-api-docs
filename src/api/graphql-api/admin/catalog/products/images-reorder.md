@@ -26,7 +26,7 @@ examples:
         "data": {
           "reorderAdminCatalogProductImage": {
             "adminCatalogProductImage": {
-              "id": "/api/admin/catalog_product_images/0",
+              "id": "/api/admin/catalog/products/12/images/0",
               "success": true,
               "message": "Product images reordered successfully."
             }
@@ -35,9 +35,9 @@ examples:
       }
 ---
 
-# Product Images — Reorder
+# Reorder Product Images (GraphQL)
 
-Equivalent to [`PUT /api/admin/catalog/products/{productId}/images/reorder`](/api/rest-api/admin/catalog/products/images-reorder).
+Equivalent to [`PUT /api/admin/catalog/products/{product_id}/images/reorder`](/api/rest-api/admin/catalog/products/images-reorder).
 
 ## Operation
 

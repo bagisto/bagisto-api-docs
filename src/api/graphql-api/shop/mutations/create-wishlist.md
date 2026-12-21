@@ -37,7 +37,7 @@ examples:
                 "_id": 2499,
                 "id": "/api/shop/wishlists/89",
                 "name": "Ivory Frost Classic Overcoat XL",
-                "price": "500"
+                "price": 500
               },
               "createdAt": "2026-04-07T13:55:19+05:30"
             }
@@ -56,7 +56,7 @@ examples:
         solution: Use the toggle mutation or check existing wishlist items
 ---
 
-# Create Wishlist Item
+# Create a Wishlist Item
 
 ## About
 
@@ -90,8 +90,8 @@ Authorization: Bearer <accessToken>
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `wishlist` | `Wishlist!` | The newly created wishlist item. |
+| `wishlist` | `createWishlistPayloadData` | The newly created wishlist item. |
 | `wishlist.id` | `ID!` | IRI identifier (e.g. `/api/shop/wishlists/70`). |
 | `wishlist._id` | `Int!` | Numeric identifier. |
-| `wishlist.product` | `Product!` | The associated product with id, name, price. |
+| `wishlist.product` | `Product` | The associated product with id, name, price. |
 | `wishlist.createdAt` | `String` | Timestamp when the item was added. |

@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: get-customer-order
-    title: Get Single Customer Order
+    title: Get an Order of the Customer
     description: Retrieve details of a specific customer order by ID.
     request: |
       GET /api/shop/customer-orders/1
@@ -79,6 +79,12 @@ examples:
         "appliedCartRuleIds": "",
         "createdAt": "2026-07-21T18:01:34+05:30",
         "updatedAt": "2026-07-21T18:01:34+05:30",
+        "totalDue": 65.99,
+        "baseTotalDue": 65.99,
+        "canCancel": true,
+        "hasNonCancelableBooking": false,
+        "canReorder": true,
+        "haveStockableItems": true,
         "items": [
           {
             "id": 279,
@@ -143,22 +149,24 @@ examples:
           "method": "moneytransfer",
           "methodTitle": "Money Transfer"
         },
-        "shipments": []
+        "shipments": [],
+        "invoices": [],
+        "refunds": []
       }
     commonErrors:
       - error: 404 Not Found
         cause: No such order, or the order belongs to another customer — the two are indistinguishable
         solution: Verify the order ID and ensure it belongs to the authenticated customer
       - error: 401 Unauthorized
-        cause: Missing or invalid Bearer token
-        solution: Login and provide a valid customer authentication token
+        cause: The X-STOREFRONT-KEY header is missing (missing_key), or the customer token is missing or invalid
+        solution: Send a valid storefront key, then log in and send the returned accessToken as Authorization Bearer
       - error: 403 Forbidden
-        cause: Storefront key is missing or invalid
-        solution: Provide a valid X-STOREFRONT-KEY header
+        cause: The storefront key is invalid or inactive (invalid_key), or no customer token was sent
+        solution: Check the storefront key is active, and log in to obtain a customer accessToken
 
 ---
 
-# Get Customer Order
+# Get an Order of the Customer
 
 Retrieve detailed information for a specific customer order by its ID. Customers can only access their own orders — requesting another customer's order returns a 404, preventing enumeration attacks.
 
@@ -184,7 +192,7 @@ GET /api/shop/customer-orders/{id}
 
 ## Response Fields (200 OK)
 
-One order, flat, with four nested blocks at the end. There is no wrapper object.
+One order, flat, with six nested blocks at the end — `items`, `addresses`, `payment`, `shipments`, `invoices` and `refunds`. There is no wrapper object.
 
 ### Identity and status
 
@@ -192,13 +200,24 @@ One order, flat, with four nested blocks at the end. There is no wrapper object.
 |-------|------|-------------|
 | `id` | integer | Internal order ID — the value used in this path. |
 | `incrementId` | string | Order number shown to the customer. |
-| `status` | string | Order status — see [Get Customer Orders](/api/rest-api/shop/customer-orders/get-customer-orders) for the list. |
+| `status` | string | Order status — see [List the Customer's Orders](/api/rest-api/shop/customer-orders/get-customer-orders) for the list. |
 | `channelName` | string | Channel the order was placed on. |
-| `isGuest` | integer | `1` when the order was placed without an account. |
-| `isGift` | integer | `1` when the order was marked as a gift. |
+| `isGuest` | boolean | `true` when the order was placed without an account. |
+| `isGift` | boolean | `true` when the order was marked as a gift. |
 | `customerId` / `channelId` / `cartId` | integer | Related record IDs. |
 | `customerEmail` / `customerFirstName` / `customerLastName` / `customerFullName` | string | Contact details captured at checkout. |
 | `createdAt` / `updatedAt` | string | ISO 8601 timestamps. |
+
+### Cancel and Reorder
+
+These flags come from core's own checks, so a storefront can show or hide the cancel and reorder actions without guessing from `status`.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `canCancel` | boolean | `true` when `POST /api/shop/customer-orders/{id}/cancel` will be accepted. |
+| `hasNonCancelableBooking` | boolean | `true` when a booking on the order has passed the point where it can be canceled. |
+| `canReorder` | boolean | `true` when `POST /api/shop/customer-orders/{id}/reorder` can rebuild the cart from this order. |
+| `haveStockableItems` | boolean | `true` when at least one line is a stock-managed product. |
 
 ### Shipping and discounts
 
@@ -217,6 +236,7 @@ Every monetary figure comes in an order-currency form and a `base*` form in the 
 | Family | Fields |
 |--------|--------|
 | Grand total | `grandTotal`, `baseGrandTotal`, `grandTotalInvoiced`, `baseGrandTotalInvoiced`, `grandTotalRefunded`, `baseGrandTotalRefunded` |
+| Amount due | `totalDue`, `baseTotalDue` |
 | Subtotal | `subTotal`, `baseSubTotal`, `subTotalInvoiced`, `baseSubTotalInvoiced`, `subTotalRefunded`, `baseSubTotalRefunded`, `subTotalInclTax`, `baseSubTotalInclTax` |
 | Discount | `discountPercent`, `discountAmount`, `baseDiscountAmount`, `discountInvoiced`, `baseDiscountInvoiced`, `discountRefunded`, `baseDiscountRefunded` |
 | Tax | `taxAmount`, `baseTaxAmount`, `taxAmountInvoiced`, `baseTaxAmountInvoiced`, `taxAmountRefunded`, `baseTaxAmountRefunded` |
@@ -250,34 +270,71 @@ The `addresses` array holds the billing and shipping addresses, told apart by `a
 | `address` / `city` / `state` / `country` / `postcode` | string | Location, with the street under `address`. |
 | `email` / `phone` | string | Contact details captured with the address. |
 
-### Payment and Shipments
+### Payment
 
-The `payment` block is a single object of `id`, `method`, and `methodTitle`. `shipments` is an array, empty until the order ships.
+The `payment` block is a single object of `id`, `method`, and `methodTitle`, or `null` when the order carries no payment record.
+
+### Shipments
+
+`shipments` is an array, empty until the order ships.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | integer | Shipment record ID. |
+| `shippingNumber` | string | The store's shipment number. |
+| `carrierCode` / `carrierTitle` | string | Carrier code and its label. |
+| `trackNumber` | string | Tracking number as entered by the store. |
+| `totalQty` | integer | Units in this shipment. |
+| `totalWeight` | float | Shipped weight. |
+| `emailSent` | boolean | Whether the shipment email has gone out. |
+| `createdAt` / `updatedAt` | string | ISO 8601 timestamps. |
+| `items` | array | The shipped lines, each with `id`, `orderItemId`, `qty`, and `weight`. |
+
+### Invoices and Refunds
+
+`invoices` and `refunds` are arrays, each empty until the store raises one. They let an order page show what has been billed and returned without a second call.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | integer | Invoice or refund record ID. |
+| `incrementId` | string | The number on the document. |
+| `createdAt` | string | ISO 8601 timestamp. |
+| `subTotal` / `baseSubTotal` / `subTotalInclTax` / `baseSubTotalInclTax` | float | Line total. `*InclTax` is on invoices only. |
+| `grandTotal` / `baseGrandTotal` | float | Document total. |
+| `taxAmount` / `baseTaxAmount` | float | Tax on the document. |
+| `shippingAmount` / `baseShippingAmount` / `shippingAmountInclTax` / `baseShippingAmountInclTax` | float | Shipping on the document. `*InclTax` is on invoices only. |
+| `discountAmount` / `baseDiscountAmount` | float | Discount on the document. |
+| `adjustmentFee` / `baseAdjustmentFee` / `adjustmentRefund` / `baseAdjustmentRefund` | float | Refund adjustments. Refunds only. |
+| `items` | array | The invoiced or refunded lines. |
+
+A fuller invoice, with its own addresses and a PDF link, is on [Get an Invoice of the Customer](/api/rest-api/shop/customer-invoices/get-customer-invoice).
 
 ## Error Responses
 
 | Status | Body `detail` | Cause |
 |--------|---------------|-------|
 | `404` | `Customer order with ID "999999" not found` | No such order, **or** the order belongs to another customer. The two cases are deliberately indistinguishable. |
-| `403` | `Unauthenticated. Please login to perform this action` | No customer Bearer token was sent. |
-| `401` | — | The storefront key header was missing or wrong. |
+| `403` | `Unauthenticated. Please login to perform this action` | The storefront key is invalid or inactive (`invalid_key`), or no customer token was sent. Customer operations answer a missing customer token with `403` rather than `401`. |
+| `401` | — | The `X-STOREFRONT-KEY` header is missing (`missing_key`), or the customer token is present but invalid. |
 
 ## Use Cases
 
-- **Order detail page** — one call returns the lines, both addresses, and the payment method, so no follow-up fetches are needed.
+- **Order detail page** — one call returns the lines, both addresses, the payment method, and the shipment, invoice and refund documents, so no follow-up fetches are needed.
 - **"Partially shipped" badge** — compare `qtyShipped` against `qtyOrdered` per line; the order-level `status` alone does not show partial fulfilment.
-- **Refund summary** — the `*Refunded` figures state what was actually returned, which the order total does not reflect.
-- **Reorder** — `items[].productId` and `qtyOrdered` are enough to rebuild a cart.
+- **Refund summary** — the `*Refunded` figures state what was actually returned, which the order total does not reflect, and the `refunds` array lists the credit memos behind them.
+- **Reorder** — `canReorder` gates the button, and `POST /api/shop/customer-orders/{id}/reorder` refills the cart from the order in one call.
+- **Cancel** — `canCancel` gates the button, and `POST /api/shop/customer-orders/{id}/cancel` submits the request.
 
 ## Best Practices
 
 - **Show `incrementId`, keep `id`** — the increment ID is the number on the customer's confirmation email; the plain `id` is internal and addresses this endpoint.
-- **Read the `Invoiced` and `Refunded` variants before showing "amount paid"** — `grandTotal` is what was ordered, not what has been billed.
-- **Do not treat an empty `shipments` array as an error** — it simply means nothing has shipped yet.
+- **Read the `Invoiced` and `Refunded` variants before showing "amount paid"** — `grandTotal` is what was ordered, not what has been billed; `totalDue` is what is still owed.
+- **Gate the actions on `canCancel` and `canReorder`, not on `status`** — core's own checks sit behind those flags, so a button driven by `status` alone offers cancels the API will refuse.
+- **Do not treat an empty `shipments`, `invoices` or `refunds` array as an error** — each is empty until the store raises that document.
 - **Split `addresses` by `addressType`** — both live in one array, and a page that renders `addresses[0]` as billing will be wrong whenever the order shipped first.
 
 ## Related Resources
 
-- [Get All Customer Orders](/api/rest-api/shop/customer-orders/get-customer-orders) — the customer's order history
-- [Place Order](/api/rest-api/shop/checkout/place-order) — turn the prepared cart into an order
-- [Get Customer Profile](/api/rest-api/shop/customers/get-customer-profile) — read the authenticated customer's account details
+- [List the Customer's Orders](/api/rest-api/shop/customer-orders/get-customer-orders) — the customer's order history
+- [Place the Order](/api/rest-api/shop/checkout/place-order) — turn the prepared cart into an order
+- [Get the Customer Profile](/api/rest-api/shop/customers/get-customer-profile) — read the authenticated customer's account details

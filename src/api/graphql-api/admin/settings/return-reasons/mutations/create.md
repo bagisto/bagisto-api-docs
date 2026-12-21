@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gql
-    title: Create RMA reason
+    title: Create an RMA Reason
     query: |
       mutation CreateAdminRmaReason($input: createAdminRmaReasonInput!) {
         createAdminRmaReason(input: $input) {
@@ -56,7 +56,7 @@ examples:
       }
 ---
 
-# Create RMA reason
+# Create an RMA Reason
 
 Creates a new RMA reason. Permission: `sales.rma.reasons.create`.
 

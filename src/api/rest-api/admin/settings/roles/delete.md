@@ -3,14 +3,14 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Delete Role
+    title: Delete a Role
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/settings/roles/3" -H "Authorization: Bearer <token>"
     response: |
       { "message": "Role deleted." }
 ---
 
-# Delete Role
+# Delete a Role
 
 ### Two guards (HTTP 400)
 

@@ -40,7 +40,7 @@ examples:
       }
 ---
 
-# CMS Page — Delete
+# Delete a CMS Page (GraphQL)
 
 Deletes a CMS page. Equivalent to [`DELETE /api/admin/cms/pages/{id}`](/api/rest-api/admin/cms/pages-delete).
 

@@ -2,10 +2,10 @@
 outline: false
 examples:
   - id: create-compare-item
-    title: Add Product to Compare List
+    title: Add a Product to Compare List
     description: Add a product to the authenticated customer's comparison list.
     request: |
-      POST /api/shop/compare_items
+      POST /api/shop/compare-items
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
       Authorization: Bearer <accessToken>
@@ -24,13 +24,13 @@ examples:
         "customer": "/api/shop/customers/122"
       }
     commonErrors:
-      - error: 400 Bad Request — Product ID is required
+      - error: 422 Unprocessable Entity — Product ID is required
         cause: productId was missing from the body
         solution: Send productId as a numeric product ID
-      - error: 400 Bad Request — This product is already in your comparison list
+      - error: 422 Unprocessable Entity — This product is already in your comparison list
         cause: The customer already added this product
-        solution: Read the list first, or treat the 400 as "already added" in the UI
-      - error: 404 Not Found — Product not found
+        solution: Read the list first, or treat the 422 as "already added" in the UI
+      - error: 422 Unprocessable Entity — Product not found
         cause: No product carries that ID
         solution: Use an ID returned by the product endpoints
       - error: 403 Forbidden
@@ -39,14 +39,14 @@ examples:
 
 ---
 
-# Create Compare Item
+# Add a Product to Compare List
 
 Add a product to the authenticated customer's comparison list.
 
 ## Endpoint
 
 ```
-POST /api/shop/compare_items
+POST /api/shop/compare-items
 ```
 
 ## Request Headers
@@ -75,14 +75,14 @@ The created comparison row. Product and customer come back as **path references,
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | integer | New comparison row ID. Keep it for [Delete](/api/rest-api/shop/compare/delete). |
+| `id` | integer | New comparison row ID. Keep it to call [Remove a Compare Item](/api/rest-api/shop/compare/delete) later. |
 | `product` | string | Path of the compared product, e.g. `/api/shop/products/126`. |
 | `customer` | string | Path of the owning customer. |
 | `createdAt` / `updatedAt` | string | ISO 8601 timestamps. |
 
 ## Behaviour
 
-- Adding a product that is already on the list is **rejected** with `400`; it is not a silent no-op, and there is no toggle endpoint here as there is for the wishlist.
+- Adding a product that is already on the list is **rejected** with `422`; it is not a silent no-op, and there is no toggle endpoint here as there is for the wishlist.
 - The list is not channel-scoped, so an item added on one channel appears on all of them.
 - Any product type can be added; comparison reads the products separately, so no option choices are stored.
 
@@ -93,12 +93,12 @@ The created comparison row. Product and customer come back as **path references,
 
 ## Best Practices
 
-- **Handle `400` as "already added"** — the message names that case explicitly, and it is the common outcome of a double tap.
+- **Handle `422` as "already added"** — the message names that case explicitly, and it is the common outcome of a double tap.
 - **Do not render from this response** — it carries no name, price, or attributes.
 - **Cap the set client-side** — the API imposes no limit, and a comparison table with a dozen columns is unusable.
 
 ## Related Resources
 
-- [Get Compare Items](/api/rest-api/shop/compare/list) — the customer's comparison rows
-- [Delete Compare Item](/api/rest-api/shop/compare/delete) — remove one comparison row
+- [List Compare Items](/api/rest-api/shop/compare/list) — the customer's comparison rows
+- [Remove a Compare Item](/api/rest-api/shop/compare/delete) — remove one comparison row
 - [Delete All Compare Items](/api/rest-api/shop/compare/delete-all) — clear the whole comparison list

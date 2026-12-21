@@ -5,9 +5,9 @@ examples:
     title: Delete All Wishlist Items
     description: Remove all wishlist items for the authenticated customer. Returns the count of deleted items.
     query: |
-      mutation DeleteAllWishlists {
-        createDeleteAllWishlists(input: {}) {
-          deleteAllWishlists {
+      mutation deleteAllWishlist {
+        deleteAllWishlist(input: {}) {
+          wishlist {
             message
             deletedCount
           }
@@ -18,8 +18,8 @@ examples:
     response: |
       {
         "data": {
-          "createDeleteAllWishlists": {
-            "deleteAllWishlists": {
+          "deleteAllWishlist": {
+            "wishlist": {
               "message": "All wishlist items have been removed successfully",
               "deletedCount": 3
             }
@@ -37,13 +37,15 @@ examples:
 
 ## About
 
-The `createDeleteAllWishlists` mutation removes all items from the authenticated customer's wishlist at once. Use this mutation to:
+The `deleteAllWishlist` mutation removes all items from the authenticated customer's wishlist at once. Use this mutation to:
 
 - Clear the entire wishlist
 - Implement a "Clear All" button on the wishlist page
 - Reset the customer's wishlist state
 
 The wishlist is resolved from the Bearer token, so there is nothing to identify in the input — the mutation always clears the calling customer's own wishlist.
+
+The root field is singular, and so is its payload key: the mutation is named `deleteAllWishlist` and answers under `wishlist`, even though it clears every item.
 
 ## Authentication
 
@@ -67,8 +69,10 @@ Pass an empty input object; `clientMutationId` is the only field the mutation ac
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `deleteAllWishlists.id` | `ID!` | Identifier of the operation result. |
-| `deleteAllWishlists.message` | `String` | Message confirming the wishlist was cleared. |
-| `deleteAllWishlists.deletedCount` | `Int` | Number of items removed. `0` when the wishlist was already empty. |
+| `wishlist` | `deleteAllWishlistPayloadData` | Result of clearing the wishlist. |
+| `wishlist.id` | `ID!` | Identifier of the operation result. |
+| `wishlist._id` | `Int` | Numeric identifier of the operation result. |
+| `wishlist.message` | `String` | Message confirming the wishlist was cleared. |
+| `wishlist.deletedCount` | `Int` | Number of items removed. `0` when the wishlist was already empty. |
 
 Clearing an already-empty wishlist is not an error — the mutation succeeds and returns `deletedCount: 0` with the same message, so a "Clear All" button needs no guard against an empty list.

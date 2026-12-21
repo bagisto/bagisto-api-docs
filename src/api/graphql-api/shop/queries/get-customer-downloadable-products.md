@@ -59,7 +59,7 @@ examples:
                   "downloadCanceled": 0,
                   "status": "available",
                   "downloadUrl": "https://api-demo.bagisto.com/api/shop/customer-downloadable-products/4/download",
-                  "remainingDownloads": "6",
+                  "remainingDownloads": 6,
                   "order": {
                     "_id": 531,
                     "incrementId": "531",
@@ -82,7 +82,7 @@ examples:
                   "downloadCanceled": 0,
                   "status": "available",
                   "downloadUrl": "https://api-demo.bagisto.com/api/shop/customer-downloadable-products/2/download",
-                  "remainingDownloads": "5",
+                  "remainingDownloads": 5,
                   "order": {
                     "_id": 150,
                     "incrementId": "150",
@@ -105,7 +105,7 @@ examples:
                   "downloadCanceled": 0,
                   "status": "expired",
                   "downloadUrl": "https://api-demo.bagisto.com/api/shop/customer-downloadable-products/1/download",
-                  "remainingDownloads": "0",
+                  "remainingDownloads": 0,
                   "order": {
                     "_id": 149,
                     "incrementId": "149",
@@ -231,7 +231,7 @@ examples:
       }
 ---
 
-# Get Customer Downloadable Products
+# List the Customer's Downloadable Products
 
 Retrieve a paginated list of downloadable product purchases belonging to the authenticated customer. This is a **read-only** API — customers can view their purchased downloadable links, check download status, and see remaining downloads.
 

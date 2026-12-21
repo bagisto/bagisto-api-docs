@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-get-return
-    title: Get Return
+    title: Get One RMA Request
     description: Full detail of a single return request — the returned item, images, status, order/customer context, whether it can be reopened, and the status transitions the admin may set next.
     query: |
       curl -X GET "https://your-domain.com/api/admin/rma/requests/12" \
@@ -52,7 +52,7 @@ examples:
       }
 ---
 
-# Get Return
+# Get One RMA Request
 
 Returns the full detail of a single RMA request: the returned `item`, proof `images`, status, order/customer context, the `canReopen` flag, and the `availableStatuses` transitions the admin may set next.
 

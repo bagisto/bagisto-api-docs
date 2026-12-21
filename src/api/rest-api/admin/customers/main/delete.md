@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-delete
-    title: Delete Customer
+    title: Delete a Customer
     description: Refuses with HTTP 400 if the customer has any pending/processing orders.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/customers/14" \
@@ -12,7 +12,7 @@ examples:
       { "message": "Customer deleted." }
 ---
 
-# Delete Customer
+# Delete a Customer
 
 See the [Customers menu overview](/api/rest-api/admin/customers/main/) for the full feature flow.
 

@@ -18,10 +18,10 @@ examples:
     commonErrors:
       - error: Not Found (404)
         cause: Image or its parent product not found
-        solution: Verify both `{productId}` and `{id}` exist and `{id}` belongs to `{productId}`
+        solution: Verify both `{product_id}` and `{id}` exist and `{id}` belongs to `{product_id}`
 ---
 
-# Product Images — Delete
+# Delete a Product Image
 
 Removes a single product image — both the DB row and the file on storage.
 
@@ -29,14 +29,14 @@ Removes a single product image — both the DB row and the file on storage.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/catalog/products/{productId}/images/{id}` | DELETE |
+| `/api/admin/catalog/products/{product_id}/images/{id}` | DELETE |
 
 ## Path parameters
 
 | Field | Type | Required | Notes |
 |-------|------|----------|-------|
-| `productId` | integer | yes | Parent product ID. |
-| `id` | integer | yes | Image ID — must belong to `{productId}`. |
+| `product_id` | integer | yes | Parent product ID. |
+| `id` | integer | yes | Image ID — must belong to `{product_id}`. |
 
 ## Response
 

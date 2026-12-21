@@ -273,7 +273,7 @@ examples:
 
 ---
 
-# Get Customer Reviews
+# List Reviews Submitted by the Authenticated Customer
 
 ## About
 
@@ -313,21 +313,21 @@ X-STOREFRONT-KEY: <storefrontKey>
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `edges` | `[CustomerReviewEdge!]` | Array of review edges with cursor and node. |
+| `edges` | `[CustomerReviewEdge]` | Array of review edges with cursor and node. |
 | `edges.cursor` | `String!` | Cursor for this edge, used in pagination. |
-| `edges.node` | `CustomerReview!` | The customer review object. |
+| `edges.node` | `CustomerReview` | The customer review object. |
 | `edges.node.id` | `ID!` | IRI identifier (e.g. `/api/shop/customer-reviews/1`). |
 | `edges.node._id` | `Int!` | Numeric database ID. |
 | `edges.node.title` | `String!` | Review title. |
-| `edges.node.comment` | `String!` | Review body text. |
+| `edges.node.comment` | `String` | Review body text. |
 | `edges.node.rating` | `Int!` | Star rating (1–5). |
 | `edges.node.status` | `String!` | Review status: `pending`, `approved`, or `disapproved`. |
 | `edges.node.name` | `String!` | Reviewer display name. |
-| `edges.node.product` | `Product!` | Associated product with id, _id, sku, type. |
-| `edges.node.customer` | `Customer!` | Customer who wrote the review with id, _id. |
-| `edges.node.createdAt` | `DateTime!` | ISO 8601 creation timestamp. |
-| `edges.node.updatedAt` | `DateTime!` | ISO 8601 last update timestamp. |
-| `pageInfo` | `PageInfo!` | Pagination metadata. |
+| `edges.node.product` | `Product` | Associated product with id, _id, sku, type. |
+| `edges.node.customer` | `Customer` | Customer who wrote the review with id, _id. |
+| `edges.node.createdAt` | `String` | ISO 8601 creation timestamp. |
+| `edges.node.updatedAt` | `String` | ISO 8601 last update timestamp. |
+| `pageInfo` | `CustomerReviewPageInfo!` | Pagination metadata. |
 | `pageInfo.hasNextPage` | `Boolean!` | Whether more pages exist forward. |
 | `pageInfo.hasPreviousPage` | `Boolean!` | Whether more pages exist backward. |
 | `pageInfo.startCursor` | `String` | Cursor for first item in page. |

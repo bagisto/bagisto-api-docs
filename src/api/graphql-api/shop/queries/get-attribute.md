@@ -50,17 +50,17 @@ examples:
             "validation": null,
             "regex": null,
             "position": 26,
-            "isRequired": "0",
-            "isUnique": "0",
-            "isFilterable": "1",
-            "isComparable": "0",
-            "isConfigurable": "1",
-            "isUserDefined": "1",
-            "isVisibleOnFront": "0",
-            "valuePerLocale": "0",
-            "valuePerChannel": "0",
+            "isRequired": false,
+            "isUnique": false,
+            "isFilterable": true,
+            "isComparable": false,
+            "isConfigurable": true,
+            "isUserDefined": true,
+            "isVisibleOnFront": false,
+            "valuePerLocale": false,
+            "valuePerChannel": false,
             "defaultValue": null,
-            "enableWysiwyg": "0",
+            "enableWysiwyg": false,
             "createdAt": "2023-11-02T16:40:10+05:30",
             "updatedAt": "2023-12-06T12:52:51+05:30",
             "columnName": "integer_value",
@@ -192,17 +192,17 @@ examples:
                 "validation": null,
                 "regex": null,
                 "position": 26,
-                "isRequired": "0",
-                "isUnique": "0",
-                "isFilterable": "1",
-                "isComparable": "0",
-                "isConfigurable": "1",
-                "isUserDefined": "1",
-                "isVisibleOnFront": "0",
-                "valuePerLocale": "0",
-                "valuePerChannel": "0",
+                "isRequired": false,
+                "isUnique": false,
+                "isFilterable": true,
+                "isComparable": false,
+                "isConfigurable": true,
+                "isUserDefined": true,
+                "isVisibleOnFront": false,
+                "valuePerLocale": false,
+                "valuePerChannel": false,
                 "defaultValue": null,
-                "enableWysiwyg": "0",
+                "enableWysiwyg": false,
                 "createdAt": "2023-11-02T16:40:10+05:30",
                 "updatedAt": "2023-12-06T12:52:51+05:30",
                 "columnName": "integer_value",
@@ -220,7 +220,7 @@ examples:
                                 "translation": {
                                     "id": "/api/attribute_option_translations/1",
                                     "_id": 1,
-                                    "attributeOptionId": "1",
+                                    "attributeOptionId": 1,
                                     "locale": "en",
                                     "label": "Red"
                                 },
@@ -230,7 +230,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/84",
                                                 "_id": 84,
-                                                "attributeOptionId": "1",
+                                                "attributeOptionId": 1,
                                                 "locale": "ar",
                                                 "label": ""
                                             }
@@ -239,7 +239,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/1",
                                                 "_id": 1,
-                                                "attributeOptionId": "1",
+                                                "attributeOptionId": 1,
                                                 "locale": "en",
                                                 "label": "Red"
                                             }
@@ -267,7 +267,7 @@ examples:
                                 "translation": {
                                     "id": "/api/attribute_option_translations/2",
                                     "_id": 2,
-                                    "attributeOptionId": "2",
+                                    "attributeOptionId": 2,
                                     "locale": "en",
                                     "label": "Green"
                                 },
@@ -277,7 +277,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/85",
                                                 "_id": 85,
-                                                "attributeOptionId": "2",
+                                                "attributeOptionId": 2,
                                                 "locale": "ar",
                                                 "label": ""
                                             }
@@ -286,7 +286,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/2",
                                                 "_id": 2,
-                                                "attributeOptionId": "2",
+                                                "attributeOptionId": 2,
                                                 "locale": "en",
                                                 "label": "Green"
                                             }
@@ -314,7 +314,7 @@ examples:
                                 "translation": {
                                     "id": "/api/attribute_option_translations/3",
                                     "_id": 3,
-                                    "attributeOptionId": "3",
+                                    "attributeOptionId": 3,
                                     "locale": "en",
                                     "label": "Yellow"
                                 },
@@ -324,7 +324,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/86",
                                                 "_id": 86,
-                                                "attributeOptionId": "3",
+                                                "attributeOptionId": 3,
                                                 "locale": "ar",
                                                 "label": ""
                                             }
@@ -333,7 +333,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/3",
                                                 "_id": 3,
-                                                "attributeOptionId": "3",
+                                                "attributeOptionId": 3,
                                                 "locale": "en",
                                                 "label": "Yellow"
                                             }
@@ -361,7 +361,7 @@ examples:
                                 "translation": {
                                     "id": "/api/attribute_option_translations/4",
                                     "_id": 4,
-                                    "attributeOptionId": "4",
+                                    "attributeOptionId": 4,
                                     "locale": "en",
                                     "label": "Black"
                                 },
@@ -371,7 +371,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/87",
                                                 "_id": 87,
-                                                "attributeOptionId": "4",
+                                                "attributeOptionId": 4,
                                                 "locale": "ar",
                                                 "label": ""
                                             }
@@ -380,7 +380,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/4",
                                                 "_id": 4,
-                                                "attributeOptionId": "4",
+                                                "attributeOptionId": 4,
                                                 "locale": "en",
                                                 "label": "Black"
                                             }
@@ -408,7 +408,7 @@ examples:
                                 "translation": {
                                     "id": "/api/attribute_option_translations/5",
                                     "_id": 5,
-                                    "attributeOptionId": "5",
+                                    "attributeOptionId": 5,
                                     "locale": "en",
                                     "label": "White"
                                 },
@@ -418,7 +418,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/88",
                                                 "_id": 88,
-                                                "attributeOptionId": "5",
+                                                "attributeOptionId": 5,
                                                 "locale": "ar",
                                                 "label": ""
                                             }
@@ -427,7 +427,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/5",
                                                 "_id": 5,
-                                                "attributeOptionId": "5",
+                                                "attributeOptionId": 5,
                                                 "locale": "en",
                                                 "label": "White"
                                             }
@@ -455,7 +455,7 @@ examples:
                                 "translation": {
                                     "id": "/api/attribute_option_translations/39",
                                     "_id": 39,
-                                    "attributeOptionId": "39",
+                                    "attributeOptionId": 39,
                                     "locale": "en",
                                     "label": "Orange"
                                 },
@@ -465,7 +465,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/89",
                                                 "_id": 89,
-                                                "attributeOptionId": "39",
+                                                "attributeOptionId": 39,
                                                 "locale": "ar",
                                                 "label": ""
                                             }
@@ -474,7 +474,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/39",
                                                 "_id": 39,
-                                                "attributeOptionId": "39",
+                                                "attributeOptionId": 39,
                                                 "locale": "en",
                                                 "label": "Orange"
                                             }
@@ -502,7 +502,7 @@ examples:
                                 "translation": {
                                     "id": "/api/attribute_option_translations/41",
                                     "_id": 41,
-                                    "attributeOptionId": "41",
+                                    "attributeOptionId": 41,
                                     "locale": "en",
                                     "label": "Blue"
                                 },
@@ -512,7 +512,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/90",
                                                 "_id": 90,
-                                                "attributeOptionId": "41",
+                                                "attributeOptionId": 41,
                                                 "locale": "ar",
                                                 "label": ""
                                             }
@@ -521,7 +521,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/41",
                                                 "_id": 41,
-                                                "attributeOptionId": "41",
+                                                "attributeOptionId": 41,
                                                 "locale": "en",
                                                 "label": "Blue"
                                             }
@@ -549,7 +549,7 @@ examples:
                                 "translation": {
                                     "id": "/api/attribute_option_translations/42",
                                     "_id": 42,
-                                    "attributeOptionId": "42",
+                                    "attributeOptionId": 42,
                                     "locale": "en",
                                     "label": "Pink"
                                 },
@@ -559,7 +559,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/91",
                                                 "_id": 91,
-                                                "attributeOptionId": "42",
+                                                "attributeOptionId": 42,
                                                 "locale": "ar",
                                                 "label": ""
                                             }
@@ -568,7 +568,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/42",
                                                 "_id": 42,
-                                                "attributeOptionId": "42",
+                                                "attributeOptionId": 42,
                                                 "locale": "en",
                                                 "label": "Pink"
                                             }
@@ -596,7 +596,7 @@ examples:
                                 "translation": {
                                     "id": "/api/attribute_option_translations/43",
                                     "_id": 43,
-                                    "attributeOptionId": "43",
+                                    "attributeOptionId": 43,
                                     "locale": "en",
                                     "label": "Purple"
                                 },
@@ -606,7 +606,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/92",
                                                 "_id": 92,
-                                                "attributeOptionId": "43",
+                                                "attributeOptionId": 43,
                                                 "locale": "ar",
                                                 "label": ""
                                             }
@@ -615,7 +615,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/43",
                                                 "_id": 43,
-                                                "attributeOptionId": "43",
+                                                "attributeOptionId": 43,
                                                 "locale": "en",
                                                 "label": "Purple"
                                             }
@@ -643,7 +643,7 @@ examples:
                                 "translation": {
                                     "id": "/api/attribute_option_translations/46",
                                     "_id": 46,
-                                    "attributeOptionId": "46",
+                                    "attributeOptionId": 46,
                                     "locale": "en",
                                     "label": "Grey"
                                 },
@@ -653,7 +653,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/93",
                                                 "_id": 93,
-                                                "attributeOptionId": "46",
+                                                "attributeOptionId": 46,
                                                 "locale": "ar",
                                                 "label": ""
                                             }
@@ -662,7 +662,7 @@ examples:
                                             "node": {
                                                 "id": "/api/attribute_option_translations/46",
                                                 "_id": 46,
-                                                "attributeOptionId": "46",
+                                                "attributeOptionId": 46,
                                                 "locale": "en",
                                                 "label": "Grey"
                                             }
@@ -694,7 +694,7 @@ examples:
                             "node": {
                                 "id": "/api/attribute_translations/52",
                                 "_id": 52,
-                                "attributeId": "23",
+                                "attributeId": 23,
                                 "locale": "ar",
                                 "name": ""
                             },
@@ -704,7 +704,7 @@ examples:
                             "node": {
                                 "id": "/api/attribute_translations/23",
                                 "_id": 23,
-                                "attributeId": "23",
+                                "attributeId": 23,
                                 "locale": "en",
                                 "name": "Color"
                             },
@@ -721,13 +721,14 @@ examples:
                 }
             }
         }
+      }
     commonErrors:
       - error: INVALID_FIELD
         cause: Requested field does not exist
         solution: Check available attribute fields in schema
 ---
 
-# Get Attribute
+# Get a Single Attribute by ID
 
 ## About
 
@@ -846,7 +847,7 @@ An option's `_id` is the value the product listing expects, keyed by the attribu
 
 ```json
 {
-  "filter": "{"color": "3"}"
+  "filter": "{\"color\": \"3\"}"
 }
 ```
 

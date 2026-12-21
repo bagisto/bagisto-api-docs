@@ -15,8 +15,8 @@ The **Return Statuses** menu is part of the store's **RMA (Returns) settings**. 
 | [Create]( ./mutations/create ) | `createAdminRmaStatus` mutation |
 | [Update]( ./mutations/update ) | `updateAdminRmaStatus` mutation |
 | [Delete]( ./mutations/delete ) | `deleteAdminRmaStatus` mutation |
-| [Mass delete]( ./mutations/mass-delete ) | `createAdminRmaStatusMassDelete` mutation |
-| [Mass update status]( ./mutations/mass-update-status ) | `createAdminRmaStatusMassUpdateStatus` mutation |
+| [Mass delete]( ./mutations/mass-delete ) | `massDeleteAdminRmaStatus` mutation |
+| [Mass update status]( ./mutations/mass-update-status ) | `massUpdateStatusAdminRmaStatus` mutation |
 
 List queries are cursor-paginated Relay connections.
 

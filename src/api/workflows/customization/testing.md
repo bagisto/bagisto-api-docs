@@ -4,7 +4,7 @@ outline: false
 
 # Testing
 
-## The golden rule
+## The Golden Rule
 
 Every Processor and Provider serves BOTH REST and GraphQL. So a REST change can break GraphQL through the shared class. **After any REST change, run the affected resource's GraphQL test before considering it done.**
 
@@ -16,7 +16,7 @@ flowchart LR
   green -- no --> change
 ```
 
-## How tests retain old APIs while building new
+## How Tests Retain Old APIs While Building New
 
 - A resource's REST + GraphQL test files pin the request/response shape. Existing tests are the contract for existing consumers — they must stay green when you add a new endpoint, which proves the old behavior is unchanged.
 - A new endpoint ships with its own REST test AND GraphQL test covering the happy path and edge cases (missing input, unauthenticated, permission denied). The new tests guard the new behavior; the untouched old tests guard the old.

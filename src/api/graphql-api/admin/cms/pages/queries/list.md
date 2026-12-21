@@ -127,7 +127,7 @@ examples:
       }
 ---
 
-# CMS Pages — List
+# List CMS Pages (GraphQL)
 
 Equivalent to [`GET /api/admin/cms/pages`](/api/rest-api/admin/cms/pages-list). Cursor pagination via `first` / `after`.
 

@@ -5,9 +5,9 @@ examples:
     title: Mass Delete Inventory Sources
     description: Delete several inventory sources by numeric id in one call.
     query: |
-      mutation CreateAdminSettingsInventorySourceMassDelete($input: createAdminSettingsInventorySourceMassDeleteInput!) {
-        createAdminSettingsInventorySourceMassDelete(input: $input) {
-          adminSettingsInventorySourceMassDelete {
+      mutation MassDeleteAdminSettingsInventorySource($input: massDeleteAdminSettingsInventorySourceInput!) {
+        massDeleteAdminSettingsInventorySource(input: $input) {
+          adminSettingsInventorySource {
             deleted
             message
           }
@@ -22,8 +22,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminSettingsInventorySourceMassDelete": {
-            "adminSettingsInventorySourceMassDelete": {
+          "massDeleteAdminSettingsInventorySource": {
+            "adminSettingsInventorySource": {
               "deleted": [
                 64,
                 65
@@ -45,7 +45,7 @@ For field meanings and the delete guards, see the [Inventory Sources overview](/
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminSettingsInventorySourceMassDelete(input:)` | Mutation | Delete inventory sources in bulk |
+| `massDeleteAdminSettingsInventorySource(input:)` | Mutation | Delete inventory sources in bulk |
 
 `input.indices` is an array of **numeric** ids. An empty array is rejected (equivalent to HTTP 422 on REST). The same [delete guards](/api/graphql-api/admin/settings/inventory-sources/#delete-guards) apply per id — the batch is refused if it would empty the table or if any id is still referenced by product inventories.
 

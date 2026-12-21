@@ -1,4 +1,4 @@
-# Shop API - Attribute Options
+# Work with Attribute Options
 
 Retrieve attribute options for products in your Bagisto store, including color swatches, size options, and other product variants.
 
@@ -17,7 +17,7 @@ Attribute options represent the values available for product attributes (e.g., "
   "swatchValue": "#e10e0e",
   "swatchValueUrl": null,
   "translation": {
-    "id": "/api/attribute_option_translations/1",
+    "id": "/api/shop/attribute-option-translations/1",
     "locale": "en",
     "label": "Red"
   }
@@ -26,18 +26,16 @@ Attribute options represent the values available for product attributes (e.g., "
 
 ## Get Attribute Options
 
-Retrieve all options for a specific attribute with pagination support.
+`attributeOptions` returns the options of **every** attribute, ordered by ID, with cursor pagination. It takes no attribute filter — to read the options of one attribute, query that attribute and select its `options` connection, as [Get Attribute Options via Attribute](#get-attribute-options-via-attribute) shows.
 
 ### Query
 
 ```graphql
 query GetAttributeOptions(
-  $attributeId: Int!
   $first: Int
   $after: String
 ) {
   attributeOptions(
-    attributeId: $attributeId
     first: $first
     after: $after
   ) {
@@ -70,7 +68,6 @@ query GetAttributeOptions(
 
 ```json
 {
-  "attributeId": 23,
   "first": 10
 }
 ```
@@ -132,11 +129,9 @@ Retrieve attribute options with all available translations.
 
 ```graphql
 query GetAttributeOptionsWithTranslations(
-  $attributeId: Int!
   $first: Int
 ) {
   attributeOptions(
-    attributeId: $attributeId
     first: $first
   ) {
     edges {
@@ -167,7 +162,6 @@ query GetAttributeOptionsWithTranslations(
 
 ```json
 {
-  "attributeId": 23,
   "first": 5
 }
 ```
@@ -189,21 +183,21 @@ query GetAttributeOptionsWithTranslations(
               "edges": [
                 {
                   "node": {
-                    "id": "/api/attribute_option_translations/1",
+                    "id": "/api/shop/attribute-option-translations/1",
                     "locale": "en",
                     "label": "Red"
                   }
                 },
                 {
                   "node": {
-                    "id": "/api/attribute_option_translations/84",
+                    "id": "/api/shop/attribute-option-translations/84",
                     "locale": "ar",
                     "label": "أحمر"
                   }
                 },
                 {
                   "node": {
-                    "id": "/api/attribute_option_translations/167",
+                    "id": "/api/shop/attribute-option-translations/167",
                     "locale": "fr",
                     "label": "Rouge"
                   }
@@ -229,11 +223,9 @@ Retrieve color or image swatches for attribute options.
 
 ```graphql
 query GetSwatchOptions(
-  $attributeId: Int!
   $first: Int
 ) {
   attributeOptions(
-    attributeId: $attributeId
     first: $first
   ) {
     edges {
@@ -256,7 +248,6 @@ query GetSwatchOptions(
 
 ```json
 {
-  "attributeId": 24,
   "first": 20
 }
 ```
@@ -300,16 +291,16 @@ query GetSwatchOptions(
 
 ## Get Attribute Options via Attribute
 
-Retrieve options as a nested resource within an attribute query.
+Retrieve options as a nested resource within an attribute query. This is how you read the options of one attribute — the `options` connection is scoped to the attribute you asked for.
 
 ### Query
 
 ```graphql
-query GetAttributeWithOptions($attributeId: String!) {
+query GetAttributeWithOptions($attributeId: ID!) {
   attribute(id: $attributeId) {
     id
     code
-    name
+    adminName
     options(first: 20) {
       edges {
         node {
@@ -337,7 +328,7 @@ query GetAttributeWithOptions($attributeId: String!) {
 
 ```json
 {
-  "attributeId": "/api/shop/attributes/23"
+  "attributeId": 23
 }
 ```
 
@@ -349,7 +340,7 @@ query GetAttributeWithOptions($attributeId: String!) {
     "attribute": {
       "id": "/api/shop/attributes/23",
       "code": "color",
-      "name": "Color",
+      "adminName": "Color",
       "options": {
         "edges": [
           {
@@ -396,8 +387,8 @@ Use cursor-based pagination to navigate through large sets of options.
 ### First Page
 
 ```graphql
-query GetFirstPage($attributeId: Int!) {
-  attributeOptions(attributeId: $attributeId, first: 10) {
+query GetFirstPage {
+  attributeOptions(first: 10) {
     edges {
       node {
         id
@@ -417,11 +408,9 @@ query GetFirstPage($attributeId: Int!) {
 
 ```graphql
 query GetNextPage(
-  $attributeId: Int!
   $cursor: String!
 ) {
   attributeOptions(
-    attributeId: $attributeId
     first: 10
     after: $cursor
   ) {
@@ -444,29 +433,36 @@ query GetNextPage(
 
 ```json
 {
-  "attributeId": 23,
   "cursor": "MQ=="
 }
 ```
 
 ## Get All Options for a Product's Attributes
 
-Retrieve all attribute options for a specific product.
+Retrieve the options a configurable product's buyer can choose from. `superAttributes` lists the attributes the product varies on, each with its own `options` connection.
 
 ### Query
 
 ```graphql
-query GetProductAttributeOptions($productId: String!) {
+query GetProductAttributeOptions($productId: ID!) {
   product(id: $productId) {
     id
     name
-    attributes {
+    superAttributes {
       edges {
         node {
           id
           code
-          label
-          attributeId
+          adminName
+          options(first: 20) {
+            edges {
+              node {
+                id
+                adminName
+                swatchValue
+              }
+            }
+          }
         }
       }
     }
@@ -478,7 +474,7 @@ query GetProductAttributeOptions($productId: String!) {
 
 ```json
 {
-  "productId": "1"
+  "productId": 1
 }
 ```
 
@@ -488,24 +484,44 @@ query GetProductAttributeOptions($productId: String!) {
 {
   "data": {
     "product": {
-      "id": "1",
+      "id": "/api/shop/products/1",
       "name": "Awesome Shirt",
-      "attributes": {
+      "superAttributes": {
         "edges": [
           {
             "node": {
-              "id": "/api/shop/attributes/1",
+              "id": "/api/shop/attributes/23",
               "code": "color",
-              "label": "Color",
-              "attributeId": 1
+              "adminName": "Color",
+              "options": {
+                "edges": [
+                  {
+                    "node": {
+                      "id": "/api/shop/attribute-options/1",
+                      "adminName": "Red",
+                      "swatchValue": "#e10e0e"
+                    }
+                  }
+                ]
+              }
             }
           },
           {
             "node": {
-              "id": "/api/shop/attributes/2",
+              "id": "/api/shop/attributes/24",
               "code": "size",
-              "label": "Size",
-              "attributeId": 2
+              "adminName": "Size",
+              "options": {
+                "edges": [
+                  {
+                    "node": {
+                      "id": "/api/shop/attribute-options/6",
+                      "adminName": "S",
+                      "swatchValue": null
+                    }
+                  }
+                ]
+              }
             }
           }
         ]
@@ -515,6 +531,8 @@ query GetProductAttributeOptions($productId: String!) {
 }
 ```
 
+For a product of any other type, read the values it actually carries through `attributeValues`, where each node pairs a `value` with the `attribute` it belongs to.
+
 ## Filter Products by Attribute Option
 
 Search for products that have a specific attribute option.
@@ -523,13 +541,13 @@ Search for products that have a specific attribute option.
 
 ```graphql
 query GetProductsByAttributeOption(
-  $channel: String!
-  $filters: ProductFilterInput
+  $channel: String
+  $filter: String
   $first: Int
 ) {
   products(
     channel: $channel
-    filter: $filters
+    filter: $filter
     first: $first
   ) {
     edges {
@@ -538,12 +556,14 @@ query GetProductsByAttributeOption(
         name
         sku
         price
-        attributes {
+        attributeValues {
           edges {
             node {
-              code
-              label
               value
+              attribute {
+                code
+                adminName
+              }
             }
           }
         }
@@ -553,14 +573,14 @@ query GetProductsByAttributeOption(
 }
 ```
 
+`filter` is a `String` scalar holding a JSON object, not an input object — the attribute code is the key and the option ID is the value. See [Get Products](/api/graphql-api/shop/queries/get-products) for every accepted filter key.
+
 ### Variables
 
 ```json
 {
   "channel": "default",
-  "filters": {
-    "color": "1"
-  },
+  "filter": "{\"color\": \"1\"}",
   "first": 20
 }
 ```
@@ -574,17 +594,19 @@ query GetProductsByAttributeOption(
       "edges": [
         {
           "node": {
-            "id": "1",
+            "id": "/api/shop/products/1",
             "name": "Red Shirt",
             "sku": "SHIRT-RED-01",
             "price": "29.99",
-            "attributes": {
+            "attributeValues": {
               "edges": [
                 {
                   "node": {
-                    "code": "color",
-                    "label": "Color",
-                    "value": "Red"
+                    "value": "1",
+                    "attribute": {
+                      "code": "color",
+                      "adminName": "Color"
+                    }
                   }
                 }
               ]
@@ -608,6 +630,7 @@ query GetProductsByAttributeOption(
 | `adminName` | String | Admin-facing option name (e.g., "Red", "Large") |
 | `sortOrder` | Int | Display order of the option |
 | `swatchValue` | String | Hex color code (for color attributes) or text value |
+| `swatchFileName` | String | Stored file name of the swatch image |
 | `swatchValueUrl` | String | URL to swatch image file |
 | `translation` | Object | Single translation for current locale |
 | `translations` | Connection | Collection of all translations with pagination |
@@ -616,24 +639,29 @@ query GetProductsByAttributeOption(
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | String | Translation ID |
+| `id` | String | Resource identifier of the translation row. It serves no REST endpoint of its own — prefer `_id`. |
+| `_id` | Int | Numeric translation ID |
+| `attributeOptionId` | String | ID of the option the translation belongs to |
 | `locale` | String | Language locale code (e.g., "en", "ar") |
 | `label` | String | Translated label for the option |
+| `swatchAlt` | String | Translated alternative text for the swatch image |
 
 ## Common Use Cases
 
 ### Display Color Swatches in Product Listing
 
 ```graphql
-query GetColorOptions($attributeId: Int!) {
-  attributeOptions(attributeId: $attributeId, first: 50) {
-    edges {
-      node {
-        adminName
-        swatchValue
-        swatchValueUrl
-        translation {
-          label
+query GetColorOptions($attributeId: ID!) {
+  attribute(id: $attributeId) {
+    options(first: 50) {
+      edges {
+        node {
+          adminName
+          swatchValue
+          swatchValueUrl
+          translation {
+            label
+          }
         }
       }
     }
@@ -644,14 +672,16 @@ query GetColorOptions($attributeId: Int!) {
 ### Build Size Guide with Options
 
 ```graphql
-query GetSizeOptions($attributeId: Int!) {
-  attributeOptions(attributeId: $attributeId, first: 100) {
-    edges {
-      node {
-        adminName
-        sortOrder
-        translation {
-          label
+query GetSizeOptions($attributeId: ID!) {
+  attribute(id: $attributeId) {
+    options(first: 50) {
+      edges {
+        node {
+          adminName
+          sortOrder
+          translation {
+            label
+          }
         }
       }
     }
@@ -662,8 +692,8 @@ query GetSizeOptions($attributeId: Int!) {
 ### Multi-language Product Configuration
 
 ```graphql
-query GetMultiLanguageOptions($attributeId: Int!) {
-  attributeOptions(attributeId: $attributeId, first: 20) {
+query GetMultiLanguageOptions {
+  attributeOptions(first: 20) {
     edges {
       node {
         id
@@ -684,15 +714,20 @@ query GetMultiLanguageOptions($attributeId: Int!) {
 
 ## Error Handling
 
-### Missing Attribute ID
+### Unknown Attribute
+
+Reading options through `attribute(id:)` with an ID that resolves to nothing returns `data.attribute` as `null` with an entry in `errors`:
 
 ```json
 {
   "errors": [
     {
-      "message": "Field \"attributeOptions\" argument \"attributeId\" of type \"Int!\" is required but not provided."
+      "message": "Item not found for \"/api/shop/attributes/99999\"."
     }
-  ]
+  ],
+  "data": {
+    "attribute": null
+  }
 }
 ```
 
@@ -708,16 +743,20 @@ query GetMultiLanguageOptions($attributeId: Int!) {
 }
 ```
 
-### Non-existent Attribute
+### Attribute With No Options
+
+An attribute that holds no options — a text or boolean attribute, for instance — returns an empty `options` connection rather than an error:
 
 ```json
 {
   "data": {
-    "attributeOptions": {
-      "edges": [],
-      "pageInfo": {
-        "hasNextPage": false,
-        "endCursor": null
+    "attribute": {
+      "options": {
+        "edges": [],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": null
+        }
       }
     }
   }
@@ -727,7 +766,7 @@ query GetMultiLanguageOptions($attributeId: Int!) {
 ## Best Practices
 
 1. **Use Specific Fields** - Only request the fields you need
-2. **Implement Pagination** - Always use pagination for large option sets
+2. **Implement Pagination** - Always use pagination for large option sets; `first` and `last` default to 10 and are capped at 50
 3. **Cache Results** - Cache attribute options as they change infrequently
 4. **Handle Translations** - Always request translations for multi-language support
 5. **Optimize Images** - Pre-load swatch images for better UX

@@ -3,11 +3,11 @@ outline: false
 apiType: graphql
 examples:
   - id: basic
-    title: Copy Section
+    title: Copy a Section
     query: |
-      mutation duplicateSection($input: createAdminAppearanceSectionDuplicateInput!) {
-        createAdminAppearanceSectionDuplicate(input: $input) {
-          adminAppearanceSectionDuplicate {
+      mutation duplicateSection($input: duplicateAdminAppearanceSectionInput!) {
+        duplicateAdminAppearanceSection(input: $input) {
+          adminAppearanceSection {
             sectionId
             sourceId
             name
@@ -25,8 +25,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminAppearanceSectionDuplicate": {
-            "adminAppearanceSectionDuplicate": {
+          "duplicateAdminAppearanceSection": {
+            "adminAppearanceSection": {
               "sectionId": 12,
               "sourceId": 3,
               "name": "Categories Collections (copy)",
@@ -38,9 +38,15 @@ examples:
       }
 ---
 
-# createAdminAppearanceSectionDuplicate
+# Copy a Section (GraphQL)
 
 Copies a section, including its content in every locale, into the same theme and channel.
+
+## Operation
+
+| Operation | Type | Purpose |
+|-----------|------|---------|
+| `duplicateAdminAppearanceSection` | Mutation | Copy a section and its content |
 
 ## Input fields
 

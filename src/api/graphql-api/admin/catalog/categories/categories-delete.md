@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-category-delete
-    title: Delete Category
+    title: Delete a Category
     description: Delete a category. Refused for the root category or any category referenced as a channel root. The payload returns a snapshot of the deleted record.
     query: |
       mutation DeleteCategory($input: deleteAdminCategoryInput!) {
@@ -36,7 +36,7 @@ examples:
       }
 ---
 
-# Category — Delete (GraphQL)
+# Delete a Category (GraphQL)
 
 Deletes a category. The only input field is `id` (the category IRI). The mutation is **refused** for the root category and for any category referenced as a channel's root category — those return an error and the record is kept. The payload returns a snapshot of the deleted record's scalar fields.
 
@@ -49,4 +49,4 @@ See the [Categories overview](/api/graphql-api/admin/catalog/categories/) for ho
 | Root category or a channel root category | `Root and channel-root categories cannot be deleted.` |
 | Unknown id | `Category not found.` |
 
-For bulk deletion, use [`createAdminCategoryMassDelete`](/api/graphql-api/admin/catalog/categories/categories-mass-delete).
+For bulk deletion, use [`massDeleteAdminCategory`](/api/graphql-api/admin/catalog/categories/categories-mass-delete).

@@ -6,17 +6,17 @@ outline: false
 
 Creating and editing products is the most structured admin flow — seven product types, a two-step create, a partial-update that can silently wipe fields if misused, and separate sub-panels for images, inventory, and prices. This page is the theory; open each linked endpoint page for the exact body.
 
-## Agent-ask inputs
+## Agent-Ask Inputs
 
-- **Integration token** — ask the user; send as `Authorization: Bearer <id>|<token>`. Product create/edit needs the product-create / product-edit permission (else `403`).
+- **Admin credential** — ask the user for the admin's email and password, or an API token from *Settings → API Tokens*; send it as `Authorization: Bearer <token>`. Product create/edit needs the product-create / product-edit permission (else `403`).
 - **Server URL** — ask the user for their Bagisto server's base URL (e.g. `https://store.example.com`) and prefix every endpoint path with it. Never assume localhost or a demo domain.
 
-## Two product endpoints — don't confuse them
+## Two Product Endpoints — Don't Confuse Them
 
 - **`GET /api/admin/catalog/products`** — the full **datagrid listing** (all columns, filters, sort, mass-actions). This is the Products management screen: [list](/api/rest-api/admin/catalog/products/list).
 - **`GET /api/admin/products`** — a **slim Add-Product search** (sku/name/price/image/saleable only) used by [Create-Order](/api/workflows/admin/create-order-flow). Not the product listing.
 
-## First, the schema: attributes → families → products
+## First, The schema: Attributes → Families → Products
 
 A product isn't created in a vacuum — it's built from an **attribute family**, and that family is a grouping of **attributes**. So the build order is schema first, data second:
 
@@ -36,7 +36,7 @@ Attributes are the fields; a family groups them into the product form; a product
 
 So: build (or reuse) the attributes and the family before creating the product. In a fresh store the default family already carries the common attributes, so most tools surface Products first and treat Attributes / Families as configuration screens.
 
-## Create is a two-step wizard
+## Create is a Two-Step Wizard
 
 Mirror the admin panel — **don't send the whole product in one call.**
 
@@ -58,7 +58,7 @@ flowchart TD
 - **Configurable** needs `super_attributes` at step 1 — a map of attribute **code or id → option ids** (both shapes accepted). The backend generates the full variant matrix from it. Omit it and create returns 422.
 - **Booking** sub-types (default / appointment / event / rental / table) and their slots/tickets are configured in step 2, not step 1.
 
-### Step 1 body — by type
+### Step 1 Body — by Type
 
 A simple product needs only three fields:
 
@@ -95,7 +95,7 @@ What each type needs at step 1, and what step 2 fills:
 | configurable | sku + family + `type` + `super_attributes` | attribute values on the parent; variants already generated |
 | booking | sku + family + `type` | attribute values + `booking` (sub-type + slots/tickets) |
 
-### Step 2 body — partial update
+### Step 2 Body — Partial Update
 
 Send only what changed. This sets the English name + price and assigns two categories, leaving everything else intact:
 
@@ -109,7 +109,7 @@ Send only what changed. This sets the English name + price and assigns two categ
 
 Pass `?locale=fr&channel=default` to write translatable values (name, description, meta) into a specific locale — one locale per request.
 
-## Update is a partial PATCH — and has wipe traps
+## Update is a Partial PATCH — and Has Wipe Traps
 
 Send only the fields you change; every family attribute is editable by its **code**. But some structures **replace** on send and others get **wiped if the core full-form path runs** — know which:
 
@@ -120,7 +120,7 @@ Send only the fields you change; every family attribute is editable by its **cod
 
 Gotcha: an attribute-only edit uses a surgical write that touches only the sent values; a structure-bearing edit runs the full-form path that reconstructs current state first. So a partial edit does not clobber booleans/variants/relations — as long as you don't send an empty structure key. **Open the [Update page](/api/rest-api/admin/catalog/products/update) before writing a partial update.**
 
-## Sub-panels (image / inventory / price tabs)
+## Sub-Panels (image / Inventory / Price tabs)
 
 Each is parent-scoped under `/catalog/products/{productId}/…` and mirrors a tab on the edit screen:
 
@@ -132,7 +132,7 @@ Each is parent-scoped under `/catalog/products/{productId}/…` and mirrors a ta
 | **Customer-group prices** | [list](/api/rest-api/admin/catalog/products/customer-group-prices-list) · [create](/api/rest-api/admin/catalog/products/customer-group-prices-create) · [update](/api/rest-api/admin/catalog/products/customer-group-prices-update) · [delete](/api/rest-api/admin/catalog/products/customer-group-prices-delete) (`{ qty, value_type: fixed\|discount, value, customer_group_id }`; null group = all groups; `(qty, group)` unique) |
 | **Downloadable** | [file upload](/api/rest-api/admin/catalog/products/downloadable-upload) · [download](/api/rest-api/admin/catalog/products/downloadable-download) (REST binary) |
 
-## Managing images, videos & files — the flow
+## Managing Images, Videos and Files — the Flow
 
 Uploads follow **two different patterns**. Getting this right matters, because one saves immediately and the other needs a follow-up product update.
 
@@ -148,20 +148,25 @@ flowchart TD
 
 - **Images & videos are one-step.** The upload endpoint **inserts the row and stores the file immediately** and returns the created record. There is no "save it in the product update" step — the upload *is* the save. To change one: delete + re-upload (or reorder images).
 - **Downloadable files are two-step.** The upload endpoint only **stores the file and returns a `path`**. You then set that `path` on the link/sample in the **product update** (`PUT`). This is the only media flow that rides along with the product update.
-- **Variant images** attach to the variant, and a configurable variant is its **own product** — upload to `POST /catalog/products/{variantId}/images` using the variant's id.
+- **Variant images** attach to the variant, and a configurable variant is its **own product** — upload to the variant's own id with `POST /api/admin/catalog/products/{product_id}/images`.
+- **The stored file is not the file you sent.** An image uploaded through the admin API is converted to **webp** and saved under a generated name in `products/{id}/`, exactly as the admin panel stores it. Read the path back from the response; do not construct it from the filename you uploaded. Images stored by earlier releases stay where they are.
 - **A GraphQL admin client uses REST only for the binary.** All uploads are REST multipart (a file cannot travel in GraphQL); reading, reordering, and deleting work over GraphQL. The GraphQL upload mutation is a placeholder that rejects with a pointer to REST.
 
-## Copy & mass-actions
+::: tip Rich text is sanitised on save
+HTML sent to the admin API for a WYSIWYG product attribute — and for CMS pages, email templates and category descriptions — is cleaned before it is stored. Markup your client sends may not be the markup it reads back, so render from the response rather than from what you submitted. Content saved through the API before v3.0.0 keeps its original markup until it is next saved.
+:::
 
-- **[Copy](/api/rest-api/admin/catalog/products/copy)** — `POST /api/admin/catalog/products/{sourceId}/copy`. Refuses a variant (can't copy standalone) → 422. Returns the new product's id + auto-suffixed sku.
+## Copy & Mass-Actions
+
+- **[Copy](/api/rest-api/admin/catalog/products/copy)** — `POST /api/admin/catalog/products/{id}/copy`. Refuses a variant (can't copy standalone) → 422. Returns the new product's id + auto-suffixed sku.
 - **[Mass-delete](/api/rest-api/admin/catalog/products/mass-delete)** · **[Mass-update-status](/api/rest-api/admin/catalog/products/mass-update-status)** — `{ indices: int[] }` (+ `value: 0|1` for status). Best-effort: missing ids silently skipped.
 - **[Export](/api/rest-api/admin/catalog/products/export)** — CSV of the datagrid honouring the listing filters; send `Accept: text/csv`, `?format=csv` only. REST-only.
 
-## GraphQL notes
+## GraphQL Notes
 
-Query fields: `adminCatalogProducts` (list), `adminCatalogProduct` (detail). Mutations: `createAdminCatalogProduct`, `updateAdminCatalogProduct`, `deleteAdminCatalogProduct`, `createAdminCatalogProductCopy`, `createAdminCatalogProductMassDelete`, `createAdminCatalogProductMassUpdateStatus`. On create/update mutations the nested connections (images, variants, …) come back empty — re-query `adminCatalogProduct` for them. On **mass-actions** select the result fields, not a generic `id` (see the [result-field rule](/api/workflows/admin/#graphql-the-must-know-rules)).
+Query fields: `adminCatalogProducts` (list), `adminCatalogProduct` (detail). Mutations: `createAdminCatalogProduct`, `updateAdminCatalogProduct`, `deleteAdminCatalogProduct`, `copyAdminCatalogProduct`, `massDeleteAdminCatalogProduct` and `massUpdateStatusAdminCatalogProduct`, each answering under the payload key `adminCatalogProduct`. On create and update the nested connections (images, variants, …) come back empty — re-query `adminCatalogProduct` for them. A mass action acts on several records, so its payload `id` ends in `0`; read the result fields instead (see the [payload-key rule](/api/workflows/admin/#graphql-the-must-know-rules)).
 
-## Status codes to handle
+## Status Codes to Handle
 
 Every call below links to its **REST** endpoint page for concreteness. The sequence is transport-agnostic — the same flow works over GraphQL with the equivalent query or mutation, and each REST page cross-links to its GraphQL twin. Pick whichever transport your client uses; only the request shape changes, never the order of steps.
 

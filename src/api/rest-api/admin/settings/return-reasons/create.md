@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Create RMA reason
+    title: Create an RMA Reason
     query: |
       curl -X POST "https://your-domain.com/api/admin/rma/reasons" \
         -H "Authorization: Bearer <token>" \
@@ -26,7 +26,7 @@ examples:
       }
 ---
 
-# Create RMA reason
+# Create an RMA Reason
 
 Creates a new RMA reason. Permission: `sales.rma.reasons.create`.
 

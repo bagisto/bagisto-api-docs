@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gql
-    title: Get RMA status
+    title: Get an RMA Status
     query: |
       query AdminRmaStatus($id: ID!) {
         adminRmaStatus(id: $id) {
@@ -39,7 +39,7 @@ examples:
       }
 ---
 
-# Get RMA status
+# Get an RMA Status
 
 Returns a single RMA status by its IRI.
 

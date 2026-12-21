@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-refunds-list
-    title: List Refunds (Datagrid)
+    title: List Refunds
     description: Paginated refunds listing. Every refund column + billing/shipping addresses are populated per row (line items are detail-only).
     query: |
       curl -X GET "https://your-domain.com/api/admin/refunds?per_page=10" \

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-cancel-order
-    title: Cancel Order
+    title: Cancel an Order
     description: Cancel every cancellable item on an order. Returns the updated `OrderDetail` so the client can refresh the order-view screen without a follow-up GET.
     query: |
       curl -X POST "https://your-domain.com/api/admin/orders/2392/cancel" \
@@ -44,7 +44,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# Cancel Order
+# Cancel an Order
 
 Cancels every cancellable item on an order. This is the same action as the
 **Cancel** button on the admin order-view screen, with the same eligibility

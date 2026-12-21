@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-family-update
-    title: Update Attribute Family
+    title: Update an Attribute Family
     description: Update a family. Inside `attribute_groups`, items keyed by numeric id update existing groups; items keyed by `group_*` create new groups; omitted existing ids are deleted.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/catalog/families/4" \
@@ -46,7 +46,7 @@ examples:
         solution: Verify the id with the listing endpoint
 ---
 
-# Attribute Family — Update
+# Update an Attribute Family
 
 Updates an existing attribute family. Mirrors **Catalog → Attribute Families →
 Edit** in the Bagisto admin panel — same partial-update semantics for nested

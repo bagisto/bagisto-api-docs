@@ -27,7 +27,7 @@ examples:
         solution: Send a non-empty integer array
 ---
 
-# CMS Pages — Mass Delete
+# Mass Delete CMS Pages
 
 Bulk-deletes CMS pages.
 

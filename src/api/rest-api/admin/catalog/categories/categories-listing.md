@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-categories-list
-    title: List Catalog Categories (Datagrid)
+    title: List Categories
     description: Paginated, filterable, sortable category list mirroring the Bagisto admin Catalog → Categories datagrid. Returns the standard `{ data, meta }` envelope.
     query: |
       curl -X GET "https://your-domain.com/api/admin/catalog/categories?per_page=10&page=1&status=1&sort=name-asc" \
@@ -48,7 +48,7 @@ examples:
 
 ---
 
-# Catalog Categories — Datagrid Listing
+# List Categories
 
 Paginated, filterable, and sortable category list that mirrors the Bagisto admin
 **Catalog → Categories** datagrid 1:1. This is the authoritative category-management

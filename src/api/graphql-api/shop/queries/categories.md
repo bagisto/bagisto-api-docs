@@ -182,7 +182,7 @@ examples:
                 slug
                 urlPath
               }
-              children(first: 100) {
+              children(first: 50) {
                 edges {
                   node {
                     id
@@ -252,8 +252,8 @@ examples:
                   "status": "0",
                   "logoPath": null,
                   "displayMode": "products_and_description",
-                  "_lft": "1",
-                  "_rgt": "26",
+                  "_lft": 1,
+                  "_rgt": 26,
                   "additional": null,
                   "bannerPath": null,
                   "createdAt": "2024-04-16T16:14:16+05:30",
@@ -316,9 +316,9 @@ examples:
                     "edges": [
                       {
                         "node": {
-                          "id": "/api/shop/category_translations/1",
+                          "id": "/api/shop/category-translations/1",
                           "_id": 1,
-                          "categoryId": "1",
+                          "categoryId": 1,
                           "name": "Root",
                           "slug": "root",
                           "urlPath": "",
@@ -350,8 +350,8 @@ examples:
                   "status": "1",
                   "logoPath": "category/8/Vk59z6w128ExCrY3lwlSYWhVrYenucFhTuick0VD.webp",
                   "displayMode": "products_and_description",
-                  "_lft": "14",
-                  "_rgt": "15",
+                  "_lft": 14,
+                  "_rgt": 15,
                   "additional": null,
                   "bannerPath": null,
                   "createdAt": "2024-04-19T13:36:12+05:30",
@@ -393,9 +393,9 @@ examples:
                     "edges": [
                       {
                         "node": {
-                          "id": "/api/shop/category_translations/60",
+                          "id": "/api/shop/category-translations/60",
                           "_id": 60,
-                          "categoryId": "8",
+                          "categoryId": 8,
                           "name": "Electronics",
                           "slug": "electronics",
                           "urlPath": "electronics",
@@ -403,7 +403,7 @@ examples:
                           "metaTitle": "Electronics",
                           "metaDescription": "",
                           "metaKeywords": "electronics, electronics-keyboard",
-                          "localeId": "1",
+                          "localeId": 1,
                           "locale": "en"
                         },
                         "cursor": "MA=="
@@ -427,8 +427,8 @@ examples:
                   "status": "1",
                   "logoPath": "category/22/MDbnYET88gzG1ipz3ClxiKSO2wOybEzESa0o0jHc.webp",
                   "displayMode": "products_and_description",
-                  "_lft": "16",
-                  "_rgt": "17",
+                  "_lft": 16,
+                  "_rgt": 17,
                   "additional": null,
                   "bannerPath": null,
                   "createdAt": "2025-08-28T18:52:22+05:30",
@@ -461,9 +461,9 @@ examples:
                     "edges": [
                       {
                         "node": {
-                          "id": "/api/shop/category_translations/186",
+                          "id": "/api/shop/category-translations/186",
                           "_id": 186,
-                          "categoryId": "22",
+                          "categoryId": 22,
                           "name": "Fashion",
                           "slug": "fashion",
                           "urlPath": "",
@@ -471,7 +471,7 @@ examples:
                           "metaTitle": "",
                           "metaDescription": "",
                           "metaKeywords": "",
-                          "localeId": "1",
+                          "localeId": 1,
                           "locale": "en"
                         },
                         "cursor": "MA=="
@@ -495,8 +495,8 @@ examples:
                   "status": "1",
                   "logoPath": "category/23/GuIZOJY3oW09ku4zqxIfKvtXho9gOnq4eCl0HmOW.webp",
                   "displayMode": "products_and_description",
-                  "_lft": "18",
-                  "_rgt": "25",
+                  "_lft": 18,
+                  "_rgt": 25,
                   "additional": null,
                   "bannerPath": null,
                   "createdAt": "2025-09-03T12:43:50+05:30",
@@ -569,9 +569,9 @@ examples:
                     "edges": [
                       {
                         "node": {
-                          "id": "/api/shop/category_translations/195",
+                          "id": "/api/shop/category-translations/195",
                           "_id": 195,
-                          "categoryId": "23",
+                          "categoryId": 23,
                           "name": "Furniture",
                           "slug": "furniture",
                           "urlPath": "",
@@ -579,7 +579,7 @@ examples:
                           "metaTitle": "",
                           "metaDescription": "",
                           "metaKeywords": "",
-                          "localeId": "1",
+                          "localeId": 1,
                           "locale": "en"
                         },
                         "cursor": "MA=="
@@ -932,7 +932,7 @@ examples:
         solution: Use value between 1 and 100
 ---
 
-# Categories
+# List Active Categories with Optional Parent Filtering
 
 ## About
 
@@ -953,28 +953,30 @@ This query supports full pagination with cursor-based navigation and includes co
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
-| `first` | `Int` | ❌ No | Number of categories to return (forward pagination). Max: 100. |
+| `first` | `Int` | ❌ No | Number of categories to return (forward pagination). Default: `10`, capped at `50`. |
 | `after` | `String` | ❌ No | Pagination cursor for forward navigation. Use with `first`. |
-| `last` | `Int` | ❌ No | Number of categories for backward pagination. Max: 100. |
+| `last` | `Int` | ❌ No | Number of categories for backward pagination. Default: `10`, capped at `50`. |
 | `before` | `String` | ❌ No | Pagination cursor for backward navigation. Use with `last`. |
 
 ## Possible Returns
+
+`status` is declared `Boolean` in the schema but arrives as the string `"1"` or `"0"`, so compare it as a string.
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | `ID!` | Unique category API identifier. |
 | `_id` | `Int!` | Numeric category ID. |
-| `position` | `Int` | Display position among siblings. |
+| `position` | `Int!` | Display position among siblings. |
 | `logoPath` | `String` | File path to category logo. |
 | `logoUrl` | `String` | Full URL to category logo image. |
 | `bannerPath` | `String` | File path to category banner. |
 | `bannerUrl` | `String` | Full URL to category banner image. |
-| `status` | `Int` | Category status (0 = inactive, 1 = active). |
+| `status` | `String` | Category status (0 = inactive, 1 = active). |
 | `displayMode` | `String` | Display mode: `products_only`, `category_and_products`, `products_and_description`. |
-| `_lft` | `Int` | Left value for nested set tree structure. |
-| `_rgt` | `Int` | Right value for nested set tree structure. |
+| `_lft` | `Int!` | Left value for nested set tree structure. |
+| `_rgt` | `Int!` | Right value for nested set tree structure. |
 | `additional` | `String` | Additional metadata (JSON format). |
-| `translation` | `CategoryTranslation!` | Default locale translation. |
+| `translation` | `CategoryTranslation` | Default locale translation. |
 | `translation.id` | `ID!` | Translation identifier. |
 | `translation._id` | `Int!` | Numeric translation ID. |
 | `translation.categoryId` | `Int!` | Associated category ID. |
@@ -987,24 +989,24 @@ This query supports full pagination with cursor-based navigation and includes co
 | `translation.metaKeywords` | `String` | SEO keywords. |
 | `translation.localeId` | `Int` | Locale identifier. |
 | `translation.locale` | `String!` | Language locale code (e.g., 'en', 'ar', 'fr'). |
-| `translations` | `CategoryTranslationCollection!` | All available translations. |
-| `translations.edges` | `[Edge!]!` | Translation edges with cursors. |
-| `translations.pageInfo` | `PageInfo!` | Pagination info for translations. |
+| `translations` | `CategoryTranslationCursorConnection` | All available translations. |
+| `translations.edges` | `[CategoryTranslationEdge]` | Translation edges with cursors. |
+| `translations.pageInfo` | `CategoryTranslationPageInfo!` | Pagination info for translations. |
 | `translations.totalCount` | `Int!` | Total translations for this category. |
-| `createdAt` | `DateTime!` | Category creation timestamp. |
-| `updatedAt` | `DateTime!` | Last update timestamp. |
+| `createdAt` | `String` | Category creation timestamp. |
+| `updatedAt` | `String` | Last update timestamp. |
 | `url` | `String` | Full category URL. |
-| `filterableAttributes` | `AttributeCollection!` | Attributes configured for filtering in this category. |
-| `filterableAttributes.edges` | `[Edge!]!` | Attribute edges. |
+| `filterableAttributes` | `AttributeCursorConnection` | Attributes configured for filtering in this category. |
+| `filterableAttributes.edges` | `[AttributeEdge]` | Attribute edges. |
 | `filterableAttributes.edges.node.id` | `ID!` | Attribute API identifier. |
 | `filterableAttributes.edges.node._id` | `Int!` | Numeric attribute ID. |
 | `filterableAttributes.edges.node.code` | `String!` | Attribute code (e.g., `color`, `size`). |
 | `filterableAttributes.edges.node.adminName` | `String!` | Attribute label shown in admin panel. |
 | `filterableAttributes.edges.node.type` | `String!` | Attribute input type (e.g., `select`, `multiselect`, `boolean`). |
-| `children` | `CategoryCollection!` | Child categories. |
-| `children.edges` | `[Edge!]!` | Child category edges. |
+| `children` | `CategoryCursorConnection` | Child categories. |
+| `children.edges` | `[CategoryEdge]` | Child category edges. |
 | `children.totalCount` | `Int!` | Total child categories. |
-| `pageInfo` | `PageInfo!` | Pagination information. |
+| `pageInfo` | `CategoryPageInfo!` | Pagination information. |
 | `pageInfo.hasNextPage` | `Boolean!` | Whether more pages exist forward. |
 | `pageInfo.hasPreviousPage` | `Boolean!` | Whether more pages exist backward. |
 | `pageInfo.startCursor` | `String` | Cursor for first item in page. |

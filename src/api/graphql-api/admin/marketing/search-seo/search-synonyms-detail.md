@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: detail
-    title: Search Synonym Detail
+    title: Get a Search Synonym
     description: Full payload for a single search synonym group.
     query: |
       query AdminMarketingSearchSynonym($id: ID!) {
@@ -34,7 +34,7 @@ examples:
       }
 ---
 
-# Search Synonym Detail
+# Get a Search Synonym
 
 Returns a single search synonym group with its full field set — the data behind
 the admin **Marketing → Search & SEO → Search Synonyms** view screen.

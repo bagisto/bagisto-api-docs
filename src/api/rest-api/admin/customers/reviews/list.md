@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-reviews-list
-    title: List Customer Reviews (Moderation)
+    title: List Customer Reviews
     description: Reviews are written from the storefront. The admin endpoints are moderation-only — list / detail / status-update / delete.
     query: |
       curl -X GET "https://your-domain.com/api/admin/customers/reviews?status=pending&per_page=10" \

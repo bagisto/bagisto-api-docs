@@ -3,9 +3,9 @@ outline: false
 apiType: rest
 ---
 
-# Channel
+# Channels
 
-The Channel menu describes the storefronts (channels) the store publishes — each with its own code, hostname, theme, default locale and currency. Use it to learn which channel a client is operating against and to render channel-specific labels and content.
+The Channels menu describes the storefronts (channels) the store publishes — each with its own code, hostname, theme, default locale and currency. Use it to learn which channel a client is operating against and to render channel-specific labels and content.
 
 ## Channels and Translations
 
@@ -34,7 +34,7 @@ Channels installed with the store return `null` for `createdAt` and `updatedAt`.
 
 | Operation | Method & Path | Description |
 |-----------|---------------|-------------|
-| [Channels](/api/rest-api/shop/channels/get-channels) | `GET /api/shop/channels` | List the store's channels. |
-| [Channel Translations](/api/rest-api/shop/channels/get-channel-translations) | `GET /api/shop/channel_translations` | Localised content for a channel. |
+| [List Channels and Get One by ID](/api/rest-api/shop/channels/get-channels) | `GET /api/shop/channels` | List the store's channels. |
+| [Channel Translations](/api/rest-api/shop/channels/get-channel-translations) | `GET /api/shop/channel-translations` | Localised content for a channel. |
 
-All Channel endpoints are public reads that require only the storefront key — see [Authentication](/api/rest-api/authentication).
+All Channels endpoints are public reads that require only the storefront key — see [Authentication](/api/rest-api/authentication).

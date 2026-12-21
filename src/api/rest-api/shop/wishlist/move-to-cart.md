@@ -2,16 +2,15 @@
 outline: false
 examples:
   - id: move-wishlist-to-cart
-    title: Move Wishlist Item to Cart
+    title: Move a Wishlist Item to the Cart
     description: Move a wishlist item to the shopping cart and remove it from the wishlist.
     request: |
-      POST /api/shop/move-wishlist-to-carts
+      POST /api/shop/wishlists/77/move-to-cart
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
       Authorization: Bearer <accessToken>
 
       {
-        "wishlistItemId": 77,
         "quantity": 2
       }
     response: |
@@ -109,23 +108,21 @@ examples:
         solution: Send the shopper to the product page and add it through Add to Cart with its options
       - error: 404 Not Found — Wishlist item not found
         cause: No such wishlist row, or it belongs to another customer
-        solution: Use an ID returned by Get Wishlist Items for this customer
+        solution: Use an ID returned by List the Customer's Wishlist Items
       - error: 401 Unauthorized
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
 
   - id: move-wishlist-to-cart-default-qty
-    title: Move Wishlist Item to Cart - Default Quantity
-    description: Move a wishlist item with the default quantity of 1 by omitting the quantity field.
+    title: Move a Wishlist Item to the Cart - Default Quantity
+    description: Move a wishlist item with the default quantity of 1 by omitting the quantity field; the body may be left out entirely.
     request: |
-      POST /api/shop/move-wishlist-to-carts
+      POST /api/shop/wishlists/68/move-to-cart
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
       Authorization: Bearer <accessToken>
 
-      {
-        "wishlistItemId": 68
-      }
+      {}
     response: |
       HTTP/1.1 201 Created
 
@@ -133,18 +130,18 @@ examples:
     commonErrors:
       - error: 404 Not Found — Wishlist item not found
         cause: No such wishlist row, or it belongs to another customer
-        solution: Use an ID returned by Get Wishlist Items for this customer
+        solution: Use an ID returned by List the Customer's Wishlist Items
 
 ---
 
-# Move Wishlist Item to Cart
+# Move a Wishlist Item to the Cart
 
 Move a product from the customer's wishlist directly into their shopping cart. The item is removed from the wishlist once it is successfully added to the cart.
 
 ## Endpoint
 
 ```
-POST /api/shop/move-wishlist-to-carts
+POST /api/shop/wishlists/{id}/move-to-cart
 ```
 
 ## Request Headers
@@ -155,35 +152,41 @@ POST /api/shop/move-wishlist-to-carts
 | `X-STOREFRONT-KEY` | Yes | Your storefront API key |
 | `Authorization` | Yes | Customer Bearer token (`Bearer <accessToken>`) |
 
+## Path Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `id` | integer | Yes | Wishlist item ID to move. |
+
 ## Request Body
 
 ```json
 {
-  "wishlistItemId": 77,
   "quantity": 2
 }
 ```
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `wishlistItemId` | integer | Yes | The numeric ID of the wishlist item to move. |
 | `quantity` | integer | No | Number of units to add to the cart. Defaults to `1`. |
+
+`quantity` is the only field the body accepts, and the body itself is optional — the wishlist row is named by the path, not by the payload.
 
 ## Response
 
-`201 Created`, carrying the whole updated cart — the same object [Get Cart](/api/rest-api/shop/cart/get-cart) returns, plus two fields specific to this action.
+`201 Created`, carrying the whole updated cart — the same object [Get the Cart](/api/rest-api/shop/cart/get-cart) returns, plus two fields specific to this action.
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `success` | boolean | `true` when the item reached the cart. |
 | `message` | string | `Item moved to cart successfully`. |
 
-Everything else — `id`, `items`, the `subtotal` / `taxAmount` / `grandTotal` family and their `formatted*` counterparts, `billingAddress`, `shippingAddress`, `paymentMethod`, and the checkout flags — is the standard cart shape documented on [Get Cart](/api/rest-api/shop/cart/get-cart). The example on this page shows the full payload.
+Everything else — `id`, `items`, the `subtotal` / `taxAmount` / `grandTotal` family and their `formatted*` counterparts, `billingAddress`, `shippingAddress`, `paymentMethod`, and the checkout flags — is the standard cart shape documented on [Get the Cart](/api/rest-api/shop/cart/get-cart). The example on this page shows the full payload.
 
 ## What the Call Does
 
 1. Adds the saved product to the customer's active cart, creating that cart when none exists.
-2. Deletes the wishlist row, so the item is gone from [Get Wishlist Items](/api/rest-api/shop/wishlist/list) afterwards.
+2. Deletes the wishlist row, so the item is gone from [List the Customer's Wishlist Items](/api/rest-api/shop/wishlist/list) afterwards.
 3. Recalculates the cart totals and returns the result, so no follow-up cart fetch is needed.
 
 Nothing is moved when the call fails — the wishlist row survives a `400` or `404`.
@@ -192,7 +195,7 @@ Nothing is moved when the call fails — the wishlist row survives a `400` or `4
 
 | Rule | Failure |
 |------|---------|
-| `wishlistItemId` must be a row owned by the authenticated customer | `404` — `Wishlist item not found`, the same answer as an ID that does not exist. |
+| `id` in the path must be a row owned by the authenticated customer | `404` — `Wishlist item not found`, the same answer as an ID that does not exist. |
 | `quantity`, when sent, must be greater than 0 | `400` — `Quantity must be greater than 0`. |
 | The product must be addable without option choices | `400` — `Product has missing required options. Please configure it manually`. |
 
@@ -209,6 +212,6 @@ Nothing is moved when the call fails — the wishlist row survives a `400` or `4
 
 ## Related Resources
 
-- [Get Wishlist Items](/api/rest-api/shop/wishlist/list) — the customer's saved products
-- [Get Cart](/api/rest-api/shop/cart/get-cart) — read the current items and recalculated totals
-- [Delete Wishlist Item](/api/rest-api/shop/wishlist/delete) — remove one saved row by its id
+- [List the Customer's Wishlist Items](/api/rest-api/shop/wishlist/list) — the customer's saved products
+- [Get the Cart](/api/rest-api/shop/cart/get-cart) — read the current items and recalculated totals
+- [Remove a Wishlist Item](/api/rest-api/shop/wishlist/delete) — remove one saved row by its id

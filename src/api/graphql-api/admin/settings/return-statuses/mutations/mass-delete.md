@@ -2,11 +2,11 @@
 outline: false
 examples:
   - id: gql
-    title: Mass Delete RMA statuses
+    title: Mass Delete RMA Statuses
     query: |
-      mutation CreateAdminRmaStatusMassDelete($input: createAdminRmaStatusMassDeleteInput!) {
-        createAdminRmaStatusMassDelete(input: $input) {
-          adminRmaStatusMassDelete {
+      mutation MassDeleteAdminRmaStatus($input: massDeleteAdminRmaStatusInput!) {
+        massDeleteAdminRmaStatus(input: $input) {
+          adminRmaStatus {
             deleted
             message
           }
@@ -24,8 +24,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminRmaStatusMassDelete": {
-            "adminRmaStatusMassDelete": {
+          "massDeleteAdminRmaStatus": {
+            "adminRmaStatus": {
               "deleted": [
                 9,
                 10
@@ -37,7 +37,7 @@ examples:
       }
 ---
 
-# Mass Delete RMA statuses
+# Mass Delete RMA Statuses
 
 Deletes several RMA statuses in one call. Permission: `sales.rma.statuses.delete`.
 
@@ -45,7 +45,7 @@ Deletes several RMA statuses in one call. Permission: `sales.rma.statuses.delete
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminRmaStatusMassDelete(input:)` | Mutation | Delete multiple RMA statuses |
+| `massDeleteAdminRmaStatus(input:)` | Mutation | Delete multiple RMA statuses |
 
 `deleted` is returned as a plain array of the numeric ids that were removed. An empty or missing `indices` list returns a `422` error.
 

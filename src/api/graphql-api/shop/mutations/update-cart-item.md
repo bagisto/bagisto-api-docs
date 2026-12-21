@@ -5,17 +5,17 @@ examples:
     title: Update Cart Item Quantity
     description: Modify the quantity of an item in the shopping cart.
     query: |
-      mutation createUpdateCartItem(
+      mutation updateItemCart(
           $cartItemId: Int!
           $quantity: Int!
       ) {
-        createUpdateCartItem(
+        updateItemCart(
           input: {
             cartItemId: $cartItemId
             quantity: $quantity
           }
         ) {
-          updateCartItem {
+          cart {
             id
             _id      
             cartToken
@@ -104,8 +104,8 @@ examples:
     response: |
       {
         "data": {
-          "createUpdateCartItem": {
-            "updateCartItem": {
+          "updateItemCart": {
+            "cart": {
               "id": "4682",
               "_id": 4682,
               "cartToken": "4682",
@@ -198,18 +198,19 @@ examples:
         solution: Use valid quantity
 ---
 
-# Update Cart Item
+# Change the Quantity of a Cart Item
 
 ## About
 
-The `updateCartItem` mutation modifies the quantity or options of an existing cart item. Use this mutation to:
+The `updateItemCart` mutation changes the quantity of an item already in the cart. Use this mutation to:
 
 - Update product quantities in the shopping cart
 - Adjust cart items from the cart page
-- Modify product options or variants after adding
 - Handle quantity increase/decrease operations
 - Validate inventory availability for new quantities
 - Recalculate cart totals and discounts
+
+It takes only `cartItemId` and `quantity`. Changing a product's options or variant means removing the item and adding it again with the new configuration.
 
 This mutation validates the new quantity against available inventory and updates cart totals including any applicable discounts and taxes.
 
@@ -223,10 +224,11 @@ Read `canChangeQty` on the cart item to tell the two apart: it is `false` for th
 
 | Argument | Type | Description |
 |----------|------|-------------|
-| `cartItemId` | `Int!` | The numeric ID of the cart item to update. |
-| `quantity` | `Int!` | The new quantity to set for the cart item. |
+| `cartItemId` | `Int` | The numeric ID of the cart item to update. |
+| `quantity` | `Int` | The new quantity to set for the cart item. |
+| `clientMutationId` | `String` | Arbitrary string echoed back in the payload. |
 
-Take `cartItemId` from the `id` field on a cart item — [Add to Cart](/api/graphql-api/shop/mutations/add-to-cart) and [Get Cart](/api/graphql-api/shop/queries/get-cart) both return it at `items.edges[].node.id`.
+Take `cartItemId` from the `_id` field on a cart item — [Add to Cart](/api/graphql-api/shop/mutations/add-to-cart) and [Get Cart](/api/graphql-api/shop/queries/get-cart) both return it at `items.edges[].node._id`. The IRI-style `id` is rejected.
 
 ## Authentication
 
@@ -243,9 +245,8 @@ Authorization: Bearer <accessToken>
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `createUpdateCartItem` | `Cart!` | Updated cart with modified item. |
-| `updateCartItem` | `CartItem!` | The updated cart. |
-| `message` | `String!` | Success or error message. |
-| `success` | `Boolean!` | Indicates successful update. |
+| `cart` | `updateItemCartPayloadData` | The updated cart, including the modified item. |
+| `cart.message` | `String` | Success or error message. |
+| `cart.success` | `Boolean` | Indicates successful update. |
 | `errors` | `[ErrorMessage!]` | Validation errors if quantity unavailable. |
 

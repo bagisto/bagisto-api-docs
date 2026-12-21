@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: mass-delete
-    title: Mass Delete Cart Rule Coupons
+    title: Mass Delete Coupons for a Cart Rule
     description: Delete several coupons from a cart rule in one call. Ids that don't belong to the rule are skipped.
     query: |
       curl -X POST "https://your-domain.com/api/admin/marketing/cart-rules/47/coupons/mass-delete" \
@@ -22,7 +22,7 @@ examples:
       }
 ---
 
-# Mass Delete Cart Rule Coupons
+# Mass Delete Coupons for a Cart Rule
 
 Deletes several coupons from a cart rule in one call — the **Mass Delete** action
 on the **Coupons** tab of the admin **Marketing → Promotions → Cart Rules**
@@ -34,7 +34,7 @@ New here? Read the [Cart Rule Coupons overview](/api/rest-api/admin/marketing/pr
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/marketing/cart-rules/{cartRuleId}/coupons/mass-delete` | POST |
+| `/api/admin/marketing/cart-rules/{cart_rule_id}/coupons/mass-delete` | POST |
 
 ## Details
 

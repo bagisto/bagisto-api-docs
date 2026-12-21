@@ -3,14 +3,14 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Locale Detail
+    title: Get a Locale
     query: |
       curl -X GET "https://your-domain.com/api/admin/settings/locales/1" -H "Authorization: Bearer <token>"
     response: |
       { "id": 1, "code": "en", "name": "English", "direction": "ltr", "logoPath": null, "logoUrl": null }
 ---
 
-# Locale Detail
+# Get a Locale
 
 | Endpoint | Method |
 |----------|--------|

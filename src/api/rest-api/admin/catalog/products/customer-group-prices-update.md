@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-product-cgp-update
-    title: Update a Customer-Group Price
+    title: Update a Customer-Group Price Row
     description: Partially updates the given tier-price row. The new `(qty, customer_group_id)` combination must remain unique for the product.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/catalog/products/1/customer-group-prices/12" \
@@ -33,7 +33,7 @@ examples:
       }
 ---
 
-# Product Customer-Group Prices — Update
+# Update a Customer-Group Price Row
 
 Updates a tier-price row. Partial: only send the fields you want to change.
 
@@ -41,7 +41,7 @@ Updates a tier-price row. Partial: only send the fields you want to change.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/catalog/products/{productId}/customer-group-prices/{id}` | PUT |
+| `/api/admin/catalog/products/{product_id}/customer-group-prices/{id}` | PUT |
 
 ## Request body
 

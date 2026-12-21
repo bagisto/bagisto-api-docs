@@ -5,9 +5,9 @@ examples:
     title: Index Import
     description: Runs the final indexing stage. The field name follows API Platform naming — clients typically alias it. Runs against an import that has finished linking.
     query: |
-      mutation IndexImport($input: indexAdminSettingsDataTransferImportIndexInput!) {
-        indexAdminSettingsDataTransferImportIndex(input: $input) {
-          adminSettingsDataTransferImportIndex {
+      mutation IndexImport($input: indexAdminSettingsDataTransferImportInput!) {
+        indexAdminSettingsDataTransferImport(input: $input) {
+          adminSettingsDataTransferImport {
             _id
             state
             processedRowsCount
@@ -19,15 +19,14 @@ examples:
     variables: |
       {
         "input": {
-          "id": "/api/admin/settings/data-transfer/imports/12/index",
           "importId": 12
         }
       }
     response: |
       {
         "data": {
-          "indexAdminSettingsDataTransferImportIndex": {
-            "adminSettingsDataTransferImportIndex": {
+          "indexAdminSettingsDataTransferImport": {
+            "adminSettingsDataTransferImport": {
               "_id": 12,
               "state": "indexed",
               "processedRowsCount": 12,
@@ -49,11 +48,11 @@ Runs the **indexing** stage — the final step. It makes the imported records se
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `indexAdminSettingsDataTransferImportIndex` | Mutation | Run the indexing stage (final step) |
+| `indexAdminSettingsDataTransferImport` | Mutation | Run the indexing stage (final step) |
 
 ## Quirks
 
-- The input takes the import's `importId` **and** an `id` (the index IRI) — API Platform requires the `id` field on every non-create mutation.
+- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0; sending it is now a validation error.
 - Select `_id` for the numeric import id; the payload `id` IRI does not resolve on mutation results.
 
 The example uses an illustrative import. Replace it with an import in your store that has finished linking.

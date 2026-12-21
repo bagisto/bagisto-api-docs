@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Update Import
+    title: Update an Import
     query: |
       curl -X PUT "https://your-domain.com/api/admin/settings/data-transfer/imports/12" \
         -H "Authorization: Bearer <token>" \
@@ -17,7 +17,7 @@ examples:
       { "id": 12, "type": "products", "action": "append", "state": "pending", "validationStrategy": "skip-errors", "allowedErrors": 10, "fieldSeparator": ",", "processedRowsCount": 0, "invalidRowsCount": 0, "errorsCount": 0, "filePath": "imports/12/products-revised.csv", "createdAt": "2026-06-08 09:00:00" }
 ---
 
-# Update Import
+# Update an Import
 
 | Endpoint | Method |
 |----------|--------|

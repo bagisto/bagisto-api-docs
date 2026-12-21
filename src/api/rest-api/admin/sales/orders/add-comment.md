@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-add-order-comment
-    title: Add Order Comment
+    title: Add a Comment to an Order
     description: Add a comment to an order. When `customerNotified` is true, the customer is sent a notification email with the comment.
     query: |
       curl -X POST "https://your-domain.com/api/admin/orders/2392/comments" \
@@ -40,7 +40,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# Add Order Comment
+# Add a Comment to an Order
 
 Adds a comment to an order. When `customerNotified=true`, the customer is sent a
 notification email with the comment.
@@ -51,7 +51,7 @@ notification email with the comment.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/orders/{orderId}/comments` | POST |
+| `/api/admin/orders/{order_id}/comments` | POST |
 
 ## Request body
 

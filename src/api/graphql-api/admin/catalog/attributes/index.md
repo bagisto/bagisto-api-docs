@@ -43,7 +43,7 @@ On the single-attribute query, `translations` and `options` (with their nested `
 | [Create attribute](/api/graphql-api/admin/catalog/attributes/attributes-create) | `createAdminAttribute` mutation |
 | [Update attribute](/api/graphql-api/admin/catalog/attributes/attributes-update) | `updateAdminAttribute` mutation |
 | [Delete attribute](/api/graphql-api/admin/catalog/attributes/attributes-delete) | `deleteAdminAttribute` mutation |
-| [Mass delete](/api/graphql-api/admin/catalog/attributes/attributes-mass-delete) | `createAdminAttributeMassDelete` mutation |
+| [Mass delete](/api/graphql-api/admin/catalog/attributes/attributes-mass-delete) | `massDeleteAdminAttribute` mutation |
 | [Attribute options (CRUD)](/api/graphql-api/admin/catalog/attributes/attribute-options) | `createAdminAttributeOption` / `updateAdminAttributeOption` / `deleteAdminAttributeOption` mutations |
 
 The single-attribute query embeds the full `translations` and `options` (with their translations) inline; the listing leaves those two heavy blocks out (fetch them by id).

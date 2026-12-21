@@ -1,13 +1,18 @@
 # Integration Guides
 
-Language and framework examples for the Bagisto **REST** API. Every example carries the required headers.
+Working client code for the Bagisto **REST** API in the languages and frameworks most storefronts are
+built with. Each example is a small client you can lift into a project: it sends the headers every
+request needs, signs a customer in, and reads both a public and an authenticated resource.
 
 - **Base URL:** `https://your-domain.com/api/shop`
 - **Required on every request:** `X-STOREFRONT-KEY: <your key>` (and `Content-Type: application/json` on writes).
-- **Customer operations** additionally send `Authorization: Bearer <token>` — the `token` from login (not `apiToken`). See [Authentication](/api/rest-api/authentication).
+- **Customer operations** additionally send `Authorization: Bearer <accessToken>` — the `accessToken`
+  from login, not `token` (a compatibility alias kept for one release) and not `apiToken` (a device
+  push token). See [Authentication](/api/rest-api/authentication).
 - **List responses** are a flat JSON array; paging totals come back in `X-Total-Count` / `X-Page` / `X-Per-Page` / `X-Total-Pages` headers (see [Pagination](/api/pagination)). **Errors** are signalled by the HTTP status — see [Status Codes](/api/errors).
 
-Paths used below: products `GET /products`, login `POST /customer/login`, profile `GET /customer-profile`, orders `GET /customer-orders`.
+Paths used below: products `GET /products`, login `POST /customer/login`, token renewal
+`POST /customer/refresh`, profile `GET /customer/profile`, orders `GET /customer-orders`.
 
 ## JavaScript / Node.js
 
@@ -36,17 +41,29 @@ async function getProducts() {
   return api('/products?per_page=20&sort=name-asc');
 }
 
-// Login — returns the customer Bearer token
+// Login — returns the access token and the refresh token
 async function login(email, password) {
-  const data = await api('/customer/login', { method: 'POST', body: { email, password } });
-  return data.token;
+  const { accessToken, refreshToken, expiresIn } = await api('/customer/login', {
+    method: 'POST',
+    body: { email, password, device_name: 'Web', client_type: 'web' },
+  });
+  return { accessToken, refreshToken, expiresAt: Date.now() + expiresIn * 1000 };
+}
+
+// Renew — exchange the refresh token; needs the storefront key only, no bearer
+async function refresh(refreshToken) {
+  return api('/customer/refresh', { method: 'POST', body: { refresh_token: refreshToken } });
 }
 
 // Authenticated — customer profile
-async function getCustomerProfile(token) {
-  return api('/customer-profile', { token });
+async function getCustomerProfile(accessToken) {
+  return api('/customer/profile', { token: accessToken });
 }
 ```
+
+The access token lasts 15 minutes by default and the refresh token 30 days, single use: store both,
+and swap them for a new pair before the access token expires or when a call answers `401` with
+`error: "access_token_expired"`.
 
 ### Axios
 
@@ -108,10 +125,13 @@ def get_products():
 
 def login(email, password):
     data = api("/customer/login", method="POST", body={"email": email, "password": password})
-    return data["token"]
+    return data["accessToken"], data["refreshToken"]
 
-def get_customer_profile(token):
-    return api("/customer-profile", token=token)
+def refresh(refresh_token):
+    return api("/customer/refresh", method="POST", body={"refresh_token": refresh_token})
+
+def get_customer_profile(access_token):
+    return api("/customer/profile", token=access_token)
 ```
 
 ### Django
@@ -184,10 +204,16 @@ class BagistoRest
         return $this->request('GET', '/products?per_page=20');
     }
 
-    public function login(string $email, string $password): string
+    public function login(string $email, string $password): array
     {
         $data = $this->request('POST', '/customer/login', compact('email', 'password'));
-        return $data['token'];
+
+        return [$data['accessToken'], $data['refreshToken']];
+    }
+
+    public function refresh(string $refreshToken): array
+    {
+        return $this->request('POST', '/customer/refresh', ['refresh_token' => $refreshToken]);
     }
 }
 
@@ -218,16 +244,21 @@ class BagistoService
         return $this->client()->get("{$this->base}/products", ['per_page' => 20])->throw()->json();
     }
 
-    public function login(string $email, string $password): string
+    public function login(string $email, string $password): array
     {
         return $this->client()
             ->post("{$this->base}/customer/login", compact('email', 'password'))
-            ->throw()->json('token');
+            ->throw()->json();
     }
 
-    public function getCustomerOrders(string $token): array
+    public function getCustomerProfile(string $accessToken): array
     {
-        return $this->client($token)->get("{$this->base}/customer-orders")->throw()->json();
+        return $this->client($accessToken)->get("{$this->base}/customer/profile")->throw()->json();
+    }
+
+    public function getCustomerOrders(string $accessToken): array
+    {
+        return $this->client($accessToken)->get("{$this->base}/customer-orders")->throw()->json();
     }
 }
 ```
@@ -272,7 +303,12 @@ class BagistoRest
   end
 
   def login(email, password)
-    request('POST', '/customer/login', { email: email, password: password })['token']
+    data = request('POST', '/customer/login', { email: email, password: password })
+    [data['accessToken'], data['refreshToken']]
+  end
+
+  def refresh(refresh_token)
+    request('POST', '/customer/refresh', { refresh_token: refresh_token })
   end
 end
 
@@ -392,25 +428,40 @@ public class BagistoRestClient {
 curl -X GET "https://your-domain.com/api/shop/products?per_page=20&sort=name-asc" \
   -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxx"
 
-# Login — returns the customer token
+# Login — returns accessToken + refreshToken
 curl -X POST "https://your-domain.com/api/shop/customer/login" \
   -H "Content-Type: application/json" \
   -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxx" \
-  -d '{"email":"user@example.com","password":"password"}'
+  -d '{"email":"user@example.com","password":"Password123!","client_type":"web"}'
 
 # Authenticated — customer profile
-curl -X GET "https://your-domain.com/api/shop/customer-profile" \
+curl -X GET "https://your-domain.com/api/shop/customer/profile" \
   -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxx" \
-  -H "Authorization: Bearer YOUR_TOKEN"
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN"
+
+# Renew — exchange the refresh token for a new pair (storefront key only, no bearer)
+curl -X POST "https://your-domain.com/api/shop/customer/refresh" \
+  -H "Content-Type: application/json" \
+  -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxx" \
+  -d '{"refresh_token":"88|7c1f4e2a9b..."}'
 ```
 
-## Best practices
+## Rules Every Client Should Follow
 
-- **Always send `X-STOREFRONT-KEY`.** Every shop request needs it; a missing/invalid key returns `401`.
-- **Branch on the HTTP status,** not the message text — `2xx` success, `401` renew credential, `403`/`404` not available, `409`/`422` fix the request, `429` back off. See [Status Codes](/api/errors).
-- **Use `token`, not `apiToken`.** Login returns both; the Bearer is `token`. There is **no refresh token** — on a `401`, log in again.
-- **Read paging headers.** Loop until `X-Page` reaches `X-Total-Pages`; control page size with `per_page` (cap `50`). See [Pagination](/api/pagination).
-- **Rate limiting.** Back off and retry on `429`. See [Rate Limiting](/api/rate-limiting).
+- **Always send `X-STOREFRONT-KEY`.** Every shop request needs it. Missing is `401 missing_key`;
+  unknown, inactive or blocked by IP is `403 invalid_key`.
+- **Branch on the HTTP status,** not the message text — `2xx` success, `401` renew credential,
+  `403`/`404` not available, `409`/`422` fix the request, `429` back off. See
+  [Status Codes](/api/errors).
+- **Send `accessToken` as the bearer.** Login also returns `token` (the same JWT, kept as an alias
+  for one release) and `apiToken` (a device push token, not a credential).
+- **Refresh instead of re-logging in.** Keep `refreshToken` and call `POST /customer/refresh` when the
+  access token nears `expiresIn` or a call answers `401 access_token_expired`. Each refresh token
+  works once and returns a new pair — store both halves of the answer.
+- **Read paging headers.** Loop until `X-Page` reaches `X-Total-Pages`; control page size with
+  `per_page`. See [Pagination](/api/pagination).
+- **Rate limiting.** Watch `X-RateLimit-Remaining`, and on `429` wait out `Retry-After` before
+  retrying. See [Rate Limiting](/api/rate-limiting).
 
 ## Related Documentation
 
@@ -418,3 +469,4 @@ curl -X GET "https://your-domain.com/api/shop/customer-profile" \
 - [Authentication](/api/rest-api/authentication) — storefront key, customer tokens, and cart tokens
 - [Status Codes](/api/errors) — HTTP status codes and the error body shape
 - [Pagination](/api/pagination) — page, per_page, and the pagination response headers
+- [Best Practices](/api/rest-api/best-practices) — resilience, caching and credential handling

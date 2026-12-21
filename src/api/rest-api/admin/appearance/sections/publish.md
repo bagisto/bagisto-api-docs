@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Publish
+    title: Publish Staged Section Edits
     query: |
       curl -X POST "https://your-domain.com/api/admin/appearance/themes/default/sections/publish?channel=1" \
         -H "Authorization: Bearer <token>" \
@@ -18,7 +18,7 @@ examples:
       }
 ---
 
-# Publish
+# Publish Staged Section Edits
 
 Promotes every staged edit of a theme and channel — content in all locales, on/off states and order — to what the storefront draws. Sections holding nothing staged are untouched.
 

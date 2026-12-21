@@ -67,52 +67,9 @@ examples:
         cause: Review ID not provided
         solution: Provide a valid review IRI identifier
 
-  - id: get-customer-review-introspection
-    title: Schema Introspection - CustomerReview
-    description: Inspect the CustomerReview type schema.
-    query: |
-      {
-        __type(name: "CustomerReview") {
-          name
-          kind
-          fields {
-            name
-            type {
-              name
-              kind
-            }
-          }
-        }
-      }
-    variables: |
-      {}
-    response: |
-      {
-        "data": {
-          "__type": {
-            "name": "CustomerReview",
-            "kind": "OBJECT",
-            "fields": [
-              { "name": "id", "type": { "name": null, "kind": "NON_NULL" } },
-              { "name": "_id", "type": { "name": "Int", "kind": "SCALAR" } },
-              { "name": "title", "type": { "name": "String", "kind": "SCALAR" } },
-              { "name": "comment", "type": { "name": "String", "kind": "SCALAR" } },
-              { "name": "rating", "type": { "name": "Int", "kind": "SCALAR" } },
-              { "name": "status", "type": { "name": "String", "kind": "SCALAR" } },
-              { "name": "name", "type": { "name": "String", "kind": "SCALAR" } },
-              { "name": "product", "type": { "name": "Product", "kind": "OBJECT" } },
-              { "name": "customer", "type": { "name": "Customer", "kind": "OBJECT" } },
-              { "name": "createdAt", "type": { "name": "String", "kind": "SCALAR" } },
-              { "name": "updatedAt", "type": { "name": "String", "kind": "SCALAR" } }
-            ]
-          }
-        }
-      }
-    commonErrors: []
-
 ---
 
-# Get Customer Review
+# Get One of the Customer's Reviews
 
 ## About
 
@@ -147,14 +104,14 @@ X-STOREFRONT-KEY: <storefrontKey>
 | `id` | `ID!` | IRI identifier (e.g. `/api/shop/customer-reviews/1`). |
 | `_id` | `Int!` | Numeric database ID. |
 | `title` | `String!` | Review title. |
-| `comment` | `String!` | Review body text. |
+| `comment` | `String` | Review body text. |
 | `rating` | `Int!` | Star rating (1–5). |
 | `status` | `String!` | Review status: `pending`, `approved`, or `disapproved`. |
 | `name` | `String!` | Reviewer display name. |
-| `product` | `Product!` | Associated product with id, _id, sku. |
-| `customer` | `Customer!` | Customer who wrote the review with id, _id. |
-| `createdAt` | `DateTime!` | ISO 8601 creation timestamp. |
-| `updatedAt` | `DateTime!` | ISO 8601 last update timestamp. |
+| `product` | `Product` | Associated product with id, _id, sku. |
+| `customer` | `Customer` | Customer who wrote the review with id, _id. |
+| `createdAt` | `String` | ISO 8601 creation timestamp. |
+| `updatedAt` | `String` | ISO 8601 last update timestamp. |
 
 ## Error Responses
 

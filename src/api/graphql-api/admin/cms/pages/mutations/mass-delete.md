@@ -5,9 +5,9 @@ examples:
     title: Mass Delete CMS Pages
     description: Bulk-delete CMS pages. Non-existent IDs are silently skipped.
     query: |
-      mutation MassDeleteCmsPages($input: createAdminCmsPageMassDeleteInput!) {
-        createAdminCmsPageMassDelete(input: $input) {
-          adminCmsPageMassDelete {
+      mutation MassDeleteCmsPages($input: massDeleteAdminCmsPageInput!) {
+        massDeleteAdminCmsPage(input: $input) {
+          adminCmsPage {
             id
             deleted
             message
@@ -21,9 +21,9 @@ examples:
     response: |
       {
         "data": {
-          "createAdminCmsPageMassDelete": {
-            "adminCmsPageMassDelete": {
-              "id": "/api/admin/cms_page_mass_deletes/1",
+          "massDeleteAdminCmsPage": {
+            "adminCmsPage": {
+              "id": "/api/admin/cms/pages/0",
               "deleted": [12, 18],
               "message": "CMS pages deleted successfully."
             }
@@ -32,7 +32,7 @@ examples:
       }
 ---
 
-# CMS Pages — Mass Delete
+# Mass Delete CMS Pages (GraphQL)
 
 Equivalent to [`POST /api/admin/cms/pages/mass-delete`](/api/rest-api/admin/cms/pages-mass-delete).
 
@@ -40,13 +40,13 @@ Equivalent to [`POST /api/admin/cms/pages/mass-delete`](/api/rest-api/admin/cms/
 
 | Operation | Type |
 |-----------|------|
-| `createAdminCmsPageMassDelete` | Mutation |
+| `massDeleteAdminCmsPage` | Mutation |
 
 ## Input
 
 | Field | Type | Required | Notes |
 |-------|------|----------|-------|
-| `indices` | `[Int!]!` | yes | CMS page IDs to delete. Must be non-empty. |
+| `indices` | Iterable | yes | CMS page IDs to delete. Declared nullable in the schema; the API rejects a missing or empty list. |
 
 ## Behaviour
 

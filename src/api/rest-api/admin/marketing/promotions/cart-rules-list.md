@@ -26,6 +26,7 @@ examples:
             "usesPerCoupon": 0,
             "timesUsed": 0,
             "conditionType": 1,
+            "conditions": null,
             "actionType": "by_percent",
             "discountAmount": 10,
             "discountQuantity": 1,
@@ -36,6 +37,8 @@ examples:
             "usesAttributeConditions": 0,
             "sortOrder": 0,
             "couponCode": "QALIVE99",
+            "channels": null,
+            "customerGroups": null,
             "createdAt": "2026-06-09T13:48:29+05:30",
             "updatedAt": "2026-06-09T13:48:29+05:30"
           }
@@ -66,6 +69,7 @@ examples:
             "usesPerCoupon": 0,
             "timesUsed": 0,
             "conditionType": 1,
+            "conditions": null,
             "actionType": "by_percent",
             "discountAmount": 10,
             "discountQuantity": 1,
@@ -76,6 +80,8 @@ examples:
             "usesAttributeConditions": 0,
             "sortOrder": 0,
             "couponCode": "QALIVE99",
+            "channels": null,
+            "customerGroups": null,
             "createdAt": "2026-06-09T13:48:29+05:30",
             "updatedAt": "2026-06-09T13:48:29+05:30"
           }

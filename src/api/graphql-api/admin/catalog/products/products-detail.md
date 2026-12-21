@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-product-detail
-    title: Catalog Product Detail — type-aware (GraphQL)
+    title: Get a Catalog Product
     description: Fetch a single catalog product by IRI. Every nested block is a field-selectable Relay connection, so sub-select only what you need. Type-specific connections come back with empty edges on non-matching types. The example selects every field the query resolves; `attributes`, `bookingProduct`, and `warnings` are REST-only and omitted.
     query: |
       query AdminCatalogProduct($id: ID!) {
@@ -413,7 +413,7 @@ examples:
       }
 ---
 
-# Catalog Product — Detail (GraphQL)
+# Get a Catalog Product (GraphQL)
 
 GraphQL item query that returns a single catalog product by its IRI. Every nested
 block is a **field-selectable Relay connection** — sub-select exactly the fields
@@ -491,5 +491,5 @@ An unknown or deleted id returns HTTP `200` with `"Product not found."` in the G
 
 ## Working With This Query
 
-- **The `id` argument is the IRI**, not the numeric id. Build it as `/api/admin/catalog/products/{_id}` from a listing row's `_id`, or pass a listing edge's `id` straight through.
+- **The `id` argument is the IRI**, not the numeric id. Build it as `/api/admin/catalog/products/<_id>` from a listing row's `_id`, or pass a listing edge's `id` straight through.
 - **REST is the flat counterpart.** `GET /api/admin/catalog/products/{id}` returns the same data with every nested block as an inline array, and adds `attributes`, `bookingProduct`, and the full `superAttributes[].options`.

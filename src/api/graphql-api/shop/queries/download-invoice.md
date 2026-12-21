@@ -63,7 +63,7 @@ examples:
 
 ---
 
-# Download Invoice
+# Download Invoice PDF
 
 ## About
 
@@ -122,14 +122,14 @@ query GetInvoiceList {
 ### URL Format
 
 ```
-GET /api/shop/customer-invoices/{invoiceId}/pdf
+GET /api/shop/customer-invoices/{id}/pdf
 ```
 
 ### Parameters
 
 | Parameter | Type | Location | Required | Description |
 |-----------|------|----------|----------|-------------|
-| `invoiceId` | Integer | URL Path | ✅ Yes | The numeric invoice ID to download. |
+| `id` | Integer | URL Path | ✅ Yes | The numeric invoice ID to download. |
 
 ### Headers
 

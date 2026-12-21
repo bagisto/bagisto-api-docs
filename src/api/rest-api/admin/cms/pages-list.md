@@ -94,7 +94,7 @@ examples:
       }
 ---
 
-# CMS Pages — List
+# List CMS Pages
 
 Paginated CMS-pages list (datagrid parity), returned in the `{ data, meta }` envelope.
 

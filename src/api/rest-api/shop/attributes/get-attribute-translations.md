@@ -5,7 +5,7 @@ examples:
     title: List Attribute Translations
     description: Retrieve a paginated, flat list of attribute translations across all locales.
     request: |
-      curl -X GET "http://localhost/api/shop/attribute_translations?per_page=2" \
+      curl -X GET "http://localhost/api/shop/attribute-translations?per_page=2" \
         -H "Accept: application/json" \
         -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
     response: |
@@ -25,10 +25,10 @@ examples:
         solution: Send a valid storefront API key.
 
   - id: get-attribute-translation
-    title: Get Single Attribute Translation
+    title: Get an Attribute Translation
     description: Retrieve a single attribute translation by ID. Typically reached by following an entry from the `translations[]` array of an Attribute response.
     request: |
-      curl -X GET "http://localhost/api/shop/attribute_translations/1" \
+      curl -X GET "http://localhost/api/shop/attribute-translations/1" \
         -H "Accept: application/json" \
         -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
     response: |
@@ -38,7 +38,7 @@ examples:
     commonErrors:
       - error: 404 Not Found
         cause: No translation with the given `{id}` exists
-        solution: List translations via `GET /api/shop/attribute_translations` or read the parent attribute's `translations[]` array.
+        solution: List translations via `GET /api/shop/attribute-translations` or read the parent attribute's `translations[]` array.
       - error: 401 Unauthorized
         cause: Missing or invalid `X-STOREFRONT-KEY`
         solution: Send a valid storefront API key.
@@ -47,9 +47,7 @@ examples:
 
 # Attribute Translations
 
-Locale-specific names for attributes. The single endpoint is the destination of the IRI strings emitted in the `translations[]` array of [`GET /api/shop/attributes/{id}`](/api/rest-api/shop/attributes/get-attributes) — for example `/api/shop/attribute_translations/23`.
-
-The URL uses an underscore — `attribute_translations`, not `attribute-translations`. It is the framework's default snake-case route, kept because the resource declares no explicit path.
+Locale-specific names for attributes. The single endpoint is the destination of the IRI strings emitted in the `translations[]` array of a single attribute at `GET /api/shop/attributes/{id}` (see [List Attributes and Get One by ID](/api/rest-api/shop/attributes/get-attributes)) — for example `/api/shop/attribute-translations/23`.
 
 Most clients won't call this collection directly — they'll either:
 - read the inline `translation` object on the parent attribute (current locale only), or
@@ -61,8 +59,8 @@ Use these endpoints when you need to bulk-load every translation (e.g. for offli
 
 | Method | Path                                          | Purpose                                          |
 |--------|-----------------------------------------------|--------------------------------------------------|
-| GET    | `/api/shop/attribute_translations`            | Paginated flat list of every translation         |
-| GET    | `/api/shop/attribute_translations/{id}`       | Single translation by ID                         |
+| GET    | `/api/shop/attribute-translations`            | Paginated flat list of every translation         |
+| GET    | `/api/shop/attribute-translations/{id}`       | Single translation by ID                         |
 
 ## Request Headers
 
@@ -85,7 +83,7 @@ Pagination headers are emitted on the collection. See [Pagination](/api/rest-api
 | Field         | Type    | Description                                                |
 |---------------|---------|------------------------------------------------------------|
 | `id`          | integer | Translation primary key                                    |
-| `attributeId` | integer | Owning attribute's ID — fetch via `GET /api/shop/attributes/{attributeId}` |
+| `attributeId` | integer | Owning attribute's ID — fetch via `GET /api/shop/attributes/{id}` |
 | `locale`      | string  | Locale code (e.g. `en`, `fr`, `de`, `ar`)                  |
 | `name`        | string  | Localized attribute name shown to customers in that locale  |
 
@@ -94,12 +92,12 @@ Pagination headers are emitted on the collection. See [Pagination](/api/rest-api
 ```
 GET /api/shop/attributes/23
    └─ response.translations = [
-        "/api/shop/attribute_translations/23",
-        "/api/shop/attribute_translations/156",
+        "/api/shop/attribute-translations/23",
+        "/api/shop/attribute-translations/156",
         ...
       ]
 
-GET /api/shop/attribute_translations/156
+GET /api/shop/attribute-translations/156
    └─ { "id": 156, "attributeId": 23, "locale": "fr", "name": "Couleur" }
 ```
 
@@ -113,6 +111,6 @@ You don't need to know the translation ID up front — read the `translations[]`
 
 ## Related Resources
 
-- [Attributes](/api/rest-api/shop/attributes/get-attributes) — returns inline `translation` for the request locale and `translations[]` IRIs for the rest
+- [List Attributes and Get One by ID](/api/rest-api/shop/attributes/get-attributes) — returns inline `translation` for the request locale and `translations[]` IRIs for the rest
 - [Attribute Options](/api/rest-api/shop/attributes/get-attribute-options) — the flat collection of every option row
 - [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) — how to dereference the path references in these payloads

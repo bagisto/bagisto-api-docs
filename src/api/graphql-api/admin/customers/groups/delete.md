@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-group-delete-gql
-    title: Delete Customer Group
+    title: Delete a Customer Group
     query: |
       mutation Delete($input: deleteAdminCustomerGroupInput!) {
         deleteAdminCustomerGroup(input: $input) {
@@ -27,7 +27,7 @@ examples:
       }
 ---
 
-# Delete Customer Group (GraphQL)
+# Delete a Customer Group (GraphQL)
 
 Deletes a customer group. On success the deleted record is no longer addressable, so the `adminCustomerGroup` payload comes back `null`.
 

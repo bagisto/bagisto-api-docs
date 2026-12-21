@@ -7,18 +7,9 @@ examples:
     query: |
       query AdminReturnReasons($resolutionType: String!) {
         adminReturnReasons(resolutionType: $resolutionType) {
-          edges {
-            node {
-              _id
-              title
-              position
-            }
-          }
-          pageInfo {
-            hasNextPage
-            endCursor
-          }
-          totalCount
+          _id
+          title
+          position
         }
       }
     variables: |
@@ -28,29 +19,18 @@ examples:
     response: |
       {
         "data": {
-          "adminReturnReasons": {
-            "edges": [
-              {
-                "node": {
-                  "_id": 2,
-                  "title": "Damaged product",
-                  "position": 1
-                }
-              },
-              {
-                "node": {
-                  "_id": 3,
-                  "title": "Wrong item delivered",
-                  "position": 2
-                }
-              }
-            ],
-            "pageInfo": {
-              "hasNextPage": false,
-              "endCursor": "MQ=="
+          "adminReturnReasons": [
+            {
+              "_id": 2,
+              "title": "Damaged product",
+              "position": 1
             },
-            "totalCount": 2
-          }
+            {
+              "_id": 3,
+              "title": "Wrong item delivered",
+              "position": 2
+            }
+          ]
         }
       }
 ---
@@ -59,8 +39,8 @@ examples:
 
 Returns the active reasons available when creating a return, ordered by `position`. The `resolutionType` argument is required and must be `return` or `cancel_items` — the reason set differs per resolution type. Pass the chosen reason's id as `rmaReasonId` when creating a return.
 
-Select `_id` for the numeric reason id.
+The query answers a plain list, not a cursor connection — there is no `edges`, `pageInfo` or `totalCount` to select. Select `_id` for the numeric reason id.
 
 See the [Returns overview](/api/graphql-api/admin/sales/returns/) for how a return is created.
 
-Permission: `sales.rma.requests`.
+Permission: `sales.rma.requests.create`.

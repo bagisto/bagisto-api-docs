@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gdpr-status
-    title: GDPR Status
+    title: Check Whether GDPR Requests Are Enabled
     description: Whether customers can raise GDPR data requests on the current channel.
     request: |
       GET /api/shop/gdpr-status
@@ -21,7 +21,7 @@ examples:
         solution: Provide a valid X-STOREFRONT-KEY header
 ---
 
-# GDPR Status
+# Check Whether GDPR Requests Are Enabled
 
 Tells you whether the store has GDPR data requests switched on for the current channel. Check it before showing the data-request screens.
 
@@ -48,9 +48,10 @@ Public — send the storefront key. No customer token is needed. See the [Authen
 | Status | Meaning |
 |--------|---------|
 | `200 OK` | The GDPR setting of the current channel. |
-| `401 Unauthorized` | Missing or invalid storefront key. |
+| `401 Unauthorized` | The `X-STOREFRONT-KEY` header is missing. |
+| `403 Forbidden` | The storefront key is invalid or inactive, or not allowed from this IP address. |
 
 ## Related Resources
 
-- [Raise GDPR Request](/api/rest-api/shop/gdpr-requests/create-gdpr-request)
-- [List GDPR Requests](/api/rest-api/shop/gdpr-requests/list-gdpr-requests)
+- [Raise a GDPR Data Request](/api/rest-api/shop/gdpr-requests/create-gdpr-request)
+- [List the Customer's Own GDPR Data Requests](/api/rest-api/shop/gdpr-requests/list-gdpr-requests)

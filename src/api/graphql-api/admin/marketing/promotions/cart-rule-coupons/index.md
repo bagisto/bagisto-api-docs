@@ -21,8 +21,8 @@ A cart rule can be set to apply automatically or only when a shopper enters a co
 |--------|-----------|
 | [List](/api/graphql-api/admin/marketing/promotions/cart-rule-coupons-list) | `adminMarketingCartRuleCoupons` query |
 | [Create](/api/graphql-api/admin/marketing/promotions/cart-rule-coupons-create) | `createAdminMarketingCartRuleCoupon` mutation |
-| [Generate](/api/graphql-api/admin/marketing/promotions/cart-rule-coupons-generate) | `createAdminMarketingCartRuleCouponGenerate` mutation |
+| [Generate](/api/graphql-api/admin/marketing/promotions/cart-rule-coupons-generate) | `generateAdminMarketingCartRuleCoupon` mutation |
 | [Delete](/api/graphql-api/admin/marketing/promotions/cart-rule-coupons-delete) | `deleteAdminMarketingCartRuleCoupon` mutation |
-| [Mass Delete](/api/graphql-api/admin/marketing/promotions/cart-rule-coupons-mass-delete) | `createAdminMarketingCartRuleCouponMassDelete` mutation |
+| [Mass Delete](/api/graphql-api/admin/marketing/promotions/cart-rule-coupons-mass-delete) | `massDeleteAdminMarketingCartRuleCoupon` mutation |
 
 This is a sub-resource of [Cart Rules](/api/graphql-api/admin/marketing/promotions/cart-rules/) — every coupon belongs to one cart rule, and the list requires its `cartRuleId`.

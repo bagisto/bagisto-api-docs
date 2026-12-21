@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-products-list
-    title: List Products (Datagrid)
+    title: List Catalog Products
     description: The canonical admin product listing — paginated, filterable, and sortable, mirroring the Bagisto admin Catalog → Products datagrid. Returns the full product row in the standard `{ data, meta }` envelope.
     query: |
       curl -X GET "https://your-domain.com/api/admin/catalog/products?per_page=10&page=1&type=simple&status=1" \
@@ -65,7 +65,7 @@ examples:
 
 ---
 
-# List Products
+# List Catalog Products
 
 The **canonical admin product listing** — a paginated, filterable, and sortable
 product list that mirrors the Bagisto admin **Catalog → Products** datagrid 1:1.

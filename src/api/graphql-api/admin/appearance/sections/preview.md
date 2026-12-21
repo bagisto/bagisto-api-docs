@@ -3,7 +3,7 @@ outline: false
 apiType: graphql
 examples:
   - id: basic
-    title: Preview
+    title: Preview a Theme with Staged Edits Applied
     query: |
       query preview($code: String!, $channel: Int, $locale: String) {
         adminAppearanceSectionPreview(code: $code, channel: $channel, locale: $locale) {
@@ -51,11 +51,17 @@ examples:
       }
 ---
 
-# adminAppearanceSectionPreview
+# Preview a Theme with Staged Edits Applied (GraphQL)
 
 The sections a channel would draw if its staged edits were published: draft content replaces published content, staged status and order are applied, sections that are off are left out, and `footer_links` stays last.
 
 A headless storefront renders this to show a merchant their unpublished work. The storefront's own [sections](/api/graphql-api/shop/sections/list) query never returns staged content, which is why the preview lives on the admin side and needs an admin token.
+
+## Operation
+
+| Operation | Type | Purpose |
+|-----------|------|---------|
+| `adminAppearanceSectionPreview` | Query | The theme as its staged edits would leave it |
 
 ## Arguments
 

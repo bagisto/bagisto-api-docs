@@ -5,7 +5,7 @@ examples:
   - id: basic
     title: List Themes
     query: |
-      query {
+      query ListThemes {
         adminAppearanceThemes {
           code
           name
@@ -46,9 +46,15 @@ examples:
       }
 ---
 
-# adminAppearanceThemes
+# List Themes (GraphQL)
 
 Every theme the installation knows about, active ones first. Returns a plain list — the gallery is small and not paginated.
+
+## Operation
+
+| Operation | Type | Purpose |
+|-----------|------|---------|
+| `adminAppearanceThemes` | Query | Installed and available themes, with their channels |
 
 ## Arguments
 

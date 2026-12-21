@@ -85,7 +85,7 @@ examples:
 
 ---
 
-# Delete Product Review
+# Delete a Product Review
 
 ## About
 
@@ -110,7 +110,7 @@ A review can only be deleted by the customer who wrote it. Send that customer's 
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `productReview` | `ProductReview` | The review that was removed. Only `id` is populated — the record is already gone, so its other fields are not available to select meaningfully. |
+| `productReview` | `ProductReview` | The review that was removed. The payload keeps the full `ProductReview` type rather than collapsing to `id`, but the record is already gone, so selecting more than `id` is of little use. |
 | `productReview.id` | `ID!` | IRI of the deleted review, returned as confirmation. |
 | `clientMutationId` | `String` | The `clientMutationId` sent with the request, echoed back. |
 

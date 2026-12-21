@@ -5,9 +5,9 @@ examples:
     title: Submit an Enquiry
     description: Send a contact-form enquiry. Public — the storefront key is the only credential needed, and a customer token is not used.
     query: |
-      mutation createContactUs($input: createContactUsInput!) {
-        createContactUs(input: $input) {
-          contactUs {
+      mutation sendContactMessage($input: sendContactMessageInput!) {
+        sendContactMessage(input: $input) {
+          contactMessage {
             success
             message
           }
@@ -25,8 +25,8 @@ examples:
     response: |
       {
         "data": {
-          "createContactUs": {
-            "contactUs": {
+          "sendContactMessage": {
+            "contactMessage": {
               "success": true,
               "message": "Your inquiry has been submitted successfully. We will get back to you soon"
             }
@@ -48,9 +48,9 @@ examples:
     title: Without a Phone Number
     description: contact is optional. An enquiry submitted without it is accepted, which suits a form that only asks for an email reply.
     query: |
-      mutation createContactUs($input: createContactUsInput!) {
-        createContactUs(input: $input) {
-          contactUs {
+      mutation sendContactMessage($input: sendContactMessageInput!) {
+        sendContactMessage(input: $input) {
+          contactMessage {
             success
             message
           }
@@ -67,8 +67,8 @@ examples:
     response: |
       {
         "data": {
-          "createContactUs": {
-            "contactUs": {
+          "sendContactMessage": {
+            "contactMessage": {
               "success": true,
               "message": "Your inquiry has been submitted successfully. We will get back to you soon"
             }
@@ -80,9 +80,9 @@ examples:
     title: With a Client Mutation ID
     description: Echo an identifier back with the response to correlate it with the originating form submission.
     query: |
-      mutation createContactUs($input: createContactUsInput!) {
-        createContactUs(input: $input) {
-          contactUs {
+      mutation sendContactMessage($input: sendContactMessageInput!) {
+        sendContactMessage(input: $input) {
+          contactMessage {
             success
             message
           }
@@ -102,8 +102,8 @@ examples:
     response: |
       {
         "data": {
-          "createContactUs": {
-            "contactUs": {
+          "sendContactMessage": {
+            "contactMessage": {
               "success": true,
               "message": "Your inquiry has been submitted successfully. We will get back to you soon"
             },
@@ -113,7 +113,7 @@ examples:
       }
 ---
 
-# Create Contact Us
+# Submit a Contact Us Inquiry
 
 Send a message through the storefront contact form. The store emails the enquiry to its configured contact address.
 
@@ -123,9 +123,9 @@ This mutation is public — the storefront key is the only credential, and a cus
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
-| `input` | `createContactUsInput!` | Yes | Input object containing the contact-form fields. |
+| `input` | `sendContactMessageInput!` | Yes | Input object containing the contact-form fields. |
 
-### Input Fields (`createContactUsInput`)
+### Input Fields (`sendContactMessageInput`)
 
 Every field is nullable in the schema — the requirement is enforced by server-side validation, not by the type, so omitting `name` is a valid query that fails at execution.
 
@@ -137,15 +137,19 @@ Every field is nullable in the schema — the requirement is enforced by server-
 | `contact` | `String` | No | 50 | Phone number. No format rule — any string up to 50 characters is accepted, and an enquiry without it still succeeds. |
 | `clientMutationId` | `String` | No | — | Echoed back on the response. |
 
+These are the only fields the input accepts. Anything else is a validation error rather than an ignored field.
+
 ## Possible Returns
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `contactUs.success` | `Boolean` | `true` when the enquiry was handed to the mail queue. |
-| `contactUs.message` | `String` | Translated confirmation text. |
+| `contactMessage` | `sendContactMessagePayloadData` | Result of the submission. |
+| `contactMessage.id` | `ID!` | Identifier of the operation result. |
+| `contactMessage.success` | `Boolean!` | `true` when the enquiry was handed to the mail queue. |
+| `contactMessage.message` | `String!` | Translated confirmation text. |
 | `clientMutationId` | `String` | Echoed from the input when provided. |
 
-Nothing addressable comes back — no id, no record to fetch. The enquiry leaves as an email, so a client cannot list, track, or follow up on submissions. Show the confirmation and treat the exchange as finished.
+Nothing addressable comes back. The `id` identifies the operation result, not a stored enquiry — the message leaves as an email, so a client cannot list, track, or follow up on submissions. Show the confirmation and treat the exchange as finished.
 
 ## `success` Can Be `false` Without an Error
 

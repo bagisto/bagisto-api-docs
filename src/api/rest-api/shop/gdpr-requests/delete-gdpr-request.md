@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: delete-gdpr-request
-    title: Delete a GDPR Request
+    title: Delete a GDPR Data Request
     description: Remove a GDPR data request record owned by the authenticated customer.
     request: |
       DELETE /api/shop/gdpr-requests/12
@@ -23,7 +23,7 @@ examples:
         solution: Log in and provide a valid customer authentication token
 ---
 
-# Delete a GDPR Request
+# Delete a GDPR Data Request
 
 Remove a GDPR data request record owned by the authenticated customer. On success the endpoint returns **HTTP 204 No Content** with an empty body. A customer can only delete their own requests.
 
@@ -71,6 +71,6 @@ A successful delete returns HTTP 204 with no response body.
 
 ## Related Resources
 
-- [Raise a GDPR Request](/api/rest-api/shop/gdpr-requests/create-gdpr-request) — raise a delete or update request
-- [Revoke a GDPR Request](/api/rest-api/shop/gdpr-requests/revoke-gdpr-request) — withdraw a request still being processed
-- [GDPR Requests Overview](/api/rest-api/shop/gdpr-requests/) — the GDPR menu overview, including the setting that gates it
+- [Raise a GDPR Data Request](/api/rest-api/shop/gdpr-requests/create-gdpr-request) — raise a delete or update request
+- [Revoke a GDPR Data Request](/api/rest-api/shop/gdpr-requests/revoke-gdpr-request) — withdraw a request still being processed
+- [GDPR Data Requests](/api/rest-api/shop/gdpr-requests/) — the menu overview, including the setting that gates it

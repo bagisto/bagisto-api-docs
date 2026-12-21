@@ -3,14 +3,14 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Delete Locale
+    title: Delete a Locale
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/settings/locales/2" -H "Authorization: Bearer <token>"
     response: |
       { "message": "Locale deleted." }
 ---
 
-# Delete Locale
+# Delete a Locale
 
 ### Two guards (HTTP 400)
 

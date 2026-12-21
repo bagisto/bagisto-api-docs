@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Update RMA custom field
+    title: Update an RMA Custom Field
     query: |
       curl -X PUT "https://your-domain.com/api/admin/rma/custom-fields/4" \
         -H "Authorization: Bearer <token>" \
@@ -37,7 +37,7 @@ examples:
       }
 ---
 
-# Update RMA custom field
+# Update an RMA Custom Field
 
 Partial update — send only the fields you want to change; omitted fields keep their current value. Permission: `sales.rma.custom-fields.edit`.
 

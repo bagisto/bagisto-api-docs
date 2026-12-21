@@ -221,7 +221,7 @@ examples:
         solution: Use a valid cursor from a previous response
 ---
 
-# Get Locales
+# List Store Locales
 
 ## About
 

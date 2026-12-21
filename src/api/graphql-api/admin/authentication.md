@@ -2,18 +2,22 @@
 outline: false
 examples:
   - id: admin-authenticated-query
-    title: Authenticated Query
-    description: Every Admin GraphQL request carries the admin Bearer token. This example reads the authenticated admin's own profile to confirm the token works, and selects every field the query returns.
+    title: Read My Account
+    description: Every Admin GraphQL request carries the admin Bearer token. This example reads the authenticated admin's own account, which also reports which kind of token the request used, and selects every field the query returns.
     query: |
-      query {
-        readAdminProfile {
+      query AdminAccount {
+        adminAccount {
           id
+          _id
           name
           email
           image
           status
           roleId
           roleName
+          tokenKind
+          tokenId
+          tokenExpiresAt
           success
           message
         }
@@ -23,14 +27,18 @@ examples:
     response: |
       {
         "data": {
-          "readAdminProfile": {
-            "id": "/api/admin/admin_profiles/4",
+          "adminAccount": {
+            "id": "/api/admin/accounts/4",
+            "_id": "4",
             "name": "Admin User",
             "email": "admin@example.com",
             "image": null,
             "status": "1",
             "roleId": 1,
             "roleName": "Administrator",
+            "tokenKind": "session",
+            "tokenId": 12,
+            "tokenExpiresAt": "2026-10-21T10:15:00+05:30",
             "success": true,
             "message": null
           }
@@ -40,48 +48,59 @@ examples:
 
 # Admin Authentication
 
-The Bagisto Admin GraphQL API authenticates every request with a pre-issued **Integration token**. There is no login mutation — you generate a token once in the admin panel and send it on every request.
+The Admin GraphQL API authenticates every request with `Authorization: Bearer <token>`, and the
+schema carries the whole sign-in flow as root fields: logging in, finishing a two-factor challenge,
+refreshing, logging out, listing and revoking sessions, resetting a password, and reading or
+updating the signed-in admin's own account. This page covers each of them, how permissions are
+decided, and what a failure looks like.
 
-## Endpoint
+The credential model is the same on both surfaces, so the REST page is the fuller reference for the
+token lifetimes, the configuration fields, API token domain binding and the audit trail:
+[Admin Authentication (REST)](/api/rest-api/admin/authentication).
+
+::: warning Integration tokens are gone
+The `<id>|<secret>` tokens from *Settings → Integration* no longer exist. Their screens, permission
+modes (`all`, `custom`, `same_as_web`), per-token abilities, IP allowlist, notification emails and
+revoke links were removed, and the upgrade drops their table. Every client has to move to an access
+token from a login, or to an API token issued in *Settings → API Tokens*.
+:::
+
+## The Admin GraphQL Endpoint
 
 ```
 POST /api/admin/graphql
-Authorization: Bearer <id>|<token>
+Authorization: Bearer <accessToken>
 Content-Type: application/json
 ```
 
-Admin GraphQL has its **own** endpoint, separate from the shop GraphQL endpoint (`POST /api/graphql`). The admin endpoint authenticates with the Bearer token **only** — the storefront key is not used here. An interactive playground is available at `GET /api/admin/graphiql`.
+Admin GraphQL has its **own** endpoint, separate from the storefront's (`POST /api/graphql`). It
+authenticates with the Bearer token only — the storefront key is not used here, and an admin token
+is refused on the storefront endpoint because the two have different token audiences. An
+interactive editor ships with the package; see the
+[GraphQL Playground Guide](/api/graphql-api/playground).
 
-## How to authenticate
+## The Two Credentials
 
-1. In the admin panel, open the **Integration** menu (`Admin → Integration`) and generate a token.
-2. Copy the token the moment it is shown — it is displayed **once**.
-3. Send it on every Admin GraphQL request as a Bearer token:
+| | Access token | API token |
+|---|---|---|
+| For | an app a person signs in to — web, mobile, POS, desktop | a server integration — ERP, PIM, warehouse |
+| Obtained with | `createAdminApiSession`, plus `verifyTwoFactorAdminApiSession` after a two-factor challenge | *Settings → API Tokens*, or `php artisan bagisto-api:api-token:create` — **never through the API** |
+| Lifetime | 15 minutes by default | until its expiry date, or no expiry |
+| Renewed with | a refresh token, 30 days by default, through `refreshAdminApiSession` | nothing — create a new token |
+| Bound to | a **session** with an absolute lifetime, 90 days by default | one **domain** |
 
-```
-Authorization: Bearer <id>|<token>
-```
+Both are ES256-signed JWTs and neither carries a permission. A client may read `exp` to schedule a
+refresh and must not trust a token's contents for anything else.
 
-## About the token
+## Permissions Come From the Role
 
-- The token belongs to a specific admin user and carries that admin's permissions. A request can never do more than the owning admin is allowed to do.
-- The plaintext format is `<id>|<random>`. Send it verbatim.
-- A token can be locked down with scoped **permissions**, an **IP allowlist**, an **expiry date**, and **rate limits** — see [Token security](#token-security) below.
-- Revoke or regenerate a token at any time from the same **Integration** menu. A revoked token stops working immediately.
+Every operation is allowed or refused by the **role** of the admin the token belongs to, using the
+same ACL keys as the admin panel, read fresh on every request. A role change, or deactivating the
+admin, applies on the next request for sessions and API tokens alike — so a valid token can still be
+refused on an operation its role does not grant.
 
-## Token security
-
-Each Integration token can be locked down at generation time in the **Integration** menu. Four independent controls scope what a token can do:
-
-### Permissions (ACL)
-
-A token is tied to one admin and **inherits that admin's role permissions** — it can never do more than its owner. When generating the token you choose a permission mode:
-
-- **All** — every action the owner's role allows.
-- **Custom** — a specific subset of permissions you select, frozen onto the token.
-- **Same as web** — always mirrors the owner's current role, so the token automatically follows any later changes to that role.
-
-A query or mutation for an action the token isn't permitted to perform returns HTTP `200` with the failure described in the GraphQL `errors[]` array, and `null` in `data` for that field:
+A refused operation returns HTTP `200` with the failure in the GraphQL `errors[]` array and `null`
+in `data` for that field:
 
 ```json
 {
@@ -97,59 +116,275 @@ A query or mutation for an action the token isn't permitted to perform returns H
 }
 ```
 
-### IP allowlist
+Read operations check the permission too. In earlier releases most of them only checked that a token
+was valid; each one now needs the ACL key of the matching admin screen. Review every custom role
+before upgrading.
 
-Optionally restrict a token to specific client IPs. Individual **IPv4** and **IPv6** addresses and **CIDR ranges** are all supported. Leave the allowlist empty to allow any IP. A request from an address that isn't on the list is rejected as **401 Unauthenticated**. (`127.0.0.1` is always allowed, for local development.)
+## Logging In
 
-### Expiry
+```graphql
+mutation CreateAdminApiSession {
+  createAdminApiSession(
+    input: {
+      email: "admin@example.com"
+      password: "admin123"
+      deviceName: "iPhone"
+      clientType: "mobile"
+    }
+  ) {
+    adminApiSession {
+      tokenType
+      accessToken
+      expiresIn
+      accessTokenExpiresAt
+      refreshToken
+      refreshTokenExpiresAt
+      session
+      admin
+      permissions
+      twoFactorRequired
+      challengeToken
+      challengeTokenExpiresAt
+      message
+    }
+  }
+}
+```
 
-A token can have an **expiry date** (default: one year after generation) or be set to **never expire**. After the expiry date the token stops working (**401**).
+The payload key is `adminApiSession`. `session`, `admin` and `permissions` are `Iterable`, so select
+them as plain fields with no subselection — the whole object comes back as JSON.
 
-### Rate limits
+```json
+{
+  "data": {
+    "createAdminApiSession": {
+      "adminApiSession": {
+        "tokenType": "Bearer",
+        "accessToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6Ii4uLiIsInR5cCI6IkpXVCJ9.eyJ...",
+        "expiresIn": 900,
+        "accessTokenExpiresAt": "2026-10-21T10:15:00+05:30",
+        "refreshToken": "77|3f9c0d...",
+        "refreshTokenExpiresAt": "2026-11-20T10:00:00+05:30",
+        "session": { "id": 12, "name": "iPhone", "clientType": "mobile", "expiresAt": "2027-01-19T10:00:00+05:30" },
+        "admin": { "id": 3, "name": "Example Admin", "email": "admin@example.com", "role": { "id": 1, "name": "Administrator", "permissionType": "all" } },
+        "permissions": ["*"],
+        "twoFactorRequired": false,
+        "challengeToken": null,
+        "challengeTokenExpiresAt": null,
+        "message": null
+      }
+    }
+  }
+}
+```
 
-Each token carries two independent caps, both set when the token is generated:
+Send `accessToken` as the bearer on every subsequent request and keep `refreshToken` in secure
+storage. `createAdminApiSession` itself needs no token, as do
+`verifyTwoFactorAdminApiSession`, `refreshAdminApiSession`, `requestResetAdminPassword` and
+`resetAdminPassword` — so a client can always sign in again.
 
-| Bucket | Default |
-|---|---|
-| Per minute | 60 requests |
-| Per day | 10,000 requests |
+When the admin has two-factor authentication enabled, every token field comes back null,
+`twoFactorRequired` is `true`, and `challengeToken` is single-use and valid for five minutes.
+Exchange it with exactly one of `code` or `backupCode`:
 
-Exceeding either returns HTTP `429` with `{"message": "Too Many Attempts.", "error": "rate_limit_exceeded"}` and these headers:
+```graphql
+mutation VerifyTwoFactorAdminApiSession {
+  verifyTwoFactorAdminApiSession(
+    input: { challengeToken: "41|9b1e7c...", code: "123456" }
+  ) {
+    adminApiSession {
+      tokenType
+      accessToken
+      expiresIn
+      accessTokenExpiresAt
+      refreshToken
+      refreshTokenExpiresAt
+      session
+      admin
+      permissions
+    }
+  }
+}
+```
 
-| Header | Meaning |
-|---|---|
-| `Retry-After` | Seconds until the bucket refills |
-| `X-RateLimit-Limit` | The cap that was hit |
-| `X-RateLimit-Remaining` | Requests left, `0` on a 429 |
-| `X-RateLimit-Reset` | Unix timestamp when the window resets |
+## Refreshing the Access Token
 
-Three details worth knowing:
+```graphql
+mutation RefreshAdminApiSession {
+  refreshAdminApiSession(input: { refreshToken: "77|3f9c0d..." }) {
+    adminApiSession {
+      tokenType
+      accessToken
+      expiresIn
+      accessTokenExpiresAt
+      refreshToken
+      refreshTokenExpiresAt
+      session
+      admin
+      permissions
+    }
+  }
+}
+```
 
-- **The two caps are separate buckets.** Hitting the per-minute cap does not consume the daily allowance, and the `Retry-After` you get back tells you which one you hit — roughly a minute versus the remainder of the day.
-- **The cap is per token, not per admin or per IP.** Two tokens owned by the same admin have independent allowances.
-- **REST and GraphQL share one bucket.** `/api/admin/graphql` draws on the same per-token allowance as the REST routes, so a client using both must budget across the two.
+The answer is a **new pair** in the same session; store both, because the refresh token you sent
+stops working. Refresh ahead of `accessTokenExpiresAt`, or when a request is refused with
+`access_token_expired`, and retry that request once.
 
-Choose **Unlimited** for either bucket when generating or editing the token to remove that cap; set both to Unlimited for an unthrottled token.
+**A refresh token works once.** Presenting a used one is treated as theft: the whole session is
+revoked and the next refresh is refused with `refresh_token_invalid`. Two refreshes sent in parallel
+with the same token count as reuse, so let only one refresh run at a time.
 
-## Token lifecycle
+## Logging Out and Managing Sessions
 
-- **One active token per admin.** Each admin user holds a single active (or draft) token at a time. To issue a new one, revoke or regenerate the existing token first — the generate form only offers admins who don't already have one.
-- **States.** A token moves through **draft** (created but not yet generated — no secret), **active** (generated and usable), **revoked** (manually killed — stops working immediately, kept for audit), and **regenerated** (superseded by a newer token — the old row is retired but kept for audit).
-- **Regenerate.** Issues a fresh secret on a new token row and retires the old one; the new plaintext is shown **once**. Use it when a token may be compromised, without losing the audit trail.
-- **Revoke.** Kills the token immediately — from the Integration menu, or the one-click link in the lifecycle email.
-- **Email notifications.** The owning admin is emailed on generate, regenerate, and revoke. Generate and regenerate emails carry a **signed, 7-day, login-free revoke link** so the owner can kill a token from their inbox. The plaintext token is **never** included in any email.
+| What it does | Mutation or query | Payload key and shape |
+|---|---|---|
+| End this session | `deleteCurrentAdminApiSession(input: {})` | `adminApiSession { id success message }` |
+| End every session of this admin | `deleteAllAdminApiSession(input: {})` | `adminApiSession { id success message revoked }` |
+| List my live sessions | `adminSessions(first: 10)` | a connection of `AdminSession` nodes; `isCurrent` marks the session of the token sent |
+| Revoke one of my sessions | `deleteAdminSession(input: { id: "12" })` | `adminSession` — the full `AdminSession` |
+
+```graphql
+query AdminSessions {
+  adminSessions(first: 10) {
+    edges {
+      node {
+        _id
+        name
+        clientType
+        isCurrent
+        lastUsedAt
+        lastIpAddress
+        lastChannel
+        expiresAt
+      }
+    }
+  }
+}
+```
+
+`deleteAdminSession` with an id that is not one of the caller's live sessions answers `404`.
+These operations, and `updateAdminAccount` below, belong to a person who is signed in: called with
+an API token they are refused with `access_token_required`.
+
+An administrator manages *other* admins' sessions with `adminApiSessions`,
+`adminSettingsUserSessions(admin_id: 5)` and `revokeSessionsAdminSettingsUser(input: { id: "5" })`.
+
+## The Account Operations
+
+| What it does | Operation | Payload key |
+|---|---|---|
+| Read the signed-in admin, and which token the request used | `adminAccount` | — (a query) |
+| Update name, email or password | `updateAdminAccount(input:)` | `adminAccount` |
+| Delete the signed-in admin | `deleteAdminAccount(input: { password })` | `adminAccount` — only `{ id }` |
+
+`adminAccount` is the query in the interactive example on this page. Its `tokenKind` (`session` or
+`api_token`), `tokenId` and `tokenExpiresAt` are how a client learns which credential it holds;
+`tokenExpiresAt` is null for an API token without expiry. Note that `_id` is a `String` on this
+type, and that `id` is an IRI ending `…/accounts/{id}`, which is not a route you can fetch — see
+[Identifiers](/api/graphql-api/identifiers).
+
+```graphql
+mutation UpdateAdminAccount {
+  updateAdminAccount(
+    input: {
+      name: "Example Admin"
+      currentPassword: "admin123"
+      password: "new-secret"
+      passwordConfirmation: "new-secret"
+    }
+  ) {
+    adminAccount {
+      _id
+      name
+      email
+      roleId
+      roleName
+      passwordChanged
+      revokedSessions
+      revokedApiTokens
+      success
+      message
+    }
+  }
+}
+```
+
+`name` and `currentPassword` are always required; `email` and `password` are optional. A wrong
+current password is refused with `invalid_current_password`. `passwordChanged`, `revokedSessions`
+and `revokedApiTokens` report what the change did: a password change keeps the session that made the
+request and, with *Revoke Sessions on Password Change* on (the default), ends the admin's other
+sessions, and with *Revoke API Tokens on Password Change* on, revokes their API tokens too.
+
+## Resetting a Forgotten Password
+
+```graphql
+mutation RequestResetAdminPassword {
+  requestResetAdminPassword(input: { email: "admin@example.com" }) {
+    adminPassword { success message }
+  }
+}
+```
+
+```graphql
+mutation ResetAdminPassword {
+  resetAdminPassword(
+    input: {
+      token: "a1b2c3d4e5..."
+      email: "admin@example.com"
+      password: "NewPassword123!"
+      passwordConfirmation: "NewPassword123!"
+    }
+  ) {
+    adminPassword { success message }
+  }
+}
+```
+
+Both answer under `adminPassword`, and both are public. The request answers the same way whether or
+not the address belongs to an admin, and each allows five requests a minute per client address by
+default. A successful reset revokes every API session of the admin, and every API token too when
+*Revoke API Tokens on Password Change* is on.
+
+## API Tokens Through GraphQL
+
+An API token is created only in the admin panel or on the console, never through the API. The schema
+exposes reading and revoking: `adminApiTokens`, `adminApiToken(id:)` and
+`deleteAdminApiToken(input: { id: ... })`. Without `settings.api.tokens.manage_others` an admin sees
+only their own, and the token string is never returned.
 
 ## Errors
 
+Authentication is settled by the transport before the GraphQL layer runs, so a refused bearer comes
+back as a plain JSON body with an HTTP status — not as a GraphQL `errors[]` array. The same body
+also carries `errors[0].extensions.code` on this endpoint.
+
+```json
+{ "message": "The access token has expired. Refresh it to continue.", "error": "access_token_expired" }
+```
+
+| Status | Code | Meaning | What to do |
+|---|---|---|---|
+| `401` | `access_token_expired` | The access token passed its expiry | Refresh, then retry the request once |
+| `401` | `unauthenticated` | A missing, forged or unknown token, a revoked session, or a deactivated admin | Log in again |
+| `401` | `refresh_token_invalid` | The refresh token is expired, used or revoked, or the session ended | Log in again |
+| `401` | `invalid_credentials` | Wrong email or password | Ask for the credentials again |
+| `401` | `api_token_expired` / `api_token_revoked` | The API token expired or was revoked | Create a new API token |
+| `401` | `invalid_two_factor_code` / `two_factor_challenge_invalid` | Wrong code, or a used, expired or revoked challenge | Retry the code, or start the login again |
+| `403` | `account_inactive` | The admin is deactivated | Have the account reactivated |
+| `403` | `access_token_required` | A session operation was called with an API token | Use a login access token |
+| `403` | `api_token_domain_mismatch` | The API token was used from a domain it is not bound to | Call from the bound domain |
+| `429` | `too_many_login_attempts` / `too_many_password_requests` / `rate_limit_exceeded` | Too many failed logins, password requests, or requests | Wait for `Retry-After` seconds |
+
+Once a request is authenticated, every other failure arrives the GraphQL way:
+
 | Condition | Result |
 |---|---|
-| Missing / malformed / expired / revoked token, or client IP not on the token's allowlist | HTTP `401` with `{"message": "Unauthenticated.", "error": "unauthenticated"}` |
-| Token valid but lacks permission for the action | HTTP `200` with the failure in GraphQL `errors[]` and `null` in `data` for that field |
-| Malformed query or unknown field | HTTP `200` with a validation entry in GraphQL `errors[]` |
-| Per-minute or per-day rate limit exceeded | HTTP `429` with `{"message": "Too Many Attempts.", "error": "rate_limit_exceeded"}` |
-
-Authentication failures are returned by the transport before the GraphQL layer runs, so they carry a plain JSON body rather than a GraphQL `errors[]` array.
+| The role lacks a permission the operation checks | HTTP `200`, the failure in `errors[]`, `null` in `data` for that field |
+| A malformed query or an unknown field | HTTP `200` with a validation entry in `errors[]` |
+| A query over `max_query_complexity` (400) or `max_query_depth` (20) | HTTP `200` with the limit named in `errors[]` |
 
 ## Examples
 
-Use the interactive example on the right to see an authenticated request in GraphQL, cURL, Node.js, React, and PHP.
+Use the interactive example on the right to see an authenticated request in GraphQL, cURL, Node.js,
+React, and PHP.

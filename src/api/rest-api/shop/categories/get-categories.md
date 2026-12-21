@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: list-categories
-    title: List Categories
+    title: List Active Categories with Optional Parent Filtering
     description: Retrieve a paginated, flat list of active categories with optional parent filtering.
     request: |
       curl -X GET "http://localhost/api/shop/categories?per_page=2&parent_id=1" \
@@ -39,7 +39,7 @@ examples:
               "isConfigurable": 0,
               "options": [],
               "translation": { "id": 11, "attributeId": 11, "locale": "en", "name": "Price" },
-              "translations": ["/api/shop/attribute_translations/11"]
+              "translations": ["/api/shop/attribute-translations/11"]
             },
             {
               "id": 23,
@@ -61,7 +61,7 @@ examples:
                 }
               ],
               "translation": { "id": 23, "attributeId": 23, "locale": "en", "name": "Color" },
-              "translations": ["/api/shop/attribute_translations/23"]
+              "translations": ["/api/shop/attribute-translations/23"]
             }
           ],
           "translation": {
@@ -78,8 +78,8 @@ examples:
             "locale": "en"
           },
           "translations": [
-            "/api/shop/category_translations/60",
-            "/api/shop/category_translations/209"
+            "/api/shop/category-translations/60",
+            "/api/shop/category-translations/209"
           ],
           "parent": "/api/shop/categories/1",
           "children": []
@@ -91,7 +91,7 @@ examples:
         solution: Send a valid storefront API key.
 
   - id: get-category
-    title: Get Single Category
+    title: Get a Single Active Category
     description: Retrieve a single category by ID with its inline translation, parent IRI, child categories, and filterable attributes.
     request: |
       curl -X GET "http://localhost/api/shop/categories/8" \
@@ -123,7 +123,7 @@ examples:
             "isConfigurable": 0,
             "options": [],
             "translation": { "id": 11, "attributeId": 11, "locale": "en", "name": "Price" },
-            "translations": ["/api/shop/attribute_translations/11"]
+            "translations": ["/api/shop/attribute-translations/11"]
           },
           {
             "id": 23,
@@ -145,7 +145,7 @@ examples:
               }
             ],
             "translation": { "id": 23, "attributeId": 23, "locale": "en", "name": "Color" },
-            "translations": ["/api/shop/attribute_translations/23"]
+            "translations": ["/api/shop/attribute-translations/23"]
           }
         ],
         "translation": {
@@ -162,8 +162,8 @@ examples:
           "locale": "en"
         },
         "translations": [
-          "/api/shop/category_translations/60",
-          "/api/shop/category_translations/209"
+          "/api/shop/category-translations/60",
+          "/api/shop/category-translations/209"
         ],
         "parent": "/api/shop/categories/1",
         "children": []
@@ -178,11 +178,11 @@ examples:
 
 ---
 
-# Categories
+# List Categories and Get One by ID
 
 The endpoint always filters to `status = 1`, so a category a merchant has disabled is never returned and its ID responds `404`.
 >
-This is a flat list. For the nested menu structure use [Get Category Tree](/api/rest-api/shop/categories/get-category-tree).
+This is a flat list. For the nested menu structure use [Get Hierarchical Category Tree Structure](/api/rest-api/shop/categories/get-category-tree).
 
 ## Endpoints
 
@@ -207,7 +207,7 @@ Use the example switcher above the curl block to flip between the two.
 | Parameter   | Type    | Default | Description                                                                          |
 |-------------|---------|---------|--------------------------------------------------------------------------------------|
 | `page`      | integer | 1       | Page number (1-based)                                                                |
-| `per_page`  | integer | 15      | Items per page. Max **100** for this endpoint.                                       |
+| `per_page`  | integer | 10      | Items per page. Max **50** for this endpoint.                                        |
 | `parent_id` | integer | —       | Return **only direct children** of this category ID. Accepts `parentId` as alias.    |
 
 Pagination headers (`X-Total-Count`, `X-Page`, `X-Per-Page`, `X-Total-Pages`) are emitted on the collection. See [Pagination](/api/rest-api/introduction#pagination).
@@ -229,12 +229,12 @@ Both endpoints return the same shape — the collection is an array of these obj
 | `_lft` / `_rgt` | integer | Nested-set tree pointers — internal bookkeeping, safe to ignore. |
 | `createdAt` / `updatedAt` | string | ISO 8601 timestamps. |
 | `translation` | object | Translation for the request locale, inline — see below. |
-| `translations` | array | Path references to every stored translation, e.g. `/api/shop/category_translations/1`. |
+| `translations` | array | IRIs of every stored translation. The API declares no operation behind them, so they identify the translation rows rather than being fetchable — send `X-Locale` and read the inline `translation` instead. |
 | `parent` | string | Path of the parent category. **Absent** on a root category. |
 | `children` | array | Path references to the direct children, e.g. `/api/shop/categories/5`. Empty for a leaf. |
 | `filterableAttributes` | array | Attributes flagged filterable for this category, inline. Empty when none are configured. |
 
-Two things differ from what a client might assume: `children` and `translations` are **path references, not inline objects**, so building a tree from this endpoint costs one request per level — use [Get Category Tree](/api/rest-api/shop/categories/get-category-tree) instead. And null-valued fields are **omitted entirely** rather than returned as `null`, so a client must test for key presence, not for a null value.
+Two things differ from what a client might assume: `children` and `translations` are **path references, not inline objects**, so building a tree from this endpoint costs one request per level — use [Get Hierarchical Category Tree Structure](/api/rest-api/shop/categories/get-category-tree) instead. And null-valued fields are **omitted entirely** rather than returned as `null`, so a client must test for key presence, not for a null value.
 
 ### Inline Translation Fields
 
@@ -255,7 +255,7 @@ See [IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) for how to derefer
 
 ## Category Attribute Filters
 
-Each category inlines the facets its product listing can be narrowed by, under `filterableAttributes`, plus `minPrice` and `maxPrice` for a price slider. There is no separate filters endpoint — reading the category is enough to build the whole facet sidebar.
+Each category inlines the facets its product listing can be narrowed by, under `filterableAttributes`, plus `minPrice` and `maxPrice` for a price slider. Reading the category is enough to build the whole facet sidebar; `GET /api/shop/categories/attributes` returns the same attribute set on its own, keyed by `category_id` or `category_slug`.
 
 Only attributes an admin flagged filterable appear here, so the array is already the correct facet set for that category. It is empty when none are configured.
 
@@ -307,12 +307,12 @@ Full parameter reference is on [Search Products](/api/rest-api/shop/products/sea
 ## Best Practices
 
 - **Test for key presence, not for `null`** — `logoPath`, `logoUrl`, and `parent` are dropped from the payload when empty.
-- **Do not build a tree from `children`** — they are references; [Get Category Tree](/api/rest-api/shop/categories/get-category-tree) returns the nested structure in one call.
+- **Do not build a tree from `children`** — they are references; [Get Hierarchical Category Tree Structure](/api/rest-api/shop/categories/get-category-tree) returns the nested structure in one call.
 - **Read names from `translation`, not the top level** — the category object itself carries no `name`; it lives in the locale block.
 - **Send `X-Locale` rather than dereferencing `translations`** — the inline `translation` already follows the request locale.
 
 ## Related Resources
 
-- [Get Category Tree](/api/rest-api/shop/categories/get-category-tree) — hierarchical tree response
-- [Get Products](/api/rest-api/shop/products/get-products) — pass `?category_id=N` to filter by category
+- [Get Hierarchical Category Tree Structure](/api/rest-api/shop/categories/get-category-tree) — hierarchical tree response
+- [List Products with Search, Filters, Sorting and Pagination](/api/rest-api/shop/products/get-products) — pass `?category_id=N` to filter by category
 - [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) — how to dereference the path references in these payloads

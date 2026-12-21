@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-product-update-simple
-    title: Simple — every edit-form field
+    title: Update a Simple Product (Every Edit-Form Field)
     description: Full update of a simple product covering every field on the edit form. Structural/common fields (price, cost, special price, weight, status, categories, channels, …) are named camelCase args; every other attribute code (name, url_key is named, but color, size, brand, product_number, GST, short_description, description, meta_*, length, width, height, manage_stock, up_sells, cross_sells, related_products, customizable_options) goes inside extras. Custom options (customizable_options) are supported on simple & virtual products only.
     query: |
       mutation UpdateCatalogProduct($input: updateAdminCatalogProductInput!) {
@@ -93,7 +93,7 @@ examples:
         }
       }
   - id: admin-catalog-product-update-virtual
-    title: Virtual — same fields as simple
+    title: Update a Virtual Product (Same Fields as Simple)
     description: A virtual product takes the same fields as a simple product (no shipping is required, so dimensions are optional). Custom options (customizable_options) are supported here too.
     query: |
       mutation UpdateCatalogProduct($input: updateAdminCatalogProductInput!) {
@@ -154,7 +154,7 @@ examples:
         }
       }
   - id: admin-catalog-product-update-downloadable
-    title: Downloadable — common fields + links & samples
+    title: Update a Downloadable Product (Links and Samples)
     description: Common fields plus the download links and samples. downloadableLinks / downloadableSamples replace the current structure — send the full set. Custom options are NOT supported on downloadable products.
     query: |
       mutation UpdateCatalogProduct($input: updateAdminCatalogProductInput!) {
@@ -228,7 +228,7 @@ examples:
         }
       }
   - id: admin-catalog-product-update-grouped
-    title: Grouped — common fields + linked products
+    title: Update a Grouped Product (Linked Products)
     description: A grouped product has no own price — it sells its associated products. Common fields plus links (associated products keyed link_*). links replaces the current set.
     query: |
       mutation UpdateCatalogProduct($input: updateAdminCatalogProductInput!) {
@@ -287,7 +287,7 @@ examples:
         }
       }
   - id: admin-catalog-product-update-bundle
-    title: Bundle — common fields + option groups
+    title: Update a Bundle Product (Option Groups)
     description: A bundle has dynamic pricing (set price to "0", no special price). Common fields plus bundleOptions. Each option group is keyed option_*, and its selectable products are keyed product_* (these prefixes are REQUIRED — a bare key like "p1" is treated as an existing row id and fails).
     query: |
       mutation UpdateCatalogProduct($input: updateAdminCatalogProductInput!) {
@@ -354,7 +354,7 @@ examples:
         }
       }
   - id: admin-catalog-product-update-configurable
-    title: Configurable — common fields + per-variant fields
+    title: Update a Configurable Product (Per-Variant Fields)
     description: The configurable parent has no own price — colour/size live on each variant. Common parent fields plus variants, keyed by the variant product id (from the create response or the detail variants connection). Each variant carries its own sku/name/price/cost/weight/status and its super-attribute option ids (color, size). Replace-semantics — send every variant you want to keep.
     query: |
       mutation UpdateCatalogProduct($input: updateAdminCatalogProductInput!) {
@@ -409,7 +409,7 @@ examples:
         }
       }
   - id: admin-catalog-product-update-booking-default
-    title: Booking — default (+ common fields)
+    title: Update a Booking Product (Default Sub-Type)
     description: Common fields plus the booking block. A default booking is recurring weekly slots with a duration, break time and quantity. The other booking sub-types (appointment / event / rental / table) are shown in the following dropdown entries — each replaces the booking structure.
     query: |
       mutation UpdateCatalogProduct($input: updateAdminCatalogProductInput!) {
@@ -474,7 +474,7 @@ examples:
         }
       }
   - id: admin-catalog-product-update-booking-appointment
-    title: Booking — appointment
+    title: Update a Booking Product (Appointment Sub-Type)
     description: An appointment booking — per-day slot windows with a fixed appointment duration. Send the booking block alongside any common fields you want to change.
     query: |
       mutation UpdateCatalogProduct($input: updateAdminCatalogProductInput!) {
@@ -517,7 +517,7 @@ examples:
         }
       }
   - id: admin-catalog-product-update-booking-event
-    title: Booking — event
+    title: Update a Booking Product (Event Sub-Type)
     description: An event booking — a fixed date/time window with one or more named tickets (keyed ticket_*).
     query: |
       mutation UpdateCatalogProduct($input: updateAdminCatalogProductInput!) {
@@ -564,7 +564,7 @@ examples:
         }
       }
   - id: admin-catalog-product-update-booking-rental
-    title: Booking — rental
+    title: Update a Booking Product (Rental Sub-Type)
     description: A rental booking — daily and/or hourly pricing over recurring weekly slots.
     query: |
       mutation UpdateCatalogProduct($input: updateAdminCatalogProductInput!) {
@@ -608,7 +608,7 @@ examples:
         }
       }
   - id: admin-catalog-product-update-booking-table
-    title: Booking — table
+    title: Update a Booking Product (Table Sub-Type)
     description: A table booking — per-guest pricing, guest limit and recurring weekly slots.
     query: |
       mutation UpdateCatalogProduct($input: updateAdminCatalogProductInput!) {
@@ -654,7 +654,7 @@ examples:
         }
       }
   - id: admin-catalog-product-update-locale
-    title: Change locale (extras)
+    title: Update Translatable Fields in Another Locale
     description: GraphQL has no query string, so translatable fields default to the store default locale. Put translatable values in extras. To target a specific locale, use the REST endpoint's ?locale= query parameter.
     query: |
       mutation UpdateCatalogProduct($input: updateAdminCatalogProductInput!) {
@@ -690,7 +690,7 @@ examples:
       }
 ---
 
-# Catalog Product — Update
+# Update a Catalog Product (GraphQL)
 
 Equivalent to [`PUT /api/admin/catalog/products/{id}`](/api/rest-api/admin/catalog/products/update).
 
@@ -787,15 +787,19 @@ noted in the response `warnings` array:
 Select whatever you need — the payload is the product itself:
 
 ```graphql
-adminCatalogProduct {
-  _id
-  sku
-  type
-  status
-  urlKey
-  price
-  weight
-  warnings
+mutation UpdateCatalogProduct($input: updateAdminCatalogProductInput!) {
+  updateAdminCatalogProduct(input: $input) {
+    adminCatalogProduct {
+      _id
+      sku
+      type
+      status
+      urlKey
+      price
+      weight
+      warnings
+    }
+  }
 }
 ```
 

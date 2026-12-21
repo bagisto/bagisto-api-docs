@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: delete
-    title: Delete Search Term
+    title: Delete a Search Term
     description: Delete a search term by id.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/marketing/search-terms/106" \
@@ -16,7 +16,7 @@ examples:
       }
 ---
 
-# Delete Search Term
+# Delete a Search Term
 
 Deletes a search term — the **Delete** row action on the admin **Marketing →
 Search & SEO → Search Terms** screen.

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: delete
-    title: Delete Catalog Rule
+    title: Delete a Catalog Rule
     description: Delete a catalog rule by id.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/marketing/catalog-rules/126" \
@@ -16,7 +16,7 @@ examples:
       }
 ---
 
-# Delete Catalog Rule
+# Delete a Catalog Rule
 
 Deletes a catalog rule — the **Delete** row action on the admin **Marketing →
 Promotions → Catalog Rules** screen. Removing a rule recomputes affected product

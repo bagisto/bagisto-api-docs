@@ -118,7 +118,7 @@ examples:
               "edges": [
                 {
                   "node": {
-                    "id": "/api/shop/order-items/1",
+                    "id": "/api/shop/customer-order-items/1",
                     "sku": "ACME-DRAWBAG-001",
                     "name": "Acme Drawstring Bag",
                     "additional": "{\"locale\": \"en\", \"quantity\": 2, \"attributes\": [{\"option_id\": \"2\", \"option_label\": \"Blue\", \"attribute_name\": \"Color\"}, {\"option_id\": \"7\", \"option_label\": \"M\", \"attribute_name\": \"Size\"}], \"is_buy_now\": \"0\", \"product_id\": \"22\"}",
@@ -284,7 +284,7 @@ examples:
 
 ---
 
-# Get Customer Order
+# Get an Order of the Customer
 
 ## About
 
@@ -320,53 +320,53 @@ The lookup key is the order's IRI `id` (`/api/shop/customer-orders/{id}`), not t
 | Field | Type | Description |
 |-------|------|-------------| 
 | `incrementId` | `String!` | Human-readable order number. |
-| `status` | `String!` | Order status: `pending`, `processing`, `completed`, `canceled`, `closed`, `fraud`. |
-| `channelName` | `String!` | Channel the order was placed on. |
-| `isGuest` | `Int` | Whether the order was placed as guest. |
-| `customerEmail` | `String!` | Customer email address. |
-| `customerFirstName` | `String!` | Customer first name. |
-| `customerLastName` | `String!` | Customer last name. |
+| `status` | `String` | Order status: `pending`, `processing`, `completed`, `canceled`, `closed`, `fraud`. |
+| `channelName` | `String` | Channel the order was placed on. |
+| `isGuest` | `Boolean` | Whether the order was placed as guest. |
+| `customerEmail` | `String` | Customer email address. |
+| `customerFirstName` | `String` | Customer first name. |
+| `customerLastName` | `String` | Customer last name. |
 | `shippingMethod` | `String` | Shipping method code. |
 | `shippingTitle` | `String` | Shipping method display name. |
 | `couponCode` | `String` | Applied coupon code. |
-| `isGift` | `Int` | Whether the order is a gift. |
-| `totalItemCount` | `Int!` | Number of distinct items. |
-| `totalQtyOrdered` | `Int!` | Total quantity ordered. |
-| `grandTotal` | `Float!` | Grand total. |
-| `baseGrandTotal` | `Float!` | Base grand total. |
+| `isGift` | `Boolean!` | Whether the order is a gift. |
+| `totalItemCount` | `Int` | Number of distinct items. |
+| `totalQtyOrdered` | `Int` | Total quantity ordered. |
+| `grandTotal` | `Float` | Grand total. |
+| `baseGrandTotal` | `Float` | Base grand total. |
 | `grandTotalInvoiced` | `Float` | Grand total invoiced. |
 | `baseGrandTotalInvoiced` | `Float` | Base grand total invoiced. |
 | `grandTotalRefunded` | `Float` | Grand total refunded. |
 | `baseGrandTotalRefunded` | `Float` | Base grand total refunded. |
-| `subTotal` | `Float!` | Sub total. |
-| `baseSubTotal` | `Float!` | Base sub total. |
+| `subTotal` | `Float` | Sub total. |
+| `baseSubTotal` | `Float` | Base sub total. |
 | `taxAmount` | `Float` | Tax amount. |
 | `baseTaxAmount` | `Float` | Base tax amount. |
 | `discountAmount` | `Float` | Discount amount. |
 | `baseDiscountAmount` | `Float` | Base discount amount. |
 | `shippingAmount` | `Float` | Shipping amount. |
 | `baseShippingAmount` | `Float` | Base shipping amount. |
-| `baseCurrencyCode` | `String!` | Base currency code. |
+| `baseCurrencyCode` | `String` | Base currency code. |
 | `channelCurrencyCode` | `String` | Channel currency code. |
-| `orderCurrencyCode` | `String!` | Order currency code. |
-| `items` | `OrderItemConnection` | Paginated list of order line items. |
+| `orderCurrencyCode` | `String` | Order currency code. |
+| `items` | `CustomerOrderItemCursorConnection` | Paginated list of order line items. |
 | `items.edges.node.id` | `ID!` | IRI identifier of the order item. |
-| `items.edges.node.sku` | `String!` | Product SKU. |
-| `items.edges.node.name` | `String!` | Product name at time of order. |
-| `items.edges.node.additional` | `String (JSON)` | JSON-encoded string containing additional details captured at order time — selected attributes (e.g. color, size), booking slots, event tickets, configurable options, etc. The structure varies by product type. |
-| `items.edges.node.qtyOrdered` | `Int!` | Quantity ordered. |
-| `items.edges.node.qtyShipped` | `Int!` | Quantity shipped. |
-| `items.edges.node.qtyInvoiced` | `Int!` | Quantity invoiced. |
-| `items.edges.node.qtyCanceled` | `Int!` | Quantity canceled. |
-| `items.edges.node.qtyRefunded` | `Int!` | Quantity refunded. |
-| `addresses` | `OrderAddressConnection` | Paginated list of order addresses. |
+| `items.edges.node.sku` | `String` | Product SKU. |
+| `items.edges.node.name` | `String` | Product name at time of order. |
+| `items.edges.node.additional` | `String` | JSON-encoded string containing additional details captured at order time — selected attributes (e.g. color, size), booking slots, event tickets, configurable options, etc. The structure varies by product type. |
+| `items.edges.node.qtyOrdered` | `Int` | Quantity ordered. |
+| `items.edges.node.qtyShipped` | `Int` | Quantity shipped. |
+| `items.edges.node.qtyInvoiced` | `Int` | Quantity invoiced. |
+| `items.edges.node.qtyCanceled` | `Int` | Quantity canceled. |
+| `items.edges.node.qtyRefunded` | `Int` | Quantity refunded. |
+| `addresses` | `CustomerOrderAddressCursorConnection` | Paginated list of order addresses. |
 | `addresses.edges.node.id` | `ID!` | IRI identifier of the address. |
-| `addresses.edges.node._id` | `ID!` | Internal address identifier. |
+| `addresses.edges.node._id` | `Int!` | Internal address identifier. |
 | `addresses.edges.node.addressType` | `String!` | Address type: `billing` or `shipping`. |
-| `addresses.edges.node.parentAddressId` | `ID` | Parent address ID if applicable. |
-| `addresses.edges.node.customerId` | `ID` | Associated customer ID. |
-| `addresses.edges.node.cartId` | `ID` | Associated cart ID if applicable. |
-| `addresses.edges.node.orderId` | `ID` | Associated order ID. |
+| `addresses.edges.node.parentAddressId` | `Int` | Parent address ID if applicable. |
+| `addresses.edges.node.customerId` | `Int` | Associated customer ID. |
+| `addresses.edges.node.cartId` | `Int` | Associated cart ID if applicable. |
+| `addresses.edges.node.orderId` | `Int` | Associated order ID. |
 | `addresses.edges.node.name` | `String` | Full name for the address. |
 | `addresses.edges.node.firstName` | `String!` | First name. |
 | `addresses.edges.node.lastName` | `String!` | Last name. |
@@ -374,16 +374,16 @@ The lookup key is the order's IRI `id` (`/api/shop/customer-orders/{id}`), not t
 | `addresses.edges.node.address` | `String!` | Street address. |
 | `addresses.edges.node.city` | `String!` | City name. |
 | `addresses.edges.node.state` | `String` | State/Province code. |
-| `addresses.edges.node.country` | `String!` | Country code. |
+| `addresses.edges.node.country` | `String` | Country code. |
 | `addresses.edges.node.postcode` | `String` | Postal code. |
-| `addresses.edges.node.useForShipping` | `Boolean` | Whether address is used for shipping. |
+| `addresses.edges.node.useForShipping` | `Boolean!` | Whether address is used for shipping. |
 | `addresses.edges.node.email` | `String` | Email address. |
 | `addresses.edges.node.phone` | `String` | Phone number. |
 | `addresses.edges.node.gender` | `String` | Gender. |
 | `addresses.edges.node.vatId` | `String` | VAT ID for the address. |
-| `addresses.edges.node.defaultAddress` | `Boolean` | Whether this is the default address. |
-| `createdAt` | `DateTime!` | Order creation timestamp. |
-| `updatedAt` | `DateTime!` | Order last update timestamp. |
+| `addresses.edges.node.defaultAddress` | `Boolean!` | Whether this is the default address. |
+| `createdAt` | `String` | Order creation timestamp. |
+| `updatedAt` | `String` | Order last update timestamp. |
 
 ## Order Item `additional` Field
 

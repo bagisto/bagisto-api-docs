@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-gdpr-delete
-    title: Delete GDPR Request
+    title: Delete a GDPR Request
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/customers/gdpr-requests/1" \
         -H "Authorization: Bearer <token>"
@@ -11,7 +11,7 @@ examples:
       { "message": "GDPR request deleted." }
 ---
 
-# Delete GDPR Request
+# Delete a GDPR Request
 
 See the [GDPR Requests overview](/api/rest-api/admin/customers/gdpr/) for the full feature flow.
 

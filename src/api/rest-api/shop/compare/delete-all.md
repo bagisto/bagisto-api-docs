@@ -5,14 +5,12 @@ examples:
     title: Delete All Compare Items
     description: Remove every product from the authenticated customer's comparison list.
     request: |
-      POST /api/shop/delete-all-compare-items
-      Content-Type: application/json
+      DELETE /api/shop/compare-items
+      Accept: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
       Authorization: Bearer <accessToken>
-
-      {}
     response: |
-      HTTP/1.1 201 Created
+      HTTP/1.1 200 OK
 
       {
         "message": "All compare items have been removed successfully",
@@ -35,26 +33,24 @@ Remove every product from the authenticated customer's comparison list in a sing
 ## Endpoint
 
 ```
-POST /api/shop/delete-all-compare-items
+DELETE /api/shop/compare-items
 ```
+
+The collection path is shared with [List Compare Items](/api/rest-api/shop/compare/list) — the method is what separates reading the list from clearing it.
 
 ## Request Headers
 
 | Header | Required | Description |
 |--------|----------|-------------|
-| `Content-Type` | Yes | application/json |
+| `Accept` | No | application/json |
 | `X-STOREFRONT-KEY` | Yes | Your storefront API key |
 | `Authorization` | Yes | Customer Bearer token (`Bearer <accessToken>`) |
 
 ## Request Body
 
-No fields are required. Send an empty JSON object:
+None. The call takes no body and no parameters.
 
-```json
-{}
-```
-
-## Response Fields (201 Created)
+## Response Fields (200 OK)
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -64,7 +60,7 @@ No fields are required. Send an empty JSON object:
 ## Behaviour
 
 - Clears only the authenticated customer's rows. The comparison list is not channel-scoped, so one call empties it everywhere.
-- Repeating the call is safe; the second one answers `201` with `deletedCount: 0`.
+- Repeating the call is safe; the second one answers `200` with `deletedCount: 0`.
 - The message reads the same whether rows were removed or not — read `deletedCount` to know what happened.
 
 ## Use Cases
@@ -79,5 +75,5 @@ No fields are required. Send an empty JSON object:
 
 ## Related Resources
 
-- [Get Compare Items](/api/rest-api/shop/compare/list) — the customer's comparison rows
-- [Delete Compare Item](/api/rest-api/shop/compare/delete) — remove one comparison row
+- [List Compare Items](/api/rest-api/shop/compare/list) — the customer's comparison rows
+- [Remove a Compare Item](/api/rest-api/shop/compare/delete) — remove one comparison row

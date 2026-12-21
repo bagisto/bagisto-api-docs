@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-settings-currency-detail
-    title: Currency Detail
+    title: Get a Currency
     query: |
       curl -X GET "https://your-domain.com/api/admin/settings/currencies/1" \
         -H "Authorization: Bearer <token>"
@@ -11,7 +11,7 @@ examples:
       { "id": 1, "code": "USD", "name": "US Dollar", "symbol": "$" }
 ---
 
-# Currency Detail
+# Get a Currency
 
 | Endpoint | Method |
 |----------|--------|

@@ -3,11 +3,11 @@ outline: false
 apiType: graphql
 examples:
   - id: basic
-    title: Activate Theme
+    title: Activate a Theme on Channels
     query: |
-      mutation activateTheme($input: createAdminAppearanceThemeActivateInput!) {
-        createAdminAppearanceThemeActivate(input: $input) {
-          adminAppearanceThemeActivate {
+      mutation activateTheme($input: activateAdminAppearanceThemeInput!) {
+        activateAdminAppearanceTheme(input: $input) {
+          adminAppearanceTheme {
             code
             activatedOn
             message
@@ -24,8 +24,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminAppearanceThemeActivate": {
-            "adminAppearanceThemeActivate": {
+          "activateAdminAppearanceTheme": {
+            "adminAppearanceTheme": {
               "code": "default",
               "activatedOn": [{ "id": 1, "name": "Default" }],
               "message": "Theme activated successfully."
@@ -35,11 +35,17 @@ examples:
       }
 ---
 
-# createAdminAppearanceThemeActivate
+# Activate a Theme on Channels (GraphQL)
 
 Points one or more channels at a theme. Each channel keeps its own theme, so activating on one leaves the others alone.
 
 Sections built for a channel's previous theme are left in place and stop being drawn. Query [adminAppearanceThemeImpact](/api/graphql-api/admin/appearance/themes/impact) first to report that before switching.
+
+## Operation
+
+| Operation | Type | Purpose |
+|-----------|------|---------|
+| `activateAdminAppearanceTheme` | Mutation | Point channels at a theme |
 
 ## Input fields
 

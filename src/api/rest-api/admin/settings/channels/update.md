@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Update Channel
+    title: Update a Channel
     query: |
       curl -X PUT "https://your-domain.com/api/admin/settings/channels/2" -H "Authorization: Bearer <token>" -H "Content-Type: application/json" -d '{ "translations": { "en": { "name": "United States Store", "description": "Our US storefront", "seo_description": "Welcome" } } }'
     response: |
@@ -25,7 +25,7 @@ examples:
       }
 ---
 
-# Update Channel
+# Update a Channel
 
 Code/hostname uniqueness excludes self. Use the `translations` map for locale-nested attributes (name, description, seo_*, maintenance_mode_text). Top-level scalar fields broadcast to every configured locale via the repository.
 

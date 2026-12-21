@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: List Return Rules
+    title: List RMA Rules
     query: |
       curl -X GET "https://your-domain.com/api/admin/rma/rules" -H "Authorization: Bearer <token>"
     response: |
@@ -32,7 +32,7 @@ examples:
       }
 ---
 
-# List RMA rules
+# List RMA Rules
 
 Returns the store's return rules. Rows come back in the standard `{ data, meta }` envelope.
 
@@ -78,6 +78,6 @@ Each filter narrows the result; supplying more than one combines with logical **
 | `status` | `1` active, `0` inactive. |
 | `returnPeriod` | The return window in **days** for products this rule matches. |
 | `default` | `1` if this is the default rule, `0` otherwise. |
-| `message` | `null` on create / update / read; populated only on the delete confirmation. |
+| `message` | `null` on create / update / read; populated on the mass-action confirmation. A single delete answers `204` with no body at all. |
 
 For how this menu fits the rest of the RMA settings, see the [menu overview](./).

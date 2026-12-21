@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: delete
-    title: Delete Cart Rule Coupon
+    title: Delete a Coupon
     description: Delete a single coupon from a cart rule by id.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/marketing/cart-rules/47/coupons/22" \
@@ -16,7 +16,7 @@ examples:
       }
 ---
 
-# Delete Cart Rule Coupon
+# Delete a Coupon
 
 Deletes a single coupon from a cart rule — the **Delete** row action on the
 **Coupons** tab of the admin **Marketing → Promotions → Cart Rules** screen.
@@ -27,7 +27,7 @@ New here? Read the [Cart Rule Coupons overview](/api/rest-api/admin/marketing/pr
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/marketing/cart-rules/{cartRuleId}/coupons/{id}` | DELETE |
+| `/api/admin/marketing/cart-rules/{cart_rule_id}/coupons/{id}` | DELETE |
 
 ## Details
 

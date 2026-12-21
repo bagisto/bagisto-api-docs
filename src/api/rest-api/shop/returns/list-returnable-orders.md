@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: list-returnable-orders
-    title: List Returnable Orders
+    title: List the Orders a Return Can Still Be Raised Against
     description: The customer's orders a return can still be raised against — the list the New Request flow opens with.
     request: |
       GET /api/shop/returnable-orders
@@ -22,7 +22,7 @@ examples:
           "totalQtyOrdered": 3,
           "totalReturnedQty": 1,
           "returnableQty": 2,
-          "createdAt": "2026-08-30 09:12:44"
+          "createdAt": "2026-08-30T09:12:44+00:00"
         }
       ]
     commonErrors:
@@ -53,7 +53,7 @@ examples:
           "totalQtyOrdered": 3,
           "totalReturnedQty": 1,
           "returnableQty": 2,
-          "createdAt": "2026-08-30 09:12:44"
+          "createdAt": "2026-08-30T09:12:44+00:00"
         }
       ]
     commonErrors:
@@ -62,9 +62,9 @@ examples:
         solution: Log in and provide a valid customer authentication token
 ---
 
-# List Returnable Orders
+# List the Orders a Return Can Still Be Raised Against
 
-The authenticated customer's orders that can still start a return. This is the first screen of a return: pick an order here, then read its items from [List Returnable Items](/api/rest-api/shop/returns/list-returnable-items) and submit with [Create Return](/api/rest-api/shop/returns/create-return).
+The authenticated customer's orders that can still start a return. This is the first screen of a return: pick an order here, then read its items with [List the Return-Eligible Items of One of the Customer's Orders](/api/rest-api/shop/returns/list-returnable-items) and submit with [Raise a Return Request](/api/rest-api/shop/returns/create-return).
 
 ## Endpoint
 
@@ -111,9 +111,9 @@ An empty array means the customer has nothing to return right now — show that 
 | `totalQtyOrdered` | integer | Quantity across the order's returnable items. |
 | `totalReturnedQty` | integer | Quantity already covered by returns. |
 | `returnableQty` | integer | What is left — `totalQtyOrdered` minus `totalReturnedQty`. |
-| `createdAt` | string | When the order was placed. |
+| `createdAt` | string | ISO 8601 timestamp of when the order was placed. |
 
-`returnableQty` is a whole-order figure for display. The per-item caps the server actually enforces come from [List Returnable Items](/api/rest-api/shop/returns/list-returnable-items).
+`returnableQty` is a whole-order figure for display. The per-item caps the server actually enforces come from [List the Return-Eligible Items of One of the Customer's Orders](/api/rest-api/shop/returns/list-returnable-items).
 
 ## Status Codes
 
@@ -125,6 +125,6 @@ An empty array means the customer has nothing to return right now — show that 
 
 ## Related Resources
 
-- [List Returnable Items](/api/rest-api/shop/returns/list-returnable-items) — the items of a chosen order, with the quantity caps
-- [Create Return](/api/rest-api/shop/returns/create-return) — raise the return
-- [Returns Overview](/api/rest-api/shop/returns/) — how the returns menu works
+- [List the Return-Eligible Items of One of the Customer's Orders](/api/rest-api/shop/returns/list-returnable-items) — with the quantity caps the store enforces
+- [Raise a Return Request](/api/rest-api/shop/returns/create-return)
+- [Returns (RMA)](/api/rest-api/shop/returns/) — how the menu works

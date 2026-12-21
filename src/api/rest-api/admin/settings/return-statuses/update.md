@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Update RMA status
+    title: Update an RMA Status
     query: |
       curl -X PUT "https://your-domain.com/api/admin/rma/statuses/9" \
         -H "Authorization: Bearer <token>" \
@@ -22,7 +22,7 @@ examples:
       }
 ---
 
-# Update RMA status
+# Update an RMA Status
 
 Partial update — send only the fields you want to change; omitted fields keep their current value. Permission: `sales.rma.statuses.edit`.
 

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: menu-schema
-    title: Menu — schema only
+    title: Get the Menu — Schema Only
     description: Discover the fields under a slug (no values embedded).
     query: |
       curl -X GET "https://your-domain.com/api/admin/configuration/menu?slug=sales.order_settings&include_values=false&channel=default&locale=en" \
@@ -63,7 +63,7 @@ examples:
         }
       ]
   - id: menu-with-values
-    title: Menu — schema + values
+    title: Get the Menu — Schema and Values
     description: include_values=true embeds each field's current value, resolved for channel / locale.
     query: |
       curl -X GET "https://your-domain.com/api/admin/configuration/menu?slug=sales.order_settings.reorder&include_values=true&channel=default&locale=en" \
@@ -117,7 +117,7 @@ examples:
       ]
 ---
 
-# Configuration Menu
+# Get the Configuration Menu
 
 | Endpoint | Method |
 |----------|--------|

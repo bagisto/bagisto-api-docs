@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-get-refund
-    title: Get Refund
+    title: Get Refund Detail
     description: Fetch a single refund with the full totals breakdown (incl. adjustments), order/customer context, payment info, billing & shipping addresses, and embedded line items.
     query: |
       curl -X GET "https://your-domain.com/api/admin/refunds/1" \
@@ -149,7 +149,7 @@ examples:
         solution: Send a valid admin Bearer token in the Authorization header. See the Authentication page.
 ---
 
-# Get Refund
+# Get Refund Detail
 
 Returns a single refund with the full totals breakdown (including the adjustment refund/fee), the order/customer context, payment info, the billing & shipping addresses, and the refunded line items — no follow-up calls required. Requires the `sales.refunds.view` permission.
 

@@ -5,8 +5,8 @@ examples:
     title: Get Admin Profile
     description: Read the authenticated admin's profile. The token identifies the admin, so the query takes no arguments. This example selects every field the query returns.
     query: |
-      query readAdminProfile {
-        readAdminProfile {
+      query AdminAccount {
+        adminAccount {
           id
           _id
           name
@@ -15,6 +15,9 @@ examples:
           status
           roleId
           roleName
+          tokenKind
+          tokenId
+          tokenExpiresAt
           success
           message
         }
@@ -24,8 +27,8 @@ examples:
     response: |
       {
         "data": {
-          "readAdminProfile": {
-            "id": "/api/admin/admin_profiles/1",
+          "adminAccount": {
+            "id": "/api/admin/accounts/1",
             "_id": "1",
             "name": "Example Admin",
             "email": "admin@example.com",
@@ -33,6 +36,9 @@ examples:
             "status": "1",
             "roleId": 1,
             "roleName": "Administrator",
+            "tokenKind": "session",
+            "tokenId": 12,
+            "tokenExpiresAt": "2026-10-21T10:15:00+05:30",
             "success": true,
             "message": null
           }
@@ -48,7 +54,7 @@ Returns the profile of the admin who owns the Bearer token on the request. Use i
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `readAdminProfile` | Query | Return the authenticated admin's profile |
+| `adminAccount` | Query | Return the authenticated admin's profile |
 
 The query takes **no arguments**. The token alone selects the record, so there is no way to read another admin's profile here — use the [Settings → Users](/api/graphql-api/admin/settings/users/list) queries for that.
 
@@ -56,7 +62,7 @@ The query takes **no arguments**. The token alone selects the record, so there i
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | ID! | Resource identifier in IRI form, `/api/admin/admin_profiles/<id>`. |
+| `id` | ID! | Resource identifier in IRI form, built from the admin id — see the example response. |
 | `_id` | String | The numeric admin id, as a string. |
 | `name` | String | Admin's display name. |
 | `email` | String | Admin's login email. |
@@ -64,6 +70,9 @@ The query takes **no arguments**. The token alone selects the record, so there i
 | `status` | String | `"1"` when the account is active, `"0"` when disabled. |
 | `roleId` | Int | Id of the assigned role, or `null` when the admin has no role. |
 | `roleName` | String | Name of the assigned role, or `null` when the admin has no role. |
+| `tokenKind` | String | How the request authenticated — `session` for a login access token, `api_token` for an Integration token. |
+| `tokenId` | Int | Id of the session or API token the request was made with. |
+| `tokenExpiresAt` | String | When that token expires, or `null` for an API token with no expiry. |
 | `success` | Boolean | Always `true`. Present so the payload matches the REST response shape. |
 | `message` | String | Always `null`. Present so the payload matches the REST response shape. |
 
@@ -90,6 +99,13 @@ An unauthenticated request never reaches the GraphQL layer. A missing, malformed
 
 No permission check applies — any valid token can read its own profile, whatever its permission mode.
 
-## Read-Only
+## Counterpart Mutations
 
-There is no counterpart mutation. The admin API has no login, logout, forgot-password, or profile-update operation — accounts are managed in the admin panel, and tokens are issued from the Integration menu. To edit an admin record programmatically, use the [Settings → Users](/api/graphql-api/admin/settings/users/update) mutations, which act on any admin by id and are permission-gated.
+The query is read-only, but the account it returns is not. Two mutations act on the same resource and answer under the same `adminAccount` payload key:
+
+| Mutation | Purpose |
+|----------|---------|
+| `updateAdminAccount(input:)` | Change the signed-in admin's own name, email or password. `currentPassword` is required, and the call needs a login session access token rather than an Integration token. |
+| `deleteAdminAccount(input:)` | [Delete your own account](/api/graphql-api/admin/settings/users/delete-self), password-confirmed. |
+
+To edit *another* admin's record, use the [Settings → Users](/api/graphql-api/admin/settings/users/update) mutations, which act on any admin by id and are permission-gated.

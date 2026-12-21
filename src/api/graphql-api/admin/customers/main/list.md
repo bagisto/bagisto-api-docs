@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customers-list-gql
-    title: List Customers (Datagrid)
+    title: List Customers
     description: Cursor pagination. The customer group is a nested object. Detail-only counters are null on the listing.
     query: |
       query AdminCustomers($first: Int, $after: String, $customer_group_id: Int) {
@@ -78,7 +78,7 @@ examples:
         }
       }
   - id: admin-customers-list-filtered
-    title: Filtered + Sorted
+    title: List Customers (Filtered and Sorted)
     description: Active customers in a group, born in a date range, sorted by email ascending. Filter args, sorting and pagination all combine in one query (multiple filters narrow the result — logical AND).
     query: |
       query AdminCustomers(
@@ -180,7 +180,7 @@ examples:
       }
 ---
 
-# List Customers (Datagrid)
+# List Customers (GraphQL)
 
 Returns the paginated, filterable customer list that backs the admin Customers datagrid. The customer's group comes back as a nested `group` object.
 

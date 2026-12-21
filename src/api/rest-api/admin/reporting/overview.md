@@ -159,7 +159,7 @@ examples:
       ]
 ---
 
-# Reporting — Overview
+# Get the Reporting Overview
 
 | | |
 |---|---|
@@ -247,4 +247,4 @@ For `total-customers`, the `over_time` rows carry only `label` and `total` — t
 ## See also
 
 - [Reporting — Overview (GraphQL)](/api/graphql-api/admin/reporting/overview) — same data over the `statsAdminReportingOverview` query.
-- [Dashboard Statistics](/api/rest-api/admin/dashboard/stats) — the headline cards behind the admin Dashboard screen.
+- [Get the Dashboard Statistics](/api/rest-api/admin/dashboard/stats) — the headline cards behind the admin Dashboard screen.

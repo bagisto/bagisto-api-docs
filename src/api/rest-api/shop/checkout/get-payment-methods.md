@@ -2,10 +2,10 @@
 outline: false
 examples:
   - id: get-payment-methods
-    title: Get Available Payment Methods
+    title: Get the Available Payment Methods
     description: List the payment methods the store offers for the current cart. Requires the cart token; the list is empty until a checkout address and shipping method are saved.
     request: |
-      curl -X GET "http://localhost/api/shop/payment-methods" \
+      curl -X GET "http://localhost/api/shop/cart/payment-methods" \
         -H "Accept: application/json" \
         -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
         -H "Authorization: Bearer 62f2b3f5-a455-4c78-93ba-eabca63d32ec"
@@ -34,25 +34,30 @@ examples:
       ]
     commonErrors:
       - error: 401 Unauthorized
-        cause: Missing or invalid `X-STOREFRONT-KEY`
+        cause: The `X-STOREFRONT-KEY` header is missing
         solution: Send a valid storefront API key.
+      - error: 403 Forbidden
+        cause: The storefront key is invalid, inactive, or not allowed from this IP address
+        solution: Send a valid storefront API key from an allowed address.
       - error: 404 Not Found
-        cause: No cart resolves from the supplied token
-        solution: Create a cart and add an item before reading payment methods.
+        cause: No bearer token was sent, or it names no cart
+        solution: Create a cart and add an item, then send its cartToken as the bearer token.
 
 ---
 
-# Get Payment Methods
+# Get the Available Payment Methods
 
 List the payment methods available for the current cart.
 
 ## Endpoint
 
 ```
-GET /api/shop/payment-methods
+GET /api/shop/cart/payment-methods
 ```
 
-The path is `/payment-methods`. `/api/shop/checkout-payment-methods` accepts **POST only** — that is [Set Payment Method](/api/rest-api/shop/checkout/set-payment-method), not the read.
+Reading the list and saving a choice share this path: a `GET` lists the methods, and a `POST` to the same path is the setter — see [Select the Payment Method](/api/rest-api/shop/checkout/set-payment-method).
+
+A missing or unknown bearer token answers `404`, not `401` — the storefront key alone is not enough to read the list, because the methods are those available for a particular cart.
 
 ## Request Headers
 
@@ -62,6 +67,13 @@ The path is `/payment-methods`. `/api/shop/checkout-payment-methods` accepts **P
 | `X-STOREFRONT-KEY` | Yes | Your storefront API key |
 | `Authorization` | Yes | `Bearer <cartToken>` for a guest, or the customer's Bearer token when signed in |
 
+## Query Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `page` | integer | No | Page of the collection to return. |
+| `per_page` | integer | No | Number of methods per page. |
+
 ## Response Fields
 
 The response is a bare array of methods.
@@ -69,7 +81,7 @@ The response is a bare array of methods.
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | string | Method identifier, the same value as `method`. |
-| `method` | string | Method code — send this to [Set Payment Method](/api/rest-api/shop/checkout/set-payment-method). |
+| `method` | string | Method code — send this to [Select the Payment Method](/api/rest-api/shop/checkout/set-payment-method). |
 | `title` | string | Display name configured by the merchant. |
 | `description` | string | Description shown alongside the option. |
 | `icon` | string | Absolute URL of the method's icon. |
@@ -80,8 +92,8 @@ The response is a bare array of methods.
 
 Payment methods depend on the steps before them. Calling this before they are complete returns an empty array rather than an error:
 
-1. Save the checkout address with [Set Checkout Address](/api/rest-api/shop/checkout/set-billing-address).
-2. Select a rate with [Set Shipping Method](/api/rest-api/shop/checkout/set-shipping-method).
+1. Save the addresses with [Save the Billing and Shipping Addresses](/api/rest-api/shop/checkout/set-billing-address).
+2. Select a rate with [Select the Shipping Method](/api/rest-api/shop/checkout/set-shipping-method).
 3. Read this list and let the shopper choose.
 
 ## Use Cases
@@ -98,6 +110,6 @@ Payment methods depend on the steps before them. Calling this before they are co
 
 ## Related Resources
 
-- [Set Payment Method](/api/rest-api/shop/checkout/set-payment-method) — save the chosen payment method on the cart
-- [Get Shipping Methods](/api/rest-api/shop/checkout/get-shipping-methods) — the rates available for the saved address
-- [Place Order](/api/rest-api/shop/checkout/place-order) — turn the prepared cart into an order
+- [Select the Payment Method](/api/rest-api/shop/checkout/set-payment-method) — save the chosen payment method on the cart
+- [Get the Available Shipping Methods](/api/rest-api/shop/checkout/get-shipping-methods) — the rates available for the saved address
+- [Place the Order](/api/rest-api/shop/checkout/place-order) — turn the prepared cart into an order

@@ -312,7 +312,7 @@ examples:
       }
 ---
 
-# Dashboard Statistics (GraphQL)
+# Get the Dashboard Statistics (GraphQL)
 
 Returns the aggregate statistics that power the Bagisto admin **Dashboard** screen — sales, orders, customers, visitors, stock alerts, top products and top customers.
 

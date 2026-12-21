@@ -15,13 +15,13 @@ An admin can place an order **on behalf of a customer** — the same "Create Ord
 
 | Step | Endpoint |
 |------|----------|
-| [Start a draft cart for a customer](/api/rest-api/admin/customers/create-draft-cart) | `POST /api/admin/customers/{customerId}/draft-carts` |
+| [Start a draft cart for a customer](/api/rest-api/admin/customers/create-draft-cart) | `POST /api/admin/customers/{customer_id}/draft-carts` |
 | [Get the draft cart](/api/rest-api/admin/sales/carts/get-cart) | `GET /api/admin/carts/{id}` |
 | [Add an item](/api/rest-api/admin/sales/carts/add-item) · [update](/api/rest-api/admin/sales/carts/update-items) · [remove](/api/rest-api/admin/sales/carts/remove-item) | `.../carts/{id}/items` |
 | [Save addresses](/api/rest-api/admin/sales/carts/save-address) | `POST /api/admin/carts/{id}/addresses` |
 | [List](/api/rest-api/admin/sales/carts/list-shipping-methods) / [set](/api/rest-api/admin/sales/carts/set-shipping-method) shipping method | `.../carts/{id}/shipping-methods` |
 | [List](/api/rest-api/admin/sales/carts/list-payment-methods) / [set](/api/rest-api/admin/sales/carts/set-payment-method) payment method | `.../carts/{id}/payment-methods` |
-| [Place the order](/api/rest-api/admin/sales/carts/place-order) | `POST /api/admin/orders/place/{cartId}` |
+| [Place the order](/api/rest-api/admin/sales/carts/place-order) | `POST /api/admin/carts/{id}/place-order` |
 
 (There's also [apply](/api/rest-api/admin/sales/carts/apply-coupon) / [remove coupon](/api/rest-api/admin/sales/carts/remove-coupon) on the draft cart.) [Reorder](/api/rest-api/admin/sales/orders/reorder) is a shortcut that seeds a fresh draft cart from an existing order's items.
 
@@ -59,11 +59,11 @@ A payment can be recorded as a transaction (which then shows in the [Transaction
 | [List Orders](/api/rest-api/admin/sales/orders/list-orders) | `GET /api/admin/orders` |
 | [Order Detail](/api/rest-api/admin/sales/orders/order-detail) | `GET /api/admin/orders/{id}` |
 | [Reorder](/api/rest-api/admin/sales/orders/reorder) | `POST /api/admin/orders/{id}/reorder` |
-| [Place Order](/api/rest-api/admin/sales/carts/place-order) | `POST /api/admin/orders/place/{cartId}` |
+| [Place Order](/api/rest-api/admin/sales/carts/place-order) | `POST /api/admin/carts/{id}/place-order` |
 | [Cancel Order](/api/rest-api/admin/sales/orders/cancel) | `POST /api/admin/orders/{id}/cancel` |
-| [Add Comment](/api/rest-api/admin/sales/orders/add-comment) | `POST /api/admin/orders/{id}/comments` |
-| [List Comments](/api/rest-api/admin/sales/orders/list-comments) | `GET /api/admin/orders/{id}/comments` |
-| [Create Invoice](/api/rest-api/admin/sales/orders/create-invoice) | `POST /api/admin/orders/{id}/invoices` |
-| [Create Shipment](/api/rest-api/admin/sales/orders/create-shipment) | `POST /api/admin/orders/{id}/shipments` |
-| [Create Refund](/api/rest-api/admin/sales/orders/create-refund) | `POST /api/admin/orders/{id}/refunds` |
-| [Refund Preview](/api/rest-api/admin/sales/orders/refund-preview) | `POST /api/admin/orders/{id}/refunds/preview` |
+| [Add Comment](/api/rest-api/admin/sales/orders/add-comment) | `POST /api/admin/orders/{order_id}/comments` |
+| [List Comments](/api/rest-api/admin/sales/orders/list-comments) | `GET /api/admin/orders/{order_id}/comments` |
+| [Create Invoice](/api/rest-api/admin/sales/orders/create-invoice) | `POST /api/admin/orders/{order_id}/invoices` |
+| [Create Shipment](/api/rest-api/admin/sales/orders/create-shipment) | `POST /api/admin/orders/{order_id}/shipments` |
+| [Create Refund](/api/rest-api/admin/sales/orders/create-refund) | `POST /api/admin/orders/{order_id}/refunds` |
+| [Refund Preview](/api/rest-api/admin/sales/orders/refund-preview) | `POST /api/admin/orders/{order_id}/refunds/preview` |

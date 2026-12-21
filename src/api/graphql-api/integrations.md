@@ -4,15 +4,25 @@ Language and framework examples for the Bagisto **GraphQL** API. Every example t
 
 - **Endpoint:** `POST https://your-domain.com/api/graphql`
 - **Required on every request:** `Content-Type: application/json` and `X-STOREFRONT-KEY: <your key>`.
-- **Customer operations** additionally send `Authorization: Bearer <token>` — the `token` from login (not `apiToken`). See [Authentication](/api/graphql-api/authentication).
+- **Customer operations** additionally send `Authorization: Bearer <accessToken>`. See [Authentication](/api/graphql-api/authentication).
 
-Three shapes are worth knowing before you copy an example:
+Four shapes are worth knowing before you copy an example:
 
-- **The product list is a connection.** `products(first: N)` selects through `edges { node { … } }`, and pages with `after: <endCursor>` — see [Pagination](/api/pagination). It accepts `channel` and `locale` arguments, or you can set them once per request with the `X-CHANNEL` / `X-LOCALE` headers.
-- **`readCustomerProfile` returns the customer's fields directly** — there is no `customer { … }` wrapper to select through.
+- **The product list is a connection.** `products(first: N)` selects through `edges { node { … } }`, and pages with `after: <endCursor>` — see [Pagination](/api/graphql-api/pagination). It accepts `channel` and `locale` arguments, or you can set them once per request with the `X-Channel` / `X-Locale` headers.
+- **`customerProfile` returns the customer's fields directly** — there is no `customer { … }` wrapper to select through, and it takes no arguments: the profile is the one the bearer token belongs to.
 - **`product(id:)` takes an `ID`, not an `Int`.** Declare the variable `$id: ID!`; an `Int!` variable is rejected before the query runs.
+- **A mutation answers under the resource key of its name,** not under the operation name: `createCustomerSession` answers under `customerSession`, `createCart` under `cart`. Select **result fields**, not `id` — see [Identifiers](/api/graphql-api/identifiers).
 
-Login is `createCustomerLogin`. On action mutations select **result fields**, not `id` — see [Identifiers](/api/graphql-api/identifiers).
+Sign-in is `createCustomerSession`, and it returns **two** credentials:
+
+| Field | What it is | Lifetime |
+|---|---|---|
+| `accessToken` | the bearer token every customer operation sends | 15 minutes by default |
+| `refreshToken` | exchanged at `refreshCustomerSession` for a new pair | 30 days by default, **single use** |
+
+`token` repeats `accessToken` for one release — select `accessToken`. There is no long-lived
+customer token any more, so every client below stores the pair and refreshes it; presenting a refresh
+token twice revokes the whole session, so refresh from one place at a time.
 
 ## JavaScript / Node.js
 
@@ -53,24 +63,31 @@ async function getProducts() {
   return data.products;
 }
 
-// Login — returns the customer Bearer token
+// Sign in — returns the access and refresh token pair
 async function login(email, password) {
   const mutation = `
-    mutation Login($email: String!, $password: String!) {
-      createCustomerLogin(input: { email: $email, password: $password }) {
-        customerLogin { token success message }
+    mutation CreateCustomerSession($email: String!, $password: String!) {
+      createCustomerSession(input: { email: $email, password: $password }) {
+        customerSession {
+          accessToken
+          expiresIn
+          refreshToken
+          refreshTokenExpiresAt
+          success
+          message
+        }
       }
     }
   `;
   const data = await gql(mutation, { email, password });
-  return data.createCustomerLogin.customerLogin.token;
+  return data.createCustomerSession.customerSession;
 }
 
 // Authenticated — customer profile
-async function getCustomerProfile(token) {
+async function getCustomerProfile(accessToken) {
   const query = `
-    query {
-      readCustomerProfile {
+    query GetCustomerProfile {
+      customerProfile {
         _id
         firstName
         lastName
@@ -79,10 +96,61 @@ async function getCustomerProfile(token) {
       }
     }
   `;
-  const data = await gql(query, {}, token);
-  return data.readCustomerProfile;
+  const data = await gql(query, {}, accessToken);
+  return data.customerProfile;
 }
 ```
+
+### Refreshing the Access Token
+
+A refresh token is single use, so two concurrent refreshes present the same token twice and the
+server revokes the session. Funnel every refresh through one promise:
+
+```javascript
+let accessToken = null;
+let accessTokenExpiresAt = 0;
+let refreshToken = null;
+let refreshInFlight = null;
+
+const REFRESH = `
+  mutation RefreshCustomerSession($refreshToken: String!) {
+    refreshCustomerSession(input: { refreshToken: $refreshToken }) {
+      customerSession {
+        accessToken
+        expiresIn
+        refreshToken
+        refreshTokenExpiresAt
+      }
+    }
+  }
+`;
+
+function storeSession(session) {
+  accessToken = session.accessToken;
+  accessTokenExpiresAt = Date.now() + session.expiresIn * 1000;
+  refreshToken = session.refreshToken;
+}
+
+async function getAccessToken() {
+  if (accessToken && Date.now() < accessTokenExpiresAt - 30_000) {
+    return accessToken;
+  }
+
+  refreshInFlight ??= gql(REFRESH, { refreshToken })
+    .then(({ refreshCustomerSession }) => {
+      storeSession(refreshCustomerSession.customerSession);
+      return accessToken;
+    })
+    .finally(() => {
+      refreshInFlight = null;
+    });
+
+  return refreshInFlight;
+}
+```
+
+`refreshCustomerSession` needs the storefront key only — no bearer token. If it fails with
+`refresh_token_invalid`, discard both tokens and sign the customer in again rather than retrying.
 
 ### Using Apollo Client (React)
 
@@ -201,23 +269,44 @@ def get_products():
 
 def login(email, password):
     mutation = """
-    mutation Login($email: String!, $password: String!) {
-      createCustomerLogin(input: { email: $email, password: $password }) {
-        customerLogin { token success message }
+    mutation CreateCustomerSession($email: String!, $password: String!) {
+      createCustomerSession(input: { email: $email, password: $password }) {
+        customerSession {
+          accessToken
+          expiresIn
+          refreshToken
+          refreshTokenExpiresAt
+          success
+          message
+        }
       }
     }
     """
     data = gql(mutation, {"email": email, "password": password})
-    return data["createCustomerLogin"]["customerLogin"]["token"]
+    return data["createCustomerSession"]["customerSession"]
 
-def get_customer_profile(token):
-    query = """
-    query {
-      readCustomerProfile { _id firstName lastName email phone }
+def refresh(refresh_token):
+    mutation = """
+    mutation RefreshCustomerSession($refreshToken: String!) {
+      refreshCustomerSession(input: { refreshToken: $refreshToken }) {
+        customerSession { accessToken expiresIn refreshToken refreshTokenExpiresAt }
+      }
     }
     """
-    return gql(query, token=token)["readCustomerProfile"]
+    data = gql(mutation, {"refreshToken": refresh_token})
+    return data["refreshCustomerSession"]["customerSession"]
+
+def get_customer_profile(access_token):
+    query = """
+    query GetCustomerProfile {
+      customerProfile { _id firstName lastName email phone }
+    }
+    """
+    return gql(query, token=access_token)["customerProfile"]
 ```
+
+Guard `refresh` with a lock if more than one thread or worker can call it — the refresh token is
+single use, and presenting it twice revokes the session.
 
 ### Using gql
 
@@ -332,24 +421,46 @@ class BagistoService
         return $this->gql('query { products(first: 20) { edges { node { id name sku } } } }')['products'];
     }
 
-    public function login(string $email, string $password): string
+    /**
+     * Sign a customer in and return the access and refresh token pair.
+     */
+    public function login(string $email, string $password): array
     {
         $data = $this->gql('
-            mutation ($email: String!, $password: String!) {
-                createCustomerLogin(input: { email: $email, password: $password }) {
-                    customerLogin { token }
+            mutation CreateCustomerSession($email: String!, $password: String!) {
+                createCustomerSession(input: { email: $email, password: $password }) {
+                    customerSession { accessToken expiresIn refreshToken refreshTokenExpiresAt }
                 }
             }
         ', ['email' => $email, 'password' => $password]);
 
-        return $data['createCustomerLogin']['customerLogin']['token'];
+        return $data['createCustomerSession']['customerSession'];
     }
 
-    public function getCustomerOrders(string $token): array
+    /**
+     * Exchange a refresh token for a new pair; the old one is spent by this call.
+     */
+    public function refresh(string $refreshToken): array
+    {
+        $data = $this->gql('
+            mutation RefreshCustomerSession($refreshToken: String!) {
+                refreshCustomerSession(input: { refreshToken: $refreshToken }) {
+                    customerSession { accessToken expiresIn refreshToken refreshTokenExpiresAt }
+                }
+            }
+        ', ['refreshToken' => $refreshToken]);
+
+        return $data['refreshCustomerSession']['customerSession'];
+    }
+
+    /**
+     * The signed-in customer's own orders.
+     */
+    public function getCustomerOrders(string $accessToken): array
     {
         return $this->gql('
-            query { customerOrders(first: 20) { edges { node { id incrementId status grandTotal } } } }
-        ', [], $token)['customerOrders'];
+            query GetCustomerOrders { customerOrders(first: 20) { edges { node { _id incrementId status grandTotal } } } }
+        ', [], $accessToken)['customerOrders'];
     }
 }
 ```
@@ -391,14 +502,26 @@ class BagistoClient
 
   def login(email, password)
     data = query(
-      'mutation ($email: String!, $password: String!) {
-         createCustomerLogin(input: { email: $email, password: $password }) {
-           customerLogin { token }
+      'mutation CreateCustomerSession($email: String!, $password: String!) {
+         createCustomerSession(input: { email: $email, password: $password }) {
+           customerSession { accessToken expiresIn refreshToken refreshTokenExpiresAt }
          }
        }',
       { email: email, password: password }
     )
-    data['createCustomerLogin']['customerLogin']['token']
+    data['createCustomerSession']['customerSession']
+  end
+
+  def refresh(refresh_token)
+    data = query(
+      'mutation RefreshCustomerSession($refreshToken: String!) {
+         refreshCustomerSession(input: { refreshToken: $refreshToken }) {
+           customerSession { accessToken expiresIn refreshToken refreshTokenExpiresAt }
+         }
+       }',
+      { refreshToken: refresh_token }
+    )
+    data['refreshCustomerSession']['customerSession']
   end
 end
 
@@ -527,33 +650,43 @@ curl -X POST https://your-domain.com/api/graphql \
   -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxx" \
   -d '{"query":"query { products(first: 10) { edges { node { id name sku } } } }"}'
 
-# Login — returns the customer token
+# Sign in — returns the access and refresh token pair
 curl -X POST https://your-domain.com/api/graphql \
   -H "Content-Type: application/json" \
   -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxx" \
-  -d '{"query":"mutation { createCustomerLogin(input: { email: \"user@example.com\", password: \"password\" }) { customerLogin { token } } }"}'
+  -d '{"query":"mutation CreateCustomerSession { createCustomerSession(input: { email: \"user@example.com\", password: \"password\" }) { customerSession { accessToken expiresIn refreshToken } } }"}'
 
 # Authenticated — customer profile
 curl -X POST https://your-domain.com/api/graphql \
   -H "Content-Type: application/json" \
   -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxx" \
-  -H "Authorization: Bearer YOUR_TOKEN" \
-  -d '{"query":"query { readCustomerProfile { _id firstName lastName email } }"}'
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+  -d '{"query":"query GetCustomerProfile { customerProfile { _id firstName lastName email } }"}'
+
+# Refresh — storefront key only, no bearer token
+curl -X POST https://your-domain.com/api/graphql \
+  -H "Content-Type: application/json" \
+  -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxx" \
+  -d '{"query":"mutation RefreshCustomerSession { refreshCustomerSession(input: { refreshToken: \"88|7c1f4e2a9b...\" }) { customerSession { accessToken expiresIn refreshToken } } }"}'
 ```
 
-## Best practices
+## Best Practices
 
-- **Always send `X-STOREFRONT-KEY`.** Every shop GraphQL request needs it; without it the request is rejected before the query runs.
-- **Check `errors[]`.** GraphQL returns HTTP `200` even on failure — the reason is in the top-level `errors` array with `data` fields `null`. See [Status Codes](/api/errors).
-- **Use `token`, not `apiToken`.** Login returns both; the Bearer is `token`. There is **no refresh token** — on a `401`, log in again to get a new one.
-- **Paginate with cursors.** Page forward with `first` + `after: <endCursor>` until `pageInfo.hasNextPage` is `false`. See [Pagination](/api/pagination).
+- **Always send `X-STOREFRONT-KEY`.** Every shop GraphQL operation needs it except introspection; without it the request is rejected before the query runs.
+- **Check `errors[]` first.** GraphQL returns HTTP `200` for most failures — the reason is in the top-level `errors` array with `data` null. Branch on `extensions.code`, not on the message text. See [Status Codes](/api/errors).
+- **Send `accessToken` as the Bearer, and refresh it.** It lasts 15 minutes by default. On `access_token_expired`, call `refreshCustomerSession` once — **single-flight** — and retry; on `refresh_token_invalid`, sign the customer in again.
+- **A refused sign-in is an HTTP error**, not a `success: false` body: `401 invalid_credentials`, `403 account_inactive`, `403 account_unverified` or `429 too_many_login_attempts`. Social sign-in is the exception and still answers `201` with `success: false`.
+- **Registration may not sign the customer in.** With email verification switched on, the registration response carries a null token and a message asking the customer to verify, so do not assume a usable token straight after registering.
+- **Paginate with cursors.** Page forward with `first` + `after: <endCursor>` until `pageInfo.hasNextPage` is `false`, and remember that an over-large `first` is silently reduced. See [Pagination](/api/graphql-api/pagination).
 - **Select result fields on action mutations,** never `id` — see [Identifiers](/api/graphql-api/identifiers).
-- **Rate limiting.** Back off and retry on `429`. See [Rate Limiting](/api/rate-limiting).
+- **Rate limiting.** 100 requests a minute per key and client IP by default. Back off using `Retry-After` on a `429`. See [Rate Limiting](/api/rate-limiting).
 
 ## Related Documentation
 
 - [Integration Guides (REST)](/api/rest-api/integrations) — the same languages against `/api/shop/*`
+- [Introduction](/api/graphql-api/introduction) — endpoints, headers and limits
 - [Authentication](/api/graphql-api/authentication)
+- [Best Practices](/api/graphql-api/best-practices)
 - [Status Codes](/api/errors)
-- [Pagination](/api/pagination)
+- [Pagination](/api/graphql-api/pagination)
 - [Identifiers (`id` vs `_id`)](/api/graphql-api/identifiers)

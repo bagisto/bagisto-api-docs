@@ -19,7 +19,7 @@ Unlike [Newsletter](/api/rest-api/shop/newsletter/), sending a customer Bearer t
 
 ## What Is Required
 
-`name`, `email`, and `message` are required; `contact` (a phone number) is optional, and an enquiry without it is accepted. Validation failures return `400` rather than the `422` used by most other write endpoints.
+`name`, `email`, and `message` are required; `contact` (a phone number) is optional, and an enquiry without it is accepted. A rejected body answers `422` when a required field is missing or the email is malformed, and `400` for input the endpoint cannot read at all.
 
 ## Guard the Form Yourself
 
@@ -29,6 +29,6 @@ The storefront key is the only credential, and there is no uniqueness rule — t
 
 | Operation | Method & Path | Description |
 |-----------|---------------|-------------|
-| [Submit an Enquiry](/api/rest-api/shop/contact-us/submit-contact-us) | `POST /api/shop/contact-us` | Send a contact-form enquiry to the store. |
+| [Submit a Contact Us Inquiry](/api/rest-api/shop/contact-us/submit-contact-us) | `POST /api/shop/contact-us` | Send a contact-form enquiry to the store. |
 
 The Contact Us endpoint is public — it needs the storefront key only. See [Authentication](/api/rest-api/authentication).

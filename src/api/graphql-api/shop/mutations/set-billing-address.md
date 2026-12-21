@@ -5,7 +5,7 @@ examples:
     title: Set Checkout Address — Same for Billing & Shipping
     description: Set the billing address and use it as the shipping address too by setting useForShipping to true.
     query: |
-      mutation createCheckoutAddress(
+      mutation saveAddressCart(
           $billingFirstName: String!
           $billingLastName: String!
           $billingEmail: String!
@@ -17,7 +17,7 @@ examples:
           $billingPhoneNumber: String!
           $useForShipping: Boolean
       ) {
-        createCheckoutAddress(
+        saveAddressCart(
           input: { 
             billingFirstName: $billingFirstName
             billingLastName: $billingLastName
@@ -31,7 +31,7 @@ examples:
             useForShipping: $useForShipping
           }
         ) {
-          checkoutAddress {
+          cart {
             _id
             success
             message
@@ -70,8 +70,8 @@ examples:
     response: |
       {
         "data": {
-          "createCheckoutAddress": {
-            "checkoutAddress": {
+          "saveAddressCart": {
+            "cart": {
               "_id": 1239,
               "success": true,
               "message": "Address saved successfully",
@@ -110,7 +110,7 @@ examples:
     title: Set Checkout Address — Different Shipping Address
     description: Set separate billing and shipping addresses by setting useForShipping to false and providing shipping address fields.
     query: |
-      mutation createCheckoutAddress(
+      mutation saveAddressCart(
           $billingFirstName: String!
           $billingLastName: String!
           $billingEmail: String!
@@ -131,7 +131,7 @@ examples:
           $shippingPhoneNumber: String!
           $useForShipping: Boolean
       ) {
-        createCheckoutAddress(
+        saveAddressCart(
           input: { 
             billingFirstName: $billingFirstName
             billingLastName: $billingLastName
@@ -154,7 +154,7 @@ examples:
             useForShipping: $useForShipping
           }
         ) {
-          checkoutAddress {
+          cart {
             _id
             success
             message
@@ -202,8 +202,8 @@ examples:
     response: |
       {
         "data": {
-          "createCheckoutAddress": {
-            "checkoutAddress": {
+          "saveAddressCart": {
+            "cart": {
               "_id": 1240,
               "success": true,
               "message": "Address saved successfully",
@@ -239,14 +239,16 @@ examples:
         solution: Use a valid ISO 3166-1 alpha-2 country code
 ---
 
-# Set Checkout Address
+# Save the Billing and Shipping Addresses
 
 ## About
 
-The `createCheckoutAddress` mutation sets the billing and shipping address for the current checkout session. This is a single mutation that handles both addresses based on the `useForShipping` flag:
+The `saveAddressCart` mutation sets the billing and shipping address for the current checkout session. This is a single mutation that handles both addresses based on the `useForShipping` flag:
 
 - **`useForShipping: true`** — Only billing address fields are required. The billing address is automatically copied to the shipping address.
 - **`useForShipping: false`** — Both billing and shipping address fields must be provided separately. This allows the customer to ship to a different address than their billing address.
+
+The mutation answers under the `cart` payload key. The matching query is [Get the Cart Address](/api/graphql-api/shop/queries/get-addresses), which returns the same data as a `CartAddress`.
 
 ## Authentication
 
@@ -295,7 +297,7 @@ Authorization: Bearer <accessToken>
 | Field | Type | Description |
 |-------|------|-------------|
 | `_id` | Integer | Internal address identifier |
-| `id` | String | Address ID |
+| `id` | String | API resource identifier |
 | `success` | Boolean | Success status |
 | `message` | String | Success or error message |
 | `cartToken` | String | Cart token for the checkout session |
@@ -336,6 +338,6 @@ Authorization: Bearer <accessToken>
 
 ## Related Documentation
 
-- [Get Checkout Addresses](/api/graphql-api/shop/queries/get-addresses)
+- [Get the Cart Address](/api/graphql-api/shop/queries/get-addresses)
 - [Set Shipping Method](/api/graphql-api/shop/mutations/set-shipping-method)
 - [Checkout Flow](/api/graphql-api/shop/checkout)

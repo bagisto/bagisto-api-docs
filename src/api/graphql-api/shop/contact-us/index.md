@@ -28,6 +28,6 @@ The storefront key is the only credential, and there is no uniqueness rule — t
 
 | Operation | GraphQL field |
 |-----------|---------------|
-| [Create Contact Us](/api/graphql-api/shop/mutations/create-contact-us) | `createContactUs` mutation |
+| [Send a Contact Message](/api/graphql-api/shop/mutations/create-contact-us) | `sendContactMessage` mutation |
 
 This is a public endpoint — it requires the storefront key header but no customer Bearer token. See [Authentication](/api/graphql-api/authentication).

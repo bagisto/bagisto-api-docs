@@ -2,104 +2,81 @@
 outline: false
 examples:
   - id: get-addresses
-    title: Get Checkout Addresses
+    title: Get the Cart Address
     description: Retrieve the address applied to the current checkout session — either the guest-entered address or the authenticated customer's selected checkout address.
     query: |
-      query collectionGetCheckoutAddresses {
-        collectionGetCheckoutAddresses {
-          edges {
-            node {
-              id
-              _id
-              name
-              addressType
-              parentAddressId
-              firstName
-              lastName
-              companyName
-              address
-              city
-              state
-              country
-              postcode
-              email
-              phone
-              vatId
-              defaultAddress
-              useForShipping
-              additional
-              createdAt
-              updatedAt
-            }
-          }
+      query cartAddress {
+        cartAddress {
+          id
+          _id
+          cartToken
+          customerId
+          billingFirstName
+          billingLastName
+          billingCompanyName
+          billingAddress
+          billingCity
+          billingState
+          billingCountry
+          billingPostcode
+          billingEmail
+          billingPhoneNumber
+          billingVatId
+          shippingFirstName
+          shippingLastName
+          shippingCompanyName
+          shippingAddress
+          shippingCity
+          shippingState
+          shippingCountry
+          shippingPostcode
+          shippingEmail
+          shippingPhoneNumber
+          success
+          message
         }
       }
-    variables: |
-      {}
     response: |
       {
         "data": {
-          "collectionGetCheckoutAddresses": {
-            "edges": [
-              {
-                "node": {
-                  "id": "/api/shop/get_checkout_addresses/3025",
-                  "_id": 3025,
-                  "name": "John Doe",
-                  "addressType": "cart_billing",
-                  "parentAddressId": null,
-                  "firstName": "John",
-                  "lastName": "Doe",
-                  "companyName": null,
-                  "address": "123 Main St",
-                  "city": "Los Angeles",
-                  "state": "CA",
-                  "country": "US",
-                  "postcode": "90001",
-                  "email": "john@example.com",
-                  "phone": "2125551234",
-                  "vatId": null,
-                  "defaultAddress": false,
-                  "useForShipping": false,
-                  "additional": null,
-                  "createdAt": "2026-04-02T13:44:34+05:30",
-                  "updatedAt": "2026-04-02T13:44:34+05:30"
-                }
-              },
-              {
-                "node": {
-                  "id": "/api/shop/get_checkout_addresses/3026",
-                  "_id": 3026,
-                  "name": "John Doe",
-                  "addressType": "cart_shipping",
-                  "parentAddressId": null,
-                  "firstName": "John",
-                  "lastName": "Doe",
-                  "companyName": null,
-                  "address": "123 Main St",
-                  "city": "Los Angeles",
-                  "state": "CA",
-                  "country": "US",
-                  "postcode": "90001",
-                  "email": "john@example.com",
-                  "phone": "2125551234",
-                  "vatId": null,
-                  "defaultAddress": false,
-                  "useForShipping": false,
-                  "additional": null,
-                  "createdAt": "2026-04-02T13:44:34+05:30",
-                  "updatedAt": "2026-04-02T13:44:34+05:30"
-                }
-              }
-            ]
+          "cartAddress": {
+            "id": "/api/shop/cart-addresses/3025",
+            "_id": 3025,
+            "cartToken": "0c1d6cdb1dcbbf3f7b58e8f5d7d6a1f0",
+            "customerId": 1,
+            "billingFirstName": "John",
+            "billingLastName": "Doe",
+            "billingCompanyName": null,
+            "billingAddress": "123 Main St",
+            "billingCity": "Los Angeles",
+            "billingState": "CA",
+            "billingCountry": "US",
+            "billingPostcode": "90001",
+            "billingEmail": "john@example.com",
+            "billingPhoneNumber": "2125551234",
+            "billingVatId": null,
+            "shippingFirstName": "John",
+            "shippingLastName": "Doe",
+            "shippingCompanyName": null,
+            "shippingAddress": "123 Main St",
+            "shippingCity": "Los Angeles",
+            "shippingState": "CA",
+            "shippingCountry": "US",
+            "shippingPostcode": "90001",
+            "shippingEmail": "john@example.com",
+            "shippingPhoneNumber": "2125551234",
+            "success": true,
+            "message": null
           }
         }
       }
 ---
 
-# Get Checkout Addresses
+# Get the Billing and Shipping Addresses
 
 Retrieve the address associated with the current checkout session.
+
+The `cartAddress` query takes no arguments and returns a single `CartAddress` object holding both the billing and the shipping address of the active cart. It is not a connection: there are no `edges`, `node` or `pageInfo` wrappers, and the billing and shipping values sit side by side on one node rather than in two separate address records.
 
 This query returns only the address applied to the **active checkout** — the one entered during guest checkout, or the one the signed-in customer selected for this order. It is not the customer's address book; read that with [Get Customer Addresses](/api/graphql-api/shop/queries/get-customer-addresses).
 
@@ -118,20 +95,33 @@ Authorization: Bearer <accessToken>
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | String | Address ID |
-| `addressType` | String | Type of address (billing or shipping) |
-| `firstName` | String | First name |
-| `lastName` | String | Last name |
-| `address` | String | Street address |
-| `city` | String | City |
-| `state` | String | State/Province |
-| `country` | String | Country code |
-| `postcode` | String | Postal/Zip code |
-| `email` | String | Email address |
-| `phone` | String | Phone number |
-| `useForShipping` | Boolean | Whether this address is also used for shipping |
-| `defaultAddress` | Boolean | Whether this is the customer's default address |
-| `createdAt` | DateTime | When address was created |
+| `id` | String | API resource identifier |
+| `_id` | Int | Cart address identifier |
+| `cartToken` | String | Token of the cart the address belongs to |
+| `customerId` | Int | Customer the cart belongs to, `null` for a guest |
+| `billingFirstName` | String | Billing first name |
+| `billingLastName` | String | Billing last name |
+| `billingCompanyName` | String | Billing company name |
+| `billingAddress` | String | Billing street address |
+| `billingCity` | String | Billing city |
+| `billingState` | String | Billing state/province |
+| `billingCountry` | String | Billing country code |
+| `billingPostcode` | String | Billing postal/zip code |
+| `billingEmail` | String | Billing email address |
+| `billingPhoneNumber` | String | Billing phone number |
+| `billingVatId` | String | Billing VAT identifier |
+| `shippingFirstName` | String | Shipping first name |
+| `shippingLastName` | String | Shipping last name |
+| `shippingCompanyName` | String | Shipping company name |
+| `shippingAddress` | String | Shipping street address |
+| `shippingCity` | String | Shipping city |
+| `shippingState` | String | Shipping state/province |
+| `shippingCountry` | String | Shipping country code |
+| `shippingPostcode` | String | Shipping postal/zip code |
+| `shippingEmail` | String | Shipping email address |
+| `shippingPhoneNumber` | String | Shipping phone number |
+| `success` | Boolean | Whether the address could be read |
+| `message` | String | Message describing the result |
 
 ## Use Cases
 
@@ -143,4 +133,4 @@ Authorization: Bearer <accessToken>
 
 - [Get Customer Addresses](/api/graphql-api/shop/queries/get-customer-addresses)
 - [Set Checkout Address](/api/graphql-api/shop/mutations/set-billing-address)
-- [Set Billing Address](/api/graphql-api/shop/mutations/set-billing-address)
+- [Set Shipping Method](/api/graphql-api/shop/mutations/set-shipping-method)

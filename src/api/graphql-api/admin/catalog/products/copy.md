@@ -5,9 +5,9 @@ examples:
     title: Copy a Catalog Product
     description: Duplicates an existing product across all sub-resources. Refuses configurable variants.
     query: |
-      mutation CopyProduct($input: createAdminCatalogProductCopyInput!) {
-        createAdminCatalogProductCopy(input: $input) {
-          adminCatalogProductCopy { id sourceId sku type name success message }
+      mutation CopyProduct($input: copyAdminCatalogProductInput!) {
+        copyAdminCatalogProduct(input: $input) {
+          adminCatalogProduct { _id sourceId sku type name success message }
         }
       }
     variables: |
@@ -17,8 +17,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminCatalogProductCopy": {
-            "adminCatalogProductCopy": {
+          "copyAdminCatalogProduct": {
+            "adminCatalogProduct": {
               "_id": 43,
               "sourceId": 12,
               "sku": "temporary-sku-c90a67",
@@ -32,9 +32,9 @@ examples:
       }
 ---
 
-# Catalog Product — Copy
+# Copy a Catalog Product (GraphQL)
 
-Equivalent to [`POST /api/admin/catalog/products/{sourceId}/copy`](/api/rest-api/admin/catalog/products/copy).
+Equivalent to [`POST /api/admin/catalog/products/{id}/copy`](/api/rest-api/admin/catalog/products/copy).
 
 The example uses an illustrative id. Replace it with a product that exists in your store — [`adminCatalogProducts`](/api/graphql-api/admin/catalog/products) lists valid ids.
 
@@ -42,7 +42,7 @@ The example uses an illustrative id. Replace it with a product that exists in yo
 
 | Operation | Type |
 |-----------|------|
-| `createAdminCatalogProductCopy` | Mutation |
+| `copyAdminCatalogProduct` | Mutation |
 
 ## Input
 
@@ -62,7 +62,7 @@ The example uses an illustrative id. Replace it with a product that exists in yo
 | `success` | Boolean | Always `true` on success. |
 | `message` | String | Translated confirmation. |
 
-Select `_id`, not `id`. This is an action result with no route of its own, so its `id` resolves to `/api/admin/admin_catalog_product_copies/<id>`, which is not a queryable path.
+The payload answers under `adminCatalogProduct`, so its `id` is the new product’s IRI, `/api/admin/catalog/products/<_id>`. Select `_id` when you need the number.
 
 ## What Gets Copied
 

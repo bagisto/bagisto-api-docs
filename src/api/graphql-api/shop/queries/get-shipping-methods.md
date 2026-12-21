@@ -5,8 +5,8 @@ examples:
     title: Get Shipping Methods
     description: Retrieve available shipping methods for checkout.
     query: |
-      query checkoutShippingRates {
-        collectionShippingRates {
+      query shippingRates {
+        shippingRates {
           _id
           id
           code
@@ -20,7 +20,7 @@ examples:
     response: |
       {
         "data": {
-          "collectionShippingRates": [
+          "shippingRates": [
             {
               "_id": "flatrate_flatrate_flatrate",
               "id": "/api/.well-known/genid/f14f85f51f8e3efd572e",
@@ -46,9 +46,11 @@ examples:
       }
 ---
 
-# Get Shipping Methods
+# Get the Available Shipping Methods
 
 Retrieve available shipping methods for a cart during checkout.
+
+The `shippingRates` query takes no arguments and returns a list of `ShippingRate` objects for the current cart.
 
 ## Authentication
 

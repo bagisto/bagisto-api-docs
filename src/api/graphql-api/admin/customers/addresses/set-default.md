@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-address-set-default-gql
-    title: Set Address as Default
+    title: Set a Customer Address as the Default
     query: |
       mutation SetDefaultAdminCustomerAddress($input: setDefaultAdminCustomerAddressInput!) {
         setDefaultAdminCustomerAddress(input: $input) {
@@ -60,7 +60,7 @@ examples:
       }
 ---
 
-# Set Customer Address as Default (GraphQL)
+# Set a Customer Address as the Default (GraphQL)
 
 Marks the chosen address as the customer's default. All the customer's other addresses have their default flag cleared in the same call.
 

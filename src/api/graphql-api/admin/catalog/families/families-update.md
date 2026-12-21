@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-family-update
-    title: Update Attribute Family
+    title: Update an Attribute Family
     description: Update a family, optionally restructuring its attribute groups.
     query: |
       mutation UpdateAdminAttributeFamily($input: updateAdminAttributeFamilyInput!) {
@@ -58,7 +58,7 @@ examples:
       }
 ---
 
-# Attribute Family — Update (GraphQL)
+# Update an Attribute Family (GraphQL)
 
 Updates an existing attribute family. The `id` argument is the family IRI (`/api/admin/catalog/families/{id}`).
 

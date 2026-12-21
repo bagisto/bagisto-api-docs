@@ -33,7 +33,7 @@ examples:
             "edges": [
               {
                 "node": {
-                  "id": "/api/admin/attribute_options/1",
+                  "id": "/api/shop/attribute-options/1",
                   "_id": 1,
                   "adminName": "Red",
                   "sortOrder": 0,
@@ -91,7 +91,7 @@ examples:
             "edges": [
               {
                 "node": {
-                  "id": "/api/admin/attribute_options/1",
+                  "id": "/api/shop/attribute-options/1",
                   "adminName": "Red",
                   "sortOrder": 0,
                   "translations": {
@@ -158,7 +158,7 @@ examples:
             "edges": [
               {
                 "node": {
-                  "id": "/api/admin/attribute_options/10",
+                  "id": "/api/shop/attribute-options/10",
                   "adminName": "Pattern1",
                   "swatchValue": null,
                   "swatchValueUrl": "https://api-demo.bagisto.com/storage/swatches/pattern1.png",
@@ -170,7 +170,7 @@ examples:
               },
               {
                 "node": {
-                  "id": "/api/admin/attribute_options/11",
+                  "id": "/api/shop/attribute-options/11",
                   "adminName": "Pattern2",
                   "swatchValue": null,
                   "swatchValueUrl": "https://api-demo.bagisto.com/storage/swatches/pattern2.png",
@@ -230,13 +230,13 @@ examples:
       }
     variables: |
       {
-        "id": "/api/admin/attribute_options/1"
+        "id": "/api/shop/attribute-options/1"
       }
     response: |
       {
         "data": {
           "attributeOption": {
-            "id": "/api/admin/attribute_options/1",
+            "id": "/api/shop/attribute-options/1",
             "_id": 1,
             "attributeId": 23,
             "adminName": "Red",
@@ -339,7 +339,7 @@ examples:
             "edges": [
               {
                 "node": {
-                  "id": "/api/admin/attribute_options/1",
+                  "id": "/api/shop/attribute-options/1",
                   "adminName": "Red",
                   "sortOrder": 0
                 },
@@ -415,7 +415,7 @@ examples:
               "edges": [
                 {
                   "node": {
-                    "id": "/api/admin/attribute_options/1",
+                    "id": "/api/shop/attribute-options/1",
                     "adminName": "Red",
                     "sortOrder": 0,
                     "swatchValue": "#e10e0e",
@@ -516,7 +516,7 @@ examples:
         solution: Ensure color attribute ID is configured correctly
 ---
 
-# Get Attribute Options
+# List All Attribute Options
 
 ## About
 
@@ -530,9 +530,9 @@ Use this query when a client wants the whole option set at once, typically to bu
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
-| `first` | `Int` | ❌ No | Number of options to return from the start (forward pagination). Default: `10` |
+| `first` | `Int` | ❌ No | Number of options to return from the start (forward pagination). Default: `10`, capped at `50` |
 | `after` | `String` | ❌ No | Cursor to start after for forward pagination. |
-| `last` | `Int` | ❌ No | Number of options to return from the end (backward pagination). Default: `10` |
+| `last` | `Int` | ❌ No | Number of options to return from the end (backward pagination). Default: `10`, capped at `50` |
 | `before` | `String` | ❌ No | Cursor to start before for backward pagination. |
 
 There is no argument to filter by attribute, by swatch type, or by label.
@@ -582,7 +582,7 @@ A client that renders filters and product attribute values keeps hitting the sam
 
 ```graphql
 query optionLookup($after: String) {
-  attributeOptions(first: 100, after: $after) {
+  attributeOptions(first: 50, after: $after) {
     edges {
       node {
         _id

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: create
-    title: Create Cart Rule Coupon
+    title: Create a Single Coupon Code for a Cart Rule
     description: Add a single coupon code to a cart rule.
     query: |
       curl -X POST "https://your-domain.com/api/admin/marketing/cart-rules/47/coupons" \
@@ -33,7 +33,7 @@ examples:
       }
 ---
 
-# Create Cart Rule Coupon
+# Create a Single Coupon Code for a Cart Rule
 
 Adds a single coupon code to a cart rule — the **Add Coupon** action on the
 **Coupons** tab of the admin **Marketing → Promotions → Cart Rules** screen.
@@ -44,7 +44,7 @@ New here? Read the [Cart Rule Coupons overview](/api/rest-api/admin/marketing/pr
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/marketing/cart-rules/{cartRuleId}/coupons` | POST |
+| `/api/admin/marketing/cart-rules/{cart_rule_id}/coupons` | POST |
 
 ## Details
 

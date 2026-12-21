@@ -51,25 +51,25 @@ examples:
         "data": {
           "createCompareItem": {
             "compareItem": {
-              "id": "/api/shop/compare_items/38",
+              "id": "/api/shop/compare-items/38",
               "_id": 38,
               "createdAt": "2026-04-06T18:50:10+05:30",
               "updatedAt": "2026-04-06T18:50:10+05:30",
               "product": {
-                "id": "/api/shop/compare_items/38",
+                "id": "/api/shop/compare-items/38",
                 "_id": 2514,
                 "sku": "SP-003",
                 "type": "simple",
                 "name": "Arctic Touchscreen Winter Gloves",
                 "description": "Introducing the Arctic Touchscreen Winter Gloves – where warmth, style, and connectivity meet to enhance your winter experience. Crafted from high-quality acrylic, these gloves are designed to provide exceptional warmth and durability.",
                 "shortDescription": "Stay connected and warm with our Arctic Touchscreen Winter Gloves. These gloves are crafted from high-quality acrylic for warmth and durability with a touchscreen-compatible design.",
-                "price": "21",
+                "price": 21,
                 "formattedPrice": "$21.00",
-                "minimumPrice": "17",
+                "minimumPrice": 17,
                 "formattedMinimumPrice": "$17.00",
-                "maximumPrice": "17",
+                "maximumPrice": 17,
                 "formattedMaximumPrice": "$17.00",
-                "guestCheckout": "1",
+                "guestCheckout": true,
                 "locale": null,
                 "channel": null
               },
@@ -96,7 +96,7 @@ examples:
         solution: Check existing compare items before adding
 ---
 
-# Create Compare Item
+# Add a Product to Compare List
 
 ## About
 
@@ -130,10 +130,10 @@ Authorization: Bearer <accessToken>
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `compareItem` | `CompareItem!` | The newly created compare item. |
-| `compareItem.id` | `ID!` | IRI identifier (e.g. `/api/shop/compare_items/607`). |
+| `compareItem` | `createCompareItemPayloadData` | The newly created compare item. |
+| `compareItem.id` | `ID!` | IRI identifier (e.g. `/api/shop/compare-items/607`). |
 | `compareItem._id` | `Int!` | Numeric identifier. |
-| `compareItem.product` | `Product!` | The associated product. |
-| `compareItem.customer` | `Customer!` | The authenticated customer. |
+| `compareItem.product` | `Product` | The associated product. |
+| `compareItem.customer` | `createCustomerNestedPayload` | The authenticated customer. |
 | `compareItem.createdAt` | `String` | Timestamp when the item was added. |
 | `compareItem.updatedAt` | `String` | Timestamp when the item was last updated. |

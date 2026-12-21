@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-product-update-attributes
-    title: Attributes (any type)
+    title: Update a Catalog Product
     description: Partial update — send only the attribute codes you change. Every attribute on the product's family is editable by its code (name, url_key, price, status, color, brand, ...). Omitted fields keep their current value. categories/channels replace the current set when sent.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/catalog/products/42" \
@@ -571,7 +571,7 @@ examples:
         solution: Verify the `{id}` exists
 ---
 
-# Catalog Product — Update
+# Update a Catalog Product
 
 Updates a catalog product (any of the 7 types). This is a **partial patch** —
 send only the fields you want to change. Omitted fields keep their current
@@ -677,8 +677,8 @@ matching file via the shop [customizable-file upload endpoint](/api/rest-api/sho
 handled by this endpoint — they have dedicated endpoints. If sent, they are
 ignored and noted in the `warnings` array on the response:
 
-- Images → [`POST /api/admin/catalog/products/{id}/images`](/api/rest-api/admin/catalog/products/images-upload)
-- Inventories → [`PUT /api/admin/catalog/products/{productId}/inventories`](/api/rest-api/admin/catalog/products/inventories-update)
+- Images → [`POST /api/admin/catalog/products/{product_id}/images`](/api/rest-api/admin/catalog/products/images-upload)
+- Inventories → [`PUT /api/admin/catalog/products/{product_id}/inventories`](/api/rest-api/admin/catalog/products/inventories-update)
 - Customer-group prices → [`POST …/customer-group-prices`](/api/rest-api/admin/catalog/products/customer-group-prices-create)
 
 ## Response

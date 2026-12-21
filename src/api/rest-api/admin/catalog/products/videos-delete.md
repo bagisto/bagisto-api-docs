@@ -17,7 +17,7 @@ examples:
       }
 ---
 
-# Product Videos — Delete
+# Delete a Product Video
 
 Deletes the DB row and removes the file from public storage. Also available over GraphQL as `deleteAdminCatalogProductVideo`.
 
@@ -25,13 +25,13 @@ Deletes the DB row and removes the file from public storage. Also available over
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/catalog/products/{productId}/videos/{id}` | DELETE |
+| `/api/admin/catalog/products/{product_id}/videos/{id}` | DELETE |
 
 ## Path parameters
 
 | Parameter | Type | Notes |
 |-----------|------|-------|
-| `productId` | integer | Parent product ID. |
+| `product_id` | integer | Parent product ID. |
 | `id` | integer | Video ID (must belong to the product). |
 
 ## Response

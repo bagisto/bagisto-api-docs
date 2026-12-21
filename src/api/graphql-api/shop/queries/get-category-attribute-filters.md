@@ -43,8 +43,8 @@ examples:
                   "type": "price",
                   "swatchType": null,
                   "position": 13,
-                  "minPrice": "24.99",
-                  "maxPrice": "299.99"
+                  "minPrice": 24.99,
+                  "maxPrice": 299.99
                 }
               },
               {
@@ -55,8 +55,8 @@ examples:
                   "type": "select",
                   "swatchType": null,
                   "position": 26,
-                  "minPrice": "24.99",
-                  "maxPrice": "299.99"
+                  "minPrice": 24.99,
+                  "maxPrice": 299.99
                 }
               },
               {
@@ -67,8 +67,8 @@ examples:
                   "type": "select",
                   "swatchType": null,
                   "position": 27,
-                  "minPrice": "24.99",
-                  "maxPrice": "299.99"
+                  "minPrice": 24.99,
+                  "maxPrice": 299.99
                 }
               }
             ],
@@ -128,8 +128,8 @@ examples:
                   "type": "price",
                   "swatchType": null,
                   "position": 13,
-                  "minPrice": "24.99",
-                  "maxPrice": "299.99",
+                  "minPrice": 24.99,
+                  "maxPrice": 299.99,
                   "options": {
                     "edges": []
                   }
@@ -143,8 +143,8 @@ examples:
                   "type": "select",
                   "swatchType": null,
                   "position": 26,
-                  "minPrice": "24.99",
-                  "maxPrice": "299.99",
+                  "minPrice": 24.99,
+                  "maxPrice": 299.99,
                   "options": {
                     "edges": [
                       {
@@ -297,9 +297,9 @@ examples:
                   "code": "price",
                   "adminName": "Price",
                   "type": "price",
-                  "isFilterable": "1",
-                  "minPrice": "24.99",
-                  "maxPrice": "299.99"
+                  "isFilterable": true,
+                  "minPrice": 24.99,
+                  "maxPrice": 299.99
                 }
               },
               {
@@ -308,9 +308,9 @@ examples:
                   "code": "color",
                   "adminName": "Color",
                   "type": "select",
-                  "isFilterable": "1",
-                  "minPrice": "24.99",
-                  "maxPrice": "299.99"
+                  "isFilterable": true,
+                  "minPrice": 24.99,
+                  "maxPrice": 299.99
                 }
               }
             ]
@@ -319,7 +319,7 @@ examples:
       }
 ---
 
-# Get Category Attribute Filters
+# List the Filterable Attributes of a Category
 
 ## About
 

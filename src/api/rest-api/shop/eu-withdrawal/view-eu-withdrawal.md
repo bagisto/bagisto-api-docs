@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: view-eu-withdrawal
-    title: View an EU Withdrawal
+    title: Get One of the Customer's Withdrawal Declarations
     description: Retrieve a single EU right-of-withdrawal declaration owned by the authenticated customer.
     request: |
       GET /api/shop/eu-withdrawals/7
@@ -37,7 +37,7 @@ examples:
         solution: Only declaration IDs belonging to the logged-in customer can be viewed
 ---
 
-# View EU Withdrawal
+# Get One of the Customer's Withdrawal Declarations
 
 Retrieve a single EU right-of-withdrawal declaration **owned by the authenticated customer**. Ownership is resolved through the underlying order. If the declaration does not exist or belongs to a different customer, the endpoint returns HTTP 404 — a customer can only view their own declarations.
 
@@ -97,6 +97,6 @@ This endpoint requires an authenticated customer — send the storefront key and
 
 ## Related Resources
 
-- [List EU Withdrawals](/api/rest-api/shop/eu-withdrawal/list-eu-withdrawals) — the customer's own declarations
-- [File a Withdrawal](/api/rest-api/shop/eu-withdrawal/create-eu-withdrawal) — file against one of the customer's own orders
-- [EU Withdrawal Overview](/api/rest-api/shop/eu-withdrawal/) — the withdrawal menu overview, including the setting that gates it
+- [List the Authenticated Customer's EU Right-of-Withdrawal Declarations](/api/rest-api/shop/eu-withdrawal/list-eu-withdrawals)
+- [File a Withdrawal Declaration as a Customer](/api/rest-api/shop/eu-withdrawal/create-eu-withdrawal) — file against one of the customer's own orders
+- [EU Right of Withdrawal](/api/rest-api/shop/eu-withdrawal/) — the menu overview, including the setting that gates it

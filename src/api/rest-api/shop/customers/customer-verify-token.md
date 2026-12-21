@@ -2,10 +2,10 @@
 outline: false
 examples:
   - id: customer-verify-token
-    title: Verify Customer Token
+    title: Verify Customer Bearer Token
     description: Verify if the customer authentication token is still valid.
     request: |
-      POST /api/shop/verify-tokens
+      POST /api/shop/customer/verify-token
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
       Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
     response: |
@@ -29,14 +29,14 @@ examples:
 
 ---
 
-# Verify Customer Token
+# Verify Customer Bearer Token
 
-Verify if the customer authentication token is still valid and retrieve customer information.
+Validates the customer bearer token from the `Authorization` header and returns the customer details when it is valid.
 
 ## Endpoint
 
 ```
-POST /api/shop/verify-tokens
+POST /api/shop/customer/verify-token
 ```
 
 ## Request Headers
@@ -62,7 +62,7 @@ An unknown token, a token revoked by [logout](/api/rest-api/shop/customers/custo
 
 ## Token Lifetime
 
-Customer tokens do not carry an expiry of their own. A token stays usable until it is revoked, which happens when the customer logs out with it or their account is deleted. There is no refresh endpoint: replace a dead token by logging in again.
+An access token lasts 15 minutes by default, so a token that verified a moment ago can still expire mid-session. When a request answers `401` with `access_token_expired`, exchange the refresh token at `POST /api/shop/customer/refresh` for a new pair rather than sending the shopper back through login; a refresh token works once, and presenting a used one ends the whole session. A token also stops resolving when the customer logs out with it, when `POST /api/shop/customer/logout-all` ends every session, or when the account is deleted.
 
 ## Use Cases
 
@@ -73,10 +73,10 @@ Customer tokens do not carry an expiry of their own. A token stays usable until 
 
 - **Branch on `isValid`, not on HTTP status** — every outcome is `201`, so status-code checks read every invalid token as a success.
 - **Do not call it before every request** — it is a session-resume check; the endpoint the client actually wants already answers `401` when the token is dead.
-- **Discard the stored token as soon as `isValid` is false** — nothing about it will start working again.
+- **Try a refresh before discarding the pair** — an `isValid` of `false` on a 15-minute access token usually means expiry, not revocation, and the stored refresh token recovers the session in one call.
 
 ## Related Resources
 
-- [Customer Login](/api/rest-api/shop/customers/customer-login) — authenticate and receive a customer token
-- [Customer Logout](/api/rest-api/shop/customers/customer-logout) — revoke the token used on the request
-- [Customer Registration](/api/rest-api/shop/customers/customer-registration) — create an account and receive a token
+- [Log In with Email and Password](/api/rest-api/shop/customers/customer-login) — authenticate and receive a customer token
+- [Log Out of the Current Session](/api/rest-api/shop/customers/customer-logout) — revoke the token used on the request
+- [Register a New Customer](/api/rest-api/shop/customers/customer-registration) — create an account and receive a token

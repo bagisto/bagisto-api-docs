@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-categories-list
-    title: List Catalog Categories (Datagrid)
+    title: List Categories
     description: Cursor-paginated query returning the flat category list — the GraphQL equivalent of the admin Catalog → Categories datagrid. Supports filtering by name, status, position, parent_id, and locale.
     query: |
       query AdminCatalogCategories(
@@ -91,7 +91,7 @@ examples:
       }
 ---
 
-# Catalog Categories — Datagrid Listing (GraphQL)
+# List Categories (GraphQL)
 
 Cursor-paginated GraphQL query that mirrors the Bagisto admin **Catalog →
 Categories** datagrid. Returns the flat category list with filtering, sorting,

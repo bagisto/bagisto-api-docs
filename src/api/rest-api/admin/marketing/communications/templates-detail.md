@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: detail
-    title: Email Template Detail
+    title: Get an Email Template
     description: Full payload for a single email template, including the HTML content body.
     query: |
       curl -X GET "https://your-domain.com/api/admin/marketing/templates/21" \
@@ -21,7 +21,7 @@ examples:
       }
 ---
 
-# Email Template Detail
+# Get an Email Template
 
 Returns a single email template with its full field set — the data behind the admin
 **Marketing → Communications → Email Templates** view screen.

@@ -82,7 +82,7 @@ examples:
         }
       }
   - id: admin-customer-reviews-list-filtered
-    title: Filtered + Sorted
+    title: List Customer Reviews (Filtered and Sorted)
     description: Pending five-star reviews for one product within a date range, sorted by rating descending. Filter args, sorting and pagination all combine in one query (multiple filters narrow the result — logical AND).
     query: |
       query AdminCustomerReviews(

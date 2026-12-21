@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: create-return
-    title: Raise a Return
+    title: Raise a Return Request
     description: Raise a new return (RMA) request for one item of one of the authenticated customer's orders.
     request: |
       POST /api/shop/returns
@@ -92,7 +92,7 @@ examples:
         cause: The order does not exist or is not owned by the authenticated customer
         solution: Only order IDs belonging to the logged-in customer can be used
   - id: create-return-with-images
-    title: Raise a Return With Evidence Photos
+    title: Raise a Return Request With Evidence Photos
     description: Attach photos of the item by sending the same fields as multipart/form-data. Photos can only be attached while the return is raised.
     request: |
       curl -X POST "https://your-store.com/api/shop/returns" \
@@ -105,8 +105,7 @@ examples:
         -F "rma_reason_id=2" \
         -F "information=Item arrived damaged." \
         -F "package_condition=open" \
-        -F "custom_attributes[1]=INV-9921" \
-        -F "custom_attributes[2]=morning" \
+        -F 'custom_attributes={"1":"INV-9921","2":"morning"}' \
         -F "agreement=true" \
         -F "images[]=@/home/john/Pictures/damage-front.jpg" \
         -F "images[]=@/home/john/Pictures/damage-back.jpg"
@@ -141,12 +140,12 @@ examples:
           {
             "id": 7,
             "path": "rma/12/9kKqQ2mVYyJk0m4lM4pYyzVvJt1s0Hx2DzQpLb3n.jpg",
-            "url": "https://example.com/storage/rma/12/9kKqQ2mVYyJk0m4lM4pYyzVvJt1s0Hx2DzQpLb3n.jpg"
+            "url": "https://example.com/api/shop/return-images/7"
           },
           {
             "id": 8,
             "path": "rma/12/Rb7wTfE0aXnQpKcM2sYvUo6lHj4dZ1gN8xVrLmPt.jpg",
-            "url": "https://example.com/storage/rma/12/Rb7wTfE0aXnQpKcM2sYvUo6lHj4dZ1gN8xVrLmPt.jpg"
+            "url": "https://example.com/api/shop/return-images/8"
           }
         ],
         "customAttributes": [
@@ -178,7 +177,7 @@ examples:
         solution: Send every required field; agreement must be true
 ---
 
-# Raise a Return
+# Raise a Return Request
 
 Raise a new return (RMA) request for one item of one of the customer's orders. The item must be return-eligible — check it with [`GET /api/shop/returnable-items`](/api/rest-api/shop/returns/list-returnable-items) first. The requested quantity (`rma_qty`) is capped server-side by the quantity the customer is actually allowed to return. The return starts in a `Pending` status.
 
@@ -230,8 +229,9 @@ This endpoint requires an authenticated customer — send the storefront key and
 | `rma_reason_id` | integer | Yes | Id of the chosen return reason — from `return-reasons`. |
 | `information` | string | No | Free-text note about the return. |
 | `package_condition` | string | No | Reported package condition — `open` or `packed`. Any other value is rejected. |
-| `custom_attributes` | object | Conditional | Answers to the return form's custom fields, keyed by field id — see [List Return Custom Fields](/api/rest-api/shop/returns/list-return-custom-fields). Required when the store has custom fields marked `isRequired`. |
+| `custom_attributes` | object | Conditional | Answers to the return form's custom fields, keyed by field id — see [List the Active Custom Fields of the Return Form](/api/rest-api/shop/returns/list-return-custom-fields). Required when the store has custom fields marked `isRequired`. |
 | `agreement` | boolean | Yes | Must be `true` to confirm the return terms. |
+| `images` | array | No | Evidence photos. As base64 data URIs in a JSON body, or as `images[]` file parts in a `multipart/form-data` body. |
 
 ### Custom Fields
 
@@ -239,12 +239,13 @@ The store can configure additional questions the shopper answers while raising a
 
 - every field with `isRequired: true` must be answered, otherwise the request is rejected
 - `select` and `radio` answers must be one of the field's option `value`s
-- `multiselect` and `checkbox` answers take a list of option values
+- `multiselect` and `checkbox` answers take a list of option values, e.g. `"2": ["morning", "evening"]`
+- in a `multipart/form-data` body, send `custom_attributes` as one JSON string rather than as bracketed form fields
 - the stored answers come back on the return as `customAttributes`
 
 ### Attaching Images
 
-To attach evidence images, send the same fields as `multipart/form-data` with an `images[]` file field instead of a JSON body:
+Photos can be attached two ways. In a JSON body, send `images` as an array of base64 data URIs. To upload the files themselves, send the same fields as `multipart/form-data` with an `images[]` file field:
 
 ```bash
 curl -X POST https://your-store.com/api/shop/returns \
@@ -257,12 +258,12 @@ curl -X POST https://your-store.com/api/shop/returns \
   -F "rma_reason_id=2" \
   -F "package_condition=open" \
   -F "agreement=1" \
-  -F "custom_attributes[1]=INV-9921" \
+  -F 'custom_attributes={"1":"INV-9921"}' \
   -F "images[]=@damage-front.png" \
   -F "images[]=@damage-back.png"
 ```
 
-Each file is checked against the mime types the store allows for returns (admin → **Settings → RMA → Allowed file extension**); an unsupported file rejects the whole request with `400`. Images can only be attached while raising the return — there is no separate upload endpoint — and file uploads are REST-only, since a JSON GraphQL request cannot carry a file.
+Each file is checked against the mime types the store allows for returns (admin → **Settings → RMA → Allowed file extension**); an unsupported file rejects the whole request with `400`. Images can only be attached while raising the return — there is no separate upload endpoint. A multipart body is REST-only; a JSON or GraphQL client sends the same photos as base64 data URIs in `images` instead.
 
 ## Response Fields (201 Created)
 
@@ -280,7 +281,7 @@ Each file is checked against the mime types the store allows for returns (admin 
 | `canReopen` | boolean | Whether the return can be reopened. |
 | `isExpired` | boolean | Whether the return is past its action window. |
 | `item` | object | The returned item — `id`, `order_item_id`, `sku`, `name`, `quantity`, `resolution`, `reason_id`, `reason`, `variant_id`. |
-| `images` | array | Attached images (`id`, `path`, `url`). Empty when no files were sent. |
+| `images` | array | Attached images (`id`, `path`, `url`). Each `url` is `GET /api/shop/return-images/{id}`, which needs the customer token, not a public storage URL. Empty when no files were sent. |
 | `customAttributes` | array | Answers to the return's custom fields — `field_id`, `code`, `label`, `type`, `value`. Empty when the store has no custom fields. |
 | `messagesCount` | integer | Number of conversation messages — `0` for a fresh return. |
 | `createdAt` | string | ISO 8601 creation timestamp. |
@@ -295,11 +296,12 @@ Each file is checked against the mime types the store allows for returns (admin 
 | `401 Unauthorized` | Missing or invalid storefront key. |
 | `403 Forbidden` | Missing or invalid customer Bearer token. |
 | `404 Not Found` | The order does not exist or is not the customer's. |
+| `422 Unprocessable Entity` | Validation failed on the request body. |
 
 ## Related Resources
 
-- [List Returnable Items](/api/rest-api/shop/returns/list-returnable-items) — which order items are still eligible, and for how many units
-- [List Return Reasons](/api/rest-api/shop/returns/list-return-reasons) — the reason ids to choose from
-- [List Return Custom Fields](/api/rest-api/shop/returns/list-return-custom-fields) — the extra questions to answer in `custom_attributes`
-- [Cancel a Return](/api/rest-api/shop/returns/cancel-return) — withdraw a return the customer raised
-- [Returns Overview](/api/rest-api/shop/returns/) — the returns menu overview, including the settings that gate it
+- [List the Return-Eligible Items of One of the Customer's Orders](/api/rest-api/shop/returns/list-returnable-items) — and for how many units
+- [List Active Return Reasons for a Resolution Type](/api/rest-api/shop/returns/list-return-reasons) — the reason ids to choose from
+- [List the Active Custom Fields of the Return Form](/api/rest-api/shop/returns/list-return-custom-fields) — the extra questions to answer in `custom_attributes`
+- [Cancel a Return Request](/api/rest-api/shop/returns/cancel-return) — withdraw a return the customer raised
+- [Returns (RMA)](/api/rest-api/shop/returns/) — the menu overview, including the settings that gate it

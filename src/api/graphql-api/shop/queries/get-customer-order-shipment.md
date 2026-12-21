@@ -33,7 +33,7 @@ examples:
       {
         "data": {
           "customerOrderShipment": {
-            "id": "/api/shop/shipments/5",
+            "id": "/api/shop/customer-order-shipments/5",
             "_id": 5,
             "status": "shipped",
             "trackNumber": "794698949845",
@@ -44,7 +44,7 @@ examples:
               "edges": [
                 {
                   "node": {
-                    "id": "/api/shop/shipment-items/1",
+                    "id": "/api/shop/customer-order-shipment-items/1",
                     "name": "Acme Drawstring Bag",
                     "sku": "ACME-DRAWBAG-001",
                     "qty": 2
@@ -69,7 +69,7 @@ examples:
 
 ---
 
-# Get Customer Order Shipment
+# Get a Shipment of the Customer
 
 ## About
 
@@ -97,24 +97,24 @@ X-STOREFRONT-KEY: <storefrontKey>
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
-| `id` | `Int!` | ✅ Yes | The numeric ID of the shipment to retrieve. |
+| `id` | `ID!` | ✅ Yes | Identifier of the shipment — the numeric ID (`5`) or the IRI form (`/api/shop/customer-order-shipments/5`). |
 
 ## Possible Returns
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | `ID!` | IRI identifier of the shipment. |
-| `_id` | `ID!` | Numeric shipment ID. |
-| `status` | `String!` | Shipment status: `pending`, `shipped`, `delivered`, `cancelled`. |
+| `_id` | `Int!` | Numeric shipment ID. |
+| `status` | `String` | Shipment status: `pending`, `shipped`, `delivered`, `cancelled`. |
 | `trackNumber` | `String` | Carrier tracking number for shipment tracking. |
 | `carrierTitle` | `String` | Carrier name (e.g. `FedEx`, `UPS`, `Standard Post`). |
-| `totalQty` | `Int!` | Total quantity of items in the shipment. |
-| `createdAt` | `DateTime!` | Shipment creation timestamp. |
-| `items` | `ShipmentItemConnection` | Paginated list of shipment line items. |
+| `totalQty` | `Int` | Total quantity of items in the shipment. |
+| `createdAt` | `String` | Shipment creation timestamp. |
+| `items` | `CustomerOrderShipmentItemCursorConnection` | Paginated list of shipment line items. |
 | `items.edges.node.id` | `ID!` | IRI identifier of the shipment item. |
-| `items.edges.node.name` | `String!` | Product name in the shipment. |
-| `items.edges.node.sku` | `String!` | Product SKU. |
-| `items.edges.node.qty` | `Int!` | Quantity shipped. |
+| `items.edges.node.name` | `String` | Product name in the shipment. |
+| `items.edges.node.sku` | `String` | Product SKU. |
+| `items.edges.node.qty` | `Int` | Quantity shipped. |
 | `shippingNumber` | `String` | Unique shipping number for the shipment. |
 
 ## Error Handling

@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-review-delete-gql
-    title: Delete Review
+    title: Delete a Review
     description: The delete response returns a snapshot of the removed review.
     query: |
       mutation Delete($input: deleteAdminCustomerReviewInput!) {
@@ -34,7 +34,7 @@ examples:
       }
 ---
 
-# Delete Review (GraphQL)
+# Delete a Review (GraphQL)
 
 Deletes a review. The mutation returns a snapshot of the record that was removed.
 

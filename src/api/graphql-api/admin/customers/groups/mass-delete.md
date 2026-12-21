@@ -4,14 +4,11 @@ examples:
   - id: admin-customer-group-mass-delete-gql
     title: Mass Delete Customer Groups
     query: |
-      mutation MassDelete($input: createAdminCustomerGroupMassDeleteInput!) {
-        createAdminCustomerGroupMassDelete(input: $input) {
-          adminCustomerGroupMassDelete {
+      mutation MassDelete($input: massDeleteAdminCustomerGroupInput!) {
+        massDeleteAdminCustomerGroup(input: $input) {
+          adminCustomerGroup {
             deleted
-            skipped {
-              id
-              reason
-            }
+            skipped
             message
           }
         }
@@ -25,8 +22,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminCustomerGroupMassDelete": {
-            "adminCustomerGroupMassDelete": {
+          "massDeleteAdminCustomerGroup": {
+            "adminCustomerGroup": {
               "deleted": [5],
               "skipped": [
                 {

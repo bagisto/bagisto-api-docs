@@ -5,21 +5,25 @@ examples:
     title: Remove Item from Cart
     description: Remove a specific item from the shopping cart.
     query: |
-      mutation removeItem(
+      mutation removeItemCart(
           $cartItemId: Int!
       ) {
-        createRemoveCartItem(
+        removeItemCart(
           input: { cartItemId: $cartItemId}
         ) {
-          removeCartItem {
+          cart {
             id
             _id
             cartToken
+            itemsCount
+            success
+            message
             items {
               totalCount
               edges {
                 node {
                   id
+                  _id
                   cartId
                   productId
                   name
@@ -44,8 +48,8 @@ examples:
     response: |
       {
         "data": {
-          "createRemoveCartItem": {
-            "removeCartItem": {
+          "removeItemCart": {
+            "cart": {
               "id": "/api/shop/carts/1",
               "_id": 1,
               "cartToken": "d5f1c0b1e4a94f4f8f0d2c7b6a3e9f21",
@@ -89,15 +93,15 @@ examples:
 
   - id: remove-cart-items-bulk
     title: Remove Several Items at Once
-    description: Remove more than one item in a single call with createRemoveCartItems, passing the cart item ids as itemIds. The payload is the updated cart, exactly as the single-item mutation returns.
+    description: Remove more than one item in a single call with removeItemsCart, passing the cart item ids as itemIds. The payload is the updated cart, exactly as the single-item mutation returns.
     query: |
-      mutation removeItems(
+      mutation removeItemsCart(
           $itemIds: Iterable
       ) {
-        createRemoveCartItems(
+        removeItemsCart(
           input: { itemIds: $itemIds }
         ) {
-          removeCartItems {
+          cart {
             id
             _id
             cartToken
@@ -129,8 +133,8 @@ examples:
     response: |
       {
         "data": {
-          "createRemoveCartItems": {
-            "removeCartItems": {
+          "removeItemsCart": {
+            "cart": {
               "id": "/api/shop/carts/1",
               "_id": 1,
               "cartToken": "d5f1c0b1e4a94f4f8f0d2c7b6a3e9f21",
@@ -156,14 +160,14 @@ examples:
         solution: Read the cart first and send only ids from items.edges[].node._id
 ---
 
-# Remove Cart Item
+# Remove an Item from the Cart
 
 ## About
 
 Two mutations remove items from the cart:
 
-- **`createRemoveCartItem`** takes one `cartItemId` and drops that line.
-- **`createRemoveCartItems`** takes an `itemIds` list and drops several in a single call.
+- **`removeItemCart`** takes one `cartItemId` and drops that line.
+- **`removeItemsCart`** takes an `itemIds` list and drops several in a single call.
 
 Both recalculate the cart's totals, discounts, and taxes, and both return the **updated cart** rather than the item that went — so a client can re-render the cart straight from the response with no follow-up read. Use the bulk form for a "remove selected" control; calling the single form in a loop re-runs the totals for every item.
 
@@ -184,25 +188,25 @@ Sending neither fails with *"Authentication token is required"* before the cart 
 
 ## Arguments
 
-### Single item — `createRemoveCartItem`
+### Single item — `removeItemCart`
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
 | `cartItemId` | `Int` | ✅ Yes | Numeric id of the cart item to remove. Take it from `items.edges[].node._id` on any cart response. |
 | `clientMutationId` | `String` | ❌ No | Arbitrary string echoed back in the payload. |
 
-### Several items — `createRemoveCartItems`
+### Several items — `removeItemsCart`
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
 | `itemIds` | `Iterable` | ✅ Yes | List of numeric cart item ids, e.g. `[54, 55]`. |
 | `clientMutationId` | `String` | ❌ No | Arbitrary string echoed back in the payload. |
 
-The input type these mutations share is the cart-wide input used across every cart operation, so the schema also lists fields such as `productId` and `couponCode`. Only the ones above apply here; anything else is ignored.
+Each mutation has its own input type — `removeItemCartInput` and `removeItemsCartInput` — and accepts nothing beyond the fields above. The single cart-wide input that earlier releases shared across every cart operation is gone, so a field such as `productId` or `couponCode` sent here is now a validation error rather than an ignored extra.
 
 ## Possible Returns
 
-The payload wraps the updated cart — `removeCartItem` on the single mutation, `removeCartItems` on the bulk one. Both carry the same fields.
+Both mutations answer under `cart`, and both carry the same fields.
 
 | Field | Type | Description |
 |-------|------|-------------|

@@ -38,4 +38,4 @@ most-used low-result terms tells you which synonym groups to create.
 | [Create](/api/graphql-api/admin/marketing/search-seo/search-synonyms-create) | `createAdminMarketingSearchSynonym` mutation |
 | [Update](/api/graphql-api/admin/marketing/search-seo/search-synonyms-update) | `updateAdminMarketingSearchSynonym` mutation |
 | [Delete](/api/graphql-api/admin/marketing/search-seo/search-synonyms-delete) | `deleteAdminMarketingSearchSynonym` mutation |
-| [Mass Delete](/api/graphql-api/admin/marketing/search-seo/search-synonyms-mass-delete) | `createAdminMarketingSearchSynonymMassDelete` mutation |
+| [Mass Delete](/api/graphql-api/admin/marketing/search-seo/search-synonyms-mass-delete) | `massDeleteAdminMarketingSearchSynonym` mutation |

@@ -71,7 +71,6 @@ examples:
               logo
               favicon
               isMaintenanceOn
-              allowedIps
               createdAt
               updatedAt
               logoUrl
@@ -139,16 +138,15 @@ examples:
                   "hostname": "https://api-demo.bagisto.com",
                   "logo": null,
                   "favicon": null,
-                  "isMaintenanceOn": "0",
-                  "allowedIps": "",
+                  "isMaintenanceOn": false,
                   "createdAt": null,
                   "updatedAt": "2026-04-06T14:02:08+05:30",
                   "logoUrl": null,
                   "faviconUrl": null,
                   "translation": {
-                    "id": "/api/shop/channel_translations/1",
+                    "id": "/api/shop/channel-translations/1",
                     "_id": 1,
-                    "channelId": "1",
+                    "channelId": 1,
                     "locale": "en",
                     "name": "bagisto store",
                     "description": "",
@@ -160,9 +158,9 @@ examples:
                     "edges": [
                       {
                         "node": {
-                          "id": "/api/shop/channel_translations/1",
+                          "id": "/api/shop/channel-translations/1",
                           "_id": 1,
-                          "channelId": "1",
+                          "channelId": 1,
                           "locale": "en",
                           "name": "bagisto store",
                           "description": "",
@@ -174,9 +172,9 @@ examples:
                       },
                       {
                         "node": {
-                          "id": "/api/shop/channel_translations/5",
+                          "id": "/api/shop/channel-translations/5",
                           "_id": 5,
-                          "channelId": "1",
+                          "channelId": 1,
                           "locale": "es",
                           "name": "Default",
                           "description": null,
@@ -188,9 +186,9 @@ examples:
                       },
                       {
                         "node": {
-                          "id": "/api/shop/channel_translations/2",
+                          "id": "/api/shop/channel-translations/2",
                           "_id": 2,
-                          "channelId": "1",
+                          "channelId": 1,
                           "locale": "fr",
                           "name": "Default",
                           "description": null,
@@ -202,9 +200,9 @@ examples:
                       },
                       {
                         "node": {
-                          "id": "/api/shop/channel_translations/3",
+                          "id": "/api/shop/channel-translations/3",
                           "_id": 3,
-                          "channelId": "1",
+                          "channelId": 1,
                           "locale": "nl",
                           "name": "Default",
                           "description": null,
@@ -216,9 +214,9 @@ examples:
                       },
                       {
                         "node": {
-                          "id": "/api/shop/channel_translations/4",
+                          "id": "/api/shop/channel-translations/4",
                           "_id": 4,
-                          "channelId": "1",
+                          "channelId": 1,
                           "locale": "tr",
                           "name": "Default",
                           "description": null,
@@ -373,7 +371,7 @@ examples:
                     "edges": [
                       {
                         "node": {
-                          "id": "/api/shop/channel_translations/1",
+                          "id": "/api/shop/channel-translations/1",
                           "locale": "en",
                           "name": "bagisto store",
                           "description": "",
@@ -382,7 +380,7 @@ examples:
                       },
                       {
                         "node": {
-                          "id": "/api/shop/channel_translations/5",
+                          "id": "/api/shop/channel-translations/5",
                           "locale": "es",
                           "name": "Default",
                           "description": null,
@@ -391,7 +389,7 @@ examples:
                       },
                       {
                         "node": {
-                          "id": "/api/shop/channel_translations/2",
+                          "id": "/api/shop/channel-translations/2",
                           "locale": "fr",
                           "name": "Default",
                           "description": null,
@@ -400,7 +398,7 @@ examples:
                       },
                       {
                         "node": {
-                          "id": "/api/shop/channel_translations/3",
+                          "id": "/api/shop/channel-translations/3",
                           "locale": "nl",
                           "name": "Default",
                           "description": null,
@@ -409,7 +407,7 @@ examples:
                       },
                       {
                         "node": {
-                          "id": "/api/shop/channel_translations/4",
+                          "id": "/api/shop/channel-translations/4",
                           "locale": "tr",
                           "name": "Default",
                           "description": null,
@@ -444,7 +442,6 @@ examples:
               code
               hostname
               isMaintenanceOn
-              allowedIps
               translation {
                 name
                 maintenanceModeText
@@ -467,8 +464,7 @@ examples:
                   "_id": 1,
                   "code": "default",
                   "hostname": "https://api-demo.bagisto.com",
-                  "isMaintenanceOn": "0",
-                  "allowedIps": "",
+                  "isMaintenanceOn": false,
                   "translation": {
                     "name": "bagisto store",
                     "maintenanceModeText": ""
@@ -481,13 +477,13 @@ examples:
         }
       }
     commonErrors:
-      - error: INVALID_IP_FORMAT
-        cause: Allowed IPs format is invalid
-        solution: Use comma-separated IPs or CIDR notation
+      - error: allowlist is not readable here
+        cause: The storefront schema carries no `allowedIps`, so a query selecting it is rejected
+        solution: Read `isMaintenanceOn` and the localized `maintenanceModeText`; the allowlist belongs to the Admin API
 
 ---
 
-# Get Channels
+# List Channels
 
 ## About
 
@@ -496,7 +492,7 @@ The `channels` query retrieves all store channels configured in your Bagisto ins
 - Fetch all available sales channels for your store
 - Display channel-specific information and branding
 - Get channel translations for multi-language support
-- Check maintenance mode status and allowed IPs
+- Check maintenance mode status
 - Retrieve channel themes and configuration
 - Build channel switcher or store selector features
 - Access channel logos and branding assets
@@ -508,9 +504,9 @@ This query returns comprehensive channel information including logos, favicons, 
 
 | Argument | Type | Description |
 |----------|------|-------------|
-| `first` | `Int` | Number of channels to return (forward pagination). Max: 100. |
+| `first` | `Int` | Number of channels to return (forward pagination). Default: `10`, capped at `50`. |
 | `after` | `String` | Pagination cursor for forward navigation. |
-| `last` | `Int` | Number of channels for backward pagination. Max: 100. |
+| `last` | `Int` | Number of channels for backward pagination. Default: `10`, capped at `50`. |
 | `before` | `String` | Pagination cursor for backward navigation. |
 
 ## Possible Returns
@@ -520,39 +516,46 @@ This query returns comprehensive channel information including logos, favicons, 
 | `id` | `ID!` | Unique channel API identifier. |
 | `_id` | `Int!` | Numeric channel ID. |
 | `code` | `String!` | Unique channel code (e.g., 'default', 'mobile'). |
-| `timezone` | `String!` | Channel timezone (e.g., 'UTC', 'US/Eastern'). |
+| `timezone` | `String` | Channel timezone (e.g., 'UTC', 'US/Eastern'). |
 | `theme` | `String` | Theme name assigned to this channel. |
-| `hostname` | `String!` | Channel hostname/domain. |
+| `hostname` | `String` | Channel hostname/domain. |
 | `logo` | `String` | File path to channel logo. |
+| `logoFileName` | `String` | Stored file name of the channel logo. |
 | `favicon` | `String` | File path to channel favicon. |
+| `faviconFileName` | `String` | Stored file name of the channel favicon. |
 | `isMaintenanceOn` | `Boolean!` | Whether maintenance mode is enabled. |
-| `allowedIps` | `String` | Comma-separated IPs allowed during maintenance. |
-| `createdAt` | `DateTime!` | Channel creation timestamp. |
-| `updatedAt` | `DateTime!` | Last update timestamp. |
+| `createdAt` | `String` | Channel creation timestamp. |
+| `updatedAt` | `String` | Last update timestamp. |
 | `logoUrl` | `String` | Full URL to channel logo image. |
 | `faviconUrl` | `String` | Full URL to channel favicon image. |
-| `translation` | `ChannelTranslation!` | Default locale translation. |
+| `homeSeo` | `Iterable` | SEO metadata for the channel home page. |
+| `translation` | `ChannelTranslation` | Default locale translation. |
 | `translation.id` | `ID!` | Translation identifier. |
 | `translation._id` | `Int!` | Numeric translation ID. |
 | `translation.channelId` | `Int!` | Associated channel ID. |
 | `translation.locale` | `String!` | Language locale code (e.g., 'en', 'ar', 'fr'). |
 | `translation.name` | `String!` | Channel name in current language. |
 | `translation.description` | `String` | Channel description. |
+| `translation.logoAlt` | `String` | Translated alternative text for the logo. |
 | `translation.maintenanceModeText` | `String` | Custom maintenance mode message. |
-| `translation.createdAt` | `DateTime!` | Translation creation timestamp. |
-| `translation.updatedAt` | `DateTime!` | Translation update timestamp. |
-| `translations` | `ChannelTranslationCollection!` | All available translations. |
-| `translations.edges` | `[Edge!]!` | Translation edges with cursors. |
-| `translations.edges.node` | `ChannelTranslation!` | Individual translation. |
+| `translation.createdAt` | `String` | Translation creation timestamp. |
+| `translation.updatedAt` | `String` | Translation update timestamp. |
+| `translations` | `ChannelTranslationCursorConnection` | All available translations. |
+| `translations.edges` | `[ChannelTranslationEdge]` | Translation edges with cursors. |
+| `translations.edges.node` | `ChannelTranslation` | Individual translation. |
 | `translations.edges.cursor` | `String!` | Pagination cursor. |
-| `translations.pageInfo` | `PageInfo!` | Pagination information. |
+| `translations.pageInfo` | `ChannelTranslationPageInfo!` | Pagination information. |
 | `translations.totalCount` | `Int!` | Total translations for this channel. |
-| `pageInfo` | `PageInfo!` | Pagination information. |
-| `pageInfo.hasNextPage` | `Boolean!` | More channels available. |
-| `pageInfo.hasPreviousPage` | `Boolean!` | Previous channels available. |
+| `pageInfo` | `ChannelPageInfo!` | Pagination information. |
+| `pageInfo.hasNextPage` | `Boolean` | More channels available. |
+| `pageInfo.hasPreviousPage` | `Boolean` | Previous channels available. |
 | `pageInfo.startCursor` | `String` | First channel cursor. |
 | `pageInfo.endCursor` | `String` | Last channel cursor. |
 | `totalCount` | `Int!` | Total channels in system. |
+
+`isMaintenanceOn` is declared `Boolean` but arrives as the string `"1"` or `"0"`, so compare it as a string.
+
+The maintenance allowlist is not part of the storefront schema. `allowedIps` is an Admin API field, so a storefront client can read `isMaintenanceOn` and the localized `maintenanceModeText` but never the addresses let through.
 
 ## Use Cases
 

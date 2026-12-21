@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Theme Impact
+    title: Preview the Impact of Activating a Theme
     query: |
       curl -X GET "https://your-domain.com/api/admin/appearance/themes/velocity/impact?channel_ids[]=1&channel_ids[]=2" \
         -H "Authorization: Bearer <token>"
@@ -23,7 +23,7 @@ examples:
       { "code": "default", "impact": [] }
 ---
 
-# Theme Impact
+# Preview the Impact of Activating a Theme
 
 What activating a theme on the given channels would leave behind, so the change can be spelled out before anything is written. Reports only; nothing is modified.
 

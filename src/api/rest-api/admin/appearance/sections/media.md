@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Upload Media
+    title: Upload Media for a Section
     query: |
       curl -X POST "https://your-domain.com/api/admin/appearance/sections/12/media" \
         -H "Authorization: Bearer <token>" \
@@ -30,7 +30,7 @@ examples:
       }
 ---
 
-# Upload Media
+# Upload Media for a Section
 
 Stores one image or video against a section and returns the path to record in its options. This endpoint is REST only — a binary upload cannot be carried over GraphQL.
 

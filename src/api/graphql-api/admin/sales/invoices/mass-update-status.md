@@ -5,9 +5,9 @@ examples:
     title: Mass Update Invoice Status
     description: Bulk-set the status of several invoices at once. A manual status override — it does not capture or reverse a payment.
     query: |
-      mutation MassUpdateInvoiceStatus($input: createAdminInvoiceMassUpdateStatusInput!) {
-        createAdminInvoiceMassUpdateStatus(input: $input) {
-          adminInvoiceMassUpdateStatus {
+      mutation MassUpdateInvoiceStatus($input: massUpdateStatusAdminInvoiceInput!) {
+        massUpdateStatusAdminInvoice(input: $input) {
+          adminInvoice {
             updated
             message
           }
@@ -23,8 +23,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminInvoiceMassUpdateStatus": {
-            "adminInvoiceMassUpdateStatus": {
+          "massUpdateStatusAdminInvoice": {
+            "adminInvoice": {
               "updated": [560, 561],
               "message": "Invoice status updated successfully."
             }
@@ -45,7 +45,7 @@ Setting an invoice to `paid` here **does not capture a payment**, and setting it
 
 | Operation | Type |
 |-----------|------|
-| `createAdminInvoiceMassUpdateStatus(input)` | Mutation |
+| `massUpdateStatusAdminInvoice(input)` | Mutation |
 
 ## Input
 

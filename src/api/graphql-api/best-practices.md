@@ -1,6 +1,11 @@
-# Best Practices & Testing Guide
+# Best Practices and Testing
 
-Comprehensive guide for optimizing your Bagisto GraphQL API integration with best practices, performance tips, and testing strategies.
+How to make a Bagisto GraphQL integration fast, safe and testable: what to select, how to handle
+credentials now that customer tokens are short-lived, how to read an error, and how to test the
+whole thing before it ships.
+
+Every sample here runs as written against the current schema. If one does not, the schema moved —
+check it in the [playground](/api/graphql-api/playground).
 
 ## Performance Optimization
 
@@ -8,40 +13,40 @@ Comprehensive guide for optimizing your Bagisto GraphQL API integration with bes
 
 #### Only Request Needed Fields
 
-**❌ Bad - Requesting too much data:**
+Every selected field costs complexity, and a query over `max_query_complexity` (400) or
+`max_query_depth` (20) is rejected before it runs.
+
+**❌ Bad - a list page that pulls detail-page data for every row:**
 ```graphql
-query {
-  products(first: 100) {
+query GetHeavyProducts {
+  products(first: 50) {
     edges {
       node {
         id
+        _id
         name
+        sku
         price
         description
         shortDescription
-        weight
-        sku
-        status
+        metaTitle
+        metaDescription
         createdAt
         updatedAt
-        images {
+        images(first: 10) {
           edges {
             node {
-              id
-              type
               path
-              url
-              alt
+              altText
+              type
             }
           }
         }
-        attributes {
+        reviews(first: 20) {
           edges {
             node {
-              id
-              code
-              label
-              value
+              title
+              rating
             }
           }
         }
@@ -51,15 +56,16 @@ query {
 }
 ```
 
-**✅ Good - Request only what you need:**
+**✅ Good - the fields the list actually renders:**
 ```graphql
-query {
-  products(first: 100) {
+query GetProducts {
+  products(first: 50) {
     edges {
       node {
-        id
+        _id
         name
         price
+        baseImageUrl
       }
     }
   }
@@ -69,15 +75,15 @@ query {
 #### Use Pagination
 
 ```graphql
-query {
-  products(first: 20, after: "cursor-from-previous-query") {
+query GetProductsPage($after: String) {
+  products(first: 20, after: $after) {
     pageInfo {
       hasNextPage
       endCursor
     }
     edges {
       node {
-        id
+        _id
         name
         price
       }
@@ -92,32 +98,40 @@ query {
 - Decreases memory usage
 - Better for mobile devices
 
+Each collection has its own page-size maximum — 50 on most of them. A larger `first` is silently
+reduced to it rather than refused, so read `pageInfo.hasNextPage` instead of assuming the page was
+complete. See [Pagination](/api/graphql-api/pagination).
+
 #### Use Aliases for Multiple Queries
 
+`products` sorts with `sortKey` and `reverse`, and filters with a JSON string in `filter`. There is
+no `sort` or `filters` argument.
+
 ```graphql
-query {
+query GetHomepageProducts {
   newProducts: products(
     channel: "default"
     first: 10
-    sort: "newest"
+    sortKey: "CREATED_AT"
+    reverse: true
   ) {
     edges {
       node {
-        id
+        _id
         name
         price
       }
     }
   }
-  
-  saleProducts: products(
+
+  featuredProducts: products(
     channel: "default"
     first: 10
-    filters: { onSale: true }
+    filter: "{\"featured\":1}"
   ) {
     edges {
       node {
-        id
+        _id
         name
         price
       }
@@ -148,7 +162,10 @@ const cache = new InMemoryCache({
 });
 
 const client = new ApolloClient({
-  link: new HttpLink({ uri: 'https://your-domain.com/api/graphql' }),
+  link: new HttpLink({
+    uri: 'https://your-domain.com/api/graphql',
+    headers: { 'X-STOREFRONT-KEY': 'pk_storefront_xxxxxxxxxxxxx' },
+  }),
   cache,
   defaultOptions: {
     watchQuery: {
@@ -178,30 +195,34 @@ const cache = new InMemoryCache({
 });
 ```
 
-#### Redis Caching in Backend
+#### Server-Side Caching
 
 ```php
-// Laravel example
+use Illuminate\Support\Facades\Cache;
+
 Cache::remember('products:channel:default', 3600, function () {
-    return BagitoService::getProducts('default');
+    return app(BagistoService::class)->getProducts('default');
 });
 ```
+
+Cache public catalog reads only. A response fetched with a customer access token is specific to that
+customer, and caching it across requests leaks one shopper's cart, orders or addresses to another.
 
 ### 3. Connection Pooling
 
 **Node.js/JavaScript:**
 ```javascript
-const http = require('http');
 const https = require('https');
 
-const httpAgent = new http.Agent({ keepAlive: true, maxSockets: 50 });
 const httpsAgent = new https.Agent({ keepAlive: true, maxSockets: 50 });
 
 const client = new ApolloClient({
   link: new HttpLink({
     uri: 'https://your-domain.com/api/graphql',
+    headers: { 'X-STOREFRONT-KEY': 'pk_storefront_xxxxxxxxxxxxx' },
     fetchOptions: { agent: httpsAgent }
-  })
+  }),
+  cache: new InMemoryCache()
 });
 ```
 
@@ -209,39 +230,49 @@ const client = new ApolloClient({
 
 Instead of multiple individual requests:
 
+`product` takes an IRI or a numeric ID in `id`, so three lookups fit in one document under aliases:
+
 ```graphql
-# ❌ Bad - Multiple requests
-query {
-  product(id: "1") { id name }
-}
-query {
-  product(id: "2") { id name }
+# ❌ Bad - one request per product
+query GetProduct {
+  product(id: "1") { _id name }
 }
 
-# ✅ Good - Single batch query
-query {
-  product1: product(id: "1") { id name }
-  product2: product(id: "2") { id name }
-  product3: product(id: "3") { id name }
+# ✅ Good - one request, three aliases
+query GetProducts {
+  product1: product(id: "1") { _id name }
+  product2: product(id: "2") { _id name }
+  product3: product(id: "3") { _id name }
 }
 ```
 
+A product that is disabled, out of channel or not visible individually is not found, so expect
+`null` for some aliases rather than an error for the whole document.
+
 ## Security Best Practices
 
-### 1. Authentication & Authorization
+### 1. Authentication and Authorization
 
-#### Always Validate Tokens Server-Side
+#### Check a Token Before Trusting It
+
+`verifyCustomerSession` reads the access token from the `Authorization` header — the input takes no
+token field — and tells you whether it is still live and which session it belongs to:
 
 ```graphql
-mutation {
-  createVerifyToken(input: { token: userToken }) {
-    verifyToken {
+mutation VerifyCustomerSession {
+  verifyCustomerSession(input: {}) {
+    customerSession {
       isValid
+      sessionId
+      sessionExpiresAt
       message
     }
   }
 }
 ```
+
+Use it to validate a token you were handed; do not call it before every request. An expired token is
+already reported by the operation itself, with `access_token_expired` in `extensions.code`.
 
 #### Use HTTPS Only
 
@@ -253,7 +284,11 @@ const API_URL = 'https://your-domain.com/api/graphql';
 const API_URL = 'http://your-domain.com/api/graphql';
 ```
 
-#### Implement Rate Limiting
+#### Stay Inside the Rate Limit
+
+Storefront requests are counted per key **and** per client IP, 100 per minute by default. Over the
+limit the server answers `429` with `error: rate_limit_exceeded` and a `Retry-After` header, so a
+client-side limiter keeps you from spending the budget on requests that will be refused anyway.
 
 ```javascript
 class RateLimiter {
@@ -280,11 +315,19 @@ class RateLimiter {
 
 const limiter = new RateLimiter(100, 60000);
 
-async function makeRequest(query) {
+async function makeRequest(query, variables = {}) {
   if (!limiter.allow()) {
     throw new Error('Rate limit exceeded');
   }
-  return fetch('/api/graphql', { body: JSON.stringify({ query }) });
+
+  return fetch('https://your-domain.com/api/graphql', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-STOREFRONT-KEY': STOREFRONT_KEY,
+    },
+    body: JSON.stringify({ query, variables }),
+  });
 }
 ```
 
@@ -315,36 +358,109 @@ async function register(email, password) {
 }
 ```
 
-### 3. Secure Token Storage
+### 3. Handle the Token Pair Correctly
+
+A customer sign-in returns **two** credentials, not one:
+
+| Credential | Lifetime | Rules |
+|---|---|---|
+| `accessToken` | 15 minutes by default | Sent as `Authorization: Bearer`, tied to the channel it was issued on |
+| `refreshToken` | 30 days by default | **Single use.** Each refresh returns a new one. Presenting one twice revokes the whole session. |
+
+There is no long-lived token to store. A client that keeps the `token` field from a sign-in and
+reuses it for days is holding an access token that expired within the hour.
 
 **❌ Never:**
 ```javascript
-// ✗ Don't store in localStorage (XSS vulnerable)
-localStorage.setItem('token', token);
+// ✗ Don't treat the access token as long-lived
+localStorage.setItem('token', data.customerSession.token);
 
-// ✗ Don't log tokens
-console.log(token);
+// ✗ Don't log either token
+console.log(accessToken, refreshToken);
 
-// ✗ Don't expose in URLs
-window.location = `https://example.com?token=${token}`;
+// ✗ Don't expose a token in a URL
+window.location = `https://example.com?token=${accessToken}`;
 ```
 
 **✅ Do:**
 ```javascript
-// ✓ Use httpOnly cookies (set by server)
-// Server-side:
-res.cookie('token', token, {
+// ✓ Keep the refresh token out of JavaScript's reach (server-set, httpOnly)
+res.cookie('refresh_token', refreshToken, {
   httpOnly: true,
-  secure: true, // HTTPS only
+  secure: true,
   sameSite: 'Strict',
-  maxAge: 3600000
+  maxAge: 30 * 24 * 60 * 60 * 1000,
 });
 
-// Client-side cookie will be sent automatically
-fetch('/api/graphql', {
-  credentials: 'include' // Send cookies
-});
+// ✓ Keep the access token in memory for its fifteen minutes, and refresh before it expires
+let accessToken = null;
+let accessTokenExpiresAt = null;
 ```
+
+#### Refresh Single-Flight
+
+Because a refresh token is single use, two concurrent refreshes present the same token twice and the
+server revokes the session — signing the shopper out. Funnel every refresh through one promise:
+
+```javascript
+let refreshInFlight = null;
+
+async function getAccessToken() {
+  if (accessToken && Date.now() < accessTokenExpiresAt - 30_000) {
+    return accessToken;
+  }
+
+  refreshInFlight ??= refreshSession().finally(() => {
+    refreshInFlight = null;
+  });
+
+  return refreshInFlight;
+}
+
+async function refreshSession() {
+  const mutation = `
+    mutation RefreshCustomerSession($refreshToken: String!) {
+      refreshCustomerSession(input: { refreshToken: $refreshToken }) {
+        customerSession {
+          accessToken
+          expiresIn
+          refreshToken
+          refreshTokenExpiresAt
+        }
+      }
+    }
+  `;
+
+  const response = await fetch('https://your-domain.com/api/graphql', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-STOREFRONT-KEY': STOREFRONT_KEY,
+    },
+    credentials: 'include',
+    body: JSON.stringify({ query: mutation, variables: { refreshToken: readRefreshToken() } }),
+  });
+
+  const { data, errors } = await response.json();
+
+  if (errors) {
+    storeRefreshToken(null);
+    throw new Error(errors[0].extensions?.code ?? errors[0].message);
+  }
+
+  const session = data.refreshCustomerSession.customerSession;
+
+  accessToken = session.accessToken;
+  accessTokenExpiresAt = Date.now() + session.expiresIn * 1000;
+  storeRefreshToken(session.refreshToken);
+
+  return accessToken;
+}
+```
+
+`refreshCustomerSession` needs the storefront key only, no bearer token. On
+`refresh_token_invalid`, discard both tokens and sign the shopper in again — retrying makes it
+worse.
 
 ### 4. Error Handling (Don't Expose Sensitive Data)
 
@@ -366,58 +482,77 @@ catch (error) {
 
 ## Error Handling
 
-### Common GraphQL Errors
+### Branch on `extensions.code`
+
+Every authentication and rate-limit error carries a machine-readable code in `extensions.code`;
+`message` is translated and is for people, not for `switch`.
 
 ```javascript
 async function handleGraphQLResponse(response) {
   const result = await response.json();
-  
-  // Check for HTTP errors
-  if (!response.ok) {
-    throw new Error(`HTTP Error: ${response.status}`);
-  }
-  
-  // Check for GraphQL errors
+
   if (result.errors) {
-    result.errors.forEach(error => {
-      switch (error.extensions?.category) {
-        case 'authentication':
-          // Handle auth errors - refresh token
-          refreshToken();
+    for (const error of result.errors) {
+      switch (error.extensions?.code) {
+        case 'access_token_expired':
+          await getAccessToken();
           break;
-        case 'validation':
-          // Handle validation errors
-          displayValidationErrors(error.extensions.validation);
+        case 'refresh_token_invalid':
+        case 'unauthenticated':
+          signOut();
           break;
-        case 'rate_limit':
-          // Handle rate limiting
-          console.error('Rate limited');
+        case 'account_inactive':
+        case 'account_unverified':
+        case 'invalid_credentials':
+          showSignInProblem(error.message);
+          break;
+        case 'rate_limit_exceeded':
+        case 'RATE_LIMITED':
+          await backOff(error.extensions.retryAfter);
+          break;
+        case 'missing_key':
+        case 'invalid_key':
+        case 'UNAUTHENTICATED':
+          console.error('Storefront key rejected:', error.message);
           break;
         default:
           console.error(error.message);
       }
-    });
+    }
+
     throw new Error(result.errors[0].message);
   }
-  
+
+  if (!response.ok) {
+    throw new Error(`HTTP Error: ${response.status}`);
+  }
+
   return result.data;
 }
 ```
 
+Check `errors` before `response.ok`: most GraphQL failures answer `200`, while authentication and
+rate-limit failures carry their HTTP status as well as the `errors` array. See
+[Status Codes](/api/errors) for the full code list.
+
 ### Retry Logic with Exponential Backoff
 
 ```javascript
-async function fetchWithRetry(query, maxRetries = 3) {
+async function fetchWithRetry(query, variables = {}, maxRetries = 3) {
   for (let i = 0; i < maxRetries; i++) {
     try {
-      const response = await fetch('/api/graphql', {
+      const response = await fetch('https://your-domain.com/api/graphql', {
         method: 'POST',
-        body: JSON.stringify({ query })
+        headers: {
+          'Content-Type': 'application/json',
+          'X-STOREFRONT-KEY': STOREFRONT_KEY,
+        },
+        body: JSON.stringify({ query, variables })
       });
-      
+
       if (response.status === 429) {
-        // Rate limited - retry with backoff
-        const delay = Math.pow(2, i) * 1000;
+        const retryAfter = Number(response.headers.get('Retry-After') ?? 0);
+        const delay = retryAfter > 0 ? retryAfter * 1000 : Math.pow(2, i) * 1000;
         await new Promise(resolve => setTimeout(resolve, delay));
         continue;
       }
@@ -436,6 +571,10 @@ async function fetchWithRetry(query, maxRetries = 3) {
   }
 }
 ```
+
+Retry queries freely. Retry a mutation only when you know it is safe to repeat — `placeOrderCart`,
+`addItemCart` and `applyCouponCart` all change state, and a retry after a response that was lost in
+transit can apply the change twice.
 
 ## Testing
 
@@ -458,11 +597,11 @@ describe('Product Queries', () => {
 
   test('should fetch products', async () => {
     const query = gql`
-      query {
+      query GetProducts {
         products(channel: "default", first: 10) {
           edges {
             node {
-              id
+              _id
               name
               price
             }
@@ -474,30 +613,35 @@ describe('Product Queries', () => {
     const result = await client.query({ query });
 
     expect(result.data).toBeDefined();
-    expect(result.data.products.edges).toHaveLength(10);
-    expect(result.data.products.edges[0].node).toHaveProperty('id');
+    expect(result.data.products.edges.length).toBeLessThanOrEqual(10);
+    expect(result.data.products.edges[0].node).toHaveProperty('_id');
     expect(result.data.products.edges[0].node).toHaveProperty('name');
     expect(result.data.products.edges[0].node).toHaveProperty('price');
   });
 
-  test('should handle authentication errors', async () => {
+  test('should reject invalid credentials', async () => {
     const mutation = gql`
-      mutation {
-        createLogin(input: {
+      mutation CreateCustomerSession {
+        createCustomerSession(input: {
           email: "invalid@example.com"
           password: "wrongpassword"
         }) {
-          accessToken
+          customerSession {
+            accessToken
+            success
+            message
+          }
         }
       }
     `;
 
-    expect(async () => {
-      await client.mutate({ mutation });
-    }).rejects.toThrow();
+    await expect(client.mutate({ mutation })).rejects.toThrow();
   });
 });
 ```
+
+Assert `length` with `toBeLessThanOrEqual`, not `toHaveLength`: a store with fewer than ten visible
+products returns a shorter page, and a page size over the collection's maximum is silently reduced.
 
 ### Integration Testing with Postman
 
@@ -548,7 +692,11 @@ describe('Checkout Flow', () => {
 ```yaml
 # load-test.yml
 config:
-  target: 'https://your-domain.com/api/graphql'
+  target: 'https://your-domain.com'
+  defaults:
+    headers:
+      Content-Type: 'application/json'
+      X-STOREFRONT-KEY: 'pk_storefront_xxxxxxxxxxxxx'
   phases:
     - duration: 60
       arrivalRate: 10
@@ -564,20 +712,34 @@ scenarios:
   - name: 'Get Products'
     flow:
       - post:
-          url: '/'
+          url: '/api/graphql'
           json:
-            query: 'query { products(first: 20) { edges { node { id name } } } }'
+            query: 'query GetProducts { products(first: 20) { edges { node { _id name } } } }'
           capture:
-            json: '$.data.products.edges[0].node.id'
+            json: '$.data.products.edges[0].node._id'
             as: 'productId'
 
   - name: 'Add to Cart'
     flow:
       - post:
-          url: '/'
+          url: '/api/graphql'
           json:
-            query: 'mutation { addProductsToCart(input: { cartId: "123" items: [{ productId: "{{ productId }}", quantity: 1 }] }) { cart { id } } }'
+            query: 'mutation CreateCart { createCart(input: {}) { cart { cartToken } } }'
+          capture:
+            json: '$.data.createCart.cart.cartToken'
+            as: 'cartToken'
+      - post:
+          url: '/api/graphql'
+          headers:
+            Authorization: 'Bearer {{ cartToken }}'
+          json:
+            query: 'mutation AddItemCart($productId: Int!) { addItemCart(input: { productId: $productId, quantity: 1 }) { cart { itemsCount grandTotal } } }'
+            variables:
+              productId: '{{ productId }}'
 ```
+
+The cart scenario creates a guest cart first: `addItemCart` acts on the cart the bearer token
+identifies, so without a `cartToken` or a customer access token there is no cart to add to.
 
 ## Debugging
 
@@ -595,33 +757,50 @@ const client = new ApolloClient({
         return response;
       });
     }),
-    new HttpLink({ uri: 'https://your-domain.com/api/graphql' })
+    new HttpLink({
+      uri: 'https://your-domain.com/api/graphql',
+      headers: { 'X-STOREFRONT-KEY': 'pk_storefront_xxxxxxxxxxxxx' },
+    })
   ]),
   cache: new InMemoryCache()
 });
 ```
 
+Log the operation name and variables, never the headers — the storefront key and the bearer token
+both travel there.
+
 ### Monitor Network Traffic
 
-```bash
-# Using Charles Proxy
-# Or use browser DevTools Network tab
-# GraphQL requests will show full query/mutation in request body
-```
+The browser's DevTools Network tab shows the whole document in the request body, which is usually
+enough. A proxy such as Charles or mitmproxy helps when the client is a mobile app.
+
+### Run the Query in the Playground
+
+The quickest way to tell a client bug from a schema mismatch is to paste the same document into the
+[playground](/api/graphql-api/playground), which validates it against the live schema and shows the
+field descriptions beside it.
 
 ### Logging Middleware
 
 ```php
-// Laravel middleware
-class LogGraphQLRequests {
-    public function handle($request, Closure $next) {
+use Closure;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+
+class LogGraphQLRequests
+{
+    /**
+     * Log every GraphQL document this application sends to Bagisto.
+     */
+    public function handle(Request $request, Closure $next)
+    {
         if ($request->path() === 'api/graphql') {
-            Log::info('GraphQL Query', [
+            Log::info('GraphQL query', [
                 'body' => $request->getContent(),
-                'user' => auth()->id()
+                'user' => auth()->id(),
             ]);
         }
-        
+
         return $next($request);
     }
 }
@@ -632,14 +811,18 @@ class LogGraphQLRequests {
 ### Monitor Query Performance
 
 ```javascript
-async function measureQuery(query) {
+async function measureQuery(query, variables = {}) {
   const startTime = performance.now();
-  
-  const response = await fetch('/api/graphql', {
+
+  const response = await fetch('https://your-domain.com/api/graphql', {
     method: 'POST',
-    body: JSON.stringify({ query })
+    headers: {
+      'Content-Type': 'application/json',
+      'X-STOREFRONT-KEY': STOREFRONT_KEY,
+    },
+    body: JSON.stringify({ query, variables })
   });
-  
+
   const endTime = performance.now();
   const duration = endTime - startTime;
   
@@ -656,56 +839,45 @@ async function measureQuery(query) {
 - **Sentry** - Error tracking
 - **GraphQL Apollo Studio** - GraphQL-specific monitoring
 
-## Documentation
+## Keep Your Client in Step With the Schema
 
-### Maintain API Documentation
+The schema is generated from the API package's resource definitions, so it changes when the package
+is upgraded. Two habits catch a break before your users do:
 
-1. **Use GraphQL Directives**
-```graphql
-directive @auth(requires: String!) on FIELD_DEFINITION
+**Read the schema from the server, not from a copy.** Introspection is enabled, and an
+introspection-only document needs no storefront key, so it works in CI without a secret:
 
-type Query {
-  customer: Customer @auth(requires: "CUSTOMER")
-}
+```bash
+curl -X POST https://your-domain.com/api/graphql \
+  -H "Content-Type: application/json" \
+  -d '{"query":"{ __schema { queryType { name } } }"}'
 ```
 
-2. **Document Fields**
-```graphql
-type Product {
-  """
-  Unique product identifier
-  """
-  id: ID!
-  
-  """
-  Product display name (localized)
-  """
-  name: String!
-  
-  """
-  Product price in store currency
-  """
-  price: Float!
-}
-```
+**Pin the schema and diff it in CI.** Commit the SDL you generate against, and fail the build when a
+field or argument your client selects disappears. Every field and argument carries its own
+description in the schema, so the diff usually tells you what replaced it.
 
-3. **Keep Schema Updated**
-- Version your API
-- Document breaking changes
-- Provide migration guides
+When the API package is upgraded, read its `UPGRADE.md` alongside the schema diff: a rename shows up
+in both, but a change in meaning — a field that answers under a different key, a route that keeps its
+path and changes what it does, a limit that is now enforced where it used to be ignored — shows up
+only in the upgrade notes.
 
 ---
 
-**💡 Key Takeaways:**
-- Optimize queries for performance
-- Implement proper security measures
-- Handle errors gracefully
-- Test thoroughly before production
-- Monitor performance continuously
-- Keep documentation up-to-date
+**Key takeaways:**
 
-**📚 Related Documentation:**
-- 🔐 [Authentication](/api/graphql-api/authentication)
-- 🛍️ [Shop API](/api/graphql-api/shop-api)
-- 👨‍💼 [Admin API](/api/graphql-api/admin-api)
-- 💻 [Integration Guides (GraphQL)](/api/graphql-api/integrations)
+- Select only the fields you render, and stay under complexity 400 and depth 20.
+- Treat `accessToken` as short-lived, keep `refreshToken` single-use, and refresh single-flight.
+- Branch on `extensions.code`, not on the message text.
+- Check `errors` before `response.ok` — GraphQL answers `200` for most failures.
+- Back off on `429` using `Retry-After`, and never blind-retry a mutation.
+- Test against the live schema, and diff it in CI.
+
+**Related documentation:**
+
+- [Introduction](/api/graphql-api/introduction) — endpoints, headers and limits
+- [Authentication](/api/graphql-api/authentication) — tokens and sessions in full
+- [Pagination](/api/graphql-api/pagination) — cursors, page size and connection shapes
+- [Shop API](/api/graphql-api/shop-api)
+- [Admin API](/api/graphql-api/admin-api)
+- [Integration Guides](/api/graphql-api/integrations)

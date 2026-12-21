@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-gdpr-download-data
-    title: Download GDPR Data Export
+    title: Download a GDPR Data Export for a Customer
     description: Ad-hoc data dump (not bound to a GDPR request). Returns every table referencing the customer's id.
     query: |
       curl -X POST "https://your-domain.com/api/admin/customers/14/gdpr-download-data" \
@@ -39,7 +39,7 @@ examples:
       }
 ---
 
-# Download GDPR Data Export
+# Download a GDPR Data Export for a Customer
 
 Returns an ad-hoc data dump (not bound to a GDPR request) of everything stored for the customer.
 
@@ -47,7 +47,7 @@ See the [GDPR Requests overview](/api/rest-api/admin/customers/gdpr/) for the fu
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/customers/{customerId}/gdpr-download-data` | POST |
+| `/api/admin/customers/{customer_id}/gdpr-download-data` | POST |
 
 ## Response fields
 

@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gql
-    title: Delete RMA custom field
+    title: Delete an RMA Custom Field
     query: |
       mutation DeleteAdminRmaCustomField($input: deleteAdminRmaCustomFieldInput!) {
         deleteAdminRmaCustomField(input: $input) {
@@ -35,7 +35,7 @@ examples:
       }
 ---
 
-# Delete RMA custom field
+# Delete an RMA Custom Field
 
 Deletes a RMA custom field. Pass the resource IRI as `id`. Permission: `sales.rma.custom-fields.delete`.
 

@@ -13,7 +13,7 @@ Both are public reads. They need the storefront key and no customer token.
 
 | | Flat list | Tree |
 |---|-----------|------|
-| Path | `GET /api/shop/categories` | `GET /api/shop/category-trees` |
+| Path | `GET /api/shop/categories` | `GET /api/shop/categories/tree` |
 | Shape | One row per category, paginated | Roots with `children` nested inline |
 | Children | Path references only, e.g. `/api/shop/categories/5` | Real nested objects, recursively |
 | Extras | `filterableAttributes`, `minPrice` / `maxPrice`, `parent`, image URLs | Slimmer node — none of those |
@@ -58,13 +58,14 @@ Category names, slugs, and descriptions live in a `translation` block, not at th
 
 | Operation | Method & Path | Description |
 |-----------|---------------|-------------|
-| [Categories](/api/rest-api/shop/categories/get-categories) | `GET /api/shop/categories` | Flat, paginated list. Also documents `GET /api/shop/categories/{id}` for a single category. |
-| [Category Tree](/api/rest-api/shop/categories/get-category-tree) | `GET /api/shop/category-trees` | Nested tree for navigation. |
+| [List Categories and Get One by ID](/api/rest-api/shop/categories/get-categories) | `GET /api/shop/categories` | Flat, paginated list. Also documents `GET /api/shop/categories/{id}` for a single category. |
+| [Get Hierarchical Category Tree Structure](/api/rest-api/shop/categories/get-category-tree) | `GET /api/shop/categories/tree` | Nested tree for navigation. |
+| [List the Filterable Attributes of a Category](/api/rest-api/shop/categories/get-category-attributes) | `GET /api/shop/categories/attributes` | The facet attributes of one category, on their own. |
 
 ## Where Categories Are Used Elsewhere
 
 - **Product listing** — `GET /api/shop/products?category_id=N` filters the catalog to one category. The id comes from either endpoint here.
-- **Category-page facets** — each category inlines `filterableAttributes` with their options, plus `minPrice` and `maxPrice`, so a facet sidebar needs no extra call. There is no separate filters endpoint; see [Category Attribute Filters](/api/rest-api/shop/categories/get-categories#category-attribute-filters) for the field meanings and how to turn a facet into a product-listing parameter.
+- **Category-page facets** — each category inlines `filterableAttributes` with their options, plus `minPrice` and `maxPrice`, so a facet sidebar needs no extra call. `GET /api/shop/categories/attributes` returns the same attribute set on its own, for a client that already knows the category and wants nothing else; see [Category Attribute Filters](/api/rest-api/shop/categories/get-categories#category-attribute-filters) for the field meanings and how to turn a facet into a product-listing parameter.
 - **Breadcrumbs** — follow `parent` upwards on the flat row; its absence marks the root.
 
 All Category endpoints are public reads that require only the storefront key — see [Authentication](/api/rest-api/authentication).

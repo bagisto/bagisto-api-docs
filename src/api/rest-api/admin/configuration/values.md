@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: values-section
-    title: Values — a whole section
+    title: Get Values — A Whole Section
     description: Effective values for every field under sales.order_settings.
     query: |
       curl -X GET "https://your-domain.com/api/admin/configuration?slug=sales.order_settings&channel=default&locale=en" \
@@ -30,7 +30,7 @@ examples:
         }
       ]
   - id: values-group
-    title: Values — a single group
+    title: Get Values — A Single Group
     description: Narrow the slug to one group to read just those fields.
     query: |
       curl -X GET "https://your-domain.com/api/admin/configuration?slug=sales.order_settings.reorder&channel=default&locale=en" \
@@ -49,7 +49,7 @@ examples:
       ]
 ---
 
-# Configuration Values
+# Get the Configuration Values of a Slug
 
 | Endpoint | Method |
 |----------|--------|

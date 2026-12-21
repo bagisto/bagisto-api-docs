@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-addresses
-    title: Get Customer Addresses
+    title: Get a Customer's Saved Addresses
     description: All saved addresses for a customer — used by the Create-Order screen's billing / shipping picker.
     query: |
       curl -X GET "https://your-domain.com/api/admin/customers/122/addresses" \
@@ -26,14 +26,14 @@ examples:
       }
 ---
 
-# Customer Addresses
+# Get a Customer's Saved Addresses
 
 All saved addresses for a customer — read-only sub-resource used by the
 **Create-Order** screen's billing/shipping picker.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/customers/{customerId}/addresses` | GET |
+| `/api/admin/customers/{customer_id}/addresses` | GET |
 
 ## Response Fields
 

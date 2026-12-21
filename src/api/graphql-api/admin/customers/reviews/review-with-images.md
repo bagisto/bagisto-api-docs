@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-review-with-images-gql
-    title: Review with Images
+    title: Get a Product Review with Images
     description: A single review with its attached images as a field-selectable Relay connection. Sub-select the images via edges { node { … } }.
     query: |
       query AdminCustomerReview($id: ID!) {
@@ -87,7 +87,7 @@ examples:
       }
 ---
 
-# Review — with Images (GraphQL)
+# Get a Product Review with Images (GraphQL)
 
 The same `adminCustomerReview` query, focused on the attached images. A review's `images` are returned as a field-selectable Relay connection — you sub-select them with `images { edges { node { … } } }` and pick exactly the sub-fields you need, rather than receiving an opaque JSON blob. Over REST the same data comes back as a plain JSON array.
 

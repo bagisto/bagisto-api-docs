@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-product-cgp-create
-    title: Add a Customer-Group Price
+    title: Add a Customer-Group Price to a Product
     description: "Adds a new tier-price row to a product. A null customerGroupId makes the price apply to every group."
     query: |
       mutation AddCGP($input: createAdminCatalogProductCustomerGroupPriceInput!, $productId: Int!) {
@@ -46,7 +46,7 @@ examples:
       }
 ---
 
-# Product Customer-Group Prices — Create (GraphQL)
+# Add a Customer-Group Price to a Product (GraphQL)
 
 Adds a new customer-group (tier) price to a product. This is a parent-scoped mutation — pass the product as the `productId` argument alongside the input. The combination of `qty` and `customerGroupId` must be unique for the product. A `null` `customerGroupId` makes the price apply to every customer group.
 

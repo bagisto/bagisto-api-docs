@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-attribute-update
-    title: Update Attribute
+    title: Update an Attribute
     description: Update an existing attribute. code is immutable; type cannot change while products reference the attribute. Supplying options replaces the full option set.
     query: |
       mutation UpdateAttribute($input: updateAdminAttributeInput!) {
@@ -82,7 +82,7 @@ examples:
       }
 ---
 
-# Catalog Attribute — Update (GraphQL)
+# Update an Attribute (GraphQL)
 
 Updates an existing attribute. `id` is the attribute IRI (`/api/admin/catalog/attributes/{id}`). `code` is immutable — supplying a different value raises an `errors[]` entry. `type` cannot be changed while product attribute values still reference the attribute. Supplying `options` replaces the **full** option set (items with an `id` are updated, items without an `id` are inserted, and omitted ids are deleted). The mutation returns the full attribute detail.
 

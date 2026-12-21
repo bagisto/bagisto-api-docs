@@ -27,3 +27,9 @@ See the [Customers menu overview](/api/rest-api/admin/customers/main/) for the f
 | `/api/admin/customers/mass-delete` | POST |
 
 Body: `{ "indices": int[] }`. Per-id active-orders guard skips with a reason rather than aborting. Permission: `customers.customers.delete`.
+
+## Errors
+
+| HTTP | Cause |
+|------|-------|
+| `422 Unprocessable Entity` | Empty or missing `indices`. |

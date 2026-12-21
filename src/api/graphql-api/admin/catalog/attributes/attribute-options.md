@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-attribute-option-create
-    title: Create Attribute Option
+    title: Add an Option to an Attribute
     description: Add a new option to a select/multiselect/checkbox attribute. The parent attribute is named by attributeId in the input. Returns the created option.
     query: |
       mutation CreateAttributeOption($input: createAdminAttributeOptionInput!) {
@@ -128,7 +128,7 @@ examples:
       }
 ---
 
-# Catalog Attribute Options — Create / Update / Delete (GraphQL)
+# Add, Update and Delete Attribute Options (GraphQL)
 
 Options are the selectable values of a `select`, `multiselect`, or `checkbox` attribute (e.g. the Red / Green / Blue values of a "Color" attribute). They cannot be added to any other attribute type. Per-locale labels go under each option's `translations`. All three mutations return the option as `adminAttributeOption`; select its `_id` (the numeric option id) rather than `id`, since the option has no standalone detail route.
 
@@ -142,7 +142,7 @@ See the [Attributes overview](/api/graphql-api/admin/catalog/attributes/) for ho
 | `updateAdminAttributeOption` | Mutation | Partial update of an option |
 | `deleteAdminAttributeOption` | Mutation | Remove an option |
 
-Create takes the parent `attributeId: Int!` inside `input`. Update and delete identify the option with three input fields: the option IRI in `input.id` (`/api/admin/catalog/attributes/{attributeId}/options/{optionId}`) plus `attributeId: Int!` and `optionId: Int!`.
+Create takes the parent `attributeId: Int!` inside `input`. Update and delete identify the option with three input fields: the option IRI in `input.id` (`/api/admin/catalog/attributes/{attribute_id}/options/{option_id}`) plus `attributeId: Int!` and `optionId: Int!`.
 
 ## Input — Create / Update
 

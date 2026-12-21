@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gql
-    title: Locale Detail
+    title: Get a Locale
     description: Fetch a single locale by its id.
     query: |
       query AdminLocale($id: ID!) {
@@ -40,7 +40,7 @@ examples:
       }
 ---
 
-# Locale Detail
+# Get a Locale
 
 Returns the full record for one locale, addressed by its `id` (IRI form, e.g. `/api/admin/settings/locales/1`). Use it to pre-fill an edit form or to read back the current state of a locale.
 

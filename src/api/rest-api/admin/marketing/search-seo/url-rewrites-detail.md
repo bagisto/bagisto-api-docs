@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: detail
-    title: URL Rewrite Detail
+    title: Get a URL Rewrite
     description: Full payload for a single URL rewrite.
     query: |
       curl -X GET "https://your-domain.com/api/admin/marketing/url-rewrites/118" \
@@ -23,7 +23,7 @@ examples:
       }
 ---
 
-# URL Rewrite Detail
+# Get a URL Rewrite
 
 Returns a single URL rewrite with its full field set — the data behind the admin
 **Marketing → Search & SEO → URL Rewrites** view screen.

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-cart-update-items
-    title: Update Cart Item Quantities
+    title: Update Cart-Item Quantities
     description: Bulk-update line-item quantities. `qty` is a map of cart_item_id → new quantity.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/carts/314/items" \
@@ -50,7 +50,7 @@ examples:
 
 ---
 
-# Update Cart Item Quantities
+# Update Cart-Item Quantities
 
 Bulk-update line-item quantities on a draft cart.
 

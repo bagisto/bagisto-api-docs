@@ -233,7 +233,7 @@ examples:
       }
 ---
 
-# Order Detail
+# Get Order Detail
 
 Returns the complete order-view payload for a single order — the data behind
 the admin **Sales → Orders → View** screen.

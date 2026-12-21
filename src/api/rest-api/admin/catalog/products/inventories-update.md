@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-product-inventories-update
-    title: Bulk-Update Per-Source Inventory
+    title: Update a Product's Inventory per Source
     description: Mirrors Bagisto monolith `ProductController::updateInventories`. Sources passed with qty=0 are kept but zeroed-out; sources NOT in the payload are left untouched.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/catalog/products/12/inventories" \
@@ -37,7 +37,7 @@ examples:
         solution: Send a map of existing source IDs to non-negative integers
 ---
 
-# Product Inventories — Bulk Update
+# Update a Product's Inventory per Source
 
 Bulk-upsert inventory quantities for a product across one or more sources.
 Fires `catalog.product.update.before` / `catalog.product.update.after`.
@@ -46,7 +46,7 @@ Fires `catalog.product.update.before` / `catalog.product.update.after`.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/catalog/products/{productId}/inventories` | PUT |
+| `/api/admin/catalog/products/{product_id}/inventories` | PUT |
 
 ## Request body
 

@@ -5,8 +5,8 @@ examples:
     title: Get Payment Methods
     description: Retrieve available payment methods for checkout.
     query: |
-      query checkoutPaymentMethods {
-        collectionPaymentMethods {
+      query paymentMethods {
+        paymentMethods {
           id
           _id
           method
@@ -19,7 +19,7 @@ examples:
     response: |
       {
         "data": {
-            "collectionPaymentMethods": [
+            "paymentMethods": [
                 {
                     "id": "/api/.well-known/genid/0b8f9e6495ca9fce8943",
                     "_id": "moneytransfer",
@@ -34,9 +34,11 @@ examples:
       }
 ---
 
-# Get Payment Methods
+# Get the Available Payment Methods
 
 Retrieve available payment methods for checkout.
+
+The `paymentMethods` query takes no arguments and returns a list of `PaymentMethod` objects for the current cart.
 
 
 ## Authentication

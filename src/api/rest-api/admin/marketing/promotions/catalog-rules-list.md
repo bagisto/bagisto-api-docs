@@ -22,9 +22,12 @@ examples:
             "status": 1,
             "sortOrder": 0,
             "conditionType": 1,
+            "conditions": null,
             "endOtherRules": 0,
             "actionType": "by_percent",
             "discountAmount": 10,
+            "channels": null,
+            "customerGroups": null,
             "createdAt": "2026-06-17T12:13:15+05:30",
             "updatedAt": "2026-06-17T12:13:15+05:30"
           }
@@ -51,9 +54,12 @@ examples:
             "status": 1,
             "sortOrder": 0,
             "conditionType": 1,
+            "conditions": null,
             "endOtherRules": 0,
             "actionType": "by_percent",
             "discountAmount": 10,
+            "channels": null,
+            "customerGroups": null,
             "createdAt": "2026-06-17T12:13:15+05:30",
             "updatedAt": "2026-06-17T12:13:15+05:30"
           }

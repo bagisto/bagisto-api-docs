@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Download Source File
+    title: Download the Uploaded Import File
     query: |
       curl -X GET "https://your-domain.com/api/admin/settings/data-transfer/imports/12/download" \
         -H "Authorization: Bearer <token>" \
@@ -13,7 +13,7 @@ examples:
       (binary file download — the uploaded source file)
 ---
 
-# Download Source File
+# Download the Uploaded Import File
 
 | Endpoint | Method |
 |----------|--------|

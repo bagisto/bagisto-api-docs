@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: delete
-    title: Delete URL Rewrite
+    title: Delete a URL Rewrite
     description: Delete a URL rewrite by id.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/marketing/url-rewrites/118" \
@@ -16,7 +16,7 @@ examples:
       }
 ---
 
-# Delete URL Rewrite
+# Delete a URL Rewrite
 
 Deletes a URL rewrite — the **Delete** row action on the admin **Marketing →
 Search & SEO → URL Rewrites** screen.

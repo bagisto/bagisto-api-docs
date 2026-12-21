@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-update
-    title: Update Customer
+    title: Update a Customer
     description: Partial update. Email uniqueness excludes self. Returns the full customer record (group nested under `group`).
     query: |
       curl -X PUT "https://your-domain.com/api/admin/customers/14" \
@@ -38,7 +38,7 @@ examples:
       }
 ---
 
-# Update Customer
+# Update a Customer
 
 Partial update — send only the fields you want to change. Returns the full customer record (group nested under `group`).
 
