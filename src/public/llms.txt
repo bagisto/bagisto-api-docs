@@ -1340,7 +1340,7 @@ This API has two separate surfaces. Pick one and do not mix them:
 - [List Available Shipping Rates for the Draft Cart](/api/rest-api/admin/sales/carts/list-shipping-methods): Returns the available shipping rates for a draft cart, flattened across carriers. Requires both addresses to already be saved on the cart.
 - [Place an Order from a Draft Cart](/api/rest-api/admin/sales/carts/place-order): Finalise a fully prepared draft cart into a real order.
 - [Remove the Applied Coupon](/api/rest-api/admin/sales/carts/remove-coupon): Remove the currently-applied coupon (if any) from the draft cart and recollect totals. Idempotent.
-- [Remove a Single Cart Item](/api/rest-api/admin/sales/carts/remove-item): Remove a single line item from the draft cart. Body carries the cartItemId.
+- [Remove a Single Cart Item](/api/rest-api/admin/sales/carts/remove-item): Remove a single line item from the draft cart. The cart id and the item id both travel in the path, and the request carries no body.
 - [Save the Billing and Shipping Addresses](/api/rest-api/admin/sales/carts/save-address): Set the billing (and shipping unless billing.useForShipping is true) addresses on the draft cart and recollect totals.
 - [Select a Payment Method for the Draft Cart](/api/rest-api/admin/sales/carts/set-payment-method): Save the selected payment method on the draft cart and recollect totals.
 - [Select a Shipping Method for the Draft Cart](/api/rest-api/admin/sales/carts/set-shipping-method): Save the selected shipping method on the draft cart and recollect totals.

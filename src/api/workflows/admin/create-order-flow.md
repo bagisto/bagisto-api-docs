@@ -50,7 +50,7 @@ From step 2 on, `{id}` is the `cartId` step 1 returned. Open the Sales → Order
 - **Sequence is enforced (409).** Calling a step before its prerequisite returns `409` with a message naming what's missing (shipping needs addresses; payment needs shipping; place needs the whole chain). Gate the UI on each prerequisite to avoid round-trips.
 - **Permissions are checked first (403).** Every call in this flow needs `sales.orders.create` on the calling admin's role; the customer panels below need `customers.customers`. A token carries no permissions of its own — it acts as the admin it belongs to, and the role is read on every request.
 - **Draft-only (403).** These cart endpoints operate only on `is_active = 0` draft carts. Point them at a storefront (active) cart and they return `403`.
-- **Add-item is product-type-specific.** The body forwards to add-product, so every type works (simple/configurable/bundle/grouped/downloadable/virtual) — configurable/grouped/bundle/downloadable need their option selections. Update qty with `PUT /carts/{id}/items` (`{ qty: { itemId: newQty } }`); remove with `DELETE /carts/{id}/items` (`{ cartItemId }`).
+- **Add-item is product-type-specific.** The body forwards to add-product, so every type works (simple/configurable/bundle/grouped/downloadable/virtual) — configurable/grouped/bundle/downloadable need their option selections. Update qty with `PUT /carts/{id}/items` (`{ qty: { itemId: newQty } }`); remove with `DELETE /carts/{id}/items/{itemId}`, which carries no body.
 - **Booking is blocked (400).** Core ships no booking partial in Create-Order, so booking products are rejected — matches the admin panel.
 - **Non-saleable is rejected up front (400)** and the draft cart is **preserved** so you can add a different product. (Adding a non-saleable item and letting totals collect would delete the empty cart — the guard prevents that.)
 - **Place accepts only `cashondelivery` / `moneytransfer` (422).** The admin Create-Order screen hardcodes this same restriction; other payment methods are rejected at place time (you can still *list* all supported methods).
@@ -77,7 +77,7 @@ Each panel returns product rows (id, sku, name, price, image); take the product 
 
 - Add: `POST /api/admin/carts/{id}/items` — the body forwards to add-product, so every type works (configurable / grouped / bundle / downloadable need their option selections).
 - Update qty: `PUT /api/admin/carts/{id}/items` (`{ qty: { itemId: newQty } }`).
-- Remove: `DELETE /api/admin/carts/{id}/items` (`{ cartItemId }`).
+- Remove: `DELETE /api/admin/carts/{id}/items/{itemId}` (no body).
 
 ## GraphQL Variant
 

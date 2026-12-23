@@ -30232,8 +30232,9 @@ examples:
 
 # Remove a Cart Item
 
-GraphQL counterpart of `DELETE /api/admin/carts/{id}/items`. Mutation field is
-`removeItemAdminCart`.
+GraphQL counterpart of `DELETE /api/admin/carts/{id}/items/{itemId}`. Mutation
+field is `removeItemAdminCart`, and unlike REST it takes the item id in the
+input rather than in a path.
 
 ### Select cart fields, not `id`
 
@@ -120454,14 +120455,10 @@ apiType: rest
 examples:
   - id: admin-cart-remove-item
     title: Remove a Single Cart Item
-    description: Remove a single line item from the draft cart. Body carries the cartItemId.
+    description: Remove a single line item from the draft cart. The cart id and the item id both travel in the path, and the request carries no body.
     query: |
-      curl -X DELETE "https://your-domain.com/api/admin/carts/314/items" \
-        -H "Authorization: Bearer <token>" \
-        -H "Content-Type: application/json" \
-        -d '{ "cartItemId": 6711 }'
-    variables: |
-      { "cartItemId": 6711 }
+      curl -X DELETE "https://your-domain.com/api/admin/carts/314/items/6711" \
+        -H "Authorization: Bearer <token>"
     response: |
       {
         "id": 314,
@@ -120471,9 +120468,12 @@ examples:
         "message": "Item removed from cart."
       }
     commonErrors:
-      - error: Bad Request (400)
-        cause: cartItemId missing
-        solution: Send `{ cartItemId }` in the request body
+      - error: Not Found (404)
+        cause: No cart has this id
+        solution: Verify the cart id, and create a draft cart first when there is none.
+      - error: Forbidden (403)
+        cause: Cart is an active storefront cart
+        solution: Use a draft cart (is_active = 0)
 ---
 
 # Remove a Single Cart Item
@@ -120482,11 +120482,22 @@ Removes a single line item from the draft cart. The endpoint returns the
 **full updated cart** (HTTP 200), not 204 — the client can reuse it without a
 follow-up GET.
 
+A removal the cart refuses — an item id that belongs to another cart, say — also
+answers 200, with `success` set to `false` and the reason in `message`. Read
+`success` rather than the status code to tell the two apart.
+
 ## Endpoint
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/carts/{id}/items` | DELETE |
+| `/api/admin/carts/{id}/items/{itemId}` | DELETE |
+
+## Path Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `id` | integer | Yes | The draft cart's id. |
+| `itemId` | integer | Yes | The cart item to remove. |
 
 
 
@@ -158791,7 +158802,7 @@ From step 2 on, `{id}` is the `cartId` step 1 returned. Open the Sales → Order
 - **Sequence is enforced (409).** Calling a step before its prerequisite returns `409` with a message naming what's missing (shipping needs addresses; payment needs shipping; place needs the whole chain). Gate the UI on each prerequisite to avoid round-trips.
 - **Permissions are checked first (403).** Every call in this flow needs `sales.orders.create` on the calling admin's role; the customer panels below need `customers.customers`. A token carries no permissions of its own — it acts as the admin it belongs to, and the role is read on every request.
 - **Draft-only (403).** These cart endpoints operate only on `is_active = 0` draft carts. Point them at a storefront (active) cart and they return `403`.
-- **Add-item is product-type-specific.** The body forwards to add-product, so every type works (simple/configurable/bundle/grouped/downloadable/virtual) — configurable/grouped/bundle/downloadable need their option selections. Update qty with `PUT /carts/{id}/items` (`{ qty: { itemId: newQty } }`); remove with `DELETE /carts/{id}/items` (`{ cartItemId }`).
+- **Add-item is product-type-specific.** The body forwards to add-product, so every type works (simple/configurable/bundle/grouped/downloadable/virtual) — configurable/grouped/bundle/downloadable need their option selections. Update qty with `PUT /carts/{id}/items` (`{ qty: { itemId: newQty } }`); remove with `DELETE /carts/{id}/items/{itemId}`, which carries no body.
 - **Booking is blocked (400).** Core ships no booking partial in Create-Order, so booking products are rejected — matches the admin panel.
 - **Non-saleable is rejected up front (400)** and the draft cart is **preserved** so you can add a different product. (Adding a non-saleable item and letting totals collect would delete the empty cart — the guard prevents that.)
 - **Place accepts only `cashondelivery` / `moneytransfer` (422).** The admin Create-Order screen hardcodes this same restriction; other payment methods are rejected at place time (you can still *list* all supported methods).
@@ -158818,7 +158829,7 @@ Each panel returns product rows (id, sku, name, price, image); take the product 
 
 - Add: `POST /api/admin/carts/{id}/items` — the body forwards to add-product, so every type works (configurable / grouped / bundle / downloadable need their option selections).
 - Update qty: `PUT /api/admin/carts/{id}/items` (`{ qty: { itemId: newQty } }`).
-- Remove: `DELETE /api/admin/carts/{id}/items` (`{ cartItemId }`).
+- Remove: `DELETE /api/admin/carts/{id}/items/{itemId}` (no body).
 
 ## GraphQL Variant
 
