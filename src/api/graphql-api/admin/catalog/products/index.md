@@ -272,4 +272,4 @@ Each `node` carries these scalar columns. **Heavy fields are `null` on the listi
 
 The canonical product listing is [List products](/api/graphql-api/admin/catalog/products) (`adminCatalogProducts` query) above. There is also a separate slim [Add-Product Search](/api/graphql-api/admin/catalog/products/list) (`adminProducts` query) used only by the Create-Order "Add Product" modal — not the product listing.
 
-Reads require `catalog.products.view`; writes require the matching `catalog.products.create` / `.edit` / `.delete` permission.
+Reading the list requires `catalog.products`. Reading one product requires `catalog.products.edit`, because core opens a product only on its edit screen. Writes require the matching `catalog.products.create` / `.edit` / `.delete` permission.

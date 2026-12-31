@@ -245,6 +245,7 @@ X-STOREFRONT-KEY: <storefrontKey>
 | `edges.node._id` | `Int!` | Numeric order ID. |
 | `edges.node.incrementId` | `String!` | Human-readable order number. |
 | `edges.node.status` | `String` | Order status: `pending`, `processing`, `completed`, `canceled`, `closed`, `fraud`. |
+| `edges.node.hasNonCancelableBooking` | `Boolean` | `true` when the order holds an item the customer may not cancel, such as a booking product sold without cancellation. |
 | `edges.node.channelName` | `String` | Channel the order was placed on. |
 | `edges.node.isGuest` | `Boolean` | Whether the order was placed as guest. |
 | `edges.node.customerEmail` | `String` | Customer email address. |

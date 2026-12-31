@@ -67,7 +67,7 @@ examples:
                   "type": "category_carousel",
                   "name": "Categories Collections",
                   "sortOrder": 3,
-                  "status": "1",
+                  "status": true,
                   "createdAt": "2024-04-16T21:44:15+05:30",
                   "updatedAt": "2026-08-21T18:05:39+05:30",
                   "translation": {

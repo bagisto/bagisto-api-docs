@@ -14,6 +14,7 @@ examples:
         "customerName": "Jane Doe",
         "email": "jane@example.com",
         "type": "delete",
+        "typeLabel": "Delete",
         "status": "pending",
         "message": "Please remove my account",
         "revokedAt": null,

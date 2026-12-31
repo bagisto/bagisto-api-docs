@@ -83,7 +83,7 @@ examples:
                       "id": "/api/shop/categories/20",
                       "_id": 20,
                       "position": 6,
-                      "status": "1",
+                      "status": true,
                       "translation": {
                         "name": "Wooden Sofa",
                         "slug": "wooden-sofa",
@@ -96,7 +96,7 @@ examples:
                       "id": "/api/shop/categories/21",
                       "_id": 21,
                       "position": 5,
-                      "status": "1",
+                      "status": true,
                       "translation": {
                         "name": "Leather Sofa",
                         "slug": "leather-sofa",
@@ -111,7 +111,7 @@ examples:
               "id": "/api/shop/categories/22",
               "_id": 22,
               "position": 4,
-              "status": "1",
+              "status": true,
               "translation": {
                 "name": "Fashion",
                 "slug": "fashion",
@@ -298,7 +298,7 @@ examples:
                       "id": "/api/shop/categories/20",
                       "_id": 20,
                       "position": 6,
-                      "status": "1",
+                      "status": true,
                       "translation": {
                         "name": "Wooden Sofa",
                         "slug": "wooden-sofa",
@@ -311,7 +311,7 @@ examples:
                       "id": "/api/shop/categories/21",
                       "_id": 21,
                       "position": 5,
-                      "status": "1",
+                      "status": true,
                       "translation": {
                         "name": "Leather Sofa",
                         "slug": "leather-sofa",
@@ -354,7 +354,7 @@ examples:
               "id": "/api/shop/categories/22",
               "_id": 22,
               "position": 4,
-              "status": "1",
+              "status": true,
               "logoPath": "category/22/MDbnYET88gzG1ipz3ClxiKSO2wOybEzESa0o0jHc.webp",
               "displayMode": "products_and_description",
               "_lft": 16,

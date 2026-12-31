@@ -82,7 +82,7 @@ examples:
         cause: Missing or invalid customer Bearer token
         solution: Log in and provide a valid customer authentication token
       - error: Shipment item not found
-        cause: No such item, or the item belongs to another customer's shipment
+        cause: No such item
         solution: Use an item ID the customerOrderShipmentItems collection returned
       - error: Invalid ID format
         cause: The id is neither a numeric ID nor a shipment-item IRI
@@ -99,8 +99,8 @@ charged at, and the shipment it travelled in. Use it for a detail view a shopper
 shipment or from their "what has shipped" feed.
 
 Access is scoped through shipment and order to the signed-in customer. An item of another customer's
-shipment answers exactly as an unknown ID does, **"Shipment item not found"**, so IDs cannot be
-walked to discover other people's orders.
+shipment is refused with `You are not authorized to access this resource.`; an unknown ID answers
+**"Shipment item not found"**.
 
 For every item of one shipment, read the shipment instead —
 [Get a Shipment of the Customer](/api/graphql-api/shop/queries/get-customer-order-shipment) carries
@@ -172,7 +172,7 @@ product type, with worked examples.
 
 ## Error Handling
 
-### Item Not Found, or Not the Customer's
+### Item Not Found
 
 ```json
 {
@@ -185,8 +185,7 @@ product type, with worked examples.
 }
 ```
 
-An item of another customer's shipment gives this answer too — the two cases are not
-distinguishable, by design.
+An item of another customer's shipment is refused with a different message, `You are not authorized to access this resource.`
 
 ### Unauthenticated Request
 

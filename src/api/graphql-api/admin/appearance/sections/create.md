@@ -50,8 +50,8 @@ examples:
               "status": 0,
               "draftStatus": true,
               "draftSortOrder": null,
-              "hasDraft": "1",
-              "isPinned": "0",
+              "hasDraft": 1,
+              "isPinned": 0,
               "createdAt": "2026-08-26T11:04:02+05:30",
               "updatedAt": "2026-08-26T11:04:02+05:30",
               "message": "Section created successfully."

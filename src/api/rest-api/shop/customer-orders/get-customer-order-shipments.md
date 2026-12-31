@@ -64,7 +64,10 @@ examples:
         cause: The X-STOREFRONT-KEY header is missing (missing_key), or the customer token is present but invalid or expired
         solution: Send a valid storefront key, and refresh or renew the customer access token.
       - error: 403 Forbidden
-        cause: The storefront key is invalid or inactive (invalid_key), or no customer token was sent at all
+        cause: invalid_key - the storefront key is invalid or inactive, or not allowed from this IP address
+        solution: Send a valid key for this channel and check the key's IP allow list.
+      - error: 401 Unauthorized
+        cause: No customer token was sent, or it is unknown, expired or revoked
         solution: Check the storefront key is active, and log in to obtain a customer accessToken.
       - error: Empty array
         cause: None of the customer's orders has shipped yet, or the order_id or status filter matched nothing
@@ -207,11 +210,12 @@ The operation declares these statuses:
 |--------|---------|
 | `200` | The shipments, possibly an empty array. |
 | `401` | The `X-STOREFRONT-KEY` header is missing (`missing_key`), or the customer token is present but invalid or expired (a problem document). |
-| `403` | The storefront key is invalid or inactive (`invalid_key`), or no customer token was sent — `detail` *"Unauthenticated. Please login to perform this action"*. |
+| `403` | `invalid_key` | The storefront key is invalid or inactive, or not allowed from this IP address. |
+| `401` | `Unauthenticated. Please login to perform this action` | No customer token was sent, or it is unknown, expired or revoked. |
 
 No `404` is declared on the collection, and none is returned: a filter that matches nothing answers `200` with `[]`. The `404` lives on the single-shipment endpoint.
 
-Note the split between `401` and `403` on a token problem. A token that is present but no longer valid is rejected by the middleware with `401`; no token at all reaches the provider, which raises `403`. Both mean "sign in again".
+A request with no token, or with an unknown, expired or revoked one, answers `401`. Sign in again.
 
 The operation declares no `429`, but the per-customer request throttle and the storefront key's own limit both apply. See [Rate Limiting](/api/rate-limiting).
 

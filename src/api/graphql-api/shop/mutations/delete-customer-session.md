@@ -38,8 +38,11 @@ examples:
       }
     commonErrors:
       - error: Session not found
-        cause: No live session of the signed-in customer has this ID, or it belongs to another customer
+        cause: No live session of the signed-in customer has this ID
         solution: Take the ID from `customerSessions`; a revoked or expired session cannot be revoked again
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: UNAUTHENTICATED
         cause: Missing or invalid customer access token
         solution: Log in and send the access token as the bearer

@@ -8,7 +8,7 @@ examples:
       POST /api/shop/returns
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
-      Authorization: Bearer 438|aSV6JyFn299xuoR6wr5KKOodyIlMA26h0IgHiqLW
+      Authorization: Bearer <accessToken>
 
       {
         "order_id": 45,
@@ -82,22 +82,25 @@ examples:
       - error: 400 Bad Request — The field ":field" is required.
         cause: A required custom field was not answered in custom_attributes
         solution: Query return-custom-fields and answer every field whose isRequired is true
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 401 Unauthorized
         cause: Storefront key is missing or invalid
         solution: Provide a valid X-STOREFRONT-KEY header
       - error: 404 Not Found
-        cause: The order does not exist or is not owned by the authenticated customer
+        cause: The order does not exist
         solution: Only order IDs belonging to the logged-in customer can be used
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
   - id: create-return-with-images
     title: Raise a Return Request With Evidence Photos
     description: Attach photos of the item by sending the same fields as multipart/form-data. Photos can only be attached while the return is raised.
     request: |
       curl -X POST "https://your-store.com/api/shop/returns" \
         -H "X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy" \
-        -H "Authorization: Bearer 438|aSV6JyFn299xuoR6wr5KKOodyIlMA26h0IgHiqLW" \
+        -H "Authorization: Bearer <accessToken>" \
         -F "order_id=45" \
         -F "order_item_id=78" \
         -F "rma_qty=1" \
@@ -139,12 +142,12 @@ examples:
         "images": [
           {
             "id": 7,
-            "path": "rma/12/9kKqQ2mVYyJk0m4lM4pYyzVvJt1s0Hx2DzQpLb3n.jpg",
+            "path": "rmas/12/images/9kKqQ2mVYyJk0m4lM4pYyzVvJt1s0Hx2DzQpLb3n.jpg",
             "url": "https://example.com/api/shop/return-images/7"
           },
           {
             "id": 8,
-            "path": "rma/12/Rb7wTfE0aXnQpKcM2sYvUo6lHj4dZ1gN8xVrLmPt.jpg",
+            "path": "rmas/12/images/Rb7wTfE0aXnQpKcM2sYvUo6lHj4dZ1gN8xVrLmPt.jpg",
             "url": "https://example.com/api/shop/return-images/8"
           }
         ],
@@ -294,8 +297,9 @@ Each file is checked against the mime types the store allows for returns (admin 
 | `201 Created` | Return raised; status is `Pending`. |
 | `400 Bad Request` | Item not eligible, invalid quantity, `agreement` not `true`, unknown `package_condition`, an unanswered required custom field, a value outside a field's options, or an unsupported image type. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
-| `404 Not Found` | The order does not exist or is not the customer's. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
+| `404 Not Found` | The order does not exist. |
+| `403 Forbidden` | The order belongs to another customer. |
 | `422 Unprocessable Entity` | Validation failed on the request body. |
 
 ## Related Resources

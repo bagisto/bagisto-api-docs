@@ -53,8 +53,8 @@ examples:
               "status": 1,
               "draftStatus": null,
               "draftSortOrder": null,
-              "hasDraft": "0",
-              "isPinned": "0",
+              "hasDraft": 0,
+              "isPinned": 0,
               "createdAt": "2026-08-26T11:04:02+05:30",
               "updatedAt": "2026-08-26T11:22:41+05:30",
               "message": "Section updated successfully."
@@ -98,7 +98,7 @@ examples:
               "_id": 15,
               "name": "About Us",
               "status": 1,
-              "hasDraft": "0",
+              "hasDraft": 0,
               "message": "Section updated successfully."
             }
           }

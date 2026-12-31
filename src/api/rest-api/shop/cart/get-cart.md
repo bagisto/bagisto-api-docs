@@ -61,7 +61,7 @@ examples:
         "isGuest": true
       }
     commonErrors:
-      - error: 404 Not Found
+      - error: 401 Unauthorized
         cause: The bearer token names no cart
         solution: Create a cart with POST /api/shop/cart and send the cartToken it returns.
       - error: 401 Unauthorized
@@ -141,7 +141,7 @@ The response is the cart itself, returned as a bare object with no wrapper.
 
 ## Best Practices
 
-1. **Treat `404` as "no cart yet"** — the bearer token names no cart, so create one with [Create a Cart](/api/rest-api/shop/cart/create-cart) and read again
+1. **Treat `401` as "no cart yet"** — an unknown or spent guest cart token names no cart, so create one with [Create a Cart](/api/rest-api/shop/cart/create-cart) and read again
 2. **Read the totals from the response, not from your own arithmetic** — discounts and tax are recalculated server-side on every change
 3. **Use the `formatted*` fields for display** — they carry the active currency's symbol and formatting
 4. **Keep the numeric item `id`** — update and remove both take it in the path

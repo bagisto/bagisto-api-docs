@@ -105,7 +105,7 @@ Every field of `AdminApiToken` resolves. See the [overview](./#field-meanings) f
 | Condition | Result |
 |-----------|--------|
 | No token the caller may see has this id | not-found entry in `errors[]`, `null` in `data` |
-| Another admin's token, without `settings.api.tokens.manage_others` | the same not-found entry — the token's existence is not disclosed |
+| Another admin's token, without `settings.api.tokens.manage_others` | permission entry in `errors[]`, `null` in `data` |
 | The role lacks `settings.api.tokens` | permission entry in `errors[]` |
 
 Requires the `settings.api.tokens` permission, plus `settings.api.tokens.manage_others` to read another admin's token.

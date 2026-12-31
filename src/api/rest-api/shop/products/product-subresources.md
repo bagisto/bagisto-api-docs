@@ -381,4 +381,4 @@ There is no root collection and no single-row endpoint. Read the values through 
 
 - [Get a Single Product by ID](/api/rest-api/shop/products/get-product) — embeds `images`, `videos`, `customizableOptions`, … inline
 - [List the Type-Specific Sub-Resources of a Product](/api/rest-api/shop/products/product-type-subresources) — the per-type structure behind variants, bundles, and downloadables
-- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) — how to dereference the path references in these payloads
+- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-and-linked-resources) — how to dereference the path references in these payloads

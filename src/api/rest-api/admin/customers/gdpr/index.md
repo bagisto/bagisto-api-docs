@@ -39,4 +39,4 @@ Processing refuses to re-run on a request that is already approved or revoked.
 | [Delete Request](./delete.md) | `DELETE /api/admin/customers/gdpr-requests/{id}` |
 | [Download Data Export](./download-data.md) | `POST /api/admin/customers/{customer_id}/gdpr-download-data` |
 
-Permissions: `customers.gdpr_requests.view` / `.edit` / `.delete`.
+Permissions: `customers.gdpr_requests` / `.edit` / `.delete`.

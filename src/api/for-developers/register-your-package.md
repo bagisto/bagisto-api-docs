@@ -36,7 +36,7 @@ Whether to depend on the API package is a real choice:
 
 | Your module | composer.json | Behaviour without the API package |
 |---|---|---|
-| Is only useful with the API | `"require": { "bagisto/bagisto-api": "^2.4" }` | Cannot be installed without it |
+| Is only useful with the API | `"require": { "bagisto/bagisto-api": "^3.0" }` | Cannot be installed without it |
 | Adds endpoints to an existing feature | `"suggest": { "bagisto/bagisto-api": "…" }` | Installs and works; endpoints are simply absent |
 
 The second is the safer default for a module that also has admin screens or a storefront UI — and it is why the registration method below opens with an `interface_exists` guard.

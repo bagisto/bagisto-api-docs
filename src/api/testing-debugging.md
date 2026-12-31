@@ -165,7 +165,7 @@ ab -n 100 -c 10 -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxx" \
   "https://your-domain.com/api/shop/products"
 ```
 
-Two things to control for. Load-testing a rate-limited key measures the limiter, not the API — use an unlimited key or stay under the cap. And run `php artisan bagisto-api-platform:optimize` first: on a store whose route and metadata caches were just cleared, the first requests pay a rebuild that is not representative.
+Two things to control for. Load-testing a rate-limited key measures the limiter, not the API — use a key with the highest limit (5,000 a minute) or stay under the cap. And run `php artisan bagisto-api-platform:optimize` first: on a store whose route and metadata caches were just cleared, the first requests pay a rebuild that is not representative.
 
 ## Writing Automated Tests
 

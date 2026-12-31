@@ -39,9 +39,12 @@ examples:
         "formattedGrandTotal": "$32.99"
       }
     commonErrors:
-      - error: Closed / Fraud / No permission / Nothing to refund (422)
+      - error: Closed / Fraud / Nothing to refund (422)
         cause: Same eligibility gates as Create Refund
         solution: See the Create Refund page for the full list
+      - error: No permission (403)
+        cause: Admin's role lacks the refund permission
+        solution: Grant the role the refund permission
       - error: Not Found (404)
         cause: Unknown order ID
         solution: Verify the order ID
@@ -64,5 +67,5 @@ anything**. Same request body as Create Refund — useful for live-updating the
 | `/api/admin/orders/{order_id}/refunds/preview` | POST |
 
 Eligibility gates fire here too — if the order cannot be refunded at all
-(closed / fraud / no permission / nothing-to-refund), preview rejects with the
-same 422 messages as Create Refund.
+(closed / fraud / nothing-to-refund), preview rejects with the same 422 messages
+as Create Refund. A role without the refund permission is refused with 403.

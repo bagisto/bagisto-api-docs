@@ -163,31 +163,43 @@ examples:
                     "id": "/api/shop/products/2469",
                     "name": "Minimalist Cotton Shirt Yellow S",
                     "sku": "MINIMAL-COTTON-YEL-S",
-                    "price": "463",
+                    "price": 463,
                     "attributeValues": {
                       "edges": [
                         {
                           "node": {
                             "value": "MINIMAL-COTTON-YEL-S",
-                            "attribute": { "code": "sku", "adminName": "SKU" }
+                            "attribute": {
+                              "code": "sku",
+                              "adminName": "SKU"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "Minimalist Cotton Shirt Yellow S",
-                            "attribute": { "code": "name", "adminName": "Name" }
+                            "attribute": {
+                              "code": "name",
+                              "adminName": "Name"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "463.0000",
-                            "attribute": { "code": "price", "adminName": "Price" }
+                            "attribute": {
+                              "code": "price",
+                              "adminName": "Price"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "3",
-                            "attribute": { "code": "color", "adminName": "Color" }
+                            "attribute": {
+                              "code": "color",
+                              "adminName": "Color"
+                            }
                           }
                         }
                       ]
@@ -199,31 +211,43 @@ examples:
                     "id": "/api/shop/products/2470",
                     "name": "Minimalist Cotton Shirt Lavender Grey S",
                     "sku": "MINIMAL-COTTON-LAV-S",
-                    "price": "463",
+                    "price": 463,
                     "attributeValues": {
                       "edges": [
                         {
                           "node": {
                             "value": "MINIMAL-COTTON-LAV-S",
-                            "attribute": { "code": "sku", "adminName": "SKU" }
+                            "attribute": {
+                              "code": "sku",
+                              "adminName": "SKU"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "Minimalist Cotton Shirt Lavender Grey S",
-                            "attribute": { "code": "name", "adminName": "Name" }
+                            "attribute": {
+                              "code": "name",
+                              "adminName": "Name"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "463.0000",
-                            "attribute": { "code": "price", "adminName": "Price" }
+                            "attribute": {
+                              "code": "price",
+                              "adminName": "Price"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "26",
-                            "attribute": { "code": "color", "adminName": "Color" }
+                            "attribute": {
+                              "code": "color",
+                              "adminName": "Color"
+                            }
                           }
                         }
                       ]
@@ -235,31 +259,43 @@ examples:
                     "id": "/api/shop/products/2471",
                     "name": "Minimalist Cotton Shirt Charcoal S",
                     "sku": "MINIMAL-COTTON-CHAR-S",
-                    "price": "463",
+                    "price": 463,
                     "attributeValues": {
                       "edges": [
                         {
                           "node": {
                             "value": "MINIMAL-COTTON-CHAR-S",
-                            "attribute": { "code": "sku", "adminName": "SKU" }
+                            "attribute": {
+                              "code": "sku",
+                              "adminName": "SKU"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "Minimalist Cotton Shirt Charcoal S",
-                            "attribute": { "code": "name", "adminName": "Name" }
+                            "attribute": {
+                              "code": "name",
+                              "adminName": "Name"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "463.0000",
-                            "attribute": { "code": "price", "adminName": "Price" }
+                            "attribute": {
+                              "code": "price",
+                              "adminName": "Price"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "27",
-                            "attribute": { "code": "color", "adminName": "Color" }
+                            "attribute": {
+                              "code": "color",
+                              "adminName": "Color"
+                            }
                           }
                         }
                       ]
@@ -271,31 +307,43 @@ examples:
                     "id": "/api/shop/products/2472",
                     "name": "Minimalist Cotton Shirt Yellow M",
                     "sku": "MINIMAL-COTTON-YEL-M",
-                    "price": "463",
+                    "price": 463,
                     "attributeValues": {
                       "edges": [
                         {
                           "node": {
                             "value": "MINIMAL-COTTON-YEL-M",
-                            "attribute": { "code": "sku", "adminName": "SKU" }
+                            "attribute": {
+                              "code": "sku",
+                              "adminName": "SKU"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "Minimalist Cotton Shirt Yellow M",
-                            "attribute": { "code": "name", "adminName": "Name" }
+                            "attribute": {
+                              "code": "name",
+                              "adminName": "Name"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "463.0000",
-                            "attribute": { "code": "price", "adminName": "Price" }
+                            "attribute": {
+                              "code": "price",
+                              "adminName": "Price"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "3",
-                            "attribute": { "code": "color", "adminName": "Color" }
+                            "attribute": {
+                              "code": "color",
+                              "adminName": "Color"
+                            }
                           }
                         }
                       ]
@@ -307,31 +355,43 @@ examples:
                     "id": "/api/shop/products/2473",
                     "name": "Minimalist Cotton Shirt Lavender Grey M",
                     "sku": "MINIMAL-COTTON-LAV-M",
-                    "price": "463",
+                    "price": 463,
                     "attributeValues": {
                       "edges": [
                         {
                           "node": {
                             "value": "MINIMAL-COTTON-LAV-M",
-                            "attribute": { "code": "sku", "adminName": "SKU" }
+                            "attribute": {
+                              "code": "sku",
+                              "adminName": "SKU"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "Minimalist Cotton Shirt Lavender Grey M",
-                            "attribute": { "code": "name", "adminName": "Name" }
+                            "attribute": {
+                              "code": "name",
+                              "adminName": "Name"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "463.0000",
-                            "attribute": { "code": "price", "adminName": "Price" }
+                            "attribute": {
+                              "code": "price",
+                              "adminName": "Price"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "26",
-                            "attribute": { "code": "color", "adminName": "Color" }
+                            "attribute": {
+                              "code": "color",
+                              "adminName": "Color"
+                            }
                           }
                         }
                       ]
@@ -343,31 +403,43 @@ examples:
                     "id": "/api/shop/products/2474",
                     "name": "Minimalist Cotton Shirt Charcoal M",
                     "sku": "MINIMAL-COTTON-CHAR-M",
-                    "price": "463",
+                    "price": 463,
                     "attributeValues": {
                       "edges": [
                         {
                           "node": {
                             "value": "MINIMAL-COTTON-CHAR-M",
-                            "attribute": { "code": "sku", "adminName": "SKU" }
+                            "attribute": {
+                              "code": "sku",
+                              "adminName": "SKU"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "Minimalist Cotton Shirt Charcoal M",
-                            "attribute": { "code": "name", "adminName": "Name" }
+                            "attribute": {
+                              "code": "name",
+                              "adminName": "Name"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "463.0000",
-                            "attribute": { "code": "price", "adminName": "Price" }
+                            "attribute": {
+                              "code": "price",
+                              "adminName": "Price"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "27",
-                            "attribute": { "code": "color", "adminName": "Color" }
+                            "attribute": {
+                              "code": "color",
+                              "adminName": "Color"
+                            }
                           }
                         }
                       ]
@@ -494,7 +566,7 @@ examples:
             "shortDescription": "A sleek ribbed tank top with a bold cut-out detail, designed to make a confident style statement with minimal effort.",
             "color": "",
             "size": "",
-            "featured": "",
+            "featured": false,
             "new": true,
             "guestCheckout": true,
             "isSaleable": true,
@@ -539,19 +611,28 @@ examples:
                 {
                   "node": {
                     "value": "CUTOUT-TOP-001",
-                    "attribute": { "code": "sku", "adminName": "SKU" }
+                    "attribute": {
+                      "code": "sku",
+                      "adminName": "SKU"
+                    }
                   }
                 },
                 {
                   "node": {
                     "value": "Contemporary Fit Cut-Out Top",
-                    "attribute": { "code": "name", "adminName": "Name" }
+                    "attribute": {
+                      "code": "name",
+                      "adminName": "Name"
+                    }
                   }
                 },
                 {
                   "node": {
                     "value": "contemporary-fit-cut-out-top",
-                    "attribute": { "code": "url_key", "adminName": "URL Key" }
+                    "attribute": {
+                      "code": "url_key",
+                      "adminName": "URL Key"
+                    }
                   }
                 }
               ]
@@ -563,31 +644,43 @@ examples:
                     "id": "/api/shop/products/2479",
                     "name": "Contemporary Fit Cut-Out Top Red S",
                     "sku": "CUTOUT-TOP-RED-S",
-                    "price": "435",
+                    "price": 435,
                     "attributeValues": {
                       "edges": [
                         {
                           "node": {
                             "value": "CUTOUT-TOP-RED-S",
-                            "attribute": { "code": "sku", "adminName": "SKU" }
+                            "attribute": {
+                              "code": "sku",
+                              "adminName": "SKU"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "Contemporary Fit Cut-Out Top Red S",
-                            "attribute": { "code": "name", "adminName": "Name" }
+                            "attribute": {
+                              "code": "name",
+                              "adminName": "Name"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "435.0000",
-                            "attribute": { "code": "price", "adminName": "Price" }
+                            "attribute": {
+                              "code": "price",
+                              "adminName": "Price"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "1",
-                            "attribute": { "code": "color", "adminName": "Color" }
+                            "attribute": {
+                              "code": "color",
+                              "adminName": "Color"
+                            }
                           }
                         }
                       ]
@@ -599,31 +692,43 @@ examples:
                     "id": "/api/shop/products/2480",
                     "name": "Contemporary Fit Cut-Out Top White S",
                     "sku": "CUTOUT-TOP-WHT-S",
-                    "price": "435",
+                    "price": 435,
                     "attributeValues": {
                       "edges": [
                         {
                           "node": {
                             "value": "CUTOUT-TOP-WHT-S",
-                            "attribute": { "code": "sku", "adminName": "SKU" }
+                            "attribute": {
+                              "code": "sku",
+                              "adminName": "SKU"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "Contemporary Fit Cut-Out Top White S",
-                            "attribute": { "code": "name", "adminName": "Name" }
+                            "attribute": {
+                              "code": "name",
+                              "adminName": "Name"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "435.0000",
-                            "attribute": { "code": "price", "adminName": "Price" }
+                            "attribute": {
+                              "code": "price",
+                              "adminName": "Price"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "5",
-                            "attribute": { "code": "color", "adminName": "Color" }
+                            "attribute": {
+                              "code": "color",
+                              "adminName": "Color"
+                            }
                           }
                         }
                       ]
@@ -635,31 +740,43 @@ examples:
                     "id": "/api/shop/products/2482",
                     "name": "Contemporary Fit Cut-Out Top Ash Grey S",
                     "sku": "CUTOUT-TOP-AGREY-S",
-                    "price": "435",
+                    "price": 435,
                     "attributeValues": {
                       "edges": [
                         {
                           "node": {
                             "value": "CUTOUT-TOP-AGREY-S",
-                            "attribute": { "code": "sku", "adminName": "SKU" }
+                            "attribute": {
+                              "code": "sku",
+                              "adminName": "SKU"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "Contemporary Fit Cut-Out Top Ash Grey S",
-                            "attribute": { "code": "name", "adminName": "Name" }
+                            "attribute": {
+                              "code": "name",
+                              "adminName": "Name"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "435.0000",
-                            "attribute": { "code": "price", "adminName": "Price" }
+                            "attribute": {
+                              "code": "price",
+                              "adminName": "Price"
+                            }
                           }
                         },
                         {
                           "node": {
                             "value": "20",
-                            "attribute": { "code": "color", "adminName": "Color" }
+                            "attribute": {
+                              "code": "color",
+                              "adminName": "Color"
+                            }
                           }
                         }
                       ]
@@ -753,7 +870,7 @@ examples:
                     "translation": {
                       "title": "Full eBook PDF"
                     },
-                    "price": "69",
+                    "price": 69,
                     "formattedPrice": "$69.00",
                     "sampleType": "file",
                     "sampleFile": "product_downloadable_links/2506/4aUxeYumTemSR3QwHHHGmdiHBG2qWek3KDR8fhYK.pdf",
@@ -1777,7 +1894,7 @@ The extra is the **cheapest event ticket** (for `event`) or the **minimum rental
 
 Below is a complete reference of all available fields on the `Product` type. Use this as a lookup when building your queries — include only the fields you need.
 
-The **Type** column below records what the field carries on the wire. The schema declares the prices as `Float`, `taxCategoryId` as `Int`, and the flags (`status`, `isSaleable`, `new`, `featured`, `visibleIndividually`, `guestCheckout`, `manageStock`) as `Boolean`, but each arrives as a string — a price as `"463"`, a flag as `"1"` or `"0"`, and an unset flag as `""`. Parse before comparing.
+The **Type** column below is the type the schema declares, and the value arrives as that type: prices are `Float` numbers, `taxCategoryId` is an `Int`, and the flags (`status`, `isSaleable`, `new`, `featured`, `visibleIndividually`, `guestCheckout`, `manageStock`) are `Boolean` values. Earlier releases returned these as strings, so a client that compared against `"1"` or `"463"` must compare against the typed value.
 
 ### Basic Information
 
@@ -1789,7 +1906,7 @@ The **Type** column below records what the field carries on the wire. The schema
 | `type` | `String!` | Product type: `simple`, `virtual`, `configurable`, `grouped`, `bundle`, `downloadable`, `booking` |
 | `name` | `String` | Product display name |
 | `urlKey` | `String` | URL-friendly slug (e.g. `premium-wireless-headphones`) |
-| `status` | `String` | Product status (`1` = active, `0` = inactive) |
+| `status` | `Boolean` | Product status (`1` = active, `0` = inactive) |
 | `locale` | `String` | Locale of the returned product data |
 | `channel` | `String` | Channel the product belongs to |
 | `productNumber` | `String` | Optional product number assigned by the store |
@@ -1809,21 +1926,21 @@ The **Type** column below records what the field carries on the wire. The schema
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `price` | `String` | Base catalog price. Reflects active currency conversion. |
-| `specialPrice` | `String` | Discounted price if set, otherwise `null` |
+| `price` | `Float` | Base catalog price. Reflects active currency conversion. |
+| `specialPrice` | `Float` | Discounted price if set, otherwise `null` |
 | `specialPriceFrom` | `String` | Start date for the special price (YYYY-MM-DD) |
 | `specialPriceTo` | `String` | End date for the special price (YYYY-MM-DD) |
-| `minimumPrice` | `String` | Lowest effective price — accounts for special price and variant pricing. Used for price sorting. |
-| `maximumPrice` | `String` | Highest effective price across all variants |
-| `regularMinimumPrice` | `String` | Regular (non-discounted) minimum price |
-| `regularMaximumPrice` | `String` | Regular (non-discounted) maximum price |
+| `minimumPrice` | `Float` | Lowest effective price — accounts for special price and variant pricing. Used for price sorting. |
+| `maximumPrice` | `Float` | Highest effective price across all variants |
+| `regularMinimumPrice` | `Float` | Regular (non-discounted) minimum price |
+| `regularMaximumPrice` | `Float` | Regular (non-discounted) maximum price |
 | `formattedPrice` | `String` | `price` with currency symbol (e.g. `$99.00`) |
 | `formattedSpecialPrice` | `String` | `specialPrice` with currency symbol |
 | `formattedMinimumPrice` | `String` | `minimumPrice` with currency symbol |
 | `formattedMaximumPrice` | `String` | `maximumPrice` with currency symbol |
 | `formattedRegularMinimumPrice` | `String` | `regularMinimumPrice` with currency symbol |
 | `formattedRegularMaximumPrice` | `String` | `regularMaximumPrice` with currency symbol |
-| `taxCategoryId` | `String` | Tax category ID assigned to the product |
+| `taxCategoryId` | `Int` | Tax category ID assigned to the product |
 
 ### Physical Dimensions
 
@@ -1854,18 +1971,18 @@ The **Type** column below records what the field carries on the wire. The schema
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `isSaleable` | `String` | Whether the product can be purchased (`1` = yes) |
+| `isSaleable` | `Boolean` | Whether the product can be purchased (`true` = yes) |
 | `onSale` | `Int` | `1` when the product has a discount, as the storefront product card decides it, otherwise `0` |
 | `averageRating` | `Float` | The average approved rating, to one decimal |
 | `totalRating` | `Int` | The sum of the approved ratings |
 | `reviewsCount` | `Int` | The number of approved reviews |
-| `new` | `String` | Whether the product is marked as "new" (`1` = yes) |
-| `featured` | `String` | Whether the product is featured (`1` = yes) |
-| `visibleIndividually` | `String` | Whether the product appears in catalog listings (`1` = yes) |
-| `guestCheckout` | `String` | Whether guest users can purchase this product (`1` = yes) |
-| `manageStock` | `String` | Whether stock is managed for this product (`1` = yes) |
-| `isInWishlist` | `String` | Whether the product is in the signed-in customer's wishlist for the active channel (`"1"` = yes). Needs the customer Bearer token; always `"0"` for guests. |
-| `isInCompare` | `String` | Whether the product is in the signed-in customer's compare list (`"1"` = yes). Needs the customer Bearer token; always `"0"` for guests. |
+| `new` | `Boolean` | Whether the product is marked as "new" (`true` = yes) |
+| `featured` | `Boolean` | Whether the product is featured (`true` = yes) |
+| `visibleIndividually` | `Boolean` | Whether the product appears in catalog listings (`true` = yes) |
+| `guestCheckout` | `Boolean` | Whether guest users can purchase this product (`true` = yes) |
+| `manageStock` | `Boolean` | Whether stock is managed for this product (`true` = yes) |
+| `isInWishlist` | `Int` | Whether the product is in the signed-in customer's wishlist for the active channel (`1` = yes). Needs the customer Bearer token; always `0` for guests. |
+| `isInCompare` | `Int` | Whether the product is in the signed-in customer's compare list (`1` = yes). Needs the customer Bearer token; always `0` for guests. |
 | `bookingType` | `String` | Booking sub-type for booking products (`appointment`, `rental`, `default`, `table`, `event`). `null` for every other type. |
 
 ### Configurable Product Fields

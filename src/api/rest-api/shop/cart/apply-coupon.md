@@ -32,9 +32,12 @@ examples:
         "isGuest": true
       }
     commonErrors:
-      - error: 400 Bad Request — Missing couponCode, or coupon invalid/inactive/not applicable to this cart
-        cause: couponCode was missing, or the code does not exist, has expired, or the cart does not meet its conditions
-        solution: Send couponCode (the field is not named code) with a code the cart qualifies for; one status covers every rejection, so show a generic message
+      - error: 400 Bad Request — Missing couponCode
+        cause: couponCode was missing
+        solution: Send couponCode (the field is not named code)
+      - error: 422 Unprocessable Entity — the coupon is invalid
+        cause: The code does not exist, has expired, or the cart does not meet its conditions
+        solution: Show a generic message; one status covers unknown, expired and non-qualifying codes
       - error: 401 Unauthorized — Authentication token is required
         cause: No cart or customer token was sent as the Bearer token
         solution: Send the cartToken from Create Cart, or a logged-in customer's token
@@ -83,15 +86,15 @@ POST /api/shop/cart/coupon
 | `discountAmount` / `formattedDiscountAmount` | number / string | The discount now on the cart. |
 | `grandTotal` / `formattedGrandTotal` | number / string | The recalculated total. |
 
-A rejected coupon answers `400` and leaves the cart untouched, so a `201` means the discount is on the cart.
+A missing `couponCode` answers `400`. A rejected coupon answers `422` and leaves the cart untouched, so a `201` means the discount is on the cart.
 
 ## Validation
 
 | Rule | Result |
 |------|--------|
 | `couponCode` present | Missing → `400`. |
-| The code exists on an active cart rule | Otherwise `400` — the same status as a missing code. |
-| The cart satisfies the rule's conditions | Same `400` — the response does not distinguish "unknown code" from "conditions not met". |
+| The code exists on an active cart rule | Otherwise `422`. |
+| The cart satisfies the rule's conditions | Same `422` — the response does not distinguish "unknown code" from "conditions not met". |
 
 Applying a second coupon replaces the first; a cart holds one coupon at a time.
 
@@ -102,9 +105,9 @@ Applying a second coupon replaces the first; a cart holds one coupon at a time.
 
 ## Best Practices
 
-- **Branch on the status code** — `201` means applied, `400` covers every rejection.
+- **Branch on the status code** — `201` means applied, `400` means no code was sent, and `422` covers every rejected code.
 - **Use `couponCode`, not `code`** — the wrong key is treated as a missing coupon.
-- **Word the failure generically** — one `400` covers unknown, expired, and non-qualifying codes, so a UI that says "coupon does not exist" will sometimes be wrong.
+- **Word the failure generically** — one `422` covers unknown, expired, and non-qualifying codes, so a UI that says "coupon does not exist" will sometimes be wrong.
 - **Re-read `grandTotal` after applying** — the discount changes shipping and tax lines as well as the subtotal.
 
 ## Related Resources

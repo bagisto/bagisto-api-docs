@@ -7,7 +7,7 @@ examples:
     request: |
       GET /api/shop/customer-orders
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
-      Authorization: Bearer 12|Iy8NExampleCustomerAccessToken
+      Authorization: Bearer <accessToken>
     response: |
       HTTP/1.1 200 OK
 
@@ -44,7 +44,10 @@ examples:
         cause: The X-STOREFRONT-KEY header is missing (missing_key), or the customer token is missing or invalid
         solution: Send a valid storefront key, then log in and send the returned accessToken as Authorization Bearer
       - error: 403 Forbidden
-        cause: The storefront key is invalid or inactive (invalid_key), or no customer token was sent
+        cause: invalid_key - the storefront key is invalid or inactive, or not allowed from this IP address
+        solution: Send a valid key for this channel and check the key's IP allow list.
+      - error: 401 Unauthorized
+        cause: No customer token was sent, or it is unknown, expired or revoked
         solution: Check the storefront key is active, and log in to obtain a customer accessToken
       - error: Empty array
         cause: The customer has placed no orders, or the status filter matched nothing
@@ -56,7 +59,7 @@ examples:
     request: |
       GET /api/shop/customer-orders?status=processing&per_page=5&page=1
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
-      Authorization: Bearer 12|Iy8NExampleCustomerAccessToken
+      Authorization: Bearer <accessToken>
     response: |
       HTTP/1.1 200 OK
 

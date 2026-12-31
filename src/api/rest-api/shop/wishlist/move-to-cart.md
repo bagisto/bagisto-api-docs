@@ -107,8 +107,11 @@ examples:
         cause: The saved product is configurable, bundled, or otherwise needs option choices that a wishlist row does not hold
         solution: Send the shopper to the product page and add it through Add to Cart with its options
       - error: 404 Not Found — Wishlist item not found
-        cause: No such wishlist row, or it belongs to another customer
+        cause: No such wishlist row
         solution: Use an ID returned by List the Customer's Wishlist Items
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: 401 Unauthorized
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
@@ -129,8 +132,11 @@ examples:
       The same cart object as above, with `itemsQty` of 1.
     commonErrors:
       - error: 404 Not Found — Wishlist item not found
-        cause: No such wishlist row, or it belongs to another customer
+        cause: No such wishlist row
         solution: Use an ID returned by List the Customer's Wishlist Items
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 
 ---
 
@@ -208,7 +214,7 @@ Nothing is moved when the call fails — the wishlist row survives a `400` or `4
 
 - **Route configurable and bundled products to their product page instead** — a wishlist row stores no option selections, so those types always fail here.
 - **Re-render from the response, not from a fresh fetch** — the payload is the complete recalculated cart.
-- **Treat `404` as "already moved or not yours"** — a repeated call after a successful move hits the deleted row and answers `404`.
+- **Treat `404` as "already moved"** — a repeated call after a successful move hits the deleted row and answers `404`. A row that belongs to another customer answers `403`.
 
 ## Related Resources
 

@@ -103,7 +103,7 @@ GraphQL counterpart of `GET /api/admin/bookings`. Returns a cursor-paginated lis
 
 ## Permission
 
-`sales.bookings.view`
+`sales.bookings`
 
 ### Order objects are returned whole
 

@@ -8,7 +8,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/account" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     variables: |
       {}
     response: |

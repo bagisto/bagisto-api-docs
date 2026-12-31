@@ -116,6 +116,8 @@ Every step of the checkout must be complete. The mutation fails with `errors[]` 
 
 Stock is re-checked at this point as well, so an item that sold out while the shopper was in checkout fails the call even though every step was completed.
 
+The payment method has to be one the cart is offered. `paypal_smart_button` cannot be placed with this mutation: it captures the payment in its own client-side flow, so placing the order without a payment is refused. Finish a Smart Button payment with [`confirmPaymentCart`](/api/graphql-api/shop/mutations/confirm-payment).
+
 A coupon is not a prerequisite. An invalid or expired one blocks the order, but placing an order without any coupon is the normal case.
 
 ## Order status after placing

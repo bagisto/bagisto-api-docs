@@ -113,4 +113,4 @@ You don't need to know the translation ID up front — read the `translations[]`
 
 - [List Attributes and Get One by ID](/api/rest-api/shop/attributes/get-attributes) — returns inline `translation` for the request locale and `translations[]` IRIs for the rest
 - [Attribute Options](/api/rest-api/shop/attributes/get-attribute-options) — the flat collection of every option row
-- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) — how to dereference the path references in these payloads
+- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-and-linked-resources) — how to dereference the path references in these payloads

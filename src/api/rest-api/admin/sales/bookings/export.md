@@ -46,7 +46,7 @@ examples:
 
 # Export Bookings as CSV, XLS or XLSX
 
-Downloads the bookings datagrid as a **csv, xls or xlsx file** — the same data the admin **Sales → Bookings** "Export" button produces. The response is a binary file attachment, not JSON. Requires the `sales.bookings.view` permission.
+Downloads the bookings datagrid as a **csv, xls or xlsx file** — the same data the admin **Sales → Bookings** "Export" button produces. The response is a binary file attachment, not JSON. Requires the `sales.bookings` permission.
 
 ## Endpoint
 
@@ -75,4 +75,4 @@ The export honours the **same filters as the [listing](/api/rest-api/admin/sales
 
 ## Permission
 
-`sales.bookings.view`
+`sales.bookings`

@@ -23,7 +23,7 @@ examples:
       - error: Items not saleable (422)
         cause: One or more of the order's products are no longer purchasable (disabled / out of stock / deleted)
         solution: Restore product availability, or remove the item from the original order before reordering
-      - error: No permission (422)
+      - error: No permission (403)
         cause: The authenticated admin's role does not include `sales.orders.create`
         solution: Grant the role the `sales.orders.create` permission (or assign a role that has it)
       - error: Disabled in settings (422)
@@ -71,7 +71,7 @@ different message per failure mode so the client can act on it.
 |------|-----------|---------|
 | 422  | Order was placed as guest (`is_guest = 1`) | `Reorder is not supported for guest orders.` |
 | 422  | At least one item's product is no longer purchasable | `One or more items in this order are no longer available for purchase.` |
-| 422  | Admin's role lacks `sales.orders.create` | `You do not have permission to create orders.` |
+| 403  | Admin's role lacks `sales.orders.create` | `You do not have permission to create orders.` |
 | 422  | `sales.order_settings.reorder.admin` config is off | `Reorder by admin is disabled in store settings.` |
 
 ### Sample 422 response

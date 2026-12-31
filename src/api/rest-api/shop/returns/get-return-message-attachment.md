@@ -22,7 +22,10 @@ examples:
         cause: missing_key — the X-STOREFRONT-KEY header was not sent
         solution: Send a valid storefront API key for this channel.
       - error: 403 Forbidden
-        cause: invalid_key — the storefront key is invalid or inactive; or no customer token was sent, which answers "Unauthenticated. Please login to perform this action"
+        cause: invalid_key - the storefront key is invalid or inactive, or not allowed from this IP address
+        solution: Send a valid key for this channel and check the key's IP allow list.
+      - error: 401 Unauthorized
+        cause: No customer token was sent, or it is unknown, expired or revoked
         solution: Send both a valid storefront key and the customer Bearer token.
       - error: 404 Not Found
         cause: No message on this customer's own returns carries that id, the message has no attachment, or the stored file has gone missing
@@ -94,8 +97,10 @@ The operation declares these statuses:
 | Status | Meaning |
 |--------|---------|
 | `401 Unauthorized` | `missing_key` — no `X-STOREFRONT-KEY` header. |
-| `403 Forbidden` | `invalid_key` — the storefront key is invalid or inactive. The same status, as a problem document with `detail` `Unauthenticated. Please login to perform this action`, means no customer token was sent. |
-| `404 Not Found` | No message with that id on the customer's own returns, the message carries no attachment, or its stored file is missing. `detail` is `Message attachment not found.` |
+| `403 Forbidden` | `invalid_key` — the storefront key is invalid or inactive. |
+| `401 Unauthorized` | No customer token was sent, or it is unknown, expired or revoked. |
+| `404 Not Found` | No message with that id, the message carries no attachment, or its stored file is missing. `detail` is `Message attachment not found.` |
+| `403 Forbidden` | The message is on another customer's return. |
 
 ```json
 {
@@ -113,9 +118,9 @@ reliable signal, and calling this endpoint to find out costs a `404`.
 ## Best Practices
 
 - **Address the message, not the return** — the path takes the message id, and a return id in its
-  place is a `404` or, worse, someone else's message.
+  place is a `404`, or answers `403` for someone else's message.
 - **Do not expose the URL publicly** — it needs the customer token; a link mailed or cached outside
-  the signed-in session answers `403`.
+  the signed-in session answers `401`.
 - **Use the sender's file name** — the `Content-Disposition` already carries it, so a client that
   streams the body to disk should read the header rather than inventing a name.
 

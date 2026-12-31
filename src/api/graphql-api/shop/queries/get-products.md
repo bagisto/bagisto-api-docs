@@ -96,7 +96,7 @@ examples:
                   "id": "/api/shop/products/1",
                   "name": "Coastal Breeze Men's Blue Zipper Hoodie",
                   "sku": "COASTALBREEZEMENSHOODIE",
-                  "price": "100",
+                  "price": 100,
                   "formattedPrice": "$100.00",
                   "specialPrice": null,
                   "formattedSpecialPrice": null,
@@ -115,9 +115,9 @@ examples:
                   "id": "/api/shop/products/22",
                   "name": "Acme Drawstring Bag",
                   "sku": "ACME-DRAWBAG-001",
-                  "price": "3000",
+                  "price": 3000,
                   "formattedPrice": "$3,000.00",
-                  "specialPrice": "2700",
+                  "specialPrice": 2700,
                   "formattedSpecialPrice": "$2,700.00",
                   "minimumPrice": 2700,
                   "formattedMinimumPrice": "$2,700.00",
@@ -134,9 +134,9 @@ examples:
                   "id": "/api/shop/products/92",
                   "name": "Bagisto Sticker",
                   "sku": "bagisto-sticker",
-                  "price": "10",
+                  "price": 10,
                   "formattedPrice": "$10.00",
-                  "specialPrice": "8",
+                  "specialPrice": 8,
                   "formattedSpecialPrice": "$8.00",
                   "minimumPrice": 8,
                   "formattedMinimumPrice": "$8.00",
@@ -153,9 +153,9 @@ examples:
                   "id": "/api/shop/products/114",
                   "name": "Nike Shoes",
                   "sku": "Nike-Shoes",
-                  "price": "200",
+                  "price": 200,
                   "formattedPrice": "$200.00",
-                  "specialPrice": "123",
+                  "specialPrice": 123,
                   "formattedSpecialPrice": "$123.00",
                   "minimumPrice": 123,
                   "formattedMinimumPrice": "$123.00",
@@ -262,7 +262,7 @@ examples:
                   "urlKey": "coastal-breeze-mens-blue-zipper-hoodie",
                   "description": "The Coastal Breeze Men's Blue Zipper Hoodie is your reliable companion for staying warm, comfortable, and stylish...",
                   "shortDescription": "Stay warm and stylish with the Coastal Breeze Men's Blue Zipper Hoodie. This fashionable hoodie features a modern design, making it ideal for casual and active wear.",
-                  "price": "100",
+                  "price": 100,
                   "specialPrice": null,
                   "customizableOptions": {
                     "edges": []
@@ -333,7 +333,7 @@ examples:
                   "urlKey": "purestride-mens-classic-white-sneakers",
                   "description": "Introducing PureStride Men's Classic White Sneakers, a perfect blend of style, comfort, and versatility...",
                   "shortDescription": "Step into timeless style and comfort with our PureStride Men's Classic White Sneakers.",
-                  "price": "189",
+                  "price": 189,
                   "specialPrice": null,
                   "customizableOptions": {
                     "edges": []
@@ -386,8 +386,8 @@ examples:
                   "urlKey": "bagisto-sticker",
                   "description": "A collectible Bagisto branded sticker, perfect for laptops and notebooks.",
                   "shortDescription": "Bagisto branded collectible sticker.",
-                  "price": "10",
-                  "specialPrice": "8",
+                  "price": 10,
+                  "specialPrice": 8,
                   "customizableOptions": {
                     "edges": []
                   },
@@ -439,7 +439,7 @@ examples:
                   "urlKey": "bagisto-keyboard",
                   "description": "A mechanical keyboard designed for productivity and comfort.",
                   "shortDescription": "Mechanical keyboard for everyday computing.",
-                  "price": "20",
+                  "price": 20,
                   "specialPrice": null,
                   "customizableOptions": {
                     "edges": []
@@ -601,19 +601,25 @@ examples:
                           "id": "/api/shop/products/124",
                           "name": "Zoe Tank - Red / S",
                           "sku": "ZOE-TANK-RED-S",
-                          "price": "2040",
+                          "price": 2040,
                           "attributeValues": {
                             "edges": [
                               {
                                 "node": {
                                   "value": "ZOE-TANK-RED-S",
-                                  "attribute": { "code": "sku", "adminName": "SKU" }
+                                  "attribute": {
+                                    "code": "sku",
+                                    "adminName": "SKU"
+                                  }
                                 }
                               },
                               {
                                 "node": {
                                   "value": "Zoe Tank - Red / S",
-                                  "attribute": { "code": "name", "adminName": "Name" }
+                                  "attribute": {
+                                    "code": "name",
+                                    "adminName": "Name"
+                                  }
                                 }
                               }
                             ]
@@ -625,19 +631,25 @@ examples:
                           "id": "/api/shop/products/129",
                           "name": "Zoe Tank - Red / M",
                           "sku": "ZOE-TANK-RED-M",
-                          "price": "2040",
+                          "price": 2040,
                           "attributeValues": {
                             "edges": [
                               {
                                 "node": {
                                   "value": "ZOE-TANK-RED-M",
-                                  "attribute": { "code": "sku", "adminName": "SKU" }
+                                  "attribute": {
+                                    "code": "sku",
+                                    "adminName": "SKU"
+                                  }
                                 }
                               },
                               {
                                 "node": {
                                   "value": "Zoe Tank - Red / M",
-                                  "attribute": { "code": "name", "adminName": "Name" }
+                                  "attribute": {
+                                    "code": "name",
+                                    "adminName": "Name"
+                                  }
                                 }
                               }
                             ]
@@ -668,19 +680,28 @@ examples:
                       {
                         "node": {
                           "value": "ZOE-TANK-001",
-                          "attribute": { "code": "sku", "adminName": "SKU" }
+                          "attribute": {
+                            "code": "sku",
+                            "adminName": "SKU"
+                          }
                         }
                       },
                       {
                         "node": {
                           "value": "Zoe Tank",
-                          "attribute": { "code": "name", "adminName": "Name" }
+                          "attribute": {
+                            "code": "name",
+                            "adminName": "Name"
+                          }
                         }
                       },
                       {
                         "node": {
                           "value": "zoe-tank",
-                          "attribute": { "code": "url_key", "adminName": "URL Key" }
+                          "attribute": {
+                            "code": "url_key",
+                            "adminName": "URL Key"
+                          }
                         }
                       }
                     ]
@@ -705,19 +726,25 @@ examples:
                           "id": "/api/shop/products/2496",
                           "name": "Ivory Frost Classic Overcoat - Blue / S",
                           "sku": "IVORY-OVERCOAT-BLUE-S",
-                          "price": "500",
+                          "price": 500,
                           "attributeValues": {
                             "edges": [
                               {
                                 "node": {
                                   "value": "IVORY-OVERCOAT-BLUE-S",
-                                  "attribute": { "code": "sku", "adminName": "SKU" }
+                                  "attribute": {
+                                    "code": "sku",
+                                    "adminName": "SKU"
+                                  }
                                 }
                               },
                               {
                                 "node": {
                                   "value": "Ivory Frost Classic Overcoat - Blue / S",
-                                  "attribute": { "code": "name", "adminName": "Name" }
+                                  "attribute": {
+                                    "code": "name",
+                                    "adminName": "Name"
+                                  }
                                 }
                               }
                             ]
@@ -748,13 +775,19 @@ examples:
                       {
                         "node": {
                           "value": "IVORY-OVERCOAT-001",
-                          "attribute": { "code": "sku", "adminName": "SKU" }
+                          "attribute": {
+                            "code": "sku",
+                            "adminName": "SKU"
+                          }
                         }
                       },
                       {
                         "node": {
                           "value": "Ivory Frost Classic Overcoat",
-                          "attribute": { "code": "name", "adminName": "Name" }
+                          "attribute": {
+                            "code": "name",
+                            "adminName": "Name"
+                          }
                         }
                       }
                     ]
@@ -849,8 +882,8 @@ examples:
                   "urlKey": "professional-photography-session",
                   "description": "Capture high-quality photos with a professional photography session. Suitable for portraits, events, and product shoots.",
                   "shortDescription": "Book a professional photography session for personal or commercial use.",
-                  "price": "100",
-                  "specialPrice": "99",
+                  "price": 100,
+                  "specialPrice": 99,
                   "bookingProducts": {
                     "edges": [
                       {
@@ -882,7 +915,9 @@ examples:
                       }
                     ]
                   },
-                  "categories": { "edges": [] }
+                  "categories": {
+                    "edges": []
+                  }
                 }
               },
               {
@@ -894,7 +929,7 @@ examples:
                   "urlKey": "live-music-concert-ticket",
                   "description": "Enjoy a live music concert featuring top artists and an energetic crowd.",
                   "shortDescription": "Book tickets for an exciting live music concert experience.",
-                  "price": "120",
+                  "price": 120,
                   "specialPrice": null,
                   "bookingProducts": {
                     "edges": [
@@ -927,7 +962,9 @@ examples:
                       }
                     ]
                   },
-                  "categories": { "edges": [] }
+                  "categories": {
+                    "edges": []
+                  }
                 }
               },
               {
@@ -939,8 +976,8 @@ examples:
                   "urlKey": "mens-haircut-appointment",
                   "description": "Schedule a haircut with experienced stylists. Choose your preferred date and time slot.",
                   "shortDescription": "Book a professional haircut appointment with flexible time slots.",
-                  "price": "60",
-                  "specialPrice": "55",
+                  "price": 60,
+                  "specialPrice": 55,
                   "bookingProducts": {
                     "edges": [
                       {
@@ -972,7 +1009,9 @@ examples:
                       }
                     ]
                   },
-                  "categories": { "edges": [] }
+                  "categories": {
+                    "edges": []
+                  }
                 }
               },
               {
@@ -984,8 +1023,8 @@ examples:
                   "urlKey": "wooden-folding-chair-rental",
                   "description": "High-quality wooden folding chairs available for daily rental. Ideal for weddings, parties, and corporate events.",
                   "shortDescription": "Rent durable wooden folding chairs for events and gatherings.",
-                  "price": "109",
-                  "specialPrice": "99",
+                  "price": 109,
+                  "specialPrice": 99,
                   "bookingProducts": {
                     "edges": [
                       {
@@ -1017,7 +1056,9 @@ examples:
                       }
                     ]
                   },
-                  "categories": { "edges": [] }
+                  "categories": {
+                    "edges": []
+                  }
                 }
               },
               {
@@ -1029,8 +1070,8 @@ examples:
                   "urlKey": "fine-dining-table-reservation",
                   "description": "Book a table for a fine dining experience with comfortable seating and a premium ambiance.",
                   "shortDescription": "Reserve a table at a premium dining restaurant.",
-                  "price": "200",
-                  "specialPrice": "195",
+                  "price": 200,
+                  "specialPrice": 195,
                   "bookingProducts": {
                     "edges": [
                       {
@@ -1062,7 +1103,9 @@ examples:
                       }
                     ]
                   },
-                  "categories": { "edges": [] }
+                  "categories": {
+                    "edges": []
+                  }
                 }
               }
             ],
@@ -1145,8 +1188,8 @@ examples:
                   "urlKey": "hd-streaming-subscription-1-month-access",
                   "description": "This 1-month HD streaming subscription gives you unlimited access to a wide range of movies, TV series, and exclusive content across multiple genres.",
                   "shortDescription": "Enjoy unlimited access to movies and TV shows with a 1-month HD streaming plan.",
-                  "price": "64",
-                  "specialPrice": "59",
+                  "price": 64,
+                  "specialPrice": 59,
                   "images": {
                     "edges": [
                       {
@@ -1165,18 +1208,26 @@ examples:
                       {
                         "node": {
                           "value": "HD-STREAMING-SUBSCRIPTION-1-MONTH",
-                          "attribute": { "code": "sku", "adminName": "SKU" }
+                          "attribute": {
+                            "code": "sku",
+                            "adminName": "SKU"
+                          }
                         }
                       },
                       {
                         "node": {
                           "value": "HD Streaming Subscription - 1 Month Access",
-                          "attribute": { "code": "name", "adminName": "Name" }
+                          "attribute": {
+                            "code": "name",
+                            "adminName": "Name"
+                          }
                         }
                       }
                     ]
                   },
-                  "categories": { "edges": [] }
+                  "categories": {
+                    "edges": []
+                  }
                 }
               }
             ],
@@ -1473,15 +1524,15 @@ examples:
                   "urlKey": "complete-personal-finance-guide-ebook-pdf",
                   "description": "This comprehensive personal finance eBook helps you take control of your money with practical strategies for budgeting, saving, investing, and debt management.",
                   "shortDescription": "Download a practical guide to managing money, saving, and building long-term wealth.",
-                  "price": "70",
-                  "specialPrice": "69",
+                  "price": 70,
+                  "specialPrice": 69,
                   "downloadableLinks": {
                     "edges": [
                       {
                         "node": {
                           "id": "/api/shop/product-downloadable-links/2",
                           "type": "url",
-                          "price": "69",
+                          "price": 69,
                           "downloads": 10,
                           "sortOrder": 0,
                           "fileUrl": "https://api-demo.bagisto.com/storage/",
@@ -1526,18 +1577,26 @@ examples:
                       {
                         "node": {
                           "value": "COMPLETE-PERSONAL-FINANCE-GUIDE-EBOOK",
-                          "attribute": { "code": "sku", "adminName": "SKU" }
+                          "attribute": {
+                            "code": "sku",
+                            "adminName": "SKU"
+                          }
                         }
                       },
                       {
                         "node": {
                           "value": "Complete Personal Finance Guide (eBook PDF)",
-                          "attribute": { "code": "name", "adminName": "Name" }
+                          "attribute": {
+                            "code": "name",
+                            "adminName": "Name"
+                          }
                         }
                       }
                     ]
                   },
-                  "categories": { "edges": [] }
+                  "categories": {
+                    "edges": []
+                  }
                 }
               }
             ],
@@ -1788,7 +1847,7 @@ Both need the customer Bearer token and are always `"0"` for guests. GraphQL ret
 | `after` | `String` | The cursor of the product to start after. Used with `first` for pagination. |
 | `last` | `Int` | The number of products to return in reverse. Used for backward pagination. Default: `30`, capped at `50` |
 | `before` | `String` | The cursor to start before. Used with `last` for reverse pagination. |
-| `sortKey` | `String` | Field to sort by: `ID`, `TITLE` (alias `NAME`), `PRICE`, `CREATED_AT`, `UPDATED_AT`. Case-insensitive. Default: `ID` |
+| `sortKey` | `String` | Field to sort by: `ID`, `TITLE` (alias `NAME`), `PRICE`, `CREATED_AT`, `UPDATED_AT`. Case-insensitive. When omitted, the store's configured default sort applies (`defaultSortBy` in [store settings](/api/graphql-api/shop/store-config/)), and `PRICE` descending when none is configured |
 | `reverse` | `Boolean` | Reverse the sort order. Default: `false` |
 | `query` | `String` | Search query string for filtering products. Supports advanced search syntax. |
 | `filter` | `String` | JSON string of filter keys (see below). Pass as a single-line JSON string with escaped quotes. |
@@ -1911,7 +1970,7 @@ Use `sortKey` to pick the column and `reverse` to flip the direction. The common
 | Cheapest first | `"PRICE"` | `false` |
 | Most expensive first | `"PRICE"` | `true` |
 
-Omitting `sortKey` orders by product ID, so a listing that cares about order should always set one.
+Omitting `sortKey` applies the store's configured default sort (Configuration → Catalog → Products → Storefront), and price, highest first, when none is configured. A listing that needs a fixed order should always set `sortKey`.
 
 #### How price sorting works
 
@@ -1957,7 +2016,7 @@ Each product in `edges.node` carries what the storefront card shows, besides the
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `isSaleable` | `String` | Whether the product can be purchased (`1` = yes) |
+| `isSaleable` | `Boolean` | Whether the product can be purchased (`1` = yes) |
 | `onSale` | `Int` | `1` when the product has a discount, as the storefront card decides it, otherwise `0` |
 | `averageRating` | `Float` | The average approved rating, to one decimal |
 | `totalRating` | `Int` | The sum of the approved ratings |

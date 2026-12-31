@@ -4,7 +4,7 @@ outline: false
 
 # Customers — Sessions and GDPR (Admin)
 
-Most of the Customers menu is straight CRUD — customers, groups, review moderation, notes, addresses — covered in the [blueprint](/api/workflows/admin/build-an-admin-dashboard#4-customers). Two areas need explaining because they do not map to a simple call: **storefront sessions** (seeing and ending the API sessions a customer has open) and **GDPR** (approving a request can cascade a customer delete, and the data export dumps every related table).
+Most of the Customers menu is straight CRUD — customers, groups, review moderation, notes, addresses — covered in the [blueprint](/api/workflows/admin/build-an-admin-dashboard#_4-customers). Two areas need explaining because they do not map to a simple call: **storefront sessions** (seeing and ending the API sessions a customer has open) and **GDPR** (approving a request can cascade a customer delete, and the data export dumps every related table).
 
 ## Agent-Ask Inputs
 

@@ -89,6 +89,7 @@ thread shown on the admin **Sales → Orders → View** screen.
 ## Details
 
 - Requires an admin Bearer token in the `Authorization` header.
+- Requires the `sales.orders.view` permission.
 - **`orderId` is required** — it scopes the list to a single order. Omitting it
   returns an "order not found" error.
 - **Cursor pagination** — pass `first` for the page size and `after` (the

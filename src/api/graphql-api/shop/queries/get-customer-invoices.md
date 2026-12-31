@@ -101,9 +101,9 @@ examples:
         }
       }
     commonErrors:
-      - error: invalid-order-id
-        cause: Order ID does not exist or does not belong to the customer
-        solution: Verify the order ID belongs to the authenticated customer
+      - error: Empty list (no error)
+        cause: The orderId matches no invoice of this customer — the order does not exist, or it belongs to another customer
+        solution: Take the order id from the customer's own order list
 
   - id: get-customer-invoices-basic
     title: Get All Customer Invoices
@@ -262,9 +262,9 @@ examples:
         }
       }
     commonErrors:
-      - error: invalid-order-id
-        cause: Order ID does not exist or does not belong to the customer
-        solution: Verify the order ID belongs to the authenticated customer
+      - error: Empty list (no error)
+        cause: The orderId matches no invoice of this customer — the order does not exist, or it belongs to another customer
+        solution: Take the order id from the customer's own order list
 
   - id: get-customer-invoices-by-state
     title: Get Customer Invoices - Filter by State

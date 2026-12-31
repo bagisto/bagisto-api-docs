@@ -57,15 +57,18 @@ examples:
         cause: Missing or invalid customer Bearer token
         solution: Log in and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: The declaration does not exist or is not owned by the authenticated customer
+        cause: The declaration does not exist
         solution: Only declaration IDs belonging to the logged-in customer can be viewed
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # View EU Withdrawal
 
 ## About
 
-The `euWithdrawal` query returns a single EU right-of-withdrawal declaration **owned by the authenticated customer**. Ownership is resolved through the underlying order. If the declaration does not exist or belongs to a different customer, the query returns a not-found error — a customer can only view their own declarations.
+The `euWithdrawal` query returns a single EU right-of-withdrawal declaration **owned by the authenticated customer**. Ownership is resolved through the underlying order. If the declaration belongs to a different customer, the query is refused with `You are not authorized to access this resource.`; if it does not exist, the query returns a not-found error. A customer can only view their own declarations.
 
 ## Authentication
 

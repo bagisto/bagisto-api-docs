@@ -41,7 +41,7 @@ examples:
                   "id": "/api/shop/categories/1",
                   "_id": 1,
                   "position": 1,
-                  "status": "0",
+                  "status": false,
                   "translation": {
                     "name": "Root",
                     "slug": "root",
@@ -54,7 +54,7 @@ examples:
                   "id": "/api/shop/categories/8",
                   "_id": 8,
                   "position": 2,
-                  "status": "1",
+                  "status": true,
                   "translation": {
                     "name": "Electronics",
                     "slug": "electronics",
@@ -67,7 +67,7 @@ examples:
                   "id": "/api/shop/categories/19",
                   "_id": 19,
                   "position": 7,
-                  "status": "1",
+                  "status": true,
                   "translation": {
                     "name": "Plastic Sofa",
                     "slug": "plastic-sofa",
@@ -80,7 +80,7 @@ examples:
                   "id": "/api/shop/categories/20",
                   "_id": 20,
                   "position": 6,
-                  "status": "1",
+                  "status": true,
                   "translation": {
                     "name": "Wooden Sofa",
                     "slug": "wooden-sofa",
@@ -93,7 +93,7 @@ examples:
                   "id": "/api/shop/categories/21",
                   "_id": 21,
                   "position": 5,
-                  "status": "1",
+                  "status": true,
                   "translation": {
                     "name": "Leather Sofa",
                     "slug": "leather-sofa",
@@ -106,7 +106,7 @@ examples:
                   "id": "/api/shop/categories/22",
                   "_id": 22,
                   "position": 4,
-                  "status": "1",
+                  "status": true,
                   "translation": {
                     "name": "Fashion",
                     "slug": "fashion",
@@ -119,7 +119,7 @@ examples:
                   "id": "/api/shop/categories/23",
                   "_id": 23,
                   "position": 3,
-                  "status": "1",
+                  "status": true,
                   "translation": {
                     "name": "Furniture",
                     "slug": "furniture",
@@ -249,7 +249,7 @@ examples:
                   "id": "/api/shop/categories/1",
                   "_id": 1,
                   "position": 1,
-                  "status": "0",
+                  "status": false,
                   "logoPath": null,
                   "displayMode": "products_and_description",
                   "_lft": 1,
@@ -276,7 +276,7 @@ examples:
                           "id": "/api/shop/categories/8",
                           "_id": 8,
                           "position": 2,
-                          "status": "1",
+                          "status": true,
                           "translation": {
                             "name": "Electronics",
                             "slug": "electronics",
@@ -289,7 +289,7 @@ examples:
                           "id": "/api/shop/categories/22",
                           "_id": 22,
                           "position": 4,
-                          "status": "1",
+                          "status": true,
                           "translation": {
                             "name": "Fashion",
                             "slug": "fashion",
@@ -302,7 +302,7 @@ examples:
                           "id": "/api/shop/categories/23",
                           "_id": 23,
                           "position": 3,
-                          "status": "1",
+                          "status": true,
                           "translation": {
                             "name": "Furniture",
                             "slug": "furniture",
@@ -347,7 +347,7 @@ examples:
                   "id": "/api/shop/categories/8",
                   "_id": 8,
                   "position": 2,
-                  "status": "1",
+                  "status": true,
                   "logoPath": "category/8/Vk59z6w128ExCrY3lwlSYWhVrYenucFhTuick0VD.webp",
                   "displayMode": "products_and_description",
                   "_lft": 14,
@@ -424,7 +424,7 @@ examples:
                   "id": "/api/shop/categories/22",
                   "_id": 22,
                   "position": 4,
-                  "status": "1",
+                  "status": true,
                   "logoPath": "category/22/MDbnYET88gzG1ipz3ClxiKSO2wOybEzESa0o0jHc.webp",
                   "displayMode": "products_and_description",
                   "_lft": 16,
@@ -492,7 +492,7 @@ examples:
                   "id": "/api/shop/categories/23",
                   "_id": 23,
                   "position": 3,
-                  "status": "1",
+                  "status": true,
                   "logoPath": "category/23/GuIZOJY3oW09ku4zqxIfKvtXho9gOnq4eCl0HmOW.webp",
                   "displayMode": "products_and_description",
                   "_lft": 18,
@@ -529,7 +529,7 @@ examples:
                           "id": "/api/shop/categories/19",
                           "_id": 19,
                           "position": 7,
-                          "status": "1",
+                          "status": true,
                           "translation": {
                             "name": "Plastic Sofa",
                             "slug": "plastic-sofa",
@@ -542,7 +542,7 @@ examples:
                           "id": "/api/shop/categories/20",
                           "_id": 20,
                           "position": 6,
-                          "status": "1",
+                          "status": true,
                           "translation": {
                             "name": "Wooden Sofa",
                             "slug": "wooden-sofa",
@@ -555,7 +555,7 @@ examples:
                           "id": "/api/shop/categories/21",
                           "_id": 21,
                           "position": 5,
-                          "status": "1",
+                          "status": true,
                           "translation": {
                             "name": "Leather Sofa",
                             "slug": "leather-sofa",
@@ -664,7 +664,7 @@ examples:
                     "name": "Root",
                     "slug": "root"
                   },
-                  "status": "0",
+                  "status": false,
                   "children": {
                     "totalCount": 3
                   }
@@ -680,7 +680,7 @@ examples:
                     "name": "Electronics",
                     "slug": "electronics"
                   },
-                  "status": "1",
+                  "status": true,
                   "children": {
                     "totalCount": 0
                   }
@@ -696,7 +696,7 @@ examples:
                     "name": "Plastic Sofa",
                     "slug": "plastic-sofa"
                   },
-                  "status": "1",
+                  "status": true,
                   "children": {
                     "totalCount": 0
                   }
@@ -712,7 +712,7 @@ examples:
                     "name": "Wooden Sofa",
                     "slug": "wooden-sofa"
                   },
-                  "status": "1",
+                  "status": true,
                   "children": {
                     "totalCount": 0
                   }
@@ -728,7 +728,7 @@ examples:
                     "name": "Leather Sofa",
                     "slug": "leather-sofa"
                   },
-                  "status": "1",
+                  "status": true,
                   "children": {
                     "totalCount": 0
                   }

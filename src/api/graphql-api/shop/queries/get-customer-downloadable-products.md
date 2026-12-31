@@ -290,6 +290,7 @@ query GetCustomerDownloadableProducts {
 |-------|------|-------------|
 | `_id` | Int | Downloadable link purchase ID |
 | `productName` | String | Name of the purchased product |
+| `orderNumber` | String | The increment ID of the order the product was bought with, as the storefront's downloads grid shows it |
 | `name` | String | Name of the downloadable link |
 | `fileName` | String | Display name of the file |
 | `type` | String | Link type: `file` or `url` |

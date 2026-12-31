@@ -1599,7 +1599,7 @@ query AdminSettingsRoles($first: Int, $name: String) {
 ```
 
 `permissionType` is `all` or `custom`, and `permissions` is an `Iterable` of ACL keys that only
-matters when it is `custom`. `adminPermissions` returns the full ACL tree a role can draw from.
+matters when it is `custom`. `adminPermissions` returns the effective permission set of the token that made the request.
 
 ### Create a Role
 

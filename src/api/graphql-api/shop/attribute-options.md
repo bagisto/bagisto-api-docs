@@ -597,7 +597,7 @@ query GetProductsByAttributeOption(
             "id": "/api/shop/products/1",
             "name": "Red Shirt",
             "sku": "SHIRT-RED-01",
-            "price": "29.99",
+            "price": 29.99,
             "attributeValues": {
               "edges": [
                 {

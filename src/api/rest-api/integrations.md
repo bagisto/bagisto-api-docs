@@ -7,8 +7,7 @@ request needs, signs a customer in, and reads both a public and an authenticated
 - **Base URL:** `https://your-domain.com/api/shop`
 - **Required on every request:** `X-STOREFRONT-KEY: <your key>` (and `Content-Type: application/json` on writes).
 - **Customer operations** additionally send `Authorization: Bearer <accessToken>` — the `accessToken`
-  from login, not `token` (a compatibility alias kept for one release) and not `apiToken` (a device
-  push token). See [Authentication](/api/rest-api/authentication).
+  from login, not `token` (a compatibility alias kept for one release). See [Authentication](/api/rest-api/authentication).
 - **List responses** are a flat JSON array; paging totals come back in `X-Total-Count` / `X-Page` / `X-Per-Page` / `X-Total-Pages` headers (see [Pagination](/api/pagination)). **Errors** are signalled by the HTTP status — see [Status Codes](/api/errors).
 
 Paths used below: products `GET /products`, login `POST /customer/login`, token renewal
@@ -454,7 +453,7 @@ curl -X POST "https://your-domain.com/api/shop/customer/refresh" \
   `403`/`404` not available, `409`/`422` fix the request, `429` back off. See
   [Status Codes](/api/errors).
 - **Send `accessToken` as the bearer.** Login also returns `token` (the same JWT, kept as an alias
-  for one release) and `apiToken` (a device push token, not a credential).
+  for one release).
 - **Refresh instead of re-logging in.** Keep `refreshToken` and call `POST /customer/refresh` when the
   access token nears `expiresIn` or a call answers `401 access_token_expired`. Each refresh token
   works once and returns a new pair — store both halves of the answer.

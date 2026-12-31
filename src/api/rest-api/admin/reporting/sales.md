@@ -8,7 +8,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/sales?type=total-sales&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -42,7 +42,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/sales?type=average-sales&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -76,7 +76,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/sales?type=total-orders&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -109,7 +109,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/sales?type=purchase-funnel&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -131,7 +131,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/sales?type=abandoned-carts&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -169,7 +169,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/sales?type=refunds&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -203,7 +203,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/sales?type=tax-collected&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -241,7 +241,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/sales?type=shipping-collected&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -279,7 +279,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/sales?type=top-payment-methods&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -317,7 +317,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/sales?type=sales-by-coupon&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -347,7 +347,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/sales/view?type=total-sales&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -373,7 +373,7 @@ examples:
     description: The detailed table streamed as a text/csv attachment (the "Export" button). The header row is built from the column labels, followed by one line per record.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/sales/export?type=total-sales&format=csv&start=2026-05-10&end=2026-06-09&channel=default" \
-        -H "Authorization: Bearer <id>|<token>" \
+        -H "Authorization: Bearer <access_token>" \
         -H "Accept: text/csv" \
         -o sales-report.csv
     response: |
@@ -386,7 +386,7 @@ examples:
     description: The detailed table streamed as an XLSX workbook (the "Export" button). The header row is built from the column labels, followed by one line per record.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/sales/export?type=total-sales&format=xlsx&start=2026-05-10&end=2026-06-09&channel=default" \
-        -H "Authorization: Bearer <id>|<token>" \
+        -H "Authorization: Bearer <access_token>" \
         -H "Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" \
         -o sales-report.xlsx
     response: |
@@ -408,7 +408,7 @@ Returns the aggregate statistics that power the Bagisto admin **Reporting → Sa
 | **Export endpoint** | `GET /api/admin/reporting/sales/export` |
 | **Returns** | A JSON **array** with a single element: `[ { entity, type, dateRange, statistics } ]` |
 
-Reporting has **no permission gate**; any authenticated admin can read it.
+Reporting needs the `reporting.sales` permission.
 
 ## Understanding `type` — the Sales report is **ten** separate calls
 

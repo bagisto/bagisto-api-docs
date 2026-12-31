@@ -15,8 +15,11 @@ examples:
         cause: Customer not authenticated
         solution: Provide valid Bearer token
       - error: 404 Not Found
-        cause: No such address, or the address belongs to another customer — both answer the same way
+        cause: No such address
         solution: Delete only IDs returned by Get All Customer Addresses for this customer
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 
 ---
 
@@ -53,7 +56,7 @@ DELETE /api/shop/customer-addresses/{id}
 - Deleting the default address does **not** promote another one. The customer is left with no default until one is set explicitly, so re-set it with [Update a Customer Address](/api/rest-api/shop/customers/update-customer-address) if the flow depends on a default.
 - The last remaining address can be deleted; an empty address book is allowed.
 - Addresses already captured on an order are snapshots stored with that order, so past orders keep their address after this call.
-- An ID belonging to another customer answers `404`, the same as an ID that does not exist — the endpoint never confirms that someone else's address is real.
+- An ID belonging to another customer answers `403`. An ID that does not exist answers `404`.
 
 ## Use Cases
 
@@ -64,7 +67,7 @@ DELETE /api/shop/customer-addresses/{id}
 
 - **Re-fetch the list after deleting** — a `204` returns no data, so the client cannot patch its state from the response.
 - **Check whether the deleted row was the default** — nothing is promoted in its place, and a checkout that assumes a default will find none.
-- **Treat `404` as "not yours or not there"** — do not branch on it as proof the address never existed.
+- **Read `403` as "not yours" and `404` as "not there"** — the two answers are different.
 
 ## Related Resources
 

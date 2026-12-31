@@ -66,6 +66,8 @@ examples:
 
 Lists the customer's full wishlist. The admin Create-Order screen shows this in its sidebar so the admin can add wishlisted products to the draft order.
 
+Permission: `customers.customers` (the customer menu).
+
 ## Arguments
 
 | Argument | Type | Required | Description |

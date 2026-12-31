@@ -36,7 +36,7 @@ examples:
         "images": [
           {
             "id": 5,
-            "path": "rma/12/damage-front.png",
+            "path": "rmas/12/images/damage-front.png",
             "url": "https://example.com/api/shop/return-images/5"
           }
         ],
@@ -54,15 +54,18 @@ examples:
         "updatedAt": "2026-07-20T10:15:30.000000Z"
       }
     commonErrors:
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 401 Unauthorized
         cause: Storefront key is missing or invalid
         solution: Provide a valid X-STOREFRONT-KEY header
       - error: 404 Not Found
-        cause: The return does not exist or is not owned by the authenticated customer
+        cause: The return does not exist
         solution: Only return IDs belonging to the logged-in customer can be viewed
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # Get One of the Customer's Return Requests
@@ -138,8 +141,9 @@ This endpoint requires an authenticated customer — send the storefront key and
 |--------|---------|
 | `200 OK` | Return retrieved. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
-| `404 Not Found` | The return does not exist or is not the customer's. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
+| `404 Not Found` | The return does not exist. |
+| `403 Forbidden` | The return belongs to another customer. |
 
 ## Related Resources
 

@@ -35,4 +35,4 @@ A family **cannot be deleted** if it is the **default** family, which backs ever
 | [Update family](/api/graphql-api/admin/catalog/families/families-update) | `updateAdminAttributeFamily` mutation |
 | [Delete family](/api/graphql-api/admin/catalog/families/families-delete) | `deleteAdminAttributeFamily` mutation |
 
-Reads require `catalog.families.view`; writes require the matching `catalog.families.create` / `.edit` / `.delete` permission.
+Reads require `catalog.families`; writes require the matching `catalog.families.create` / `.edit` / `.delete` permission.

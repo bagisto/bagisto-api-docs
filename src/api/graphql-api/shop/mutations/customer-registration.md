@@ -63,7 +63,7 @@ examples:
               "lastName": "Doe",
               "subscribedToNewsLetter": true,
               "status": "1",
-              "token": "1535|cusalnrd79pvOpEDorYMISQOwQh3P22DrAzcMvE7835a8e31",
+              "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
               "phone": "5550123"
             }
           }
@@ -135,7 +135,7 @@ Authorization: Bearer <token>
 ```
 e.g.
 ```
-"Authorization": "Bearer 1535|cusalnrd79pvOpEDorYMISQOwQh3P22DrAzcMvE7835a8e31"
+"Authorization": "Bearer <accessToken>"
 ```
 
 ## Validation Rules

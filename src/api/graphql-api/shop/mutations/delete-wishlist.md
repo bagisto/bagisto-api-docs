@@ -35,15 +35,22 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: ITEM_NOT_FOUND
-        cause: Wishlist item does not exist or belongs to another customer
+        cause: Wishlist item does not exist
         solution: Use a valid wishlist item IRI from the wishlists collection query
+      - error: "Unauthorized: Cannot update another customer profile"
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # Remove a Wishlist Item
 
 ## About
 
-The `deleteWishlist` mutation removes a specific item from the authenticated customer's wishlist. Use this mutation to:
+The `deleteWishlist` mutation removes a specific item from the authenticated customer's wishlist.
+
+An item that belongs to another customer is refused with `Unauthorized: Cannot update another customer profile`. This differs from the read queries, which answer `You are not authorized to access this resource.`
+
+Use this mutation to:
 
 - Remove individual products from the wishlist
 - Implement "Remove from Wishlist" buttons

@@ -12,12 +12,15 @@ examples:
     response: |
       HTTP/1.1 204 No Content
     commonErrors:
-      - error: 403 Forbidden
-        cause: No customer Bearer token was sent
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it has expired
         solution: Log the customer in; guests hold no wishlist
       - error: 404 Not Found
-        cause: No such wishlist row, or it belongs to another customer
+        cause: No such wishlist row
         solution: Use an ID returned by List the Customer's Wishlist Items
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 
 ---
 
@@ -52,7 +55,7 @@ DELETE /api/shop/wishlists/{id}
 ## Behaviour
 
 - Only the row is removed; the product itself is untouched and can be saved again straight away.
-- A row that belongs to another customer answers `404`, exactly as an ID that does not exist.
+- A row that belongs to another customer answers `403` with the message `Unauthorized: Cannot update another customer profile`. An ID that does not exist answers `404`.
 - Repeating the call on an already-deleted row answers `404`.
 
 ## Use Cases

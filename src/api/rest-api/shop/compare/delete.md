@@ -13,10 +13,13 @@ examples:
       HTTP/1.1 204 No Content
     commonErrors:
       - error: 404 Not Found — Compare item not found
-        cause: No such row, or it belongs to another customer
+        cause: No such row
         solution: Use an ID returned by List Compare Items for this customer
       - error: 403 Forbidden
-        cause: No customer Bearer token was sent
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it has expired
         solution: Log the customer in; guests hold no comparison list
 
 ---
@@ -52,7 +55,7 @@ DELETE /api/shop/compare-items/{id}
 ## Behaviour
 
 - Only the comparison row is removed; the product is untouched and can be added again immediately.
-- A row belonging to another customer answers `404`, exactly as an ID that does not exist.
+- A row belonging to another customer answers `403` with the message `Unauthorized: Cannot update another customer profile`. An ID that does not exist answers `404`.
 - Repeating the call on an already-deleted row answers `404`.
 
 ## Use Cases

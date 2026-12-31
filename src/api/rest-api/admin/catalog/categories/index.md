@@ -37,4 +37,4 @@ The single-category endpoint embeds the full `translations` and `filterableAttri
 | [Mass delete](/api/rest-api/admin/catalog/categories/categories-mass-delete) | `POST /api/admin/catalog/categories/mass-delete` |
 | [Mass update status](/api/rest-api/admin/catalog/categories/categories-mass-update-status) | `POST /api/admin/catalog/categories/mass-update-status` |
 
-Reads require `catalog.categories.view`; writes require the matching `catalog.categories.create` / `.edit` / `.delete` permission.
+Reading the list requires `catalog.categories`. Reading one category requires `catalog.categories.edit`, because core opens a category only on its edit screen. Writes require the matching `catalog.categories.create` / `.edit` / `.delete` permission.

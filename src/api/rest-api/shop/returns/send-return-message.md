@@ -8,7 +8,7 @@ examples:
       POST /api/shop/return-messages
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
-      Authorization: Bearer 438|aSV6JyFn299xuoR6wr5KKOodyIlMA26h0IgHiqLW
+      Authorization: Bearer <accessToken>
 
       {
         "return_id": 12,
@@ -28,22 +28,25 @@ examples:
       - error: 400 Bad Request
         cause: The message field is missing
         solution: Provide a non-empty message
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 401 Unauthorized
         cause: Storefront key is missing or invalid
         solution: Provide a valid X-STOREFRONT-KEY header
       - error: 404 Not Found
-        cause: The return does not exist or is not owned by the authenticated customer
+        cause: The return does not exist
         solution: Only return IDs belonging to the logged-in customer can be messaged
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
   - id: send-return-message-with-attachment
     title: Send a Message With an Attachment
     description: Attach a photo or document to the message by sending the body as multipart/form-data.
     request: |
       curl -X POST "https://your-store.com/api/shop/return-messages" \
         -H "X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy" \
-        -H "Authorization: Bearer 438|aSV6JyFn299xuoR6wr5KKOodyIlMA26h0IgHiqLW" \
+        -H "Authorization: Bearer <accessToken>" \
         -F "return_id=12" \
         -F "message=Photo of the damaged zipper attached." \
         -F "file=@/home/john/Pictures/zipper.png"
@@ -64,12 +67,15 @@ examples:
       - error: 400 Bad Request
         cause: return_id or message is missing from the multipart body
         solution: Send return_id and message as ordinary form fields alongside the file
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 404 Not Found
-        cause: The return does not exist or is not owned by the authenticated customer
+        cause: The return does not exist
         solution: Only return IDs belonging to the logged-in customer can be messaged
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # Send a Message on a Return Request
@@ -147,8 +153,9 @@ curl -X POST https://your-store.com/api/shop/return-messages \
 | `201 Created` | Message added to the return conversation, with the attachment stored when one was sent. |
 | `400 Bad Request` | `message` is missing. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
-| `404 Not Found` | The return does not exist or is not the customer's. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
+| `404 Not Found` | The return does not exist. |
+| `403 Forbidden` | The return belongs to another customer. |
 | `422 Unprocessable Entity` | Validation failed on `return_id` or `message`. |
 
 ## Related Resources

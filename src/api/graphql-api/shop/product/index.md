@@ -42,7 +42,7 @@ Filters are passed to `products` as a JSON string in the `filter` argument. The 
 | `new` / `featured` | The "new" and "featured" merchandising flags. |
 | `<attribute_code>` | Any filterable attribute, e.g. `color`, `size`, `brand`. The value is the option ID; comma-separate several. |
 
-Supplying more than one key narrows the result — the keys combine, they do not widen the set. Sorting is separate from filtering: `sortKey` accepts `ID` (the default), `TITLE`, `PRICE`, `CREATED_AT`, and `UPDATED_AT`, and `reverse: true` flips the direction.
+Supplying more than one key narrows the result — the keys combine, they do not widen the set. Sorting is separate from filtering: `sortKey` accepts `ID`, `TITLE`, `PRICE`, `CREATED_AT`, and `UPDATED_AT`, and `reverse: true` flips the direction. Without a `sortKey` the store's configured default sort applies, and price, highest first, when none is configured.
 
 Full syntax, argument list, and worked examples are on [List Products](/api/graphql-api/shop/queries/get-products).
 

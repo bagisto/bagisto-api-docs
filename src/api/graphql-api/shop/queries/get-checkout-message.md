@@ -27,8 +27,11 @@ examples:
         cause: Missing or invalid bearer token
         solution: Send the cart token the order was placed with, or the customer's access token
       - error: NOT_FOUND
-        cause: No order with this ID was placed with the bearer token
+        cause: No order with this ID exists, or a guest cart token is asking for an order it did not place
         solution: Use the order ID the checkout returned, with the same token that placed it
+      - error: You are not authorized to access this resource.
+        cause: A signed-in customer asked for another customer's order
+        solution: Use an order id from this customer's own orders
 
   - id: get-checkout-message-disabled
     title: Read the Message When the Feature Is Off
@@ -70,7 +73,7 @@ Authorization: Bearer <cartToken | accessToken>
 X-STOREFRONT-KEY: <storefrontKey>
 ```
 
-An order placed with another token answers not found, so a client cannot read another shopper's message. See [Authentication](/api/graphql-api/authentication).
+An order placed with another token is never read: a signed-in customer asking for another customer's order is refused with `You are not authorized to access this resource.`, and a guest cart token asking for an order it did not place answers not found. See [Authentication](/api/graphql-api/authentication).
 
 ## Arguments
 

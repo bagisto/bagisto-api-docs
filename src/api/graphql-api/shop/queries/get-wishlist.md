@@ -58,8 +58,11 @@ examples:
       }
     commonErrors:
       - error: ITEM_NOT_FOUND
-        cause: Wishlist item ID does not exist or does not belong to the customer
+        cause: Wishlist item ID does not exist
         solution: Use a valid wishlist item IRI from the wishlists collection query
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: UNAUTHENTICATED
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token

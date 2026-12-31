@@ -69,3 +69,5 @@ Returns a single customer by IRI. The linked group is a nested `group` object (`
 The `id` argument is the customer IRI (`/api/admin/customers/{id}`).
 
 See the [Customers overview](/api/graphql-api/admin/customers/main/) for how the menu works.
+
+Requires the `customers.customers` permission.

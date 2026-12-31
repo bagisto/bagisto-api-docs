@@ -20,7 +20,7 @@ The feature ships **disabled**. It is turned on per channel in Configuration →
 
 Two things make this easy to misdiagnose:
 
-- **The error does not mention the setting.** A filing attempt against a disabled channel fails with `404` and *"The order could not be found or is not eligible for withdrawal."* — the same message an unknown or mismatched order produces. A developer sees "order not found" and goes looking for a wrong order id or email, when the real cause is the configuration flag.
+- **The error does not mention the setting.** A filing attempt against a disabled channel fails with `404` and *"The order could not be found or is not eligible for withdrawal."* — the same message an unknown order, or a guest order whose email does not match, produces. A developer sees "order not found" and goes looking for a wrong order id or email, when the real cause is the configuration flag.
 - **The check follows the order's own channel.** Enabling withdrawal on one channel does not enable it for orders placed on another. The gate reads the channel the order belongs to, not the channel the request is made against.
 
 Only the two filing endpoints are gated. Listing and viewing declarations keep working even after the feature is switched off, so declarations filed while it was enabled remain readable.

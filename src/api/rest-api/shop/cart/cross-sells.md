@@ -37,7 +37,7 @@ examples:
       - error: 403 Forbidden
         cause: invalid_key — the storefront key is invalid or inactive
         solution: Send a valid X-STOREFRONT-KEY for this channel.
-      - error: 404 Not Found
+      - error: 401 Unauthorized
         cause: The bearer cart token is invalid — it resolves to no cart
         solution: Create a cart with POST /api/shop/cart and use the cartToken it returns.
 
@@ -121,7 +121,7 @@ The operation declares these statuses:
 |--------|---------|
 | `401` | A bearer cart token is required, or the storefront key header is missing (`missing_key`). |
 | `403` | The storefront key is invalid or inactive (`invalid_key`), or the bearer may not act on this cart. |
-| `404` | The bearer cart token is invalid. |
+| `401` | The bearer cart token is invalid. |
 
 A missing bearer token is reported as a problem document:
 

@@ -34,8 +34,8 @@ examples:
       - error: 400 Bad Request — This product is already in your wishlist
         cause: The customer already saved this product on this channel
         solution: Use Toggle instead when the button should also be able to remove
-      - error: 403 Forbidden
-        cause: No customer Bearer token was sent
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it has expired
         solution: Log the customer in; guests cannot hold a wishlist
 
 ---
@@ -97,7 +97,7 @@ The created wishlist row. Product, customer, and channel come back as **path ref
 
 - **Prefer Toggle for a heart icon** — this endpoint only adds, and a second tap produces a `400` the UI has to special-case.
 - **Do not render from this response** — it carries no product name, price, or image; keep the details you already had on screen.
-- **Treat `403` as "log in first"** — guests get no wishlist, so the control should prompt for login rather than retry.
+- **Treat `401` as "log in first"** — guests get no wishlist, so the control should prompt for login rather than retry.
 
 ## Related Resources
 

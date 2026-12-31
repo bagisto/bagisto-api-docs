@@ -64,7 +64,7 @@ examples:
       - error: 401 Unauthorized
         cause: No cart or customer token was sent as the Bearer token, or the X-STOREFRONT-KEY header is missing
         solution: Send the storefront key and the cartToken from Create Cart, or a signed-in customer's token.
-      - error: 404 Not Found
+      - error: 401 Unauthorized
         cause: The bearer token names no cart
         solution: Create a cart with POST /api/shop/cart and send the cartToken it returns.
 
@@ -190,7 +190,7 @@ The operation declares these statuses:
 | `403` | The storefront key is invalid or inactive (`invalid_key`), or the bearer may not act on this cart. |
 | `422` | Validation error. |
 
-A cart that the bearer token does not resolve to is reported as a problem document with status `404`, the same as on the other cart calls, even though this operation does not declare that status itself.
+A cart that the bearer token does not resolve to is reported as a problem document with status `401`, the same as on the other cart calls, even though this operation does not declare that status itself.
 
 ```json
 {

@@ -82,6 +82,8 @@ of **filterable attribute IDs** configured for the category.
 This is the query to call when an admin needs complete metadata for a category —
 e.g. when pre-populating the edit form in Catalog → Categories.
 
+Reading one category needs `catalog.categories.edit`, because core opens a category only on its edit screen.
+
 ## Operation
 
 | Operation | Type |

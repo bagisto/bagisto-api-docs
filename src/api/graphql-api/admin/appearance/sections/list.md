@@ -54,8 +54,8 @@ examples:
               "status": 1,
               "draftStatus": null,
               "draftSortOrder": null,
-              "hasDraft": "0",
-              "isPinned": "0",
+              "hasDraft": 0,
+              "isPinned": 0,
               "createdAt": "2024-04-16T21:44:15+05:30",
               "updatedAt": "2026-08-21T18:05:39+05:30",
               "message": null,
@@ -64,7 +64,12 @@ examples:
                   {
                     "node": {
                       "locale": "en",
-                      "options": { "filters": { "sort": "asc", "limit": "10" } },
+                      "options": {
+                        "filters": {
+                          "sort": "asc",
+                          "limit": "10"
+                        }
+                      },
                       "draftOptions": null
                     }
                   }
@@ -82,8 +87,8 @@ examples:
               "status": 1,
               "draftStatus": null,
               "draftSortOrder": null,
-              "hasDraft": "0",
-              "isPinned": "1",
+              "hasDraft": 0,
+              "isPinned": 1,
               "createdAt": "2024-04-16T21:44:15+05:30",
               "updatedAt": "2026-08-21T18:05:39+05:30",
               "message": null,
@@ -92,7 +97,9 @@ examples:
                   {
                     "node": {
                       "locale": "en",
-                      "options": { "column_1": [] },
+                      "options": {
+                        "column_1": []
+                      },
                       "draftOptions": null
                     }
                   }
@@ -136,8 +143,8 @@ The sections a channel holds for a theme, in the order they are drawn, with `foo
 | `status` | `Int` | Published on/off — `1` or `0`. |
 | `draftStatus` | `Boolean` | Staged on/off, `null` when nothing is staged. |
 | `draftSortOrder` | `Int` | Staged position, `null` when nothing is staged. |
-| `hasDraft` | `String` | `"1"` when the section holds any staged edit, else `"0"`. |
-| `isPinned` | `String` | `"1"` for `footer_links`, which is always drawn last. |
+| `hasDraft` | `Int` | `1` when the section holds any staged edit, else `0`. |
+| `isPinned` | `Int` | `1` for `footer_links`, which is always drawn last. |
 | `createdAt` | `String` | ISO 8601. |
 | `updatedAt` | `String` | ISO 8601. |
 | `message` | `String` | Action confirmation; `null` on reads. |
@@ -146,11 +153,11 @@ The sections a channel holds for a theme, in the order they are drawn, with `foo
 ## Use cases
 
 - **Draw the editor list** — the list is already in render order, so render it as returned rather than sorting by `sortOrder`, which would misplace a staged reorder and lift the footer.
-- **Show an unpublished-changes banner** — true when any node's `hasDraft` is `"1"`.
+- **Show an unpublished-changes banner** — true when any node's `hasDraft` is `1`.
 
 ## Best practices
 
-- **`hasDraft` and `isPinned` resolve as the strings `"1"` and `"0"`.** Compare against those, not against `true`.
+- **`hasDraft` and `isPinned` resolve as the numbers `1` and `0`.** Compare against those, not against `true`.
 - **`options` and `draftOptions` are JSON values** and take no sub-selection — their shape changes per section type.
 - **Ask for a channel explicitly.** Without `channel` the current channel answers, which is rarely what a multi-channel editor wants.
 

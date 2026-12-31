@@ -17,8 +17,8 @@ examples:
         "deletedCount": 2
       }
     commonErrors:
-      - error: 403 Forbidden
-        cause: No customer Bearer token was sent
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it has expired
         solution: Log the customer in; guests hold no comparison list
       - error: deletedCount of 0
         cause: The comparison list was already empty

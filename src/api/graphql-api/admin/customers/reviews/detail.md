@@ -84,6 +84,8 @@ examples:
 
 Returns a single review by IRI. The reviewed product and the author are nested objects (`product`, `customer`). The review's attached images come back as a field-selectable Relay connection — sub-select with `images { edges { node { … } } }` and pick the fields you need.
 
+Permission: `customers.reviews.edit` — reading one review needs the edit permission; the list needs `customers.reviews`.
+
 The `id` argument is the review IRI (`/api/admin/customers/reviews/{id}`).
 
 See the [Reviews overview](/api/graphql-api/admin/customers/reviews/) for how moderation works.

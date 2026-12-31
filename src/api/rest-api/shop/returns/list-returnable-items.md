@@ -29,15 +29,18 @@ examples:
         }
       ]
     commonErrors:
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 401 Unauthorized
         cause: Storefront key is missing or invalid
         solution: Provide a valid X-STOREFRONT-KEY header
       - error: 404 Not Found
-        cause: The order does not exist or is not owned by the authenticated customer
+        cause: The order does not exist
         solution: Only order IDs belonging to the logged-in customer can be queried
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # List the Return-Eligible Items of One of the Customer's Orders
@@ -88,6 +91,11 @@ The response is a plain JSON array. Each item is a returnable-item object.
 | `forCancelQuantity` | integer | Maximum units that can be canceled. |
 | `rmaQuantity` | integer | Units already placed into a return. |
 | `rmaReturnPeriod` | integer | Return window in days. |
+| `qtyShipped` | integer | Units shipped. |
+| `qtyInvoiced` | integer | Units invoiced. |
+| `qtyRefunded` | integer | Units refunded. |
+| `qtyCanceled` | integer | Units canceled. |
+| `orderStatus` | string | The status of the order the item belongs to. |
 
 ::: warning
 `orderItemId` is the id of the **order line**, not of the product. Sending a `productId` as `order_item_id` when raising a return fails with `The selected item is not eligible for return.`
@@ -101,8 +109,9 @@ Units held by a canceled or declined return are released back into `currentQuant
 |--------|---------|
 | `200 OK` | Returnable items retrieved. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
-| `404 Not Found` | The order does not exist or is not the customer's. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
+| `404 Not Found` | The order does not exist. |
+| `403 Forbidden` | The order belongs to another customer. |
 
 ## Related Resources
 

@@ -19,7 +19,14 @@ examples:
       {
         "id": 1782,
         "_id": 1782,
-        "token": "1550|1LMsQ6hVh0mZ8b0c2Jit4uVWAShoK8TfeOxnjEmG",
+        "tokenType": "Bearer",
+        "accessToken": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "expiresIn": 900,
+        "accessTokenExpiresAt": "2026-10-23T10:15:00+00:00",
+        "refreshToken": "88|7c1f4e2a9b...",
+        "refreshTokenExpiresAt": "2026-11-22T10:00:00+00:00",
+        "session": { "id": 41, "name": null, "clientType": null, "expiresAt": "2027-01-21T10:00:00+00:00" },
+        "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
         "firstName": "Nadia",
         "lastName": "Rahman",
         "email": "nadia@example.com",
@@ -47,7 +54,14 @@ examples:
       {
         "id": 1783,
         "_id": 1783,
-        "token": "1551|8b0c2Jit4uVWAShoK8TfeOxnjEmG1LMsQ6hVh0mZ",
+        "tokenType": "Bearer",
+        "accessToken": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "expiresIn": 900,
+        "accessTokenExpiresAt": "2026-10-23T10:15:00+00:00",
+        "refreshToken": "88|7c1f4e2a9b...",
+        "refreshTokenExpiresAt": "2026-11-22T10:00:00+00:00",
+        "session": { "id": 41, "name": null, "clientType": null, "expiresAt": "2027-01-21T10:00:00+00:00" },
+        "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
         "firstName": "Omar",
         "lastName": "Ali",
         "email": "omar@example.com",
@@ -75,7 +89,14 @@ examples:
       {
         "id": 1784,
         "_id": 1784,
-        "token": "1552|4uVWAShoK8TfeOxnjEmG1LMsQ6hVh0mZ8b0c2Jit",
+        "tokenType": "Bearer",
+        "accessToken": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "expiresIn": 900,
+        "accessTokenExpiresAt": "2026-10-23T10:15:00+00:00",
+        "refreshToken": "88|7c1f4e2a9b...",
+        "refreshTokenExpiresAt": "2026-11-22T10:00:00+00:00",
+        "session": { "id": 41, "name": null, "clientType": null, "expiresAt": "2027-01-21T10:00:00+00:00" },
+        "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
         "firstName": "Chen",
         "lastName": "Wei",
         "email": "chen@example.com",
@@ -101,6 +122,8 @@ examples:
       {
         "id": null,
         "_id": null,
+        "accessToken": null,
+        "refreshToken": null,
         "token": null,
         "firstName": null,
         "lastName": null,
@@ -173,7 +196,11 @@ The response is flat — the token is at the top level. Field names are camelCas
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` / `_id` | integer | Customer ID. |
-| `token` | string | **The authentication credential.** Format `<id>\|<secret>` — send as `Authorization: Bearer <token>` on all authenticated requests. |
+| `accessToken` | string | **The authentication credential**, a JWT valid for 15 minutes by default. Send it as `Authorization: Bearer <accessToken>`. |
+| `refreshToken` | string | Exchanged once at `POST /api/shop/customer/refresh` for a new token pair. Valid for 30 days by default. |
+| `expiresIn` | integer | Seconds until the access token expires. |
+| `session` | object | The login session: `id`, `name`, `clientType`, `expiresAt`. |
+| `token` | string | A copy of `accessToken` kept for clients of the older flow. It will be removed, so read `accessToken`. |
 | `firstName` | string | Customer first name. |
 | `lastName` | string | Customer last name. |
 | `email` | string | Customer email. |
@@ -202,7 +229,7 @@ Every failure returns `success: false`, a translated `message`, and a stable `co
 Send the returned `token` on customer-scoped requests:
 
 ```bash
-Authorization: Bearer 1550|1LMsQ6hVh0mZ8b0c2Jit4uVWAShoK8TfeOxnjEmG
+Authorization: Bearer <accessToken>
 ```
 
 ## Related Resources

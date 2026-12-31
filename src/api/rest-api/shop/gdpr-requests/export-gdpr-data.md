@@ -212,7 +212,7 @@ The operation declares these statuses:
 }
 ```
 
-Unlike the shipment and order endpoints, a *missing* customer token here answers `401`, not `403` — the provider raises an authentication failure rather than an authorization one. Handle both codes as "sign in again" and the difference stops mattering.
+A *missing* customer token answers `401`, as it does on the order and shipment endpoints. Treat `401` as "sign in again".
 
 The operation declares no `429`, but one can still arrive: the per-customer request throttle is applied to every storefront call that carries a customer access token, and the storefront key has a limit of its own. Both are described on [Rate Limiting](/api/rate-limiting).
 

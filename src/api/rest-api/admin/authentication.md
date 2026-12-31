@@ -48,7 +48,7 @@ like.
 
 ::: warning Integration tokens are gone
 The `<id>|<secret>` tokens from *Settings → Integration* no longer exist. Their screens, permission
-modes (`all`, `custom`, `same_as_web`), per-token abilities, IP allowlist, notification emails and
+modes, per-token abilities, IP allowlist, notification emails and
 revoke links were removed, and the upgrade drops their table. Only their hash was stored, so they
 cannot be converted — every client has to move to one of the two credentials below.
 See [Migrating From an Integration Token](#migrating-from-an-integration-token).
@@ -177,7 +177,7 @@ reached its absolute lifetime, or the admin was deactivated — log in again.
 | End this session | `POST /api/admin/auth/logout` | `{ "success": true, "message": "..." }` |
 | End every session of this admin | `POST /api/admin/auth/logout-all` | `revoked` is how many ended, the current one included |
 | List my live sessions | `GET /api/admin/auth/sessions` | `{ data, meta }`; `isCurrent` marks the session of the token sent |
-| Revoke one of my sessions | `DELETE /api/admin/auth/sessions/{id}` | `204`; an id that is not one of the caller's live sessions answers `404` |
+| Revoke one of my sessions | `DELETE /api/admin/auth/sessions/{id}` | `204`; another admin's session answers `403`, and an id that no live session carries answers `404` |
 
 `GET /api/admin/auth/sessions` takes `page`, `per_page` and `client_type`, and each session reports
 where it was last used from — `ipAddress`, `userAgent`, `lastIpAddress`, `lastUserAgent`,

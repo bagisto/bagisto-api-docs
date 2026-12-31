@@ -35,7 +35,7 @@ examples:
 
 # Mass Update Invoice Status
 
-GraphQL counterpart of `POST /api/admin/invoices/mass-update-status`. Bulk-sets the status of a batch of invoices — the operation behind the admin Invoices datagrid's "Update Status" bulk action. Requires the `sales.invoices.view` permission.
+GraphQL counterpart of `POST /api/admin/invoices/mass-update-status`. Bulk-sets the status of a batch of invoices — the operation behind the admin Invoices datagrid's "Update Status" bulk action. Requires the `sales.invoices.update` permission.
 
 ### This is a manual status override
 

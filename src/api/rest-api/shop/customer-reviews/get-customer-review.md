@@ -26,10 +26,13 @@ examples:
       }
     commonErrors:
       - error: 404 Not Found — Customer review with ID "2" not found
-        cause: No such review, or it belongs to another customer
+        cause: No such review
         solution: Use an ID returned by List Reviews Submitted by the Authenticated Customer
-      - error: 403 Forbidden — Unauthenticated
-        cause: No customer Bearer token was sent
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
+      - error: 401 Unauthorized — Unauthenticated
+        cause: No customer Bearer token was sent, or it has expired
         solution: Log the customer in and retry
 
 ---
@@ -73,7 +76,7 @@ One review written by the authenticated customer. Product and customer are **pat
 | `customer` | string | Path of the author — always the authenticated customer. |
 | `createdAt` / `updatedAt` | string | ISO 8601 timestamps. |
 
-A review written by someone else answers `404`, the same as an ID that does not exist. The message names the ID that was asked for, so do not surface it verbatim as proof the review is missing store-wide.
+A review written by someone else answers `403`. An ID that does not exist answers `404`, and its message names the ID that was asked for, so do not surface it verbatim as proof the review is missing store-wide.
 
 ## Use Cases
 

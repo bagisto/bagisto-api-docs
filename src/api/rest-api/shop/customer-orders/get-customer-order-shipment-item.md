@@ -39,13 +39,19 @@ examples:
       }
     commonErrors:
       - error: 404 Not Found
-        cause: No shipped line has this id, or it belongs to another customer's shipment — the two are indistinguishable
+        cause: No shipped line has this id
         solution: Take the id from the shipment's own items IRIs or from the shipped-item list, rather than constructing it.
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: 401 Unauthorized
         cause: The X-STOREFRONT-KEY header is missing (missing_key), or the customer token is present but invalid or expired
         solution: Send a valid storefront key, and refresh or renew the customer access token.
       - error: 403 Forbidden
-        cause: The storefront key is invalid or inactive (invalid_key), or no customer token was sent at all
+        cause: invalid_key - the storefront key is invalid or inactive, or not allowed from this IP address
+        solution: Send a valid key for this channel and check the key's IP allow list.
+      - error: 401 Unauthorized
+        cause: No customer token was sent, or it is unknown, expired or revoked
         solution: Check the storefront key is active, and log in to obtain a customer accessToken.
 
 ---
@@ -105,14 +111,11 @@ The spec types this parameter as a string, but the value is the numeric primary 
 
 The line names neither its order nor its order line: there is no `orderId` and no `orderItemId` in the declared field set, and the shipment it points at carries no order reference either. To relate a shipped line back to an order, keep the context from [Get an Order of the Customer](/api/rest-api/shop/customer-orders/get-customer-order), which embeds shipments and their lines under the order itself.
 
-## What a 404 Means
+## What a 404 and a 403 Mean
 
-A `404` from this endpoint covers two cases, and deliberately does not distinguish them:
+A `404` means no shipped line carries this id. A line that belongs to a shipment on someone else's order answers `403`.
 
-- no shipped line carries this id
-- a line carries it, but it belongs to a shipment on someone else's order
-
-The lookup reaches the line through its shipment and that shipment's order, and requires the authenticated customer's id on that order, so a foreign line does not resolve. Answering `404` rather than `403` is what stops the endpoint confirming that a given id exists — the ids are sequential integers, so the distinction would otherwise leak the store's fulfilment volume.
+The lookup reaches the line through its shipment and that shipment's order, and requires the authenticated customer's id on that order.
 
 ```json
 {
@@ -123,7 +126,7 @@ The lookup reaches the line through its shipment and that shipment's order, and 
 }
 ```
 
-The `detail` names both possibilities in one sentence; do not show it to a shopper verbatim.
+The `detail` quotes the id that was asked for; do not show it to a shopper verbatim.
 
 ## Error Responses
 
@@ -133,10 +136,12 @@ The operation declares these statuses:
 |--------|---------|
 | `200` | The shipped line. |
 | `401` | The `X-STOREFRONT-KEY` header is missing (`missing_key`), or the customer token is present but invalid or expired. |
-| `403` | The storefront key is invalid or inactive (`invalid_key`), or no customer token was sent — `detail` *"Unauthenticated. Please login to perform this action"*. |
-| `404` | No such shipped line, or it belongs to another customer. |
+| `403` | `invalid_key` | The storefront key is invalid or inactive, or not allowed from this IP address. |
+| `401` | `Unauthenticated. Please login to perform this action` | No customer token was sent, or it is unknown, expired or revoked. |
+| `404` | No such shipped line. |
+| `403` | The shipped line belongs to another customer. |
 
-A token that is present but no longer valid is rejected by the middleware with `401`; no token at all reaches the provider, which raises `403`. Both mean "sign in again".
+A request with no token, or with an unknown, expired or revoked one, answers `401`. Sign in again.
 
 The operation declares no `429`, but the per-customer request throttle and the storefront key's own limit both apply. See [Rate Limiting](/api/rate-limiting).
 

@@ -29,17 +29,20 @@ examples:
         "updatedAt": "2026-07-20T09:00:05+00:00"
       }
     commonErrors:
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 404 Not Found
-        cause: The declaration does not exist or is not owned by the authenticated customer
+        cause: The declaration does not exist
         solution: Only declaration IDs belonging to the logged-in customer can be viewed
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # Get One of the Customer's Withdrawal Declarations
 
-Retrieve a single EU right-of-withdrawal declaration **owned by the authenticated customer**. Ownership is resolved through the underlying order. If the declaration does not exist or belongs to a different customer, the endpoint returns HTTP 404 — a customer can only view their own declarations.
+Retrieve a single EU right-of-withdrawal declaration **owned by the authenticated customer**. Ownership is resolved through the underlying order. If the declaration belongs to a different customer, the endpoint returns HTTP 403; if it does not exist, HTTP 404. A customer can only view their own declarations.
 
 ## Endpoint
 
@@ -92,8 +95,9 @@ This endpoint requires an authenticated customer — send the storefront key and
 |--------|---------|
 | `200 OK` | Declaration returned. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
-| `404 Not Found` | The declaration does not exist or is not owned by the customer. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
+| `404 Not Found` | The declaration does not exist. |
+| `403 Forbidden` | The declaration belongs to another customer. |
 
 ## Related Resources
 

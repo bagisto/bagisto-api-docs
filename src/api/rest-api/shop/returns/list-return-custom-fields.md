@@ -36,8 +36,8 @@ examples:
         }
       ]
     commonErrors:
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 401 Unauthorized
         cause: Storefront key is missing or invalid
@@ -111,7 +111,7 @@ A required field left unanswered rejects the whole return with `400 Bad Request`
 |--------|---------|
 | `200 OK` | Custom fields retrieved. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
 
 ## Related Resources
 

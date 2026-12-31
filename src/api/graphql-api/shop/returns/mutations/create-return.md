@@ -136,8 +136,11 @@ examples:
         cause: Missing or invalid customer Bearer token
         solution: Log in and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: The order does not exist or is not owned by the authenticated customer
+        cause: The order does not exist
         solution: Only order IDs belonging to the logged-in customer can be used
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # Raise a Return
@@ -162,6 +165,7 @@ This mutation requires an authenticated customer — send the storefront key and
 | `information` | `String` | ❌ No | Free-text note about the return. |
 | `packageCondition` | `String` | ❌ No | Reported package condition — `open` or `packed`. Any other value is rejected. |
 | `customAttributes` | `Iterable` | ⚠️ Conditional | Answers to the return form's custom fields, keyed by field id — see [List Return Custom Fields](/api/graphql-api/shop/returns/queries/list-return-custom-fields). Required when the store has custom fields marked `isRequired`. |
+| `images` | `Iterable` | ❌ No | A list of evidence photos as base64 data URIs, for example `data:image/jpeg;base64,/9j/4AAQ...`. The file types allowed in the return settings apply — see [Attaching Evidence Photos](#attaching-evidence-photos). |
 | `agreement` | `Boolean!` | ✅ Yes | Must be `true` to confirm the return terms. |
 
 ### Custom Fields
@@ -189,7 +193,7 @@ The store can configure additional questions the shopper answers while raising a
 | `customerReturn.canReopen` | `Boolean` | Whether the return can be reopened. |
 | `customerReturn.isExpired` | `Boolean` | Whether the return is past its action window. |
 | `customerReturn.item` | `Object` | The returned item — `id`, `order_item_id`, `sku`, `name`, `quantity`, `resolution`, `reason_id`, `reason`, `variant_id`. Query bare (a JSON object). |
-| `customerReturn.images` | `Array` | Attached images (`id`, `path`, `url`). Always empty on a return raised through this mutation — see [Attaching Evidence Photos](#attaching-evidence-photos). Query bare (a JSON array). |
+| `customerReturn.images` | `Array` | Attached images (`id`, `path`, `url`). Empty when no `images` were sent — see [Attaching Evidence Photos](#attaching-evidence-photos). Each `url` is `GET /api/shop/return-images/{id}`, which needs the customer access token and the storefront key. Query bare (a JSON array). |
 | `customerReturn.customAttributes` | `Array` | Answers to the return's custom fields — `field_id`, `code`, `label`, `type`, `value`. Empty when the store has no custom fields. Query bare (a JSON array). |
 | `customerReturn.messagesCount` | `Int!` | Number of conversation messages — `0` for a fresh return. |
 | `customerReturn.createdAt` | `DateTime!` | Return creation timestamp. |
@@ -197,25 +201,43 @@ The store can configure additional questions the shopper answers while raising a
 
 ## Attaching Evidence Photos
 
-A binary part cannot travel in a JSON GraphQL request, and photos can only go in while the return is being raised — there is no endpoint that adds them afterwards. So when the shopper attached files, raise the whole return over REST instead of through this mutation, sending the same fields as `multipart/form-data`:
+Send the photos in the `images` input, as base64 data URIs, while the return is being raised. There is no endpoint that adds them afterwards.
 
-```bash
-curl -X POST "https://your-store.com/api/shop/returns" \
-  -H "X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy" \
-  -H "Authorization: Bearer 438|aSV6JyFn299xuoR6wr5KKOodyIlMA26h0IgHiqLW" \
-  -F "order_id=45" \
-  -F "order_item_id=78" \
-  -F "rma_qty=1" \
-  -F "resolution_type=return" \
-  -F "rma_reason_id=2" \
-  -F "agreement=true" \
-  -F "images[]=@/home/john/Pictures/damage-front.jpg" \
-  -F "images[]=@/home/john/Pictures/damage-back.jpg"
+```graphql
+mutation CreateCustomerReturnWithPhotos($input: createCustomerReturnInput!) {
+  createCustomerReturn(input: $input) {
+    customerReturn {
+      id
+      images
+    }
+  }
+}
 ```
 
-Each file is checked against the mime types the store allows (Configuration → Sales → RMA → *Allowed file extension*). A return raised through this mutation always comes back with `images` empty, which is why the field reads as empty above rather than missing.
+Variables:
 
-Files can still reach the store after the fact through the conversation — [`createCustomerReturnMessage`](/api/graphql-api/shop/returns/mutations/send-return-message) documents the REST call that carries one file per message.
+```json
+{
+  "input": {
+    "orderId": 45,
+    "orderItemId": 78,
+    "rmaQty": 1,
+    "resolutionType": "return",
+    "rmaReasonId": 2,
+    "agreement": true,
+    "images": [
+      "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ...",
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg..."
+    ]
+  }
+}
+```
+
+Each image is checked against the types the store allows (Configuration → Sales → RMA → *Allowed file extension*). A file that is not one of them rejects the whole request. The stored files are private. Each returned `url` is `GET /api/shop/return-images/{id}`, which answers only to the customer who owns the return and needs the customer access token and the storefront key.
+
+To upload the files themselves instead of base64 text, raise the return over REST with `multipart/form-data` — see [`POST /api/shop/returns`](/api/rest-api/shop/returns/create-return).
+
+Files can also reach the return after the fact through the conversation — [`createCustomerReturnMessage`](/api/graphql-api/shop/returns/mutations/send-return-message) documents the REST call that carries one file per message.
 
 ## Related Resources
 

@@ -17,9 +17,12 @@ examples:
       - error: 403 Forbidden
         cause: The admin's role does not hold settings.api.tokens.delete
         solution: Grant settings.api.tokens.delete to the role — settings.api.tokens on its own only reads.
+      - error: 403 Forbidden
+        cause: The token belongs to another admin and the caller lacks settings.api.tokens.manage_others
+        solution: Grant settings.api.tokens.manage_others, or act on the caller's own tokens.
       - error: 404 Not Found
-        cause: No token has this id, or it belongs to another admin and the caller lacks settings.api.tokens.manage_others
-        solution: Check the id against the list, or grant settings.api.tokens.manage_others.
+        cause: No token has this id
+        solution: Check the id against the list.
       - error: 409 Conflict
         cause: The token is already revoked
         solution: Treat it as done — the token is not working either way. Read the token to see when and by whom it was revoked.
@@ -69,7 +72,7 @@ Revoking an API token takes effect against the stored record, not against the to
 
 `settings.api.tokens.delete`, and `settings.api.tokens.manage_others` as well for a token belonging to another admin.
 
-`settings.api.tokens` on its own grants the list and the read, not the revoke — a role with the parent key alone is refused with `403` here. Without `manage_others`, another admin's token answers `404` rather than `403`.
+`settings.api.tokens` on its own grants the list and the read, not the revoke — a role with the parent key alone is refused with `403` here. Without `manage_others`, revoking another admin's token is also refused with `403`.
 
 ## Error Responses
 
@@ -82,7 +85,8 @@ The operation declares these statuses:
 | `401` | `access_token_expired` | The access token expired — refresh it and retry. |
 | `401` | `api_token_expired` / `api_token_revoked` | The API token used to make this call expired or was revoked. |
 | `403` | *(problem document)* | The role lacks `settings.api.tokens.delete`. |
-| `404` | *(problem document)* | No API token the caller may manage has this id. |
+| `404` | *(problem document)* | No API token has this id. |
+| `403` | *(problem document)* | The token belongs to another admin and the role lacks `settings.api.tokens.manage_others`. |
 | `409` | *(problem document)* | The API token is already revoked. |
 
 The `409` is a problem document whose `title` reads `Bad Request` while `status` and `type` carry the real code:

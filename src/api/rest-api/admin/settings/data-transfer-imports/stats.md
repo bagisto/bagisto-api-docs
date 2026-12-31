@@ -24,4 +24,4 @@ Returns the current progress of an import without advancing it. Use the optional
 
 The `stats` values above are illustrative.
 
-Permission: `settings.data_transfer.imports.view`.
+Permission: `settings.data_transfer.imports.import`.

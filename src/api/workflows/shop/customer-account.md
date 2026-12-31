@@ -44,7 +44,7 @@ flowchart TD
 ## Notes
 
 - These are all independent branches off login — call only the ones your screen needs.
-- Every step is owner-scoped: a customer only ever sees their own data. Another customer's id returns `403`/`404` (see [Errors](/api/errors)).
+- Every step is owner-scoped: a customer only ever sees their own data. Another customer's id returns `403`, and an id that does not exist returns `404` (see [Errors](/api/errors)).
 - Returns (RMA), EU Withdrawal, and GDPR are their own flows — see the pages below.
 
 ## Customize

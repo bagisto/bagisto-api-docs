@@ -26,17 +26,20 @@ examples:
       - error: 400 Bad Request
         cause: GDPR data requests are turned off in the store's admin configuration
         solution: Re-enable GDPR from the admin configuration before calling this endpoint
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 404 Not Found
-        cause: The request does not exist or is not owned by the authenticated customer
+        cause: The request does not exist
         solution: Only request IDs belonging to the logged-in customer can be viewed
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # Get One of the Customer's Own GDPR Data Requests
 
-Retrieve a single GDPR data request **owned by the authenticated customer**. If the request does not exist or belongs to a different customer, the endpoint returns HTTP 404 — a customer can only view their own requests.
+Retrieve a single GDPR data request **owned by the authenticated customer**. If the request belongs to a different customer, the endpoint returns HTTP 403; if it does not exist, HTTP 404. A customer can only view their own requests.
 
 ## Endpoint
 
@@ -88,8 +91,9 @@ If GDPR data requests are disabled in the store's admin configuration, the endpo
 | `200 OK` | Request returned. |
 | `400 Bad Request` | GDPR is disabled in the store's admin configuration. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
-| `404 Not Found` | The request does not exist or is not owned by the customer. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
+| `404 Not Found` | The request does not exist. |
+| `403 Forbidden` | The request belongs to another customer. |
 
 ## Related Resources
 

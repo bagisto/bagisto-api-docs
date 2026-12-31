@@ -228,7 +228,7 @@ examples:
           "createdAt": "2026-04-03T00:14:55+05:30",
           "updatedAt": "2026-04-03T00:14:55+05:30",
           "formattedPrice": "$69.00",
-          "fileUrl": "http://localhost/storage/",
+          "fileUrl": null,
           "sampleFileUrl": "http://localhost/api/downloadable/download-sample/link/2",
           "product": "/api/shop/products/2506",
           "translation": "/api/shop/product-downloadable-link-translations/2",
@@ -435,8 +435,8 @@ Same shape as the card-level product in [List Products with Search, Filters, Sor
 | `sampleType`         | string \| null  | `file` or `url`                                              |
 | `downloads`          | integer         | Download cap per purchase                                    |
 | `sortOrder`          | integer         | Display order                                                |
-| `fileUrl`            | string          | Public URL for the actual purchasable file                   |
-| `sampleFileUrl`      | string          | Public URL for the preview                                   |
+| `fileUrl`            | string \| null  | `null`. A purchasable file is private and has no public URL; the customer downloads it from the purchased-products endpoint |
+| `sampleFileUrl`      | string          | URL of the preview, `GET /api/downloadable/download-sample/{type}/{id}`  |
 | `product`            | string (IRI)    | Parent product                                               |
 | `translation`        | string (IRI)    | Locale-specific name + description                           |
 | `translations`       | array (IRI)     | All locale translations                                      |
@@ -450,7 +450,7 @@ Same shape as the card-level product in [List Products with Search, Filters, Sor
 | `fileName`      | string          | Original filename                                            |
 | `type`          | string          | `file` or `url`                                              |
 | `sortOrder`     | integer         | Display order                                                |
-| `fileUrl`       | string          | Public URL for the preview                                   |
+| `fileUrl`       | string          | URL of the preview, `GET /api/downloadable/download-sample/{type}/{id}`  |
 | `product`       | string (IRI)    | Parent product                                               |
 | `translation` / `translations` | IRI / array | Locale-specific labels                            |
 
@@ -468,4 +468,4 @@ Same shape as the card-level product in [List Products with Search, Filters, Sor
 - [Get a Single Product by ID](/api/rest-api/shop/products/get-product) — embeds `variants`, `bookingProducts`, `bundleOptions`, `groupedProducts`, `downloadableLinks`, `downloadableSamples` inline
 - [Get Available Booking Slots for a Product on a Specific Date](/api/rest-api/shop/products/get-booking-slots) — date-specific runtime availability
 - [List the Sub-Resources of a Product](/api/rest-api/shop/products/product-subresources) — the `Products` tag (images, videos, customer-group prices, customizable options, attribute values)
-- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) — how to dereference the path references in these payloads
+- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-and-linked-resources) — how to dereference the path references in these payloads

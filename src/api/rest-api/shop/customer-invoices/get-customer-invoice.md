@@ -53,20 +53,26 @@ examples:
       }
     commonErrors:
       - error: 404 Not Found
-        cause: Invoice with specified ID does not exist or does not belong to the customer
+        cause: Invoice with specified ID does not exist
         solution: Verify the invoice ID and ensure it belongs to the authenticated customer's orders
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: 401 Unauthorized
         cause: The X-STOREFRONT-KEY header is missing (missing_key), or the customer token is missing or invalid
         solution: Send a valid storefront key, then log in and send the returned accessToken as Authorization Bearer
       - error: 403 Forbidden
-        cause: The storefront key is invalid or inactive (invalid_key), or no customer token was sent
+        cause: invalid_key - the storefront key is invalid or inactive, or not allowed from this IP address
+        solution: Send a valid key for this channel and check the key's IP allow list.
+      - error: 401 Unauthorized
+        cause: No customer token was sent, or it is unknown, expired or revoked
         solution: Check the storefront key is active, and log in to obtain a customer accessToken
 
 ---
 
 # Get an Invoice of the Customer
 
-Retrieve detailed information for a specific customer invoice by its ID. Customers can only access invoices from their own orders — requesting another customer's invoice returns a 404, preventing enumeration attacks.
+Retrieve detailed information for a specific customer invoice by its ID. Customers can only access invoices from their own orders — requesting another customer's invoice returns a `403`. An invoice that does not exist returns `404`.
 
 ## Endpoint
 
@@ -118,8 +124,10 @@ One invoice, flat. The field set is identical to a row of [List Invoices for the
 
 | Status | Body `detail` | Cause |
 |--------|---------------|-------|
-| `404` | `Customer invoice with ID "999999" not found` | No such invoice, **or** it belongs to another customer's order. The two cases are deliberately indistinguishable. |
-| `403` | `Unauthenticated. Please login to perform this action` | The storefront key is invalid or inactive (`invalid_key`), or no customer token was sent. Customer operations answer a missing customer token with `403` rather than `401`. |
+| `404` | `Customer invoice with ID "999999" not found` | No such invoice. |
+| `403` | — | The invoice belongs to another customer's order. |
+| `403` | `invalid_key` | The storefront key is invalid or inactive, or not allowed from this IP address. |
+| `401` | `Unauthenticated. Please login to perform this action` | No customer token was sent, or it is unknown, expired or revoked. |
 | `401` | — | The `X-STOREFRONT-KEY` header is missing (`missing_key`), or the customer token is present but invalid. |
 
 ## Use Cases
@@ -131,7 +139,7 @@ One invoice, flat. The field set is identical to a row of [List Invoices for the
 
 - **Fetch the list instead when showing several invoices** — this endpoint returns no more fields than a list row, and `?order_id=` on the list already scopes them to one order.
 - **Read the line items from the parent order** — the order detail carries them in full.
-- **Treat `404` as "not yours or not there"** — the message quotes the requested ID and is not proof the invoice is missing store-wide.
+- **Read `403` as "not yours" and `404` as "not there"** — the two answers are different.
 
 ## Related Resources
 

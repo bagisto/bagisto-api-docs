@@ -49,6 +49,9 @@ examples:
       - error: 422 Unprocessable Entity — the cart is not ready
         cause: The cart is empty, or its addresses, shipping method or payment method are not saved
         solution: Run the checkout steps in order; a repeated call after a success fails this way, because the cart was emptied
+      - error: 422 Unprocessable Entity — the payment method cannot be placed here
+        cause: The cart's payment method is `paypal_smart_button`, which captures the payment in its own client-side flow
+        solution: Finish the payment with POST /api/shop/cart/payments/confirm and the paypalOrderId the customer approved
       - error: 400 Invalid input
         cause: The body carries a field — this operation accepts none
         solution: Send an empty JSON object

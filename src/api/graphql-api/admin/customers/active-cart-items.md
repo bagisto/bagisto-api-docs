@@ -72,6 +72,8 @@ examples:
 
 Lists the items in the customer's **own** active storefront cart (`carts.is_active = 1`), top-level items only. The admin Create-Order screen shows this in its sidebar so the admin can pull items the customer already added into the draft order. This is distinct from the admin draft cart.
 
+Permission: `customers.customers` (the customer menu).
+
 ## Arguments
 
 | Argument | Type | Required | Description |

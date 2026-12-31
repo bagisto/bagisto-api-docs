@@ -45,4 +45,4 @@ Only `select`, `multiselect`, and `checkbox` attributes have options (e.g. a `co
 
 The single-attribute endpoint embeds the full `translations` and `options` (with their translations) inline; the listing leaves those two heavy blocks out (fetch them by id).
 
-Reads require `catalog.attributes.view`; writes require the matching `catalog.attributes.create` / `.edit` / `.delete` permission.
+Reads require `catalog.attributes`; writes require the matching `catalog.attributes.create` / `.edit` / `.delete` permission.

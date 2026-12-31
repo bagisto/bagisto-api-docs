@@ -28,7 +28,7 @@ examples:
               "id": "1",
               "_id": 1,
               "isValid": true,
-              "sessionId": "1",
+              "sessionId": 1,
               "sessionExpiresAt": "2026-01-15 10:30:00",
               "email": "john.doe@example.com",
               "firstName": "John",

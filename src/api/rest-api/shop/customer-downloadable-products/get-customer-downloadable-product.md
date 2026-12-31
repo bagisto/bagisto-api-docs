@@ -31,12 +31,15 @@ examples:
         "order": "/api/shop/customer-orders/101"
       }
     commonErrors:
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Login and provide a valid customer authentication token
       - error: 404 Not Found
-        cause: The downloadable product purchase ID does not exist or belongs to another customer
+        cause: The downloadable product purchase ID does not exist
         solution: Verify the purchase ID and ensure you are authenticated as the correct customer
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: 401 Unauthorized
         cause: The X-STOREFRONT-KEY header is missing, or the customer token is missing or invalid — an invalid or inactive key answers 403 instead
         solution: Send the storefront key, and a current accessToken — refresh it with POST /api/shop/customer/refresh when the error is access_token_expired
@@ -109,9 +112,9 @@ curl -X GET "https://api-demo.bagisto.com/api/shop/customer-downloadable-product
 }
 ```
 
-### Accessing Another Customer's Purchase (404)
+### Purchase Not Found (404)
 
-Requesting a purchase that belongs to a different customer returns the same 404 response, preventing enumeration attacks:
+Requesting a purchase that belongs to a different customer returns `403`. A purchase that does not exist returns `404`:
 
 ```json
 {
@@ -121,5 +124,5 @@ Requesting a purchase that belongs to a different customer returns the same 404 
 
 ## Notes
 
-- **Customer isolation:** A customer can only access their own purchases. Requesting another customer's purchase returns a 404.
+- **Customer isolation:** A customer can only access their own purchases. Requesting another customer's purchase returns a `403`.
 - **Computed field:** `remainingDownloads` is calculated as `downloadBought - downloadUsed - downloadCanceled`. Returns `null` for unlimited downloads.

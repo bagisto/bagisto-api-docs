@@ -68,6 +68,8 @@ examples:
 
 Lists up to **5 most-recent distinct products** the customer has ordered. The admin Create-Order screen shows this in its sidebar so the admin can re-add previously ordered products. Each row carries `type` so the client can render type-specific UI.
 
+Permission: `customers.customers` (the customer menu).
+
 ## Arguments
 
 | Argument | Type | Required | Description |

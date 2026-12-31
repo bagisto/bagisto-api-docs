@@ -126,6 +126,8 @@ Authorization: Bearer <accessToken>
 }
 ```
 
+That message answers an address id that does not exist. An address that belongs to another customer is refused with `You are not authorized to access this resource.` instead; the wording above is only the not-found text.
+
 ## Related Documentation
 
 - [Create Customer Address](/api/graphql-api/shop/mutations/create-customer-address)

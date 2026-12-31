@@ -73,7 +73,7 @@ examples:
       - error: Nothing to invoice (422)
         cause: Every item has already been fully invoiced
         solution: No further invoice can be created
-      - error: No permission (422)
+      - error: No permission (403)
         cause: Admin role lacks `sales.invoices.create`
         solution: Grant the role the `sales.invoices.create` permission
       - error: Items required (422)
@@ -121,7 +121,7 @@ created.
 | 422  | Fraud orders cannot be invoiced. |
 | 422  | Invoices cannot be created for orders paid through PayPal Standard. |
 | 422  | There is nothing to invoice on this order. |
-| 422  | You do not have permission to create invoices. |
+| 403  | You do not have permission to create invoices. |
 | 422  | At least one item with a positive quantity is required. |
 | 422  | Requested quantity exceeds the available quantity for the given SKU (the message names the SKU and both quantities). |
 | 422  | Could not create the invoice. |

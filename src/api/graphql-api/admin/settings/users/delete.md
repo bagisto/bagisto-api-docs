@@ -67,4 +67,4 @@ A blocked delete returns the reason in the `errors` array and leaves the account
 
 For field meanings and create/update rules, see the [Users overview](./).
 
-Requires the `settings.users.users.delete` permission and an admin Bearer token — see [Authentication](/api/graphql-api/admin/authentication).
+Requires the `settings.users.delete` permission and an admin Bearer token — see [Authentication](/api/graphql-api/admin/authentication).

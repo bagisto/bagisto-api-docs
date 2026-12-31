@@ -23,7 +23,7 @@ The token string itself is shown once, at creation, and is never returned again 
 | `settings.api.tokens` | Only the caller's own tokens |
 | `settings.api.tokens` and `settings.api.tokens.manage_others` | Every admin's tokens |
 
-`manage_others` gates writing as well as reading: without it, revoking another admin's token answers as though the token did not exist.
+`manage_others` gates writing as well as reading: without it, revoking another admin's token is refused with a permission error (`403` over REST).
 
 ## Field meanings
 

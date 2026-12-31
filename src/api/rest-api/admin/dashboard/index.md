@@ -21,7 +21,6 @@ The `statistics` payload **changes shape per `type`** — sometimes an object, s
 | **Today's Details** + today's order list | `today` | object |
 | **Stock Threshold** product list | `stock-threshold-products` | array |
 | **Store Stats** sales chart | `total-sales` | object (with `over_time` series) |
-| **Visitors** chart | `total-visitors` | object (with `over_time` series) |
 | **Top Selling Products** list | `top-selling-products` | array |
 | **Customer With Most Sales** list | `top-customers` | array |
 
@@ -37,4 +36,4 @@ The `statistics` payload **changes shape per `type`** — sometimes an object, s
 
 The Dashboard is read-only — there are no write actions, mass-actions or exports on this menu. For deeper, dedicated sales / customer / product reports, see [Reporting](/api/rest-api/admin/reporting/).
 
-All Dashboard endpoints require only an admin Bearer token (no permission gate) — see [Authentication](/api/rest-api/admin/authentication).
+All Dashboard endpoints require the `dashboard` permission and an admin Bearer token — see [Authentication](/api/rest-api/admin/authentication).

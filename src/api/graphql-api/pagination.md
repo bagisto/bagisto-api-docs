@@ -708,7 +708,7 @@ visited.
 Two differences worth knowing if you work on both surfaces:
 
 - **REST maximums are per route, and higher than the GraphQL cap on a few.** `GET /api/shop/pages`,
-  `/page-translations`, `/sections` and `/theme-customizations` accept up to 100 rows a page, and
+  `/page-translations` and `/sections` accept up to 100 rows a page, and
   `/countries` up to 300. `GET /api/shop/pages` reads `itemsPerPage` rather than `per_page`.
 - **Every admin REST collection is wrapped in an envelope**, whatever the OpenAPI document shows:
 

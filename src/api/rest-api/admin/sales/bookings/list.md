@@ -80,4 +80,4 @@ For what a booking row is, the booking sub-types, and the time-window fields, se
 
 ## Permission
 
-`sales.bookings.view`
+`sales.bookings`

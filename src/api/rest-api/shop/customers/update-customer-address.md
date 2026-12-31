@@ -139,7 +139,7 @@ The response is the updated address itself, flat — there is no wrapper object 
 - The update is a partial patch — send only the fields that change; omitted fields keep their stored value.
 - `country`, `state`, and `postcode` are stored as sent and are not checked against the store's country list.
 - Setting `defaultAddress: true` clears the flag on whichever address held it before.
-- An address belonging to another customer answers `404`, the same as an ID that does not exist.
+- An address belonging to another customer answers `403`. An ID that does not exist answers `404`.
 
 ## Use Cases
 
@@ -151,7 +151,7 @@ The response is the updated address itself, flat — there is no wrapper object 
 
 - **Do not resend the whole address to change one field** — a partial body is enough, and a full resend risks overwriting a field the customer edited elsewhere.
 - **Use `address1`, not `address`** — an unrecognised key is ignored, so the street silently stays as it was.
-- **Read `404` as "not yours or not there"** — the endpoint gives no separate signal for another customer's address.
+- **Read `403` as "not yours" and `404` as "not there"** — the two answers are different.
 
 ## Related Resources
 

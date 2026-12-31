@@ -98,7 +98,8 @@ It does, though, need a **login session access token**. Called with an API token
 
 | Status | Condition | Result |
 |---|-----------|--------|
-| `200` | No live session of the caller has this id | not-found entry in `errors[]`, `null` in `data`; over REST this is `404` |
+| `200` | No session has this id | not-found entry in `errors[]`, `null` in `data`; over REST this is `404` |
+| `200` | The id belongs to another admin | permission entry in `errors[]`, `null` in `data`; over REST this is `403` |
 | `403` | Called with an API token | plain JSON body with `access_token_required` |
 | `401` | No credential, or an expired or revoked one | plain JSON body — see the [Authentication errors table](/api/graphql-api/admin/authentication#errors) |
 

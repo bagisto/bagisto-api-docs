@@ -17,8 +17,11 @@ examples:
       }
     commonErrors:
       - error: 404 Not Found
-        cause: No order with this id was placed with the bearer token — a wrong id, or another shopper's order
+        cause: No order with this id exists, or a guest cart token is asking for an order it did not place
         solution: Use the order id the checkout returned, with the same token that placed it
+      - error: 403 Forbidden
+        cause: A signed-in customer asked for another customer's order
+        solution: Use an order id from this customer's own orders
       - error: 401 Unauthorized
         cause: The X-STOREFRONT-KEY header is missing, or no bearer token was sent
         solution: Send the storefront key, and the cart token the order was placed with or the customer's token
@@ -103,7 +106,7 @@ The order must have been placed with the bearer token that asks for the message:
 - With a **guest cart token**, the order's cart must be that token's cart.
 - With a **customer token**, the order's customer must be that token's customer.
 
-Anything else — another shopper's order, or an id that exists for nobody — answers `404` with the same problem document, naming the id: *"Customer order with ID "42" not found"*. A client cannot read another shopper's message, and cannot tell a stranger's order from a missing one.
+A signed-in customer asking for another customer's order answers `403`. A guest cart token asking for an order it does not hold, or an id that exists for nobody, answers `404` with the problem document naming the id: *"Customer order with ID "42" not found"*. A guest token is free to obtain, so a `403` would tell anyone which ids exist.
 
 ## Rate Limit
 

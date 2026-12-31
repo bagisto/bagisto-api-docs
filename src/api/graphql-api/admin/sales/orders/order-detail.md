@@ -238,6 +238,8 @@ examples:
 Returns the complete order-view payload for a single order — the data behind
 the admin **Sales → Orders → View** screen.
 
+Requires the `sales.orders.view` permission.
+
 ## Operation
 
 | Operation | Type | Purpose |
@@ -251,6 +253,9 @@ the admin **Sales → Orders → View** screen.
 - Everything the order-view screen needs is embedded: customer (with group),
   addresses, items, invoices, shipments, refunds, and the comment thread
   (`comments`, newest first).
+- The totals also include `subTotalInclTax` and `shippingAmountInclTax` (each with a
+  `formatted*` twin) and the base-currency `baseShippingAmount`, `baseTaxAmount`,
+  `baseDiscountAmount`, `baseGrandTotalInvoiced` and `baseGrandTotalRefunded`.
 
 ## GraphQL shape notes
 

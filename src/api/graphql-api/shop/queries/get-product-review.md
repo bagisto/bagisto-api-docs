@@ -56,6 +56,8 @@ examples:
 
 # Get a Single Product Review by ID
 
+While **Censor Reviewer Name** is on (Configuration → Catalog → Products → Review; core's default), the reviewer's name comes back censored as the storefront shows it, so `John Doe` becomes `J*** D**`. The review's own author still sees their name in full.
+
 ## About
 
 The `productReview` query returns one **approved** product review. It is the single-row companion to

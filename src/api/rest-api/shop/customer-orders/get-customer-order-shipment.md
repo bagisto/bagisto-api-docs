@@ -35,13 +35,19 @@ examples:
       }
     commonErrors:
       - error: 404 Not Found
-        cause: No shipment has this id, or it belongs to another customer's order — the two are indistinguishable
+        cause: No shipment has this id
         solution: Take the id from the customer's own shipment list rather than constructing it.
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: 401 Unauthorized
         cause: The X-STOREFRONT-KEY header is missing (missing_key), or the customer token is present but invalid or expired
         solution: Send a valid storefront key, and refresh or renew the customer access token.
       - error: 403 Forbidden
-        cause: The storefront key is invalid or inactive (invalid_key), or no customer token was sent at all
+        cause: invalid_key - the storefront key is invalid or inactive, or not allowed from this IP address
+        solution: Send a valid key for this channel and check the key's IP allow list.
+      - error: 401 Unauthorized
+        cause: No customer token was sent, or it is unknown, expired or revoked
         solution: Check the storefront key is active, and log in to obtain a customer accessToken.
 
 ---
@@ -102,14 +108,11 @@ The spec types this parameter as a string, but the value is the numeric primary 
 
 The shipment does not name its order: there is no `orderId` and no order IRI in the declared field set. If a client needs to get from a parcel back to an order, keep the association from whichever call produced the shipment id.
 
-## What a 404 Means
+## What a 404 and a 403 Mean
 
-A `404` from this endpoint covers two cases, and deliberately does not distinguish them:
+A `404` means no shipment carries this id. A shipment that belongs to an order placed by someone else answers `403`.
 
-- no shipment carries this id
-- a shipment carries it, but it belongs to an order placed by someone else
-
-The lookup selects the shipment through its order and requires the authenticated customer's id on that order, so a foreign shipment simply does not resolve. Answering `404` rather than `403` is what stops the endpoint confirming that a given id exists, which is the whole point when the ids are sequential integers.
+The lookup selects the shipment through its order and requires the authenticated customer's id on that order.
 
 ```json
 {
@@ -120,7 +123,7 @@ The lookup selects the shipment through its order and requires the authenticated
 }
 ```
 
-The `detail` names both possibilities in one sentence; do not show it to a shopper verbatim.
+The `detail` quotes the id that was asked for; do not show it to a shopper verbatim.
 
 ## Error Responses
 
@@ -130,23 +133,25 @@ The operation declares these statuses:
 |--------|---------|
 | `200` | The shipment. |
 | `401` | The `X-STOREFRONT-KEY` header is missing (`missing_key`), or the customer token is present but invalid or expired. |
-| `403` | The storefront key is invalid or inactive (`invalid_key`), or no customer token was sent — `detail` *"Unauthenticated. Please login to perform this action"*. |
-| `404` | No such shipment, or it belongs to another customer. |
+| `403` | `invalid_key` | The storefront key is invalid or inactive, or not allowed from this IP address. |
+| `401` | `Unauthenticated. Please login to perform this action` | No customer token was sent, or it is unknown, expired or revoked. |
+| `404` | No such shipment. |
+| `403` | The shipment belongs to another customer. |
 
-A token that is present but no longer valid is rejected by the middleware with `401`; no token at all reaches the provider, which raises `403`. Both mean "sign in again".
+A request with no token, or with an unknown, expired or revoked one, answers `401`. Sign in again.
 
 The operation declares no `429`, but the per-customer request throttle and the storefront key's own limit both apply. See [Rate Limiting](/api/rate-limiting).
 
 ## Use Cases
 
 - **Polling one parcel** — store the shipment id, then refresh `status` and `trackNumber` from here rather than refetching the whole list.
-- **Deep-linking a parcel** — a `/parcels/{id}` route in a storefront maps straight onto this path, and the `404` makes an id from another account safe to request.
+- **Deep-linking a parcel** — a `/parcels/{id}` route in a storefront maps straight onto this path, and another account's id answers `403`.
 - **Resolving an id from an order** — an order's embedded `shipments` array gives the id; this endpoint gives the current state of that parcel without refetching the order.
 
 ## Best Practices
 
 - **Never build the id.** Take it from a list or an order; constructing ids turns this into an enumeration attempt that answers `404` every time.
-- **Handle `404` as "gone or not yours".** Do not retry it, and do not tell the shopper the parcel exists.
+- **Handle `404` as "gone" and `403` as "not yours".** Do not retry either.
 - **Poll gently.** A shipment changes when a human in the back office changes it, so a long interval is enough, and the per-customer throttle applies.
 - **Do not expect the order.** The response carries no order reference; keep the order context from the call that produced the id.
 

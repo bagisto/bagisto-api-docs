@@ -174,7 +174,7 @@ Both endpoints return the same shape — the collection wraps an array of these 
 | `translation`     | string (IRI) \| null  | Channel translation for the request locale (single IRI, **not inline**)    |
 | `translations`    | array of IRI strings  | All locale translations                                                    |
 
-Unlike attributes and categories, a channel's `translation` is a **path reference, not an inline object** — fetch it to read `name`, `description`, and `maintenanceModeText`. The channel object itself therefore carries no human-readable name. See [IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) for how to dereference these paths.
+Unlike attributes and categories, a channel's `translation` is a **path reference, not an inline object** — fetch it to read `name`, `description`, and `maintenanceModeText`. The channel object itself therefore carries no human-readable name. See [IRIs & HATEOAS](/api/rest-api/introduction#iris-and-linked-resources) for how to dereference these paths.
 
 ## Use Cases
 
@@ -193,4 +193,4 @@ Unlike attributes and categories, a channel's `translation` is a **path referenc
 ## Related Resources
 
 - [Channel Translations](/api/rest-api/shop/channels/get-channel-translations) — a channel's localised name and content
-- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) — how to dereference the path references in these payloads
+- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-and-linked-resources) — how to dereference the path references in these payloads

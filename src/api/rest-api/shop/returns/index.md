@@ -69,7 +69,7 @@ Send the request as `multipart/form-data` with the rest of the fields as ordinar
 # Evidence photos while raising the return
 curl -X POST "https://your-store.com/api/shop/returns" \
   -H "X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy" \
-  -H "Authorization: Bearer 438|aSV6JyFn299xuoR6wr5KKOodyIlMA26h0IgHiqLW" \
+  -H "Authorization: Bearer <accessToken>" \
   -F "order_id=45" \
   -F "order_item_id=78" \
   -F "rma_qty=1" \
@@ -83,7 +83,7 @@ curl -X POST "https://your-store.com/api/shop/returns" \
 # A file on a message in the conversation
 curl -X POST "https://your-store.com/api/shop/return-messages" \
   -H "X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy" \
-  -H "Authorization: Bearer 438|aSV6JyFn299xuoR6wr5KKOodyIlMA26h0IgHiqLW" \
+  -H "Authorization: Bearer <accessToken>" \
   -F "return_id=12" \
   -F "message=Photo of the broken zipper" \
   -F "file=@/home/john/Pictures/zipper.png"

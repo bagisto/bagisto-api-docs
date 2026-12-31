@@ -188,6 +188,8 @@ The three counters — `totalOrders`, `totalAddresses`, and `totalAmountSpent` �
 
 The nested `group` node carries a **routeless `id`** (`/api/admin_customer_group_refs/<id>`) — not a queryable path. Read `group { _id code name }`, and use [Customer Groups](/api/graphql-api/admin/customers/groups/list) to work with the group itself.
 
+Requires the `customers.customers` permission.
+
 ## Arguments
 
 All arguments are optional and combine in a single query — filter, sort and paginate together.

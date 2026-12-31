@@ -35,6 +35,8 @@ examples:
 
 Retrieve detailed information for a specific **approved** product review. A review that is unknown, still pending, or disapproved answers `404`.
 
+While **Censor Reviewer Name** is on (Configuration → Catalog → Products → Review; core's default), the reviewer's name comes back censored as the storefront shows it, so `John Doe` becomes `J*** D**`. The review's own author still sees their name in full.
+
 ## Endpoint
 
 ```

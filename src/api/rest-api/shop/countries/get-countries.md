@@ -165,4 +165,4 @@ Each entry has the same fields as `/country-states/{id}` — see the [Country St
 ## Related Resources
 
 - [Country States](/api/rest-api/shop/countries/get-country-states) — state and region rows for address forms
-- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) — how to dereference the path references in these payloads
+- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-and-linked-resources) — how to dereference the path references in these payloads

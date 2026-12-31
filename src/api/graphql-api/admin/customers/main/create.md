@@ -74,6 +74,8 @@ examples:
 
 Creates a new customer. When `sendPassword` is `true` (the default) a random password is generated and the credentials are emailed to the customer; when `false`, an explicit `password` is required.
 
+The input also takes `subscribedToNewsLetter` (`true` or `false`) to set the customer's newsletter subscription.
+
 Permission: `customers.customers.create`. The response carries the new customer's scalars and the nested `group` object.
 
 See the [Customers overview](/api/graphql-api/admin/customers/main/) for how the menu works.

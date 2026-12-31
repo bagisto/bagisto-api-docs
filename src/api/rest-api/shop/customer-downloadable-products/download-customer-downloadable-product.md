@@ -7,7 +7,7 @@ examples:
     request: |
       GET /api/shop/customer-downloadable-products/403/download
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
-      Authorization: Bearer 12|Iy8NExampleCustomerAccessToken
+      Authorization: Bearer <accessToken>
     response: |
       HTTP/1.1 200 OK
       Content-Type: application/pdf
@@ -19,7 +19,10 @@ examples:
         cause: No customer Bearer token was sent
         solution: Log the customer in and send their token
       - error: 404 Not Found — Downloadable product not found.
-        cause: No such purchase, or it belongs to another customer
+        cause: No such purchase
+        solution: Use an id from Get Downloadable Products for this customer
+      - error: 403 Forbidden — forbidden
+        cause: The purchase belongs to another customer
         solution: Use an id from Get Downloadable Products for this customer
       - error: 403 Forbidden — Download is pending. Please wait for the order to be invoiced.
         cause: The order has not been invoiced, so the purchase is still pending
@@ -59,7 +62,7 @@ The `{id}` is the purchase id from [List the Customer's Downloadable Products](/
 
 `200 OK` with the raw file as the body. The content type follows the stored file, and `Content-Disposition` carries its original filename. Nothing about the response is JSON.
 
-Every failure, by contrast, is JSON with a `message` and a code in `error` — `unauthenticated`, `not_found`, `download_pending`, `download_limit_exceeded`, `no_downloads_remaining` or `file_not_found`.
+Every failure, by contrast, is JSON with a `message` and a code in `error` — `unauthenticated`, `not_found`, `forbidden` (the purchase belongs to another customer, answered `403`), `download_pending`, `download_limit_exceeded`, `no_downloads_remaining` or `file_not_found`.
 
 Both link types are served the same way: a `file` purchase streams from the store's private storage, and a `url` purchase is fetched by the store and passed through, so a client never receives the external address.
 

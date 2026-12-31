@@ -51,8 +51,8 @@ examples:
         }
       ]
     commonErrors:
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Login and provide a valid customer authentication token
       - error: 401 Unauthorized
         cause: The X-STOREFRONT-KEY header is missing, or the customer token is missing or invalid — an invalid or inactive key answers 403 instead

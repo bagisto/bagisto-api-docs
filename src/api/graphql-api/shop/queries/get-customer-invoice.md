@@ -99,8 +99,11 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: Invoice with specified ID does not exist or does not belong to the customer
+        cause: Invoice with specified ID does not exist
         solution: Verify the invoice ID and ensure it belongs to the authenticated customer's orders
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: MISSING_ID
         cause: Invoice ID not provided
         solution: Provide a valid invoice IRI identifier
@@ -111,7 +114,7 @@ examples:
 
 ## About
 
-The `customerInvoice` query retrieves detailed information for a specific invoice by its IRI identifier. Customers can only access invoices from their own orders — requesting another customer's invoice returns a not found error, preventing enumeration attacks. Use this query to:
+The `customerInvoice` query retrieves detailed information for a specific invoice by its IRI identifier. Customers can only access invoices from their own orders — requesting another customer's invoice is refused with the message `You are not authorized to access this resource.` A record that does not exist is a not-found error. Use this query to:
 
 - Display detailed invoice information
 - Show invoice summary with line items and totals

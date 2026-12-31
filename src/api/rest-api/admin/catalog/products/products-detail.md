@@ -113,6 +113,8 @@ including translations, images, categories, inventories, customer group prices, 
 type-specific blocks. This is the read endpoint for the admin
 **Catalog → Products** edit form.
 
+Reading one product needs `catalog.products.edit`, because core opens a product only on its edit screen.
+
 ## Endpoint
 
 | Endpoint | Method | Authentication |

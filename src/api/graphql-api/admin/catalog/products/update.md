@@ -82,11 +82,11 @@ examples:
               "_id": 42,
               "sku": "sp-001",
               "type": "simple",
-              "status": "1",
+              "status": 1,
               "urlKey": "arctic-beanie",
               "price": "99.99",
               "specialPrice": null,
-              "weight": "0.5",
+              "weight": 0.5,
               "warnings": null
             }
           }
@@ -144,10 +144,10 @@ examples:
               "_id": 44,
               "sku": "vr-001",
               "type": "virtual",
-              "status": "1",
+              "status": 1,
               "urlKey": "online-gift-wrap",
               "price": "9.99",
-              "weight": "0",
+              "weight": 0,
               "warnings": null
             }
           }
@@ -219,7 +219,7 @@ examples:
               "_id": 45,
               "sku": "dl-001",
               "type": "downloadable",
-              "status": "1",
+              "status": 1,
               "urlKey": "ebook-bundle",
               "price": "15",
               "warnings": null
@@ -279,7 +279,7 @@ examples:
               "_id": 46,
               "sku": "gr-001",
               "type": "grouped",
-              "status": "1",
+              "status": 1,
               "urlKey": "starter-pack",
               "warnings": null
             }
@@ -345,7 +345,7 @@ examples:
               "_id": 47,
               "sku": "bn-001",
               "type": "bundle",
-              "status": "1",
+              "status": 1,
               "urlKey": "build-your-kit",
               "price": "0",
               "warnings": null
@@ -401,7 +401,7 @@ examples:
               "_id": 48,
               "sku": "cf-001",
               "type": "configurable",
-              "status": "1",
+              "status": 1,
               "urlKey": "wool-beanie",
               "warnings": null
             }
@@ -465,7 +465,7 @@ examples:
               "_id": 53,
               "sku": "bk-001",
               "type": "booking",
-              "status": "1",
+              "status": 1,
               "urlKey": "studio-session",
               "price": "99.99",
               "warnings": null

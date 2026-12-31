@@ -55,7 +55,7 @@ examples:
       curl -X GET "http://localhost/api/shop/products?per_page=3" \
         -H "Accept: application/json" \
         -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
-        -H "Authorization: Bearer 1|customer_token_xxxxxxxxxxxxxxxxxxxxxxxx"
+        -H "Authorization: Bearer <accessToken>"
     response: |
       HTTP/1.1 200 OK
       X-Total-Count: 84

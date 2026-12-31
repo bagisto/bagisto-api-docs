@@ -33,7 +33,7 @@ so the real client address reaches the application.
 
 Every answered storefront request carries `X-RateLimit-Limit`, `X-RateLimit-Remaining` and
 `X-RateLimit-Reset`, where `Reset` is **seconds remaining** rather than a timestamp and a key with no
-limit reports `-1`. The admin surface sends only `Retry-After`, and only on a `429`.
+limit reports `-1`. The admin surface sends `X-RateLimit-Limit` and `X-RateLimit-Remaining` on answered requests, and a `429` there adds `Retry-After` and `X-RateLimit-Reset`, which is a Unix timestamp rather than a countdown.
 
 ## Signing a Customer In
 
@@ -65,8 +65,7 @@ and works **once**.
 ```
 
 `token` is also present and repeats `accessToken`, for one release only, so that clients of the old
-flow keep working — read `accessToken`. `apiToken`, where a response still carries it, is a device
-push token and never a bearer.
+flow keep working — read `accessToken`. The legacy `apiToken` field is no longer returned.
 
 A refused password login is an HTTP error, not a `201` with a flag: `401 invalid_credentials`,
 `403 account_inactive`, `403 account_unverified`, or `429 too_many_login_attempts`. Malformed input

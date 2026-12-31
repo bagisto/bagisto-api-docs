@@ -68,6 +68,8 @@ configured for the category.
 This is the read endpoint to call when an admin needs the complete metadata for
 a category — e.g. when opening the edit form in the Catalog → Categories UI.
 
+Reading one category needs `catalog.categories.edit`, because core opens a category only on its edit screen.
+
 ## Endpoint
 
 | Endpoint | Method | Authentication |

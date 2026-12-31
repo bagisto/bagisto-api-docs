@@ -47,14 +47,13 @@ The response is a one-element array describing the token's access.
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | String | Identifier of the payload, always the literal `permissions`. |
-| `permissionType` | String | One of `all`, `custom`, or `same_as_web`. |
+| `permissionType` | String | One of `all` or `custom`. |
 | `permissions` | Array | The granted ACL keys, or `["*"]` for full access. |
 
 ## Permission Modes
 
 - `all` — full access. `permissions` is the single-element `["*"]`, never an expanded list of keys.
-- `custom` — `permissions` lists the explicitly granted ACL keys, frozen onto the token when it was generated.
-- `same_as_web` — the token mirrors the owning admin's current role, so the returned keys change whenever that role changes.
+- `custom` — `permissions` lists the ACL keys the admin's role grants. A role change applies on the next request.
 
 In every case the effective `permissions` are capped by the owning admin's role — a token can never do more than its owner currently can.
 

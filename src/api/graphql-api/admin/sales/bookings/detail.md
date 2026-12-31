@@ -121,7 +121,7 @@ GraphQL counterpart of `GET /api/admin/bookings/{id}`. Returns a single booking 
 |-----------|------|
 | `adminBooking(id: ID!)` | Query |
 
-Pass the booking IRI (`/api/admin/bookings/{id}`) as `id`. Permission: `sales.bookings.view`.
+Pass the booking IRI (`/api/admin/bookings/{id}`) as `id`. Permission: `sales.bookings`.
 
 ### Order, orderItem, billingAddress, shippingAddress, invoices, shipments and refunds are returned whole
 

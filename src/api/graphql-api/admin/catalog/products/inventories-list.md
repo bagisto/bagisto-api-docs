@@ -63,6 +63,8 @@ examples:
 
 Equivalent to [`GET /api/admin/catalog/products/{product_id}/inventories`](/api/rest-api/admin/catalog/products/inventories-list).
 
+Permission: `catalog.products.edit` — reading a product's inventory needs the edit permission, not only `catalog.products`.
+
 ## Operation
 
 | Operation | Type |

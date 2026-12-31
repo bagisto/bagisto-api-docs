@@ -42,7 +42,7 @@ There is **no GraphQL export operation** — and there cannot be one. An export 
 
 ```bash
 curl -X GET "https://your-domain.com/api/admin/cms/pages/export?format=csv" \
-  -H "Authorization: Bearer <id>|<token>" \
+  -H "Authorization: Bearer <access_token>" \
   -H "Accept: text/csv" \
   --output cms-pages.csv
 ```

@@ -8,7 +8,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/products?sku=SP-001&type=simple&per_page=30&page=1" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     variables: |
       sku=SP-001&type=simple&per_page=30&page=1
     response: |
@@ -45,7 +45,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/products?query=beanie&per_page=10" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     variables: |
       query=beanie&per_page=10
     response: |

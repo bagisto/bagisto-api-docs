@@ -48,4 +48,6 @@ See the [Customer Reviews overview](/api/rest-api/admin/customers/reviews/) for 
 |----------|--------|
 | `/api/admin/customers/reviews/{id}` | GET |
 
+Permission: `customers.reviews.edit` — reading one review needs the edit permission; the list needs `customers.reviews`.
+
 `customer` is `null` for guest reviews. `images` is an empty array when the review has no attachments.

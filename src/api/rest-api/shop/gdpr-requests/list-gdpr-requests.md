@@ -34,8 +34,8 @@ examples:
       - error: 400 Bad Request
         cause: GDPR data requests are turned off in the store's admin configuration
         solution: Re-enable GDPR from the admin configuration before calling this endpoint
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 401 Unauthorized
         cause: Storefront key is missing or invalid

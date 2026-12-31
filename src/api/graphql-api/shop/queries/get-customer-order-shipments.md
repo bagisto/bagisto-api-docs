@@ -72,12 +72,9 @@ examples:
       - error: UNAUTHENTICATED
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
-      - error: NOT_FOUND
-        cause: Order with specified ID does not exist or does not belong to the customer
-        solution: Verify the order ID and ensure it belongs to the authenticated customer
-      - error: INVALID_ORDER_ID
-        cause: Invalid or missing order ID
-        solution: Provide a valid order ID as an integer
+      - error: Empty list (no error)
+        cause: The orderId matches no order of this customer — it does not exist, or it belongs to another customer, or it has no shipment in the given status
+        solution: Take the order id from the customer's own order list
 
 ---
 
@@ -85,7 +82,7 @@ examples:
 
 ## About
 
-The `customerOrderShipments` query retrieves the shipments of the authenticated customer's orders, newest first — narrowed to one order with `orderId`, and to one state with `status`. Customers can only access shipments from their own orders — requesting another customer's shipments returns a not found error, preventing enumeration attacks. Use this query to:
+The `customerOrderShipments` query retrieves the shipments of the authenticated customer's orders, newest first — narrowed to one order with `orderId`, and to one state with `status`. Customers can only access shipments from their own orders — an `orderId` that belongs to another customer narrows the list to nothing, so the query answers an empty list rather than a refusal. Use this query to:
 
 - Display shipment tracking information
 - Show shipped items and quantities
@@ -190,7 +187,7 @@ X-STOREFRONT-KEY: <storefrontKey>
 
 ## Notes
 
-- **Customer isolation:** A customer can only view shipments from their own orders. Requesting shipments for another customer's order returns a 404, preventing enumeration attacks.
+- **Customer isolation:** A customer can only view shipments from their own orders. Requesting shipments for another customer's order returns an empty list, not a refusal, because `orderId` is a filter and not a lookup.
 - **Read-only:** Only `GET` operations are available. Shipments cannot be modified through this API.
 - **Tracking information:** Tracking numbers are only available for shipments with carrier information.
 - **Item-level details:** Each shipment item includes SKU and quantity information for order fulfillment tracking.

@@ -55,8 +55,11 @@ examples:
         cause: Missing or invalid customer Bearer token
         solution: Log in and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: The order does not exist or is not owned by the authenticated customer
+        cause: The order does not exist
         solution: Only order IDs belonging to the logged-in customer can be queried
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # List Returnable Items
@@ -97,6 +100,11 @@ The query returns a plain list of items, not a cursor connection — there is no
 | `forCancelQuantity` | `Int!` | Maximum units that can be canceled. |
 | `rmaQuantity` | `Int!` | Units already placed into a return. |
 | `rmaReturnPeriod` | `Int!` | Return window in days. |
+| `qtyShipped` | `Int` | Units shipped. |
+| `qtyInvoiced` | `Int` | Units invoiced. |
+| `qtyRefunded` | `Int` | Units refunded. |
+| `qtyCanceled` | `Int` | Units canceled. |
+| `orderStatus` | `String` | The status of the order the item belongs to. |
 
 ::: warning
 `orderItemId` is the id of the **order line**, not of the product. Sending a `productId` as `orderItemId` when raising a return fails with `The selected item is not eligible for return.`

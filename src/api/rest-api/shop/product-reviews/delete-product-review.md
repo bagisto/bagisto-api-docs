@@ -15,8 +15,8 @@ examples:
       - error: 403 Forbidden — This review was not written by you
         cause: The review belongs to another customer, or to a guest
         solution: A review can only be removed by the customer who wrote it
-      - error: 403 Forbidden — Please login to manage your review
-        cause: No customer Bearer token was sent
+      - error: 401 Unauthorized — Please login to manage your review
+        cause: No customer Bearer token was sent, or it has expired
         solution: Log the customer in and retry
       - error: 404 Not Found
         cause: No review carries that ID

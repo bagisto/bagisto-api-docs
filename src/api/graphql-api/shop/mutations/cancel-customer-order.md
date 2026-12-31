@@ -35,8 +35,11 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: Order with specified ID does not exist or does not belong to the customer
+        cause: Order with specified ID does not exist
         solution: Verify the order ID and ensure it belongs to the authenticated customer
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: CANNOT_CANCEL
         cause: Order cannot be canceled (already completed, shipped, or canceled)
         solution: Check order status - only pending orders can be canceled
@@ -170,9 +173,9 @@ When order cannot be canceled (already canceled, shipped, or completed):
 }
 ```
 
-### Error Response - Order Not Found (404)
+### Error Response - Order Not Found
 
-When order ID doesn't exist or belongs to a different customer:
+When the order ID does not exist. An order that belongs to a different customer is refused with `You are not authorized to access this resource.`:
 
 ```json
 {

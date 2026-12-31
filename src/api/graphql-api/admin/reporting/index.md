@@ -47,4 +47,4 @@ Sales / Customers / Products each expose the same metric in two query forms:
 | [Customers](/api/graphql-api/admin/reporting/customers) | `statsAdminReportingCustomers` (+ `viewStatsAdminReportingCustomers`) |
 | [Products](/api/graphql-api/admin/reporting/products) | `statsAdminReportingProducts` (+ `viewStatsAdminReportingProducts`) |
 
-Reporting is read-only and requires only an admin Bearer token (no permission gate) — see [Authentication](/api/graphql-api/admin/authentication).
+Reporting is read-only. The overview needs the `reporting` permission, and the sales, customers and products reports need `reporting.sales`, `reporting.customers` and `reporting.products`, with an admin Bearer token — see [Authentication](/api/graphql-api/admin/authentication).

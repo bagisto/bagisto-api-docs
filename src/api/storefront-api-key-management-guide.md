@@ -127,7 +127,7 @@ php artisan bagisto-api:generate-key {--name=} {--rate-limit=100} {--no-activati
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `--name` | string | prompted | Descriptive name for your key (e.g., "Mobile App", "Third Party"). Omit it and the command asks. Names must be unique — reusing one fails. |
-| `--rate-limit` | integer | 100 | Requests per minute. Leave empty for unlimited; anything above 5,000 is capped at 5,000 with a warning. |
+| `--rate-limit` | integer | 100 | Requests per minute, from 1 to 5,000. An empty value, `0` or a negative number gives the default of 100, not unlimited. Anything above 5,000 is capped at 5,000 with a warning. |
 | `--no-activation` | flag | false | Create key in inactive state |
 
 **Examples:**
@@ -139,8 +139,8 @@ php artisan bagisto-api:generate-key --name="Mobile App"
 # Higher-traffic application
 php artisan bagisto-api:generate-key --name="Partner API" --rate-limit=500
 
-# Unlimited — pass an empty value
-php artisan bagisto-api:generate-key --name="Premium Integration" --rate-limit=0
+# Empty or 0 gives the default of 100, not unlimited
+php artisan bagisto-api:generate-key --name="Default Limit" --rate-limit=
 
 # Create inactive key (for later activation)
 php artisan bagisto-api:generate-key --name="Staging Environment" --no-activation
@@ -149,7 +149,7 @@ php artisan bagisto-api:generate-key --name="Staging Environment" --no-activatio
 php artisan bagisto-api:generate-key --name="Max Throughput" --rate-limit=10000
 ```
 
-Pass `--rate-limit=` with nothing after it for unlimited. Writing `--rate-limit=null` sends the literal string `null`, which converts to `0` — which also means unlimited, but by accident rather than intent, so prefer the empty form.
+The command cannot create an unlimited key. `--rate-limit=` with nothing after it, `--rate-limit=0` and `--rate-limit=null` all give the default of 100 requests a minute. To give an application more room, set a higher number, up to 5,000.
 
 **Tips:**
 - **Name your keys clearly** — "Mobile App", "Website Frontend", "Partner Integration"
@@ -451,9 +451,9 @@ The `429` response carries no `X-RateLimit-*` headers — those appear only on s
    ```bash
    php artisan bagisto-api:generate-key --name="High Volume App" --rate-limit=2000
    ```
-2. **Or an unlimited key**, for a trusted internal service:
+2. **Or the highest limit**, 5,000 a minute, for a trusted internal service:
    ```bash
-   php artisan bagisto-api:generate-key --name="Internal Service" --rate-limit=
+   php artisan bagisto-api:generate-key --name="Internal Service" --rate-limit=5000
    ```
 3. **Cache and batch** — the catalog endpoints are cacheable, and a paginated request costs one call instead of many.
 
@@ -500,8 +500,8 @@ That per-IP split matters in both directions: it stops one abusive visitor from 
 ### Rate Limit Fundamentals
 
 - **Window** — the fixed clock minute. `retry_after` counts the seconds to the end of it, so it is never above 60.
-- **Default** — 100 requests a minute for a generated key, from `STOREFRONT_DEFAULT_RATE_LIMIT`.
-- **Unlimited** — an empty or zero limit disables counting entirely.
+- **Default** — 100 requests a minute. `generate-key` stores 100 itself when you give no limit. `STOREFRONT_DEFAULT_RATE_LIMIT` is only the fallback for a key with no stored limit.
+- **No unlimited key from the command** — an empty, zero or negative limit gives the default of 100.
 - **Ceiling** — a requested limit above 5,000 is capped at 5,000 with a warning.
 - **Exceeded** — HTTP `429` with `retry_after` in the body.
 
@@ -514,8 +514,8 @@ php artisan bagisto-api:generate-key --name="My App"
 # Custom limit
 php artisan bagisto-api:generate-key --name="High-Volume App" --rate-limit=2500
 
-# Unlimited
-php artisan bagisto-api:generate-key --name="Premium Partner" --rate-limit=
+# Highest limit
+php artisan bagisto-api:generate-key --name="Premium Partner" --rate-limit=5000
 
 # Above the ceiling — capped at 5,000
 php artisan bagisto-api:generate-key --name="Max Throughput" --rate-limit=10000
@@ -545,7 +545,7 @@ Two things to watch. `X-RateLimit-Reset` is a countdown, not a timestamp — add
 {
   "message": "Rate limit exceeded",
   "error": "rate_limit_exceeded",
-  "retry_after": 1421
+  "retry_after": 37
 }
 ```
 
@@ -568,12 +568,12 @@ The window is only a minute, so honouring `retry_after` costs little — but a r
 - Read `retry_after` from the body and honour it
 - Cache catalog responses — they are the bulk of storefront traffic and they are cacheable
 - Give each application its own key so one client's spike cannot exhaust another's budget
-- Use unlimited keys only for internal, server-side services
+- Give high-limit keys only to internal, server-side services
 
 **Don't Do This:**
 - Retry immediately on a `429` — honour `retry_after` instead
 - Assume `X-RateLimit-Reset` is a timestamp — it counts seconds remaining
-- Set unlimited limits for external integrations
+- Give a very high limit to an external integration without a reason
 - Use one high-limit key for every application
 
 ## What's Next?

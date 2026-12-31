@@ -213,7 +213,7 @@ Pagination headers (`X-Total-Count`, `X-Page`, `X-Per-Page`, `X-Total-Pages`) ar
 | `countryCode`  | string                | ISO country code of the parent (`CA`, `US`, …)                                           |
 | `code`         | string                | State/province code within the country (`AB`, `CA`, `MH`, …)                             |
 | `defaultName`  | string                | Default English name                                                                     |
-| `translations` | array of IRI strings | One IRI per locale. The API declares no operation behind them, so unlike a country's inline translations a state's localised names are not readable over REST — the IRIs identify the rows and keep the flat 586-row collection lean. See [IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas). |
+| `translations` | array of IRI strings | One IRI per locale. The API declares no operation behind them, so unlike a country's inline translations a state's localised names are not readable over REST — the IRIs identify the rows and keep the flat 586-row collection lean. See [IRIs & HATEOAS](/api/rest-api/introduction#iris-and-linked-resources). |
 
 ## Use Cases
 
@@ -230,4 +230,4 @@ Pagination headers (`X-Total-Count`, `X-Page`, `X-Per-Page`, `X-Total-Pages`) ar
 ## Related Resources
 
 - [List Countries and Get One by ID](/api/rest-api/shop/countries/get-countries) — the parent resource; emits the same state objects inline under `Country.states[]`
-- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) — how to dereference the path references in these payloads
+- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-and-linked-resources) — how to dereference the path references in these payloads

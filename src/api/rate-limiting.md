@@ -10,7 +10,7 @@ Rate limiting restricts how many calls a client may make in a time window. Every
 
 | What is limited | Default | Bucket | Where it is set |
 |---|---|---|---|
-| **Storefront requests** | 100 a minute | Per key **and** per client IP | The key's own `--rate-limit` (up to 5000, or unlimited); `STOREFRONT_DEFAULT_RATE_LIMIT` for new keys |
+| **Storefront requests** | 100 a minute | Per key **and** per client IP | The key's own `--rate-limit` (1 to 5000; the command cannot create an unlimited key, but a stored limit of `null` or `0` on the key row is unlimited); `STOREFRONT_DEFAULT_RATE_LIMIT` for a key with no stored limit |
 | **Signed-in customer requests** | 120 a minute | Per customer | *Configuration → API → Customer Authentication* |
 | **Customer token refresh** | 10 a minute | Per session | *→ Customer Authentication* |
 | **Customer and admin login** | 5 failed attempts, then a 60-second lockout | Per email **and** address | *→ Login Protection* |
@@ -28,7 +28,7 @@ The `rate_limit` block of `config/api-platform.php` and the `RATE_LIMIT_*` envir
 
 ## Rate Limit Headers
 
-Every API response includes rate limit information in the response headers:
+Every response to a request that carries a storefront key includes rate limit information in the response headers. Admin responses carry `X-RateLimit-Limit` and `X-RateLimit-Remaining` too, and an admin `429` adds `Retry-After` and `X-RateLimit-Reset`, which on the admin surface is a Unix timestamp rather than a countdown. A customer `429` carries `Retry-After`, `X-RateLimit-Limit` and `X-RateLimit-Remaining`.
 
 ```
 X-RateLimit-Limit: 100
@@ -53,7 +53,7 @@ Rate limits are calculated over a **fixed 60-second window**:
 - The window is the clock minute, not 60 seconds from your first call
 - `X-RateLimit-Reset` counts the seconds left in it, so it is never above 60
 - When the window rolls over, the quota is full again
-- A `429` carries `Retry-After` and a `retry_after` in the body, but **no** `X-RateLimit-*` headers — read the remaining count from a successful response instead
+- A REST `429` carries `Retry-After` and a `retry_after` in the body, but **no** `X-RateLimit-*` headers — read the remaining count from a successful response instead. A GraphQL `429` also carries `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset`
 
 **Example Timeline:**
 
@@ -76,7 +76,7 @@ Content-Type: application/json
 Retry-After: 37
 ```
 
-A `429` from the storefront key carries `Retry-After` only; the `X-RateLimit-*` trio appears on successful responses.
+A REST `429` from the storefront key carries `Retry-After` only; the `X-RateLimit-*` trio appears on successful responses. A GraphQL `429` carries the trio as well, with `X-RateLimit-Remaining` at `0`.
 
 **Response Body:**
 
@@ -96,61 +96,46 @@ A `429` from the storefront key carries `Retry-After` only; the `X-RateLimit-*` 
 
 ## Configuring Rate Limits
 
-### Per-API Key Configuration
+### Per-Key Configuration
 
-Set custom rate limits when creating a Storefront API Key:
+Set a custom rate limit when you create a storefront key:
 
 ```bash
-# Create key with custom rate limit (requests per minute)
 php artisan bagisto-api:generate-key --name="Mobile App" --rate-limit=500
-
-# Output:
-# ✓ API key generated successfully!
-# Key: sk_live_xxxxxxxxxxxxx
-# Name: Mobile App
-# Rate Limit: 500 requests/minute
-# Status: Active
 ```
+
+The command prints the key:
+
+```
+Storefront key generated successfully!
+
+Key Details:
+  ID         : 3
+  Name       : Mobile App
+  Key        : pk_storefront_xxxxxxxxxxxxx
+  Rate Limit : 500 requests/minute
+  Status     : Active
+```
+
+`--rate-limit` is a number of requests per minute from `1` to `5000`. An empty value, `0` or a negative number does **not** mean unlimited: it gives the default of `100`. A value above `5000` is capped at `5000`, and the command prints a warning. The command cannot create an unlimited key.
 
 ### Environment Configuration
 
-Set the default rate limit in your `.env` file:
+`STOREFRONT_DEFAULT_RATE_LIMIT` is the limit used for a key that has no limit of its own stored. It does **not** set the limit of a key that `generate-key` creates: the command always stores a limit itself, `100` when you give none.
 
 ```bash
 # .env
-
-# Default rate limit for all new API keys (requests per minute)
-BAGISTO_API_RATE_LIMIT=100
-
-# Or configure per API type:
-BAGISTO_API_RATE_LIMIT_PUBLIC=100
-BAGISTO_API_RATE_LIMIT_CUSTOMER=100
-BAGISTO_API_RATE_LIMIT_ADMIN=500
+STOREFRONT_DEFAULT_RATE_LIMIT=100
 ```
 
-### Configuration File
+It is the only rate-limit environment variable. There is no `BAGISTO_API_RATE_LIMIT*` variable and no `config/bagisto-api.php` file.
 
-Configure rate limiting in `config/bagisto-api.php`:
+### Admin and Customer Limits
 
-```php
-return [
-    'rate_limit' => [
-        // Default rate limit for new keys (requests per minute)
-        'default' => env('BAGISTO_API_RATE_LIMIT', 100),
-        
-        // Per API type limits
-        'shop' => env('BAGISTO_API_RATE_LIMIT_PUBLIC', 100),
-        'customer' => env('BAGISTO_API_RATE_LIMIT_CUSTOMER', 100),
-        'admin' => env('BAGISTO_API_RATE_LIMIT_ADMIN', 500),
-        
-        // Window duration (in seconds)
-        'window' => 60,
-        
-        // Enable rate limiting
-        'enabled' => true,
-    ],
-];
-```
+The admin and customer limits are not in `.env` or in a config file. Set them in the admin panel:
+
+- **Configuration → API → Admin Authentication**: requests per minute per signed-in admin, per API token and per address without a token.
+- **Configuration → API → Customer Authentication**: requests per minute per signed-in customer, and token refreshes per session.
 
 ## Checking Current Rate Limit
 
@@ -239,8 +224,8 @@ for (let id of productIds) {
   const product = await fetch(`/api/shop/products/${id}`);
 }
 
-// ✅ Good: Batch request
-const products = await fetch('/api/shop/products?ids=1,2,3,4,5');
+// ✅ Good: Fewer calls — one listing request instead of many single reads
+const products = await fetch('/api/shop/products?per_page=50');
 ```
 
 ### 4. Cache Responses
@@ -395,47 +380,46 @@ class RateLimitMonitor {
 
 ## API Key Management
 
-### View Rate Limit Status
+### View a Key's Status
 
-Check your API key's rate limit configuration:
+`bagisto-api:key:manage status` reports whether a key is usable. It does **not** print the rate limit or a request count:
 
 ```bash
-# Check rate limit for a specific key
 php artisan bagisto-api:key:manage status --key="Mobile App"
 
 # Output:
-# Key:          Mobile App
-# Status:       Active
-# Rate Limit:   500 requests/minute
-# Total Requests (last 24h): 12,450
-# Average RPM:  345
+# Key Status: Mobile App
+# Active: ✅ Yes
+# Usable: ✅ Yes
+# Expired: ✅ No
+# Deprecated: ✅ No
+# Expires At: 2027-12-31 00:00:00
+# Days Until Expiry: 364
+# Last Used: 2026-12-31 15:40:12
 ```
 
-### Adjust Rate Limit
+### Change a Rate Limit
 
-Update an API key's rate limit:
+An existing key's limit cannot be changed with the command. Issue a new key with the limit you want, then move the application to it:
 
 ```bash
-# Increase rate limit for high-traffic app
 php artisan bagisto-api:generate-key --name="High Traffic App" --rate-limit=2000
 ```
 
-### List All Keys with Rate Limits
+### Policy Summary
 
 ```bash
-# Summary of all keys and their limits
 php artisan bagisto-api:key:manage summary
 
 # Output:
+# API Key Rotation Policy Compliance Summary
 # Total Keys: 5
-# 
-# Key Name            | Status   | Rate Limit | Requests (24h)
-# ------------------- | -------- | ---------- | ---------------
-# Mobile App          | Active   | 500        | 12,450
-# Website             | Active   | 200        | 5,230
-# Partner API         | Active   | 1000       | 8,945
-# Development         | Inactive | 100        | 0
-# Testing             | Active   | 50         | 145
+# Valid Keys: 4
+# Expired Keys: 0
+# Deprecated Keys: 1
+# Keys Expiring Soon (7 days): 0
+# Unused Keys (90 days): 1
+# Recently Rotated (30 days): 0
 ```
 
 ## Examples
@@ -534,7 +518,7 @@ async function makeRequest(url, apiKey) {
 
 ### Getting 429 Errors Immediately
 
-- Check whether the key carries a very low limit (`bagisto-api:key:manage status --key="…"`)
+- Check whether the key carries a very low limit — `key:manage status` does not print it, so read the key's `rate_limit` in the `storefront_keys` table, or issue a new key with a higher `--rate-limit`
 - Confirm the `X-STOREFRONT-KEY` header is the one you think it is
 - Honour `retry_after` from the body rather than retrying straight away
 

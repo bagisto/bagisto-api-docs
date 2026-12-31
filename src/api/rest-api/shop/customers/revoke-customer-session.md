@@ -19,8 +19,11 @@ examples:
         cause: invalid_key — the storefront key is invalid or inactive
         solution: Send a valid X-STOREFRONT-KEY for this channel.
       - error: 404 Not Found
-        cause: No live session of this customer has that id — it belongs to another customer, it was already revoked or has passed a lifetime, or it is the negative id of a storefront web session
+        cause: No live session has that id — it was already revoked or has passed a lifetime, it never existed, or it is the negative id of a storefront web session
         solution: Re-read GET /api/shop/customer/sessions and pass an id from that answer.
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 
 ---
 
@@ -28,7 +31,7 @@ examples:
 
 Ends one live session of the signed-in customer. This is the per-device half of session management: a shopper who loses a phone signs that phone out from another device, leaving the rest of their sessions alone. Its access token and its refresh token both stop working.
 
-Pass an id from [List the Signed-in Customer's Active Sessions](/api/rest-api/shop/customers/list-customer-sessions). A customer can only ever end their own sessions — an id belonging to someone else answers `404`, not `403`, so the call never reveals that the session exists.
+Pass an id from [List the Signed-in Customer's Active Sessions](/api/rest-api/shop/customers/list-customer-sessions). A customer can only ever end their own sessions — an id belonging to someone else answers `403`.
 
 ## Endpoint
 
@@ -96,7 +99,7 @@ A `404` is returned as a problem document rather than the `{message, error}` sha
 }
 ```
 
-The operation declares no `500`. A `404` covers four different situations — another customer's session, a session already revoked, one that has passed a lifetime, and an id that never existed — and it does not distinguish between them, so re-read the list rather than inferring which it was.
+The operation declares no `500`. A `404` covers three different situations — a session already revoked, one that has passed a lifetime, and an id that never existed — and it does not distinguish between them, so re-read the list rather than inferring which it was. Another customer's session answers `403`.
 
 ## Related Resources
 

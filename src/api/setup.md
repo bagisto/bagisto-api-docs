@@ -49,6 +49,23 @@ The API answers as soon as the installer finishes. No cache command is needed af
 
 Upgrading from the 2.4 line rather than installing fresh? Read [`UPGRADE.md`](https://github.com/bagisto/bagisto-api/blob/main/UPGRADE.md) in the package first. The admin credential model and most endpoint paths changed, and 2.4 clients stop working at the upgrade.
 
+### Upgrading From the 2.4 Line
+
+The full list of changes is in [`UPGRADE.md`](https://github.com/bagisto/bagisto-api/blob/main/UPGRADE.md). Three things need action on a store that already ran the 2.4 API:
+
+1. **Every signed-in customer has to log in again.** Customers no longer use Sanctum tokens. The installer's migration deletes the customers' rows from `personal_access_tokens`, so each customer receives an `accessToken` and a `refreshToken` on the next login. See [Authentication](/api/authentication).
+2. **Admin credentials change.** Integration tokens stop working at the upgrade. An app a person signs in to uses `POST /api/admin/auth/login`. A server integration uses an API token from **Settings → API Tokens**. See [Admin Authentication](/api/rest-api/admin/authentication).
+3. **Review every custom admin role.** Most admin read endpoints used to check only that a token was valid. They now need the same permission as the matching admin screen, and roles that held `integration.*` permissions need `settings.api.audit`, `settings.api.tokens` and `settings.api.sessions` instead.
+
+Files an admin attached to an RMA message through the API before the upgrade were saved on the public disk under `rma-conversation/`. They keep working: `GET /api/admin/rma/messages/{id}/attachment` reads the private disk first and falls back to the default one. New uploads go to the private disk under `rmas/{rma id}/conversations/{message id}/`. To stop serving the old files publicly, move the folder to the private disk in a maintenance window:
+
+```bash
+mkdir -p storage/app/private
+mv storage/app/public/rma-conversation storage/app/private/
+```
+
+The stored paths stay valid, so no database change is needed. On a store whose disks are not local, such as S3, copy the `rma-conversation/` prefix to the private disk and delete the public copies.
+
 ### What the Installer Does
 
 Worth knowing, because the installer writes to your application as well as to its own package:

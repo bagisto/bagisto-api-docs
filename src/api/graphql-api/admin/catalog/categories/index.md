@@ -37,4 +37,4 @@ On the single-category query, `translations` and `filterableAttributeIds` are re
 | [Mass delete](/api/graphql-api/admin/catalog/categories/categories-mass-delete) | `massDeleteAdminCategory` mutation |
 | [Mass update status](/api/graphql-api/admin/catalog/categories/categories-mass-update-status) | `massUpdateStatusAdminCategory` mutation |
 
-Reads require `catalog.categories.view`; writes require the matching `catalog.categories.create` / `.edit` / `.delete` permission.
+Reading the list requires `catalog.categories`. Reading one category requires `catalog.categories.edit`, because core opens a category only on its edit screen. Writes require the matching `catalog.categories.create` / `.edit` / `.delete` permission.

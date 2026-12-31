@@ -33,8 +33,8 @@ examples:
       - error: 422 Unprocessable Entity — Product not found
         cause: No product carries that ID
         solution: Use an ID returned by the product endpoints
-      - error: 403 Forbidden
-        cause: No customer Bearer token was sent
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it has expired
         solution: Log the customer in; guests cannot hold a comparison list
 
 ---

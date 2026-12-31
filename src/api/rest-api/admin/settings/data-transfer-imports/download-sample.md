@@ -34,4 +34,4 @@ Returns `422` or `404` for an unknown type or format.
 
 Binary file downloads are not available over GraphQL.
 
-Permission: `settings.data_transfer.imports.view`.
+Permission: `settings.data_transfer.imports.import`.

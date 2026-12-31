@@ -16,15 +16,29 @@ examples:
         "id": 155,
         "createdAt": "2026-08-07T15:56:42+05:30",
         "updatedAt": "2026-08-07T15:56:42+05:30",
-        "product": "/api/shop/products/126",
+        "product": {
+          "id": 126,
+          "sku": "SKU-126",
+          "name": "Sample Product 126",
+          "price": 24.99,
+          "formattedPrice": "$24.99",
+          "isSaleable": true,
+          "onSale": 0,
+          "averageRating": 4.5,
+          "totalRating": 9,
+          "reviewsCount": 2
+        },
         "customer": "/api/shop/customers/122"
       }
     commonErrors:
       - error: 404 Not Found — Compare item not found
-        cause: No such row, or it belongs to another customer
+        cause: No such row
         solution: Use an ID returned by List Compare Items for this customer
       - error: 403 Forbidden
-        cause: No customer Bearer token was sent
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it has expired
         solution: Log the customer in; guests hold no comparison list
 
 ---
@@ -55,16 +69,16 @@ GET /api/shop/compare-items/{id}
 
 ## Response Fields (200 OK)
 
-One comparison row, with product and customer as **path references, not nested objects**.
+One comparison row. The `product` is the same embedded card the list returns; the `customer` is a path reference.
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | integer | Comparison row ID. |
-| `product` | string | Path of the compared product, e.g. `/api/shop/products/126`. |
+| `product` | object | The compared product's card: `id`, `sku`, `name`, `price`, `formattedPrice`, `isSaleable`, `onSale` and the rating fields. |
 | `customer` | string | Path of the owning customer. |
 | `createdAt` / `updatedAt` | string | ISO 8601 timestamps. |
 
-A row belonging to another customer answers `404`, the same as an ID that does not exist.
+A row belonging to another customer answers `403`. An ID that does not exist answers `404`.
 
 ## Use Cases
 
@@ -73,7 +87,7 @@ A row belonging to another customer answers `404`, the same as an ID that does n
 ## Best Practices
 
 - **Prefer the list endpoint** — this returns the same four fields for one row, so fetching the whole list is usually one call instead of many.
-- **Read `404` as "not yours or not there"** — the endpoint gives no separate signal for another customer's row.
+- **Read `403` as "not yours" and `404` as "not there"** — the two answers are different.
 
 ## Related Resources
 

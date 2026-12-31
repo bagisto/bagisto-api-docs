@@ -62,8 +62,11 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: Not Found
-        cause: The downloadable product purchase ID does not exist or belongs to another customer
+        cause: The downloadable product purchase ID does not exist
         solution: Verify the purchase ID and ensure you are authenticated as the correct customer
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # Get a Downloadable-Product Purchase
@@ -110,6 +113,7 @@ query GetCustomerDownloadableProduct {
 |-------|------|-------------|
 | `_id` | Int | Downloadable link purchase ID |
 | `productName` | String | Name of the purchased product |
+| `orderNumber` | String | The increment ID of the order the product was bought with, as the storefront's downloads grid shows it |
 | `name` | String | Name of the downloadable link |
 | `fileName` | String | Display name of the file |
 | `type` | String | Link type: `file` or `url` |
@@ -162,5 +166,5 @@ curl -X POST "https://api-demo.bagisto.com/api/graphql" \
 ## Notes
 
 - **IRI format:** The `id` argument uses the IRI format `/api/shop/customer-downloadable-products/{id}`.
-- **Customer isolation:** A customer can only access their own purchases. Requesting another customer's purchase returns a not found error.
+- **Customer isolation:** A customer can only access their own purchases. Requesting another customer's purchase is refused with `You are not authorized to access this resource.`
 - **Computed field:** `remainingDownloads` is calculated as `downloadBought - downloadUsed - downloadCanceled`. Returns `null` for unlimited downloads.

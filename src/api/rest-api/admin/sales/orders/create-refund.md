@@ -67,7 +67,7 @@ examples:
       - error: Nothing to refund (422)
         cause: No item has `qty_to_refund > 0` and no outstanding balance remains
         solution: Nothing further can be refunded on this order
-      - error: No permission (422)
+      - error: No permission (403)
         cause: Admin role lacks `sales.refunds.create`
         solution: Grant the role the `sales.refunds.create` permission
       - error: Quantity exceeds (422)
@@ -118,7 +118,7 @@ cannot exceed the order's remaining refundable balance.
 | 422  | `bagistoapi::app.admin.order.actions.refund.closed` | Closed orders cannot be refunded. |
 | 422  | `bagistoapi::app.admin.order.actions.refund.fraud` | Fraud orders cannot be refunded. |
 | 422  | `bagistoapi::app.admin.order.actions.refund.nothing-to-refund` | There is nothing left to refund on this order. |
-| 422  | `bagistoapi::app.admin.order.actions.refund.no-permission` | You do not have permission to create refunds. |
+| 403  | `bagistoapi::app.admin.order.actions.refund.no-permission` | You do not have permission to create refunds. |
 | 422  | `bagistoapi::app.admin.order.actions.refund.qty-exceeds` | Requested quantity (`:requested`) exceeds available quantity (`:available`) for SKU `:sku`. |
 | 422  | `bagistoapi::app.admin.order.actions.refund.amount-zero` | The computed refund amount is zero. Adjust quantity, shipping or adjustment values. |
 | 422  | `bagistoapi::app.admin.order.actions.refund.amount-exceeds-max` | The refund amount (`:amount`) exceeds the maximum refundable amount (`:max`). |

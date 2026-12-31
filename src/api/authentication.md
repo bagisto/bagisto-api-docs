@@ -213,7 +213,7 @@ Building a cart and checking out are **not** login-only — a guest can do both 
 
 ### Key Facts
 
-- **User-specific** — each customer sees only their own data; another customer's id answers `403` or `404`
+- **User-specific** — each customer sees only their own data; another customer's id answers `403`, and an id that does not exist answers `404`
 - **Short-lived** — 15 minutes by default, with a 30-day refresh token; both are set under *Configuration → API → Customer Authentication*
 - **Channel-bound** — a token is tied to the channel it was issued on; another channel's token answers `401 unauthenticated`
 - **Not cacheable** — personal data should not be cached
@@ -348,7 +348,7 @@ An API token has **no refresh**. On `401 api_token_expired` or `401 api_token_re
 
 Admin reads are gated as tightly as writes. An endpoint needs the same ACL key as the matching admin screen — `catalog.products`, `customers.customers`, `sales.orders.view`, `settings.channels`, `reporting.sales`, `dashboard`, and so on. A resource that is missing from the permission map is refused with `403` rather than left open.
 
-Granting follows the admin panel: a role can only be created or changed with permissions the calling admin already holds, an admin can only be given a role whose permissions the caller holds, and an API token can only be created for another admin with `settings.api_tokens.manage_others`. An admin whose role lacks the permission for an order action gets `403` *before* any order-state rule is checked, so a `403` here means "not allowed", never "not allowed yet".
+Granting follows the admin panel: a role can only be created or changed with permissions the calling admin already holds, an admin can only be given a role whose permissions the caller holds, and an API token can only be created for another admin with `settings.api.tokens.manage_others`. An admin whose role lacks the permission for an order action gets `403` *before* any order-state rule is checked, so a `403` here means "not allowed", never "not allowed yet".
 
 `GET /api/admin/account` reports `tokenKind`, `tokenId` and `tokenExpiresAt`, which is the simplest way for a client to discover which kind of credential it is holding.
 
@@ -417,7 +417,7 @@ Alongside the authentication headers, these control the locale, currency and cha
 
 A locale or currency the store does not have is **not** an error: the API falls back to the default, so a response in the wrong language means the value was never applied rather than rejected. Verify against the store's configured locales and currencies before concluding a translation is missing.
 
-An unknown `X-CHANNEL`, on the other hand, **is** an error — `400` with `invalid_channel`. Earlier releases ignored it. For more detail, see the [GraphQL Introduction](/api/graphql-api/introduction#context-headers-x-locale-x-currency-x-channel).
+An unknown `X-CHANNEL`, on the other hand, **is** an error — `400` with `invalid_channel`. Earlier releases ignored it. For more detail, see the [GraphQL Introduction](/api/graphql-api/introduction#choosing-a-locale-currency-and-channel).
 
 ## Common Patterns
 

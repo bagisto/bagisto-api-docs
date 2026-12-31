@@ -54,8 +54,11 @@ examples:
         cause: Missing or invalid customer Bearer token
         solution: Log in and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: The return does not exist or is not owned by the authenticated customer
+        cause: The return does not exist
         solution: Only return IDs belonging to the logged-in customer can be closed
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # Close a Return

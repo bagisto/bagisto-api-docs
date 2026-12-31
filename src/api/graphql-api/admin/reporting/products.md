@@ -251,50 +251,6 @@ examples:
         }
       }
 
-  - id: gql-products-products-with-most-visits
-    title: Products with Most Visits
-    description: Products ranked by storefront visit count. `statistics` is a flat array of `{ visitable_id, name, visits, progress }` rows. Depends on visitor/analytics data — empty on a fresh store.
-    query: |
-      query AdminReportingProducts($type: String, $start: String, $end: String, $channel: String) {
-        statsAdminReportingProducts(type: $type, start: $start, end: $end, channel: $channel) {
-          entity
-          type
-          dateRange
-          statistics
-        }
-      }
-    variables: |
-      {
-        "type": "products-with-most-visits",
-        "start": "2026-05-10",
-        "end": "2026-06-09",
-        "channel": "default"
-      }
-    response: |
-      {
-        "data": {
-          "statsAdminReportingProducts": {
-            "entity": "products",
-            "type": "products-with-most-visits",
-            "dateRange": { "previous": "10 Apr 2026 - 10 May 2026", "current": "10 May 2026 - 09 Jun 2026" },
-            "statistics": [
-              {
-                "visitable_id": 1184,
-                "name": "Wireless Noise-Cancelling Headphones",
-                "visits": 432,
-                "progress": 64.2
-              },
-              {
-                "visitable_id": 2359,
-                "name": "Horizon Arc 49\" OLED Curved Gaming Monitor",
-                "visits": 281,
-                "progress": 18.9
-              }
-            ]
-          }
-        }
-      }
-
   - id: gql-products-last-search-terms
     title: Last Search Terms
     description: Most recent storefront search terms. `statistics` is a flat array of `{ id, term, results, uses, channel_id, locale }` rows.
@@ -509,7 +465,6 @@ Figures with a `previous` / `current` / `progress` shape are period comparisons:
 | `top-selling-products-by-revenue` | array | rows of `{ id, name, price, formatted_price, revenue, formatted_revenue, progress, images: [{id,type,path,product_id,position,url}] }` |
 | `top-selling-products-by-quantity` | array | rows of `{ id, name, price, formatted_price, total_qty_ordered, progress, images: [{id,type,path,product_id,position,url}] }` |
 | `products-with-most-reviews` | array | rows of `{ product_id, product_name, reviews, progress }` |
-| `products-with-most-visits` | array | rows of `{ visitable_id, name, visits, progress }` |
 | `last-search-terms` | array | rows of `{ id, term, results, uses, channel_id, locale }` |
 | `top-search-terms` | array | rows of `{ id, term, results, uses, channel_id, locale }` |
 
@@ -538,10 +493,6 @@ Figures with a `previous` / `current` / `progress` shape are period comparisons:
 ### `products-with-most-reviews`
 
 `statistics` is an **array**. Each row: `product_id`, `product_name`, `reviews` (count in the window), `progress`.
-
-### `products-with-most-visits`
-
-`statistics` is an **array**. Each row: `visitable_id`, `name`, `visits`, `progress`. Visit figures depend on the Bagisto visitor/analytics tables being populated; on a fresh store this report is **empty**.
 
 ### `last-search-terms`
 

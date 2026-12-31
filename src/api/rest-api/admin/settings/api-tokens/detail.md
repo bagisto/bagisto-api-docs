@@ -44,9 +44,12 @@ examples:
       - error: 403 Forbidden
         cause: The admin's role does not hold settings.api.tokens
         solution: Grant settings.api.tokens to the role.
+      - error: 403 Forbidden
+        cause: The token belongs to another admin and the caller lacks settings.api.tokens.manage_others
+        solution: Grant settings.api.tokens.manage_others, or act on the caller's own tokens.
       - error: 404 Not Found
-        cause: No token has this id, or it belongs to another admin and the caller lacks settings.api.tokens.manage_others
-        solution: Check the id against the list, or grant settings.api.tokens.manage_others.
+        cause: No token has this id
+        solution: Check the id against the list.
 ---
 
 # Get an API Token
@@ -119,7 +122,7 @@ A domain is fixed at creation and cannot be changed, so a moved integration need
 
 `settings.api.tokens`, and `settings.api.tokens.manage_others` as well for a token belonging to another admin.
 
-Without `manage_others`, another admin's token is answered with `404`, not `403` — the same answer as an id that does not exist, so a caller cannot probe for tokens it may not see.
+Without `manage_others`, reading another admin's token is refused with `403`. An id that does not exist answers `404`.
 
 ## Error Responses
 

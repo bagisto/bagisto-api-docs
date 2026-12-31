@@ -51,7 +51,7 @@ There are **no abilities or scopes on a token.** What it may do is decided on ev
 | `settings.api.tokens.manage_others` | See and revoke the tokens of **other** admins; without it, an admin sees only their own |
 | `settings.api.tokens.create` | Create a token — panel and console only, as there is no create operation |
 
-`settings.api.tokens.manage_others` shapes the answers rather than refusing them. Without it, the list is silently narrowed to the caller's own tokens, and another admin's token answers `404` on both the read and the revoke.
+`settings.api.tokens.manage_others` shapes the answers. Without it, the list is narrowed to the caller's own tokens, and reading or revoking another admin's token is refused with `403`.
 
 ## Related Resources
 

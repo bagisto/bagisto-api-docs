@@ -64,6 +64,8 @@ examples:
 
 Lists the products the customer has added to their compare list. The admin Create-Order screen shows this in its sidebar so the admin can add compared products to the draft order.
 
+Permission: `customers.customers` (the customer menu).
+
 ## Arguments
 
 | Argument | Type | Required | Description |

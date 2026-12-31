@@ -74,4 +74,4 @@ Returns the current progress of an import **without advancing it**. Poll this be
 
 The example uses an illustrative `id`. Replace it with the stats IRI of an import that exists in your store — use the [`adminSettingsDataTransferImports`](./list.md) query to discover valid ids.
 
-Permission: `settings.data_transfer.imports.view`.
+Permission: `settings.data_transfer.imports.import`.

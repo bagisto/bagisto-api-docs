@@ -8,7 +8,7 @@ examples:
       POST /api/shop/reviews
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
-      Authorization: Bearer 12|Iy8NExampleCustomerAccessToken
+      Authorization: Bearer <accessToken>
 
       {
         "product_id": 126,
@@ -123,7 +123,7 @@ Nothing stops the same customer reviewing the same product more than once — en
 ## Use Cases
 
 - **Review form on a product page** — post the five required fields and show the returned `status` of `pending`, since the review will not appear in the default listing until it is approved.
-- **Show the customer their own submission** — the default product-review listing excludes pending rows, so read it back with `?status=pending` on [List Reviews for a Product](/api/rest-api/shop/product-reviews/get-product-reviews).
+- **Show the customer their own submission** — the default product-review listing excludes pending rows, so read it back from [Customer Reviews](/api/rest-api/shop/customer-reviews/get-customer-reviews).
 
 ## Best Practices
 

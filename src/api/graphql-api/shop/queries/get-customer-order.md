@@ -87,7 +87,7 @@ examples:
     response: |
       {
         "data": {
-          "customerOrder": { 
+          "customerOrder": {
             "incrementId": "1",
             "status": "pending",
             "channelName": "Default",
@@ -99,18 +99,18 @@ examples:
             "couponCode": null,
             "totalItemCount": 1,
             "totalQtyOrdered": 2,
-            "grandTotal": 150.00,
-            "baseGrandTotal": 150.00,
-            "grandTotalInvoiced": 150.00,
-            "grandTotalRefunded": 0.00,
-            "subTotal": 140.00,
-            "baseSubTotal": 140.00,
-            "taxAmount": 0.00,
-            "baseTaxAmount": 0.00,
-            "discountAmount": 0.00,
-            "baseDiscountAmount": 0.00,
-            "shippingAmount": 10.00,
-            "baseShippingAmount": 10.00,
+            "grandTotal": 150,
+            "baseGrandTotal": 150,
+            "grandTotalInvoiced": 150,
+            "grandTotalRefunded": 0,
+            "subTotal": 140,
+            "baseSubTotal": 140,
+            "taxAmount": 0,
+            "baseTaxAmount": 0,
+            "discountAmount": 0,
+            "baseDiscountAmount": 0,
+            "shippingAmount": 10,
+            "baseShippingAmount": 10,
             "baseCurrencyCode": "USD",
             "channelCurrencyCode": "USD",
             "orderCurrencyCode": "USD",
@@ -136,12 +136,12 @@ examples:
                 {
                   "node": {
                     "id": "/api/shop/customer-addresses/1",
-                    "_id": "1",
+                    "_id": 1,
                     "addressType": "billing",
                     "parentAddressId": null,
-                    "customerId": "1",
+                    "customerId": 1,
                     "cartId": null,
-                    "orderId": "5",
+                    "orderId": 5,
                     "name": "John Doe",
                     "firstName": "John",
                     "lastName": "Doe",
@@ -173,8 +173,11 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: Order with specified ID does not exist or does not belong to the customer
+        cause: Order with specified ID does not exist
         solution: Verify the order ID and ensure it belongs to the authenticated customer
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: MISSING_ID
         cause: Order ID not provided
         solution: Provide a valid order IRI identifier
@@ -279,8 +282,11 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: Order with specified ID does not exist or does not belong to the customer
+        cause: Order with specified ID does not exist
         solution: Verify the order ID and ensure it belongs to the authenticated customer
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 
 ---
 
@@ -288,7 +294,7 @@ examples:
 
 ## About
 
-The `customerOrder` query retrieves detailed information for a specific order by its IRI identifier. Customers can only access their own orders — requesting another customer's order returns a not found error, preventing enumeration attacks. Use this query to:
+The `customerOrder` query retrieves detailed information for a specific order by its IRI identifier. Customers can only access their own orders — requesting another customer's order is refused with the message `You are not authorized to access this resource.` A record that does not exist is a not-found error. Use this query to:
 
 - Display detailed order information
 - Show order summary with line items and totals
@@ -321,6 +327,7 @@ The lookup key is the order's IRI `id` (`/api/shop/customer-orders/{id}`), not t
 |-------|------|-------------| 
 | `incrementId` | `String!` | Human-readable order number. |
 | `status` | `String` | Order status: `pending`, `processing`, `completed`, `canceled`, `closed`, `fraud`. |
+| `hasNonCancelableBooking` | `Boolean` | `true` when the order holds an item the customer may not cancel, such as a booking product sold without cancellation. It follows core's own rule, so an app can show the notice the storefront order page shows beside the disabled cancel button. |
 | `channelName` | `String` | Channel the order was placed on. |
 | `isGuest` | `Boolean` | Whether the order was placed as guest. |
 | `customerEmail` | `String` | Customer email address. |
@@ -498,7 +505,7 @@ Parse this field as JSON before use — read the `attributes` array to render th
 
 ## Notes
 
-- **Customer isolation:** A customer can never see another customer's orders. Requesting another customer's order returns a 404, preventing enumeration attacks.
+- **Customer isolation:** A customer can never see another customer's orders. Requesting another customer's order is refused with `You are not authorized to access this resource.`
 - **Read-only:** Only `GET` operations are available. Orders cannot be modified through this API.
 - **Channel scoping:** Orders are filtered by the customer's channel for multi-tenant isolation.
 

@@ -33,6 +33,8 @@ The customer's full wishlist. Right-sidebar panel on the Create-Order screen.
 |----------|--------|
 | `/api/admin/customers/{customer_id}/wishlist-items` | GET |
 
+Permission: `customers.customers` (the customer menu).
+
 ## Response Fields
 
 Returns the standard `{ data, meta }` envelope. Each row in `data`:

@@ -42,6 +42,8 @@ Returns one customer with the group as a nested `group` object and the detail-on
 
 See the [Customers menu overview](/api/rest-api/admin/customers/main/) for the full feature flow.
 
+Requires the `customers.customers` permission.
+
 ## Endpoint
 
 | Endpoint | Method |

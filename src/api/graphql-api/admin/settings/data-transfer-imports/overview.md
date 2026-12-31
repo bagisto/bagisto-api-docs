@@ -55,4 +55,4 @@ Poll [stats](./stats.md) between [start](./start.md) / [link](./link.md) / [inde
 | [Delete import](./delete.md) | `deleteAdminSettingsDataTransferImport` mutation |
 | [Cancel import](./cancel.md) | `cancelAdminSettingsDataTransferImport` mutation |
 
-Permissions: `settings.data_transfer.imports.create` / `.edit` / `.delete` / `.view`.
+Permissions: `settings.data_transfer.imports.create` / `.edit` / `.delete` / `.import`. Reading the list and the detail needs `settings.data_transfer.imports`.

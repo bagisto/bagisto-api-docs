@@ -8,7 +8,7 @@ examples:
       PUT /api/shop/customer/profile
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxx
-      Authorization: Bearer 3628|zGSvw5t...
+      Authorization: Bearer <accessToken>
 
       {
         "currentPassword": "OldPass123!",

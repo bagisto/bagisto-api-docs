@@ -34,7 +34,7 @@ examples:
                   "id": "/api/shop/products/144",
                   "name": "Augusta Pullover Top Shirt",
                   "sku": "AUGUSTA-PULLOVER-001",
-                  "price": "0"
+                  "price": 0
                 }
               },
               {
@@ -42,7 +42,7 @@ examples:
                   "id": "/api/shop/products/2439",
                   "name": "Azure Breeze Sleeveless Linen Shirt",
                   "sku": "AZURE-LINEN-SHIRT-001",
-                  "price": "0"
+                  "price": 0
                 }
               },
               {
@@ -50,7 +50,7 @@ examples:
                   "id": "/api/shop/products/124",
                   "name": "Clean Pink Shirt",
                   "sku": "CLEAN-PINKSHIRT-001",
-                  "price": "2040"
+                  "price": 2040
                 }
               },
               {
@@ -58,7 +58,7 @@ examples:
                   "id": "/api/shop/products/2432",
                   "name": "Coral Drift Linen V-Neck Shirt",
                   "sku": "CORAL-VNECK-001",
-                  "price": "0"
+                  "price": 0
                 }
               },
               {
@@ -66,7 +66,7 @@ examples:
                   "id": "/api/shop/products/2468",
                   "name": "Minimalist Cotton Shirt",
                   "sku": "MINIMAL-COTTON-001",
-                  "price": "0"
+                  "price": 0
                 }
               }
             ]
@@ -120,7 +120,7 @@ examples:
                 "node": {
                   "id": "/api/shop/products/229",
                   "sku": "VUPULSE-JEANS-001",
-                  "price": "600",
+                  "price": 600,
                   "name": "VuPulse High-Waist Wide-Leg Denim Jeans",
                   "urlKey": "vupulse-high-waist-wide-leg-denim-jeans",
                   "baseImageUrl": "https://api-demo.bagisto.com/storage/product/229/XaW3Oqh8DEq6qm4JwNJ7x9EnhjW9CllTuiJthBpX.webp",
@@ -133,7 +133,7 @@ examples:
                 "node": {
                   "id": "/api/shop/products/232",
                   "sku": "CHIC-SKIRT-TOP-001",
-                  "price": "0",
+                  "price": 0,
                   "name": "Chic Skirt Top for Women",
                   "urlKey": "chic-skirt-top-for-women",
                   "baseImageUrl": "https://api-demo.bagisto.com/storage/product/232/2HCv4W2RyB7zFHKanwiZiv1WpMO0sP96oklzJ3RK.webp",
@@ -410,16 +410,86 @@ examples:
         "data": {
           "products": {
             "edges": [
-              { "node": { "id": "/api/shop/products/2517", "name": "Arctic Frost Winter Accessories Bundle", "sku": "BP-001", "price": "0" } },
-              { "node": { "id": "/api/shop/products/2516", "name": "Arctic Frost Winter Accessories", "sku": "GP-001", "price": "0" } },
-              { "node": { "id": "/api/shop/products/2515", "name": "Arctic Warmth Wool Blend Socks", "sku": "SP-004", "price": "21" } },
-              { "node": { "id": "/api/shop/products/2514", "name": "Arctic Touchscreen Winter Gloves", "sku": "SP-003", "price": "21" } },
-              { "node": { "id": "/api/shop/products/2513", "name": "Arctic Bliss Stylish Winter Scarf", "sku": "SP-002", "price": "17" } },
-              { "node": { "id": "/api/shop/products/2512", "name": "Arctic Cozy Knit Unisex Beanie", "sku": "SP-001", "price": "14" } },
-              { "node": { "id": "/api/shop/products/2511", "name": "Fine Dining Table Reservation", "sku": "FINE-DINING-TABLE-RESERVATION", "price": "200" } },
-              { "node": { "id": "/api/shop/products/2510", "name": "Wooden Folding Chair Rental", "sku": "WOODEN-FOLDING-CHAIR-RENTAL", "price": "109" } },
-              { "node": { "id": "/api/shop/products/2509", "name": "Men's Haircut Appointment", "sku": "SALON-HAIRCUT-APPOINTMENT", "price": "60" } },
-              { "node": { "id": "/api/shop/products/2508", "name": "Live Music Concert Ticket", "sku": "LIVE-MUSIC-CONCERT-TICKET", "price": "120" } }
+              {
+                "node": {
+                  "id": "/api/shop/products/2517",
+                  "name": "Arctic Frost Winter Accessories Bundle",
+                  "sku": "BP-001",
+                  "price": 0
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2516",
+                  "name": "Arctic Frost Winter Accessories",
+                  "sku": "GP-001",
+                  "price": 0
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2515",
+                  "name": "Arctic Warmth Wool Blend Socks",
+                  "sku": "SP-004",
+                  "price": 21
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2514",
+                  "name": "Arctic Touchscreen Winter Gloves",
+                  "sku": "SP-003",
+                  "price": 21
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2513",
+                  "name": "Arctic Bliss Stylish Winter Scarf",
+                  "sku": "SP-002",
+                  "price": 17
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2512",
+                  "name": "Arctic Cozy Knit Unisex Beanie",
+                  "sku": "SP-001",
+                  "price": 14
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2511",
+                  "name": "Fine Dining Table Reservation",
+                  "sku": "FINE-DINING-TABLE-RESERVATION",
+                  "price": 200
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2510",
+                  "name": "Wooden Folding Chair Rental",
+                  "sku": "WOODEN-FOLDING-CHAIR-RENTAL",
+                  "price": 109
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2509",
+                  "name": "Men's Haircut Appointment",
+                  "sku": "SALON-HAIRCUT-APPOINTMENT",
+                  "price": 60
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2508",
+                  "name": "Live Music Concert Ticket",
+                  "sku": "LIVE-MUSIC-CONCERT-TICKET",
+                  "price": 120
+                }
+              }
             ],
             "totalCount": 84
           }
@@ -450,13 +520,62 @@ examples:
         "data": {
           "products": {
             "edges": [
-              { "node": { "id": "/api/shop/products/1", "name": "Coastal Breeze Men's Blue Zipper Hoodie", "sku": "COASTALBREEZEMENSHOODIE", "price": "100" } },
-              { "node": { "id": "/api/shop/products/2", "name": "PureStride Men's Classic White Sneakers", "sku": "PUREWHTSNEAK2023", "price": "189" } },
-              { "node": { "id": "/api/shop/products/3", "name": "Midnight Blossom Women's Black Floral Print Sandals", "sku": "MIDNIGHTBLOSSOMHEELS2023", "price": "204" } },
-              { "node": { "id": "/api/shop/products/22", "name": "Acme Drawstring Bag", "sku": "ACME-DRAWBAG-001", "price": "3000" } },
-              { "node": { "id": "/api/shop/products/91", "name": "Bagisto Keyboard", "sku": "Bagisto-keyboard", "price": "20" } },
-              { "node": { "id": "/api/shop/products/92", "name": "Bagisto Sticker", "sku": "bagisto-sticker", "price": "10" } },
-              { "node": { "id": "/api/shop/products/114", "name": "Nike Shoes", "sku": "Nike-Shoes", "price": "200" } }
+              {
+                "node": {
+                  "id": "/api/shop/products/1",
+                  "name": "Coastal Breeze Men's Blue Zipper Hoodie",
+                  "sku": "COASTALBREEZEMENSHOODIE",
+                  "price": 100
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2",
+                  "name": "PureStride Men's Classic White Sneakers",
+                  "sku": "PUREWHTSNEAK2023",
+                  "price": 189
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/3",
+                  "name": "Midnight Blossom Women's Black Floral Print Sandals",
+                  "sku": "MIDNIGHTBLOSSOMHEELS2023",
+                  "price": 204
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/22",
+                  "name": "Acme Drawstring Bag",
+                  "sku": "ACME-DRAWBAG-001",
+                  "price": 3000
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/91",
+                  "name": "Bagisto Keyboard",
+                  "sku": "Bagisto-keyboard",
+                  "price": 20
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/92",
+                  "name": "Bagisto Sticker",
+                  "sku": "bagisto-sticker",
+                  "price": 10
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/114",
+                  "name": "Nike Shoes",
+                  "sku": "Nike-Shoes",
+                  "price": 200
+                }
+              }
             ],
             "totalCount": 84
           }
@@ -595,15 +714,96 @@ examples:
         "data": {
           "products": {
             "edges": [
-              { "node": { "id": "/api/shop/products/2517", "name": "Arctic Frost Winter Accessories Bundle", "sku": "BP-001", "price": "0", "urlKey": "arctic-frost-winter-accessories-bundle", "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2517/lW2A3FH3oKBJnnukyUyKUArdrr8dwTJxxDKthSgq.webp" } },
-              { "node": { "id": "/api/shop/products/2516", "name": "Arctic Frost Winter Accessories", "sku": "GP-001", "price": "0", "urlKey": "arctic-frost-winter-accessories", "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2516/5Kgto6KVm6FLMaaDEY6pwCcVoTIhX03D3OGDzwbf.webp" } },
-              { "node": { "id": "/api/shop/products/2514", "name": "Arctic Touchscreen Winter Gloves", "sku": "SP-003", "price": "21", "urlKey": "arctic-touchscreen-winter-gloves", "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2514/g8lR0Ity8HcpE20A4yAkX5wvLY5RlTC67NJKyyg6.webp" } },
-              { "node": { "id": "/api/shop/products/2513", "name": "Arctic Bliss Stylish Winter Scarf", "sku": "SP-002", "price": "17", "urlKey": "arctic-bliss-stylish-winter-scarf", "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2513/odMU05kvHJqzuDUdHGy9dlD3qAq1FEUbkQbkg3Wk.webp" } },
-              { "node": { "id": "/api/shop/products/2512", "name": "Arctic Cozy Knit Unisex Beanie", "sku": "SP-001", "price": "14", "urlKey": "arctic-cozy-knit-unisex-beanie", "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2512/Muc0qeWks34MTZaxf38s6DBmfqMqrCxku81Uo8EB.webp" } },
-              { "node": { "id": "/api/shop/products/2511", "name": "Fine Dining Table Reservation", "sku": "FINE-DINING-TABLE-RESERVATION", "price": "200", "urlKey": "fine-dining-table-reservation", "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2511/lw253CbVba9nRZVUGy9atW9t85ADE2UwldssE8t6.webp" } },
-              { "node": { "id": "/api/shop/products/2507", "name": "Professional Photography Session", "sku": "PROFESSIONAL-PHOTOGRAPHY-SESSION", "price": "100", "urlKey": "professional-photography-session", "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2507/1jO3Pb5UA89ZaVsp1cnlICSFgZKlwy6lPlDJynGu.webp" } },
-              { "node": { "id": "/api/shop/products/2506", "name": "Complete Personal Finance Guide (eBook PDF)", "sku": "COMPLETE-PERSONAL-FINANCE-GUIDE-EBOOK", "price": "70", "urlKey": "complete-personal-finance-guide-ebook-pdf", "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2506/XY0sCaNbWfeXDntNFbYnlL6N5uOJ9tfyR7AtntSf.webp" } },
-              { "node": { "id": "/api/shop/products/2505", "name": "HD Streaming Subscription - 1 Month Access", "sku": "HD-STREAMING-SUBSCRIPTION-1-MONTH", "price": "64", "urlKey": "hd-streaming-subscription-1-month-access", "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2505/sCwS1QRNlJHLPjw5UzxYSR21oqYbMvo4UNRYklME.webp" } }
+              {
+                "node": {
+                  "id": "/api/shop/products/2517",
+                  "name": "Arctic Frost Winter Accessories Bundle",
+                  "sku": "BP-001",
+                  "price": 0,
+                  "urlKey": "arctic-frost-winter-accessories-bundle",
+                  "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2517/lW2A3FH3oKBJnnukyUyKUArdrr8dwTJxxDKthSgq.webp"
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2516",
+                  "name": "Arctic Frost Winter Accessories",
+                  "sku": "GP-001",
+                  "price": 0,
+                  "urlKey": "arctic-frost-winter-accessories",
+                  "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2516/5Kgto6KVm6FLMaaDEY6pwCcVoTIhX03D3OGDzwbf.webp"
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2514",
+                  "name": "Arctic Touchscreen Winter Gloves",
+                  "sku": "SP-003",
+                  "price": 21,
+                  "urlKey": "arctic-touchscreen-winter-gloves",
+                  "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2514/g8lR0Ity8HcpE20A4yAkX5wvLY5RlTC67NJKyyg6.webp"
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2513",
+                  "name": "Arctic Bliss Stylish Winter Scarf",
+                  "sku": "SP-002",
+                  "price": 17,
+                  "urlKey": "arctic-bliss-stylish-winter-scarf",
+                  "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2513/odMU05kvHJqzuDUdHGy9dlD3qAq1FEUbkQbkg3Wk.webp"
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2512",
+                  "name": "Arctic Cozy Knit Unisex Beanie",
+                  "sku": "SP-001",
+                  "price": 14,
+                  "urlKey": "arctic-cozy-knit-unisex-beanie",
+                  "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2512/Muc0qeWks34MTZaxf38s6DBmfqMqrCxku81Uo8EB.webp"
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2511",
+                  "name": "Fine Dining Table Reservation",
+                  "sku": "FINE-DINING-TABLE-RESERVATION",
+                  "price": 200,
+                  "urlKey": "fine-dining-table-reservation",
+                  "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2511/lw253CbVba9nRZVUGy9atW9t85ADE2UwldssE8t6.webp"
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2507",
+                  "name": "Professional Photography Session",
+                  "sku": "PROFESSIONAL-PHOTOGRAPHY-SESSION",
+                  "price": 100,
+                  "urlKey": "professional-photography-session",
+                  "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2507/1jO3Pb5UA89ZaVsp1cnlICSFgZKlwy6lPlDJynGu.webp"
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2506",
+                  "name": "Complete Personal Finance Guide (eBook PDF)",
+                  "sku": "COMPLETE-PERSONAL-FINANCE-GUIDE-EBOOK",
+                  "price": 70,
+                  "urlKey": "complete-personal-finance-guide-ebook-pdf",
+                  "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2506/XY0sCaNbWfeXDntNFbYnlL6N5uOJ9tfyR7AtntSf.webp"
+                }
+              },
+              {
+                "node": {
+                  "id": "/api/shop/products/2505",
+                  "name": "HD Streaming Subscription - 1 Month Access",
+                  "sku": "HD-STREAMING-SUBSCRIPTION-1-MONTH",
+                  "price": 64,
+                  "urlKey": "hd-streaming-subscription-1-month-access",
+                  "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2505/sCwS1QRNlJHLPjw5UzxYSR21oqYbMvo4UNRYklME.webp"
+                }
+              }
             ],
             "totalCount": 56
           }
@@ -641,7 +841,7 @@ examples:
                   "id": "/api/shop/products/2500",
                   "name": "Mint Axis Unisex Tailored Blazer",
                   "sku": "MINT-BLAZER-001",
-                  "price": "0",
+                  "price": 0,
                   "urlKey": "mint-axis-unisex-tailored-blazer",
                   "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2500/T97yKJVNKlmi6GXoqKl8FNqfM8115Wxo6jw4WhPF.webp"
                 }
@@ -651,7 +851,7 @@ examples:
                   "id": "/api/shop/products/2495",
                   "name": "Ivory Frost Classic Overcoat",
                   "sku": "IVORY-OVERCOAT-001",
-                  "price": "0",
+                  "price": 0,
                   "urlKey": "ivory-frost-classic-overcoat",
                   "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2495/FFHxE9HE2Ezt9aqvr6s3fPPCc1nrjwMNna1o1wTQ.webp"
                 }
@@ -661,7 +861,7 @@ examples:
                   "id": "/api/shop/products/2493",
                   "name": "Aurora Cream Winter Blazer Coat",
                   "sku": "AURORA-BLAZER-001",
-                  "price": "5000",
+                  "price": 5000,
                   "urlKey": "aurora-cream-winter-blazer-coat",
                   "baseImageUrl": "https://api-demo.bagisto.com/storage/product/2493/wnbCVz0T8R3sxMMlcYsTICoNEj8WK4M3mIL62YgE.webp"
                 }

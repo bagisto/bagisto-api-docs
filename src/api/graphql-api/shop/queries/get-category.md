@@ -307,7 +307,7 @@ examples:
                     "_id": 19,
                     "position": 7,
                     "logoUrl": "https://api-demo.bagisto.com/storage/category/19/pmfWVVuhj7VK4dXFZG1ZlBeaUPwLrE4Ua99oer9l.webp",
-                    "status": "1",
+                    "status": true,
                     "translation": {
                       "name": "Plastic Sofa",
                       "slug": "plastic-sofa"
@@ -320,7 +320,7 @@ examples:
                     "_id": 20,
                     "position": 6,
                     "logoUrl": "https://api-demo.bagisto.com/storage/category/20/WO71UuFFtbSRbjZVr7QUbNuMZM4PRSIAjHSLqUUY.webp",
-                    "status": "1",
+                    "status": true,
                     "translation": {
                       "name": "Wooden Sofa",
                       "slug": "wooden-sofa"
@@ -333,7 +333,7 @@ examples:
                     "_id": 21,
                     "position": 5,
                     "logoUrl": "https://api-demo.bagisto.com/storage/category/21/Q8Z5RUYiBwPVKVkJNJ0XOfWitDiqP7admksTYxKm.webp",
-                    "status": "1",
+                    "status": true,
                     "translation": {
                       "name": "Leather Sofa",
                       "slug": "leather-sofa"
@@ -573,7 +573,7 @@ examples:
                       "slug": "plastic-sofa"
                     },
                     "logoUrl": "https://api-demo.bagisto.com/storage/category/19/pmfWVVuhj7VK4dXFZG1ZlBeaUPwLrE4Ua99oer9l.webp",
-                    "status": "1",
+                    "status": true,
                     "children": {
                       "totalCount": 0
                     }
@@ -589,7 +589,7 @@ examples:
                       "slug": "wooden-sofa"
                     },
                     "logoUrl": "https://api-demo.bagisto.com/storage/category/20/WO71UuFFtbSRbjZVr7QUbNuMZM4PRSIAjHSLqUUY.webp",
-                    "status": "1",
+                    "status": true,
                     "children": {
                       "totalCount": 0
                     }
@@ -605,7 +605,7 @@ examples:
                       "slug": "leather-sofa"
                     },
                     "logoUrl": "https://api-demo.bagisto.com/storage/category/21/Q8Z5RUYiBwPVKVkJNJ0XOfWitDiqP7admksTYxKm.webp",
-                    "status": "1",
+                    "status": true,
                     "children": {
                       "totalCount": 0
                     }

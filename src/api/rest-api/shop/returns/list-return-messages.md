@@ -34,15 +34,18 @@ examples:
       - error: 400 Bad Request
         cause: The return_id parameter is missing
         solution: Provide the numeric id of a return owned by the authenticated customer
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 401 Unauthorized
         cause: Storefront key is missing or invalid
         solution: Provide a valid X-STOREFRONT-KEY header
       - error: 404 Not Found
-        cause: The return does not exist or is not owned by the authenticated customer
+        cause: The return does not exist
         solution: Only return IDs belonging to the logged-in customer can be queried
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # List the Conversation Messages of a Return Request
@@ -94,8 +97,9 @@ The response is a plain JSON array. Each item is a message object.
 | `200 OK` | Messages retrieved. |
 | `400 Bad Request` | `return_id` is missing. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
-| `404 Not Found` | The return does not exist or is not the customer's. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
+| `404 Not Found` | The return does not exist. |
+| `403 Forbidden` | The return belongs to another customer. |
 
 ## Related Resources
 

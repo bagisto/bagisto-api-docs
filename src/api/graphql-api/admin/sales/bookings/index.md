@@ -37,4 +37,4 @@ In the admin, viewing a booking jumps to the underlying order view. The booking 
 | [List bookings](/api/graphql-api/admin/sales/bookings/list) | `adminBookings` query |
 | [Get a single booking](/api/graphql-api/admin/sales/bookings/detail) | `adminBooking(id:)` query |
 
-All Bookings operations require the `sales.bookings.view` permission and an admin Bearer token — see [Authentication](/api/graphql-api/admin/authentication).
+All Bookings operations require the `sales.bookings` permission and an admin Bearer token — see [Authentication](/api/graphql-api/admin/authentication).

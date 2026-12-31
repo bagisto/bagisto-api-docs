@@ -51,8 +51,8 @@ examples:
             "status": 1,
             "draftStatus": null,
             "draftSortOrder": null,
-            "hasDraft": "0",
-            "isPinned": "0",
+            "hasDraft": 0,
+            "isPinned": 0,
             "createdAt": "2024-04-16T21:44:15+05:30",
             "updatedAt": "2026-08-21T18:05:39+05:30",
             "message": null,
@@ -61,14 +61,24 @@ examples:
                 {
                   "node": {
                     "locale": "en",
-                    "options": { "filters": { "sort": "asc", "limit": "10" } },
+                    "options": {
+                      "filters": {
+                        "sort": "asc",
+                        "limit": "10"
+                      }
+                    },
                     "draftOptions": null
                   }
                 },
                 {
                   "node": {
                     "locale": "ar",
-                    "options": { "filters": { "sort": "asc", "limit": "10" } },
+                    "options": {
+                      "filters": {
+                        "sort": "asc",
+                        "limit": "10"
+                      }
+                    },
                     "draftOptions": null
                   }
                 }

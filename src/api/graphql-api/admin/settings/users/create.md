@@ -67,4 +67,4 @@ Creates a new admin user. `name`, `email`, `password`, and `roleId` are required
 
 For field meanings and the delete guards, see the [Users overview](./).
 
-Requires the `settings.users.users.create` permission and an admin Bearer token — see [Authentication](/api/graphql-api/admin/authentication).
+Requires the `settings.users.create` permission and an admin Bearer token — see [Authentication](/api/graphql-api/admin/authentication).

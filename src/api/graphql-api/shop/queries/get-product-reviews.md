@@ -587,6 +587,8 @@ examples:
 
 # List Reviews for a Product
 
+While **Censor Reviewer Name** is on (Configuration → Catalog → Products → Review; core's default), the reviewer's name comes back censored as the storefront shows it, so `John Doe` becomes `J*** D**`. The review's own author still sees their name in full.
+
 ## About
 
 The `productReviews` query retrieves a collection of product reviews with filtering and pagination support. Use this query to:

@@ -88,7 +88,7 @@ Every other field of the type still resolves and reads as it did before the revo
 | Condition | Result |
 |-----------|--------|
 | No token the caller may manage has this id | not-found entry in `errors[]`, `null` in `data` |
-| Another admin's token, without `settings.api.tokens.manage_others` | the same not-found entry |
+| Another admin's token, without `settings.api.tokens.manage_others` | permission entry in `errors[]`; over REST this is `403` |
 | The token is already revoked | a conflict entry in `errors[]`; over REST this is `409` |
 | The role lacks `settings.api.tokens.delete` | permission entry in `errors[]` |
 

@@ -8,7 +8,7 @@ examples:
       PATCH /api/shop/reviews/40
       Content-Type: application/merge-patch+json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
-      Authorization: Bearer 12|Iy8NExampleCustomerAccessToken
+      Authorization: Bearer <accessToken>
 
       {
         "title": "Great air fryer",
@@ -34,8 +34,8 @@ examples:
       - error: 403 Forbidden — This review was not written by you
         cause: The review belongs to another customer, or to a guest
         solution: A review can only be edited by the customer who wrote it
-      - error: 403 Forbidden — Please login to manage your review
-        cause: No customer Bearer token was sent
+      - error: 401 Unauthorized — Please login to manage your review
+        cause: No customer Bearer token was sent, or it has expired
         solution: Log the customer in and retry
       - error: 400 Bad Request — Rating must be between 1 and 5
         cause: rating fell outside 1–5

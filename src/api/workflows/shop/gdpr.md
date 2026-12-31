@@ -30,7 +30,7 @@ flowchart TD
 |---|------|----------|-----------|------|
 | 1 | Raise request | [POST raise](/api/rest-api/shop/gdpr-requests/create-gdpr-request) · [GraphQL](/api/graphql-api/shop/gdpr-requests/mutations/create-gdpr-request) | logged-in customer | Body `{ type: delete \| update, message }` → `201` pending |
 | 2 | List own requests | [GET list](/api/rest-api/shop/gdpr-requests/list-gdpr-requests) · [GraphQL](/api/graphql-api/shop/gdpr-requests/queries/list-gdpr-requests) | logged-in customer | Only yours |
-| 3 | View request | [GET view](/api/rest-api/shop/gdpr-requests/view-gdpr-request) · [GraphQL](/api/graphql-api/shop/gdpr-requests/queries/view-gdpr-request) | one of your requests | `404` if not yours |
+| 3 | View request | [GET view](/api/rest-api/shop/gdpr-requests/view-gdpr-request) · [GraphQL](/api/graphql-api/shop/gdpr-requests/queries/view-gdpr-request) | one of your requests | `403` if not yours, `404` if missing |
 | 4 | Revoke | [POST revoke](/api/rest-api/shop/gdpr-requests/revoke-gdpr-request) · [GraphQL](/api/graphql-api/shop/gdpr-requests/mutations/revoke-gdpr-request) | a pending / processing request | `422` if already resolved |
 | 5 | Delete record | [DELETE request](/api/rest-api/shop/gdpr-requests/delete-gdpr-request) · [GraphQL](/api/graphql-api/shop/gdpr-requests/mutations/delete-gdpr-request) | one of your requests | Removes the request record |
 

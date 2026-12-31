@@ -30,10 +30,13 @@ examples:
         cause: The request is not in a pending or processing state
         solution: Only pending or processing requests can be revoked
       - error: 404 Not Found
-        cause: The request does not exist or is not owned by the authenticated customer
+        cause: The request does not exist
         solution: Only request IDs belonging to the logged-in customer can be revoked
       - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
 ---
 
@@ -93,8 +96,9 @@ If GDPR data requests are disabled in the store's admin configuration, the endpo
 | `200 OK` | Request revoked. |
 | `400 Bad Request` | GDPR is disabled in the store's admin configuration. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
-| `404 Not Found` | The request does not exist or is not owned by the customer. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
+| `404 Not Found` | The request does not exist. |
+| `403 Forbidden` | The request belongs to another customer. |
 | `422 Unprocessable Entity` | The request is not in a `pending` or `processing` state. |
 
 ## Related Resources

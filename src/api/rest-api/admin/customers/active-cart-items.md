@@ -36,6 +36,8 @@ into the draft.
 |----------|--------|
 | `/api/admin/customers/{customer_id}/cart-items` | GET |
 
+Permission: `customers.customers` (the customer menu).
+
 ## Response Fields
 
 Returns the standard `{ data, meta }` envelope. Each row in `data`:

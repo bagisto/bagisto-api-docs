@@ -35,8 +35,11 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: Order with specified ID does not exist or does not belong to the customer
+        cause: Order with specified ID does not exist
         solution: Verify the order ID and ensure it belongs to the authenticated customer
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: NO_ITEMS_ADDED
         cause: No items could be added to cart (all out of stock or unavailable)
         solution: Check product availability - some items may be discontinued or out of stock
@@ -75,8 +78,11 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: Order does not exist or belongs to another customer
+        cause: Order does not exist
         solution: Verify the order ID and ensure it belongs to the authenticated customer
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # Reorder an Order of the Customer
@@ -176,7 +182,7 @@ X-STOREFRONT-KEY: <storefrontKey>
 }
 ```
 
-**Cause**: Order ID doesn't exist or belongs to another customer
+**Cause**: Order ID does not exist (an order of another customer is refused as not authorized)
 
 **Solution**: Verify the order ID and ensure it belongs to the authenticated customer
 

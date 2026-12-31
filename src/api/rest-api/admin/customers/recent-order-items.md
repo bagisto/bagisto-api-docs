@@ -34,6 +34,8 @@ right-sidebar "Recent Order Items" panel on the Create-Order screen.
 |----------|--------|
 | `/api/admin/customers/{customer_id}/recent-order-items` | GET |
 
+Permission: `customers.customers` (the customer menu).
+
 ## Response Fields
 
 Returns the standard `{ data, meta }` envelope. Each row in `data`:

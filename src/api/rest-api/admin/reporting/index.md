@@ -49,4 +49,4 @@ Sales / Customers / Products each expose the same metric in three forms:
 | [Customers](/api/rest-api/admin/reporting/customers) | `GET /api/admin/reporting/customers` (+ `/view`, `/export`) |
 | [Products](/api/rest-api/admin/reporting/products) | `GET /api/admin/reporting/products` (+ `/view`, `/export`) |
 
-Reporting is read-only and requires only an admin Bearer token (no permission gate) — see [Authentication](/api/rest-api/admin/authentication).
+Reporting is read-only. The overview needs the `reporting` permission, and the sales, customers and products reports need `reporting.sales`, `reporting.customers` and `reporting.products`, with an admin Bearer token — see [Authentication](/api/rest-api/admin/authentication).

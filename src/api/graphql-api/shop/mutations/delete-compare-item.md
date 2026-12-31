@@ -57,15 +57,22 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: ITEM_NOT_FOUND
-        cause: Compare item does not exist or belongs to another customer
+        cause: Compare item does not exist
         solution: Use a valid compare item IRI from the compareItems collection query
+      - error: "Unauthorized: Cannot update another customer profile"
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # Remove a Compare Item
 
 ## About
 
-The `deleteCompareItem` mutation removes a product from the authenticated customer's comparison list. Use this mutation to:
+The `deleteCompareItem` mutation removes a product from the authenticated customer's comparison list.
+
+An item that belongs to another customer is refused with `Unauthorized: Cannot update another customer profile`. This differs from the read queries, which answer `You are not authorized to access this resource.`
+
+Use this mutation to:
 
 - Remove individual products from the compare list
 - Implement "Remove from Compare" buttons

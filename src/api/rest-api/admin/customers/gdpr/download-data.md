@@ -67,4 +67,4 @@ See the [GDPR Requests overview](/api/rest-api/admin/customers/gdpr/) for the fu
 
 This covers addresses, orders, reviews, wishlist, and notes. A sub-section that has no rows returns an empty array.
 
-Permission: `customers.gdpr_requests.view`.
+Permission: `customers.gdpr_requests`.

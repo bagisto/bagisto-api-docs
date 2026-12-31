@@ -31,8 +31,8 @@ examples:
       - error: 400 Bad Request
         cause: GDPR is disabled, or type/message is missing or invalid
         solution: Enable GDPR from the admin configuration and send a valid type (delete or update) plus a message
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 401 Unauthorized
         cause: Storefront key is missing or invalid
@@ -103,7 +103,7 @@ If GDPR data requests are disabled in the store's admin configuration, the endpo
 | `201 Created` | Request raised; status is `pending`. |
 | `400 Bad Request` | GDPR is disabled, or `type` / `message` is missing or invalid. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
 | `422 Unprocessable Entity` | Validation failed on `type` or `message`. |
 
 ## Related Resources

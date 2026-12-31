@@ -270,6 +270,7 @@ Authorization: Bearer <accessToken>
 | `billingFirstName` | String | Yes | Billing first name |
 | `billingLastName` | String | Yes | Billing last name |
 | `billingEmail` | String | Yes | Billing email address |
+| `billingVatId` | String | No | Billing VAT id. It is validated against the billing country with the same rule the storefront uses, and a value in the wrong format is rejected. It is saved on the cart's billing address only |
 | `billingAddress` | String | Yes | Billing street address |
 | `billingCity` | String | Yes | Billing city |
 | `billingCountry` | String | Yes | Billing country code (ISO 3166-1 alpha-2) |

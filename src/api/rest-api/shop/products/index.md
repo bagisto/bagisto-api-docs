@@ -34,7 +34,7 @@ Every filter is a query parameter on the listing, and they are **AND-combined** 
 | `sort`, `order` | `name-asc`, `price-desc`, `created_at-desc`, and the rest; or a bare key plus `order`. |
 | `page`, `per_page` | Default 30, capped at 50. |
 
-An unrecognised `sort` token does not error — it silently falls back to the default catalog order, so a typo looks like broken sorting. A filter on an attribute that is not flagged filterable is likewise ignored.
+An unrecognised `sort` token does not error — it silently falls back to the store's default sort (the configured storefront sort, or price, highest first), so a typo looks like broken sorting. A filter on an attribute that is not flagged filterable is likewise ignored.
 
 ## Card Fields Versus Full Detail
 

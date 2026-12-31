@@ -60,7 +60,7 @@ token lifetimes, the configuration fields, API token domain binding and the audi
 
 ::: warning Integration tokens are gone
 The `<id>|<secret>` tokens from *Settings → Integration* no longer exist. Their screens, permission
-modes (`all`, `custom`, `same_as_web`), per-token abilities, IP allowlist, notification emails and
+modes, per-token abilities, IP allowlist, notification emails and
 revoke links were removed, and the upgrade drops their table. Every client has to move to an access
 token from a login, or to an API token issued in *Settings → API Tokens*.
 :::
@@ -263,7 +263,7 @@ query AdminSessions {
 }
 ```
 
-`deleteAdminSession` with an id that is not one of the caller's live sessions answers `404`.
+`deleteAdminSession` with another admin's session id is refused as not authorized (`403` over REST); an id that no live session carries answers not found (`404`).
 These operations, and `updateAdminAccount` below, belong to a person who is signed in: called with
 an API token they are refused with `access_token_required`.
 

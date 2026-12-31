@@ -34,8 +34,11 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: ITEM_NOT_FOUND
-        cause: Wishlist item does not exist or belongs to another customer
+        cause: Wishlist item does not exist
         solution: Use a valid wishlist item numeric _id
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: INVALID_QUANTITY
         cause: Quantity is less than 1 or invalid
         solution: Provide a positive integer quantity

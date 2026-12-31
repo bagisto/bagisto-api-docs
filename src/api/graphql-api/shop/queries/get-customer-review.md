@@ -61,8 +61,11 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: Review with specified ID does not exist or does not belong to the customer
+        cause: Review with specified ID does not exist
         solution: Verify the review ID and ensure it belongs to the authenticated customer
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: MISSING_ID
         cause: Review ID not provided
         solution: Provide a valid review IRI identifier
@@ -119,7 +122,8 @@ X-STOREFRONT-KEY: <storefrontKey>
 |-------|-------|
 | `Unauthenticated` | Missing or invalid Bearer token |
 | `Customer review ID is required` | ID not provided for single-item query |
-| `Customer review with ID ":id" not found` | Review doesn't exist or doesn't belong to the customer |
+| `Customer review with ID ":id" not found` | The review does not exist |
+| `You are not authorized to access this resource.` | The review belongs to another customer |
 
 ## Use Cases
 

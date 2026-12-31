@@ -33,7 +33,7 @@ A fulfilled order runs **Invoice → Ship → (Refund)**; an abandoned one runs 
 | **Refund** | [POST refunds](/api/rest-api/admin/sales/orders/create-refund) | closed / fraud / nothing left to refund / amount-zero / amount-exceeds-max / no permission |
 | **Refund preview** | [POST refunds/preview](/api/rest-api/admin/sales/orders/refund-preview) | same eligibility as refund, but **never writes** — returns the computed totals |
 | **Cancel** | [POST cancel](/api/rest-api/admin/sales/orders/cancel) | closed / fraud / nothing left to cancel (something already fully invoiced or shipped) / no permission |
-| **Add comment** | [POST comments](/api/rest-api/admin/sales/orders/add-comment) · [list](/api/rest-api/admin/sales/orders/list-comments) | none — no permission gate |
+| **Add comment** | [POST comments](/api/rest-api/admin/sales/orders/add-comment) · [list](/api/rest-api/admin/sales/orders/list-comments) | `sales.orders.view` |
 
 ## Theory & Gotchas
 
@@ -43,7 +43,7 @@ A fulfilled order runs **Invoice → Ship → (Refund)**; an abandoned one runs 
 - **Shipment needs stock at the source.** Beyond items-awaiting-shipment, the chosen inventory source must hold enough quantity; otherwise the per-SKU guard rejects. Partial shipments allowed.
 - **Always Refund-Preview first.** `previewAdminRefund` computes subtotal/discount/tax/shipping/grand-total for the requested lines + adjustments without writing — drive the live "Total Refund" widget from it, then call create-refund. Refund needs an un-refunded invoiced amount (an order generally can't be refunded before it's invoiced).
 - **Cancel is early-abort only.** Once anything is fully invoiced or shipped, cancel is refused — use refund instead.
-- **Comments email the customer** when `customerNotified` is true (fires the core notification). No permission gate — matches the admin panel.
+- **Comments email the customer** when `customerNotified` is true (fires the core notification). Adding and listing comments needs `sales.orders.view`, as in the admin panel.
 - **Actions return the refreshed order.** Cancel/invoice/etc. return the full order (same shape as [order detail](/api/rest-api/admin/sales/orders/order-detail)) so the order-view screen refreshes without a follow-up GET. The generated invoice/shipment/refund also appears in its own store-wide menu ([Invoices](/api/rest-api/admin/sales/invoices/) / [Shipments](/api/rest-api/admin/sales/shipments/) / [Refunds](/api/rest-api/admin/sales/refunds/)).
 
 ## GraphQL Notes

@@ -40,7 +40,7 @@ examples:
 
 # Update a Customer
 
-Partial update — send only the fields you want to change. Returns the full customer record (group nested under `group`).
+Partial update — send only the fields you want to change. Returns the full customer record (group nested under `group`). `subscribed_to_news_letter` (boolean) changes the customer's newsletter subscription.
 
 See the [Customers menu overview](/api/rest-api/admin/customers/main/) for the full feature flow.
 

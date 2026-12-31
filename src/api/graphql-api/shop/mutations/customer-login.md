@@ -38,7 +38,7 @@ examples:
               "id": "1",
               "_id": 1,
               "accessToken": "OOxDk2s06JCndg5FHb8WbfF6ZR8jGq23168m9gm37J9Cmz4xah8B8AFK0Cp95x...",
-              "token": "1|xy56RHXcttcDnimTHVEGIeyxzMKAWX6MyICCsZTA7dc...",
+              "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
               "success": true,
               "message": "You have logged in successfully"
             }
@@ -86,7 +86,7 @@ examples:
               "id": "1",
               "_id": 1,
               "accessToken": "OOxDk2s06JCndg5FHb8WbfF6ZR8jGq23168m9gm37J9Cmz4xah8B8AFK0Cp95x...",
-              "token": "1|xy56RHXcttcDnimTHVEGIeyxzMKAWX6MyICCsZTA7dc...",
+              "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
               "success": true,
               "message": "You have logged in successfully"
             }
@@ -142,7 +142,7 @@ Authorization: Bearer <token>
 ```
 e.g.
 ```
-"Authorization": "Bearer 220|KZhQuUwUzb6Z7j....."
+"Authorization": "Bearer <accessToken>"
 ```
 
 ## Error Responses

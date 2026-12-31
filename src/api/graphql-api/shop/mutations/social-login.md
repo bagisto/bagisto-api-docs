@@ -43,7 +43,7 @@ examples:
             "customerSession": {
               "id": "1782",
               "_id": 1782,
-              "token": "1550|1LMsQ6hVh0mZ8b0c2Jit4uVWAShoK8TfeOxnjEmG",
+              "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
               "accessToken": "rjTLsuOsX5qehio2q1cMeMd6TCaIKofwQ4mb7y2zcy0",
               "firstName": "Nadia",
               "lastName": "Rahman",
@@ -99,7 +99,7 @@ examples:
             "customerSession": {
               "id": "1783",
               "_id": 1783,
-              "token": "1551|8b0c2Jit4uVWAShoK8TfeOxnjEmG1LMsQ6hVh0mZ",
+              "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
               "accessToken": "q1cMeMd6TCaIKofwQ4mb7y2zcy0rjTLsuOsX5qehio2",
               "firstName": "Omar",
               "lastName": "Ali",
@@ -155,7 +155,7 @@ examples:
             "customerSession": {
               "id": "1784",
               "_id": 1784,
-              "token": "1552|4uVWAShoK8TfeOxnjEmG1LMsQ6hVh0mZ8b0c2Jit",
+              "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
               "accessToken": "TCaIKofwQ4mb7y2zcy0rjTLsuOsX5qehio2q1cMeMd6",
               "firstName": "Chen",
               "lastName": "Wei",
@@ -287,5 +287,5 @@ Every failure returns `success: false`, a translated `message`, and a stable `co
 Once signed in, send the `token` in the `Authorization` header on authenticated requests:
 
 ```
-"Authorization": "Bearer 1550|1LMsQ6hVh0mZ8b0c2Jit4uVWAShoK8TfeOxnjEmG"
+"Authorization": "Bearer <accessToken>"
 ```

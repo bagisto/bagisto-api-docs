@@ -158,4 +158,4 @@ You don't need to know the translation ID up front — read the parent channel's
 ## Related Resources
 
 - [List Channels and Get One by ID](/api/rest-api/shop/channels/get-channels) — channel codes, locales, and currencies
-- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) — how to dereference the path references in these payloads
+- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-and-linked-resources) — how to dereference the path references in these payloads

@@ -8,7 +8,7 @@ examples:
       DELETE /api/shop/customer/profile
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
-      Authorization: Bearer 12|Iy8NExampleCustomerAccessToken
+      Authorization: Bearer <accessToken>
 
       {
         "password": "current-password"

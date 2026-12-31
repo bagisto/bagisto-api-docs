@@ -18,8 +18,11 @@ examples:
       - error: 403 Forbidden
         cause: access_token_required — the request carried an API token rather than a login session's access token
         solution: Call it with the accessToken of a login session.
+      - error: 403 Forbidden
+        cause: The session belongs to another admin
+        solution: Revoke an id from GET /api/admin/auth/sessions.
       - error: 404 Not Found
-        cause: No live session of the calling admin has this id — it belongs to another admin, was already revoked, or has expired
+        cause: No session has this id — it was already revoked, has expired or never existed
         solution: Re-read GET /api/admin/auth/sessions and revoke an id from that list. Treat it as already done rather than as a failure.
 ---
 
@@ -48,7 +51,7 @@ It is the per-row action beside [the session list](/api/rest-api/admin/auth/list
 | `Authorization` | Yes | `Bearer <accessToken>` — a live session access token of the admin who owns the session |
 | `Accept` | No | `application/json` |
 
-No ACL key is checked, and none is needed: the operation looks for the id **among the caller's own live sessions only**. Another admin's session id is not found rather than refused, so the scoping is the authorization. Revoking another admin's sessions is a different, permission-gated operation under `/api/admin/settings/users/{id}/sessions`.
+No ACL key is checked, and none is needed: the operation acts on **the caller's own sessions only**. Another admin's session id is refused with `403`. Revoking another admin's sessions is a different, permission-gated operation under `/api/admin/settings/users/{id}/sessions`.
 
 An API token is refused with `403 access_token_required`.
 
@@ -73,7 +76,7 @@ The session row is kept, marked revoked with the reason `logout`, and deleted af
 
 ## Treating `404` as Done
 
-A `404` means no live session of this admin has that id. The id may belong to another admin, or the session may have been revoked or have expired since the list was read — a stale list is the common case, not an error in the request.
+A `404` means no session has that id, or it was revoked or expired since the list was read — a stale list is the common case, not an error in the request. An id that belongs to another admin answers `403`.
 
 ```json
 {
@@ -96,7 +99,8 @@ The operation declares these statuses:
 | `401` | `unauthenticated` | The access token is missing or invalid, or its session was revoked. |
 | `401` | `access_token_expired` | The access token passed its expiry — refresh it and retry. |
 | `403` | `access_token_required` | Called with an API token. |
-| `404` | — | No live session of the calling admin has this id. A problem document, with no `error` field. |
+| `403` | — | The session belongs to another admin. |
+| `404` | — | No session has this id. A problem document, with no `error` field. |
 
 The operation declares no `422` and no `400`: the route's digits-only requirement means a malformed id never becomes a validation failure, it simply does not match the route.
 

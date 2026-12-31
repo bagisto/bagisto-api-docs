@@ -8,7 +8,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/stats?type=total-sales&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -42,7 +42,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/stats?type=total-orders&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -75,7 +75,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/stats?type=total-customers&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -108,7 +108,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/stats?type=top-selling-products-by-revenue&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -205,7 +205,7 @@ Figures with a `previous` / `current` / `progress` shape are period comparisons:
 
 ### No View Details, no Export
 
-Unlike the Sales / Customers / Products pages, the Overview endpoint has **no View Details and no Export** — it is a top-line summary only. Reporting requires only authentication; there is no permission gate.
+Unlike the Sales / Customers / Products pages, the Overview endpoint has **no View Details and no Export** — it is a top-line summary only. The Overview needs the `reporting` permission.
 
 ## Response shapes by `type`
 

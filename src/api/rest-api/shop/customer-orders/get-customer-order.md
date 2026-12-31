@@ -155,20 +155,26 @@ examples:
       }
     commonErrors:
       - error: 404 Not Found
-        cause: No such order, or the order belongs to another customer — the two are indistinguishable
+        cause: No such order
         solution: Verify the order ID and ensure it belongs to the authenticated customer
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: 401 Unauthorized
         cause: The X-STOREFRONT-KEY header is missing (missing_key), or the customer token is missing or invalid
         solution: Send a valid storefront key, then log in and send the returned accessToken as Authorization Bearer
       - error: 403 Forbidden
-        cause: The storefront key is invalid or inactive (invalid_key), or no customer token was sent
+        cause: invalid_key - the storefront key is invalid or inactive, or not allowed from this IP address
+        solution: Send a valid key for this channel and check the key's IP allow list.
+      - error: 401 Unauthorized
+        cause: No customer token was sent, or it is unknown, expired or revoked
         solution: Check the storefront key is active, and log in to obtain a customer accessToken
 
 ---
 
 # Get an Order of the Customer
 
-Retrieve detailed information for a specific customer order by its ID. Customers can only access their own orders — requesting another customer's order returns a 404, preventing enumeration attacks.
+Retrieve detailed information for a specific customer order by its ID. Customers can only access their own orders — requesting another customer's order returns a `403`. An order that does not exist returns `404`.
 
 ## Endpoint
 
@@ -313,8 +319,10 @@ A fuller invoice, with its own addresses and a PDF link, is on [Get an Invoice o
 
 | Status | Body `detail` | Cause |
 |--------|---------------|-------|
-| `404` | `Customer order with ID "999999" not found` | No such order, **or** the order belongs to another customer. The two cases are deliberately indistinguishable. |
-| `403` | `Unauthenticated. Please login to perform this action` | The storefront key is invalid or inactive (`invalid_key`), or no customer token was sent. Customer operations answer a missing customer token with `403` rather than `401`. |
+| `404` | `Customer order with ID "999999" not found` | No such order. |
+| `403` | — | The order belongs to another customer. |
+| `403` | `invalid_key` | The storefront key is invalid or inactive, or not allowed from this IP address. |
+| `401` | `Unauthenticated. Please login to perform this action` | No customer token was sent, or it is unknown, expired or revoked. |
 | `401` | — | The `X-STOREFRONT-KEY` header is missing (`missing_key`), or the customer token is present but invalid. |
 
 ## Use Cases

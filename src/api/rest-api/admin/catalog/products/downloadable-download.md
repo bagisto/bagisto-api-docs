@@ -42,5 +42,5 @@ The response is a binary stream, not JSON — send `Accept: application/octet-st
 | HTTP | Cause |
 |------|-------|
 | `401 Unauthorized` | Missing or invalid admin Bearer token. |
-| `403 Forbidden` | Admin role lacks `catalog.products.view`. |
+| `403 Forbidden` | Admin role lacks `catalog.products`. |
 | `404 Not Found` | No stored file for the given product / attribute. |

@@ -27,7 +27,7 @@ examples:
           "permissions": [
             "catalog",
             "catalog.products",
-            "catalog.products.view"
+            "catalog.products"
           ]
         }
       }
@@ -44,7 +44,7 @@ examples:
               "permissions": [
                 "catalog",
                 "catalog.products",
-                "catalog.products.view"
+                "catalog.products"
               ],
               "createdAt": "2026-06-19T17:39:01+05:30",
               "updatedAt": "2026-06-19T17:39:01+05:30"

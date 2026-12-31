@@ -8,7 +8,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/products?type=total-sold-quantities&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -37,7 +37,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/products?type=total-products-added-to-wishlist&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -66,7 +66,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/products?type=top-selling-products-by-revenue&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -113,7 +113,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/products?type=top-selling-products-by-quantity&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -158,7 +158,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/products?type=products-with-most-reviews&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -182,43 +182,13 @@ examples:
         }
       ]
 
-  - id: rest-products-products-with-most-visits
-    title: Products with Most Visits
-    description: Products ranked by storefront visit count. `statistics` is a flat array of `{ visitable_id, name, visits, progress }` rows. Depends on visitor/analytics data — empty on a fresh store.
-    query: |
-      curl -X GET "https://your-domain.com/api/admin/reporting/products?type=products-with-most-visits&start=2026-05-10&end=2026-06-09&channel=default" \
-        -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
-    response: |
-      [
-        {
-          "entity": "products",
-          "type": "products-with-most-visits",
-          "dateRange": { "previous": "10 Apr 2026 - 10 May 2026", "current": "10 May 2026 - 09 Jun 2026" },
-          "statistics": [
-            {
-              "visitable_id": 1184,
-              "name": "Wireless Noise-Cancelling Headphones",
-              "visits": 432,
-              "progress": 64.2
-            },
-            {
-              "visitable_id": 2359,
-              "name": "Horizon Arc 49\" OLED Curved Gaming Monitor",
-              "visits": 281,
-              "progress": 18.9
-            }
-          ]
-        }
-      ]
-
   - id: rest-products-last-search-terms
     title: Last Search Terms
     description: Most recent storefront search terms. `statistics` is a flat array of `{ id, term, results, uses, channel_id, locale }` rows.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/products?type=last-search-terms&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -252,7 +222,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/products?type=top-search-terms&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -286,7 +256,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/products/view?type=top-selling-products-by-revenue&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -329,7 +299,7 @@ examples:
     description: Streams the View Details table as a text/csv attachment (the "Export" button). Send Accept text/csv. Only format=csv is accepted; any other value returns 422.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/products/export?type=top-selling-products-by-revenue&format=csv&start=2026-05-10&end=2026-06-09&channel=default" \
-        -H "Authorization: Bearer <id>|<token>" \
+        -H "Authorization: Bearer <access_token>" \
         -H "Accept: text/csv" \
         -o products-report.csv
     response: |
@@ -342,7 +312,7 @@ examples:
     description: Streams the View Details table as a text/csv attachment (the "Export" button). Send Accept text/csv. Only format=xlsx is accepted; any other value returns 422.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/products/export?type=top-selling-products-by-revenue&format=xlsx&start=2026-05-10&end=2026-06-09&channel=default" \
-        -H "Authorization: Bearer <id>|<token>" \
+        -H "Authorization: Bearer <access_token>" \
         -H "Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" \
         -o products-report.xlsx
     response: |
@@ -403,7 +373,6 @@ Figures with a `previous` / `current` / `progress` shape are period comparisons:
 | `top-selling-products-by-revenue` | array | rows of `{ id, name, price, formatted_price, revenue, formatted_revenue, progress, images: [{id,type,path,product_id,position,url}] }` |
 | `top-selling-products-by-quantity` | array | rows of `{ id, name, price, formatted_price, total_qty_ordered, progress, images: [{id,type,path,product_id,position,url}] }` |
 | `products-with-most-reviews` | array | rows of `{ product_id, product_name, reviews, progress }` |
-| `products-with-most-visits` | array | rows of `{ visitable_id, name, visits, progress }` |
 | `last-search-terms` | array | rows of `{ id, term, results, uses, channel_id, locale }` |
 | `top-search-terms` | array | rows of `{ id, term, results, uses, channel_id, locale }` |
 
@@ -433,10 +402,6 @@ Figures with a `previous` / `current` / `progress` shape are period comparisons:
 
 `statistics` is an **array**. Each row: `product_id`, `product_name`, `reviews` (count in the window), `progress`.
 
-### `products-with-most-visits`
-
-`statistics` is an **array**. Each row: `visitable_id`, `name`, `visits`, `progress`. Visit figures depend on the Bagisto visitor/analytics tables being populated; on a fresh store this report is **empty**.
-
 ### `last-search-terms`
 
 `statistics` is an **array** of the most recent storefront searches. Each row: `id`, `term`, `results` (matches returned), `uses` (times searched), `channel_id`, `locale`.
@@ -460,7 +425,7 @@ This is the expanded, row-by-row view; the summary stats endpoint returns the ro
 
 `?format=` accepts `csv` (the default), `xls` and `xlsx` — any other value returns HTTP **422**. Send an `Accept` header matching the format: `text/csv`, `application/vnd.ms-excel` or `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`.
 
-Both **View Details** and **Export** require only authentication; reporting has no permission gate.
+Both **View Details** and **Export** need the `reporting.products` permission.
 
 ## Errors
 

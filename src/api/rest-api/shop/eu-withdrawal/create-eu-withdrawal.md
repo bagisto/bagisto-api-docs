@@ -37,15 +37,18 @@ examples:
       - error: 400 Bad Request
         cause: order_id is missing
         solution: Provide the numeric ID of one of your own orders
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 401 Unauthorized
         cause: Storefront key is missing or invalid
         solution: Provide a valid X-STOREFRONT-KEY header
       - error: 404 Not Found
-        cause: The order is not the customer's, or the channel does not have EU withdrawal enabled
-        solution: File only against your own orders on an EU-withdrawal-enabled channel
+        cause: The order does not exist, or the channel does not have EU withdrawal enabled
+        solution: File only against an existing order on an EU-withdrawal-enabled channel
+      - error: 403 Forbidden
+        cause: The order belongs to another customer
+        solution: Use an id from this customer's own order list
 ---
 
 # File a Withdrawal Declaration as a Customer
@@ -116,8 +119,9 @@ This endpoint requires an authenticated customer — send the storefront key and
 | `201 Created` | Declaration filed (or the existing one returned); status is `received`. |
 | `400 Bad Request` | `order_id` is missing. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
-| `404 Not Found` | The order is not the customer's, or the channel does not have EU withdrawal enabled. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
+| `404 Not Found` | The order does not exist, or the channel does not have EU withdrawal enabled. |
+| `403 Forbidden` | The order belongs to another customer. |
 | `422 Unprocessable Entity` | Validation failed on the request body. |
 
 ## Related Resources

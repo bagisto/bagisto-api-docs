@@ -55,7 +55,10 @@ examples:
       ]
     commonErrors:
       - error: 403 Forbidden
-        cause: The storefront key is invalid or inactive (invalid_key), or no customer token was sent
+        cause: invalid_key - the storefront key is invalid or inactive, or not allowed from this IP address
+        solution: Send a valid key for this channel and check the key's IP allow list.
+      - error: 401 Unauthorized
+        cause: No customer token was sent, or it is unknown, expired or revoked
         solution: Check the storefront key is active, and log in to obtain a customer accessToken
       - error: 401 Unauthorized
         cause: The X-STOREFRONT-KEY header is missing (missing_key), or the customer token is missing or invalid

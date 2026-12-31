@@ -8,7 +8,7 @@ examples:
       POST /api/shop/cart/merge
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
-      Authorization: Bearer 867|DlQxl04kMnUjSpduZpd2gaVWX8oi3vvGY3RZn4pE
+      Authorization: Bearer <accessToken>
 
       {
         "guest_cart_token": "62f2b3f5-a455-4c78-93ba-eabca63d32ec"

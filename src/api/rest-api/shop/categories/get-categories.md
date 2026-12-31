@@ -251,7 +251,7 @@ Two things differ from what a client might assume: `children` and `translations`
 | `metaDescription`| string  | SEO meta description                              |
 | `metaKeywords`   | string  | SEO meta keywords                                 |
 
-See [IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) for how to dereference the IRI fields.
+See [IRIs & HATEOAS](/api/rest-api/introduction#iris-and-linked-resources) for how to dereference the IRI fields.
 
 ## Category Attribute Filters
 
@@ -315,4 +315,4 @@ Full parameter reference is on [Search Products](/api/rest-api/shop/products/sea
 
 - [Get Hierarchical Category Tree Structure](/api/rest-api/shop/categories/get-category-tree) — hierarchical tree response
 - [List Products with Search, Filters, Sorting and Pagination](/api/rest-api/shop/products/get-products) — pass `?category_id=N` to filter by category
-- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) — how to dereference the path references in these payloads
+- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-and-linked-resources) — how to dereference the path references in these payloads

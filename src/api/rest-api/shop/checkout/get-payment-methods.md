@@ -39,7 +39,7 @@ examples:
       - error: 403 Forbidden
         cause: The storefront key is invalid, inactive, or not allowed from this IP address
         solution: Send a valid storefront API key from an allowed address.
-      - error: 404 Not Found
+      - error: 401 Unauthorized
         cause: No bearer token was sent, or it names no cart
         solution: Create a cart and add an item, then send its cartToken as the bearer token.
 
@@ -57,7 +57,7 @@ GET /api/shop/cart/payment-methods
 
 Reading the list and saving a choice share this path: a `GET` lists the methods, and a `POST` to the same path is the setter — see [Select the Payment Method](/api/rest-api/shop/checkout/set-payment-method).
 
-A missing or unknown bearer token answers `404`, not `401` — the storefront key alone is not enough to read the list, because the methods are those available for a particular cart.
+A missing or unknown bearer token answers `401` — the storefront key alone is not enough to read the list, because the methods are those available for a particular cart.
 
 ## Request Headers
 

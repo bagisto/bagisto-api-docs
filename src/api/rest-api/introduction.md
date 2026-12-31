@@ -180,7 +180,7 @@ A storefront key is not a customer credential. Routes scoped to a signed-in cust
 - `POST /api/shop/cart` sent without an `Authorization` header returns a guest `cartToken`; send that
   as the bearer on cart and checkout calls.
 
-The response field `apiToken` is a device push token, not a credential. Full detail is on
+The login answer carries `accessToken` and `refreshToken`. The legacy `apiToken` field is no longer returned. Full detail is on
 [Authentication](/api/rest-api/authentication).
 
 ### `X-Locale`, `X-Channel` and `X-Currency`

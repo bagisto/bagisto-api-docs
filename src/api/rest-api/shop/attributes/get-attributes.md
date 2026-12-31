@@ -200,7 +200,7 @@ Both endpoints return the same shape — the collection wraps an array of these 
 | `createdAt`, `updatedAt` | string (ISO-8601) | Timestamps                                                                                   |
 | `options`           | array                 | Inline list of `AttributeOption` objects (empty for non-select types)                        |
 | `translation`       | object \| null        | Translation for the current request locale (`{ id, attributeId, locale, name }`)             |
-| `translations`      | array of IRI strings  | Links to all locale translations — see [IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) |
+| `translations`      | array of IRI strings  | Links to all locale translations — see [IRIs & HATEOAS](/api/rest-api/introduction#iris-and-linked-resources) |
 
 ### Embedded `options[]`
 
@@ -236,4 +236,4 @@ For non-select types (`text`, `textarea`, `boolean`, `price`, `date`, …), `opt
 - [Attribute Options](/api/rest-api/shop/attributes/get-attribute-options) — the flat collection of every option row
 - [Attribute Translations](/api/rest-api/shop/attributes/get-attribute-translations) — localised attribute labels, keyed by locale
 - [List Products with Search, Filters, Sorting and Pagination](/api/rest-api/shop/products/get-products) — pass `?<attribute_code>=<option_id>` to filter
-- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) — how to dereference the path references in these payloads
+- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-and-linked-resources) — how to dereference the path references in these payloads

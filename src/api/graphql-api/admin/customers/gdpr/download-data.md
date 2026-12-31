@@ -89,6 +89,6 @@ Returns an ad-hoc JSON export of every table that references the customer — pr
 
 The `data` field is a JSON value — query it bare (no sub-selection).
 
-Permission: `customers.gdpr_requests.view`.
+Permission: `customers.gdpr_requests`.
 
 See the [GDPR overview](/api/graphql-api/admin/customers/gdpr/) for how requests are processed.

@@ -61,7 +61,7 @@ examples:
       - error: Nothing to ship (422)
         cause: No item has `qty_to_ship > 0` and is stockable
         solution: All shippable items are already shipped
-      - error: No permission (422)
+      - error: No permission (403)
         cause: Admin role lacks `sales.shipments.create`
         solution: Grant the role the `sales.shipments.create` permission
       - error: Source required (422)
@@ -121,7 +121,7 @@ can't be created for more component stock than is physically available.
 | 422  | `bagistoapi::app.admin.order.actions.shipment.closed` | Closed orders cannot be shipped. |
 | 422  | `bagistoapi::app.admin.order.actions.shipment.fraud` | Fraud orders cannot be shipped. |
 | 422  | `bagistoapi::app.admin.order.actions.shipment.nothing-to-ship` | There is nothing to ship on this order. |
-| 422  | `bagistoapi::app.admin.order.actions.shipment.no-permission` | You do not have permission to ship orders. |
+| 403  | `bagistoapi::app.admin.order.actions.shipment.no-permission` | You do not have permission to ship orders. |
 | 422  | `bagistoapi::app.admin.order.actions.shipment.source-required` | Inventory source is required. |
 | 422  | `bagistoapi::app.admin.order.actions.shipment.items-required` | At least one item with a positive quantity is required. |
 | 422  | `bagistoapi::app.admin.order.actions.shipment.qty-exceeds` | Requested quantity (`:requested`) exceeds available quantity (`:available`) for SKU `:sku`. |

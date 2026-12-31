@@ -159,7 +159,7 @@ The row is deliberately nine fields — no variants, bundle options, images arra
 
 Two fields behave unlike their storefront counterparts:
 
-- **`status` and `price` are typed numbers here**, not strings. Elsewhere in the admin catalog schema the same concepts arrive as strings — do not share a parsing helper between this query and `adminCatalogProducts`.
+- **`status` and `price` are typed numbers here.** On `adminCatalogProducts` the same `price` arrives as a string — do not share a parsing helper between this query and `adminCatalogProducts`.
 - **`baseImageUrl` is never null.** A product without an image gets the theme's placeholder URL, so an "is there an image?" check on this field always says yes.
 
 ## How It Differs From the Storefront Query

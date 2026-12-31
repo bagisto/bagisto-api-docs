@@ -20,7 +20,6 @@ The `statistics` payload **changes shape per `type`** — sometimes an object, s
 | **Today's Details** + today's order list | `today` | object |
 | **Stock Threshold** product list | `stock-threshold-products` | array |
 | **Store Stats** sales chart | `total-sales` | object (with `over_time` series) |
-| **Visitors** chart | `total-visitors` | object (with `over_time` series) |
 | **Top Selling Products** list | `top-selling-products` | array |
 | **Customer With Most Sales** list | `top-customers` | array |
 
@@ -40,4 +39,4 @@ The camelCase `dateRange` field returns **`null`** over GraphQL in this build; `
 
 The Dashboard is read-only — there are no mutations on this menu. For deeper, dedicated sales / customer / product reports, see [Reporting](/api/graphql-api/admin/reporting/).
 
-All Dashboard queries require only an admin Bearer token (no permission gate) — see [Authentication](/api/graphql-api/admin/authentication).
+All Dashboard queries require the `dashboard` permission and an admin Bearer token — see [Authentication](/api/graphql-api/admin/authentication).

@@ -19,15 +19,15 @@ New reviews are stored as `pending` and are excluded from the default product li
 
 | Status | Meaning | Where it shows |
 |--------|---------|----------------|
-| `pending` | Just submitted, awaiting moderation | Absent from the default product listing; fetch it with `?status=pending`, or from [Customer Reviews](/api/rest-api/shop/customer-reviews/get-customer-reviews) |
+| `pending` | Just submitted, awaiting moderation | Absent from the product listing; read it from [Customer Reviews](/api/rest-api/shop/customer-reviews/get-customer-reviews) |
 | `approved` | Published by an admin | The default listing, and the only status a single review by ID is served under |
-| `disapproved` | Reviewed and rejected | Nowhere on the storefront — `status` takes `approved` or `pending` only |
+| `disapproved` | Reviewed and rejected | Nowhere on the storefront |
 
 The status is `disapproved`, not "rejected". Editing an approved review does **not** send it back for moderation — the text changes and the review stays live.
 
 ## Reading Reviews
 
-The per-product listing defaults to approved only, and takes one `status` value plus one `rating` at a time; combining them narrows further. Rows come back oldest-first by id, with no sort parameter, so a "most recent" widget has to request the last page or reverse the array. The count is in `X-Total-Count`, since the body is one page of up to 50.
+The per-product listing returns approved reviews only, and takes one `rating` filter. Rows come back oldest-first by id, with no sort parameter, so a "most recent" widget has to request the last page or reverse the array. The count is in `X-Total-Count`, since the body is one page of up to 50.
 
 There is no aggregate endpoint — no average rating, no per-star counts. A rating histogram means one call per star value, reading `X-Total-Count` off each.
 
@@ -51,7 +51,7 @@ A shopper's review history is a separate menu — [Customer Reviews](/api/rest-a
 
 | Operation | Method & Path | Description |
 |-----------|---------------|-------------|
-| [List Reviews for a Product](/api/rest-api/shop/product-reviews/get-product-reviews) | `GET /api/shop/products/{product_id}/reviews` | List a product's reviews. Approved only unless `?status=` says otherwise. |
+| [List Reviews for a Product](/api/rest-api/shop/product-reviews/get-product-reviews) | `GET /api/shop/products/{product_id}/reviews` | List a product's approved reviews. |
 | [Get a Single Product Review by ID](/api/rest-api/shop/product-reviews/get-product-review) | `GET /api/shop/reviews/{id}` | A single approved review by ID. |
 | [Create a Product Review](/api/rest-api/shop/product-reviews/create-product-review) | `POST /api/shop/reviews` | Submit a review. The product goes in the body, not the path. |
 | [Update an Existing Product Review](/api/rest-api/shop/product-reviews/update-product-review) | `PATCH /api/shop/reviews/{id}` | Edit the customer's own review. Requires `application/merge-patch+json`. |

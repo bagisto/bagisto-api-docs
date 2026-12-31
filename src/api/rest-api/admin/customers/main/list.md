@@ -44,6 +44,8 @@ Mirrors the admin **Customers → Customers** datagrid. Each row carries the cus
 
 See the [Customers menu overview](/api/rest-api/admin/customers/main/) for the full feature flow.
 
+Requires the `customers.customers` permission.
+
 ## Endpoint
 
 | Endpoint | Method |

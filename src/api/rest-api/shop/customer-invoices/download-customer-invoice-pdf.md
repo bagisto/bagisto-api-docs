@@ -19,7 +19,10 @@ examples:
         cause: No invoice of the customer's orders has this id
         solution: Verify the invoice ID and ensure it belongs to the authenticated customer's orders
       - error: 403 Forbidden
-        cause: The storefront key is invalid (invalid_key), or no customer token was sent
+        cause: invalid_key - the storefront key is invalid or inactive, or not allowed from this IP address
+        solution: Send a valid key for this channel and check the key's IP allow list.
+      - error: 401 Unauthorized
+        cause: No customer token was sent, or it is unknown, expired or revoked
         solution: Check the storefront key is active, and log in to obtain a customer accessToken
       - error: 401 Unauthorized
         cause: The X-STOREFRONT-KEY header is missing (missing_key)
@@ -82,7 +85,8 @@ curl -X GET "https://api-demo.bagisto.com/api/shop/customer-invoices/1/pdf" \
 | Status | Body `detail` | Cause |
 |--------|---------------|-------|
 | `404` | `Customer invoice with ID "999999" not found` | No invoice of the customer's orders has this id. |
-| `403` | `Unauthenticated. Please login to perform this action` | The storefront key is invalid (`invalid_key`), or no customer token was sent. |
+| `403` | `invalid_key` | The storefront key is invalid or inactive, or not allowed from this IP address. |
+| `401` | `Unauthenticated. Please login to perform this action` | No customer token was sent, or it is unknown, expired or revoked. |
 | `401` | — | The `X-STOREFRONT-KEY` header is missing (`missing_key`). |
 
 An error answers with JSON even though the success path is binary, so branch on the status code before writing the body to a file.

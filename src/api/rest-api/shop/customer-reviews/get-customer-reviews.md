@@ -31,7 +31,10 @@ examples:
         cause: The X-STOREFRONT-KEY header is missing, or the customer token is missing, invalid or expired
         solution: Send the storefront key, and a current accessToken — refresh it with POST /api/shop/customer/refresh when the error is access_token_expired
       - error: 403 Forbidden
-        cause: The storefront key is invalid or inactive, or no customer is authenticated — this operation answers a missing customer token with 403 rather than 401
+        cause: invalid_key - the storefront key is invalid or inactive, or not allowed from this IP address
+        solution: Send a valid key for this channel and check the key's IP allow list.
+      - error: 401 Unauthorized
+        cause: No customer token was sent, or it is unknown, expired or revoked
         solution: Provide a valid X-STOREFRONT-KEY header and log the customer in
 
 ---

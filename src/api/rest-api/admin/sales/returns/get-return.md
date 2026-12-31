@@ -38,8 +38,8 @@ examples:
         "images": [
           {
             "id": 5,
-            "path": "rma/12/damage-front.png",
-            "url": "https://example.com/storage/rma/12/damage-front.png"
+            "path": "rmas/12/images/damage-front.png",
+            "url": "https://example.com/api/admin/rma/requests/images/5"
           }
         ],
         "availableStatuses": [

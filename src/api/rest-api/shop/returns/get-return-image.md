@@ -22,7 +22,10 @@ examples:
         cause: missing_key — the X-STOREFRONT-KEY header was not sent
         solution: Send a valid storefront API key for this channel.
       - error: 403 Forbidden
-        cause: invalid_key — the storefront key is invalid or inactive; or no customer token was sent, which answers "Unauthenticated. Please login to perform this action"
+        cause: invalid_key - the storefront key is invalid or inactive, or not allowed from this IP address
+        solution: Send a valid key for this channel and check the key's IP allow list.
+      - error: 401 Unauthorized
+        cause: No customer token was sent, or it is unknown, expired or revoked
         solution: Send both a valid storefront key and the customer Bearer token.
       - error: 404 Not Found
         cause: No image on this customer's own returns carries that id, or the stored file has gone missing
@@ -51,8 +54,7 @@ with the request.
 
 This endpoint requires an authenticated customer — send the storefront key and a customer Bearer
 token. See the [Authentication](/api/rest-api/authentication) page. The image must belong to a
-return of that customer's own orders; one on another customer's return answers `404` rather than
-`403`, so a client cannot probe for other shoppers' ids.
+return of that customer's own orders; one on another customer's return answers `403`.
 
 ## Path Parameters
 
@@ -92,8 +94,10 @@ The operation declares these statuses:
 | Status | Meaning |
 |--------|---------|
 | `401 Unauthorized` | `missing_key` — no `X-STOREFRONT-KEY` header. |
-| `403 Forbidden` | `invalid_key` — the storefront key is invalid or inactive. The same status, as a problem document with `detail` `Unauthenticated. Please login to perform this action`, means no customer token was sent. |
-| `404 Not Found` | No image with that id on the customer's own returns, or its stored file is missing. `detail` is `Return image not found.` |
+| `403 Forbidden` | `invalid_key` — the storefront key is invalid or inactive. |
+| `401 Unauthorized` | No customer token was sent, or it is unknown, expired or revoked. |
+| `404 Not Found` | No image with that id, or its stored file is missing. `detail` is `Return image not found.` |
+| `403 Forbidden` | The image is on another customer's return. |
 
 ```json
 {
@@ -104,9 +108,9 @@ The operation declares these statuses:
 }
 ```
 
-`404` covers four distinct cases on purpose — an unknown id, an image on someone else's return, a row
-whose `path` is empty, and a file that is no longer on either disk. A client cannot tell them apart,
-and should treat all four as "this photo is not available".
+`404` covers three cases — an unknown id, a row whose `path` is empty, and a file that is no longer on
+either disk. A client cannot tell them apart, and should treat all three as "this photo is not
+available". An image on another customer's return answers `403`.
 
 ## Best Practices
 

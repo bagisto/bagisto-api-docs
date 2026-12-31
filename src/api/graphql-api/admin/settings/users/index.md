@@ -52,4 +52,4 @@ A separate [Delete My Account](./delete-self) mutation lets an admin remove **th
 | [Delete admin user](./delete) | `deleteAdminSettingsUser` mutation |
 | [Delete my account](./delete-self) | `deleteAdminAccount` mutation |
 
-Permissions: `settings.users.users.create` / `.edit` / `.delete`.
+Permissions: `settings.users.create` / `.edit` / `.delete`.

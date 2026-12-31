@@ -8,7 +8,7 @@ examples:
       POST /api/shop/wishlists/toggle
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
-      Authorization: Bearer 12|Iy8NExampleCustomerAccessToken
+      Authorization: Bearer <accessToken>
 
       {
         "productId": 126
@@ -32,8 +32,8 @@ examples:
       - error: 422 Unprocessable Entity — Product not found
         cause: No product carries that ID
         solution: Use an ID returned by the product endpoints
-      - error: 403 Forbidden
-        cause: No customer Bearer token was sent
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it has expired
         solution: Log the customer in; guests cannot hold a wishlist
 
   - id: toggle-wishlist-remove
@@ -43,7 +43,7 @@ examples:
       POST /api/shop/wishlists/toggle
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
-      Authorization: Bearer 12|Iy8NExampleCustomerAccessToken
+      Authorization: Bearer <accessToken>
 
       {
         "productId": 126

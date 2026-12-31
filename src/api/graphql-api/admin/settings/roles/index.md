@@ -28,7 +28,7 @@ A **role** is a named bundle of permissions assigned to admin users. It controls
 
 ### `permissions` — the key list
 
-For a `custom` role this is a **string array** of permission keys. Keys are hierarchical and dotted — a menu key (`catalog`), a sub-menu key (`catalog.products`), and per-action keys under it (`catalog.products.create`, `catalog.products.edit`, `catalog.products.delete`, `catalog.products.view`). To grant an action you typically include its key together with its parent menu/sub-menu keys. A `custom` role can hold well over a hundred keys.
+For a `custom` role this is a **string array** of permission keys. Keys are hierarchical and dotted — a menu key (`catalog`), a sub-menu key (`catalog.products`), and per-action keys under it (`catalog.products.create`, `catalog.products.edit`, `catalog.products.delete`). To grant an action you typically include its key together with its parent menu/sub-menu keys. A `custom` role can hold well over a hundred keys.
 
 ## Create, update & delete
 

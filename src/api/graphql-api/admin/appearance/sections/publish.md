@@ -71,7 +71,7 @@ Promotes every staged edit of a theme and channel — content in all locales, on
 
 - **Publishing is per theme and channel, not per section.** A half-finished section staged in the same channel goes live too — stage it off first.
 - **An empty `sectionIds` is a success**, meaning nothing was staged.
-- **Publishing clears the drafts** — `hasDraft` returns to `"0"` and the staged columns are emptied.
+- **Publishing clears the drafts** — `hasDraft` returns to `0` and the staged columns are emptied.
 
 ## Permissions
 

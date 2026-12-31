@@ -27,4 +27,4 @@ Returns `404` when no error report exists for the import.
 
 Binary file downloads are not available over GraphQL.
 
-Permission: `settings.data_transfer.imports.view`.
+Permission: `settings.data_transfer.imports.import`.

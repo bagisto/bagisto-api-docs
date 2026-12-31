@@ -45,7 +45,7 @@ examples:
 Adds a comment to an order. When `customerNotified=true`, the customer is sent a
 notification email with the comment.
 
-**No permission gate** — any authenticated admin can add a comment.
+Requires the `sales.orders.view` permission. A role without it is refused with `403`.
 
 ## Endpoint
 

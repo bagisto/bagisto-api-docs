@@ -113,7 +113,7 @@ Three details worth copying from that:
 - **The refresh call sends no bearer.** It needs the storefront key and the refresh token, nothing
   else — hence `anonymous: true`.
 - **Use `accessToken`.** The login answer also carries `token` (the same JWT, kept as an alias for
-  one release) and `apiToken` (a device push token, not a credential).
+  one release). The legacy `apiToken` field is no longer returned.
 
 If a refresh answers `401 refresh_token_invalid`, the session is over — clear both tokens and send the
 shopper back to sign-in. A `429 too_many_refresh_requests` means too many refreshes in one session

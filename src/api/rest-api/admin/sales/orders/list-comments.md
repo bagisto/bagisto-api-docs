@@ -53,6 +53,8 @@ examples:
 Returns all comments on an order, newest first, in the standard admin
 `{ data, meta }` envelope.
 
+Requires the `sales.orders.view` permission.
+
 ## Endpoint
 
 | Endpoint | Method |

@@ -209,14 +209,14 @@ examples:
       }
     commonErrors:
       - error: 401 Unauthorized
-        cause: Missing cart/customer token
+        cause: Missing cart/customer token, or an unknown or spent guest cart token (for example after its order was placed)
         solution: Create a guest cart with POST /api/shop/cart and send its cartToken as a Bearer token (or log a customer in and send their token).
       - error: 400 Bad Request
         cause: An inactive or out-of-stock item was requested (e.g. a grouped/bundle child)
         solution: Choose products that are active and in stock.
-      - error: 422 Validation Error
-        cause: Quantity below 1, or required options missing for the product type
-        solution: Send a valid quantity and the option fields required by the product type (see below).
+      - error: 400 Bad Request
+        cause: Quantity below 1, required options missing for the product type, or not enough stock
+        solution: Send the option fields required by the product type (see below), or a quantity that is in stock.
   - id: add-customizable
     title: Simple Product - Customizable Options
     description: Add a product with customizable options. Options 9 and 10 are selects (value ids). Option 11 is a file type — its value is a token from the upload endpoint (upload the file first, then pass the token). See the Customizable options section below.
@@ -281,7 +281,7 @@ examples:
         "message": "Product added to cart successfully."
       }
     commonErrors:
-      - error: 422 Validation Error
+      - error: 400 Bad Request
         cause: A required customizable option was omitted
         solution: Include every option whose isRequired is true (from the product's customizableOptions)
 
@@ -340,7 +340,7 @@ Send the selections as `customizableOptions` — a map of option `id` → an **a
 "customizableOptions": { "9": [9], "10": [12] }
 ```
 
-Option `9` (Weight) → value `9` (1kg); option `10` (Flavour) → value `12` (Pineapple). The array form supports multi-select; for a text/textarea option the array holds the entered string. Include every option whose `isRequired` is `true`, or the request returns `422`. The chosen values come back on the cart item's `options` so you can show them on the cart page.
+Option `9` (Weight) → value `9` (1kg); option `10` (Flavour) → value `12` (Pineapple). The array form supports multi-select; for a text/textarea option the array holds the entered string. Include every option whose `isRequired` is `true`, or the request returns `400`. The chosen values come back on the cart item's `options` so you can show them on the cart page.
 
 #### File-type customizable options
 

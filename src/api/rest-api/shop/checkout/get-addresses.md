@@ -44,7 +44,7 @@ examples:
       - error: Every address field reads null
         cause: No address has been saved on this cart yet
         solution: Save one with Save the Billing and Shipping Addresses; an unsaved address is a 200 with null fields, not an error
-      - error: 404 Not Found
+      - error: 401 Unauthorized
         cause: The bearer token names no cart
         solution: Create a cart and add an item before starting checkout
       - error: 401 Unauthorized
@@ -108,7 +108,7 @@ Before the address step runs, the fields read `null` rather than the call failin
 
 - **Read the `billing*` and `shipping*` fields directly** — they are one flat object, so there is no list to index into and no `addressType` to switch on.
 - **Treat all-`null` fields as "step not done"** — that is a normal state before the address is saved, not an error.
-- **Expect `404` for a token that names no cart** — an expired or wrong cart token is not a `401`.
+- **Expect `401` for a token that names no cart** — an unknown or spent guest cart token ends that cart, so create a new one.
 
 ## Related Resources
 

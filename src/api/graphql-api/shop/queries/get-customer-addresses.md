@@ -442,8 +442,11 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: Item not found
-        cause: Address ID does not exist or does not belong to the authenticated customer
+        cause: Address ID does not exist
         solution: Verify the address ID and ensure it belongs to the logged-in customer
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 
   - id: get-customer-addresses-with-company
     title: Addresses with Company & VAT Details
@@ -737,7 +740,8 @@ The response shape matches a single `node` from `customerAddresses` (same fields
 ### Error Responses
 
 - **Unauthenticated** — Missing or invalid Bearer token.
-- **Item not found** — The address does not exist or does not belong to the authenticated customer.
+- **Item not found** — The address does not exist.
+- **Not authorized** — The address belongs to another customer: `You are not authorized to access this resource.`
 
 ## Related Documentation
 

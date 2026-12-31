@@ -32,6 +32,8 @@ The products the customer has added to their compare list. Right-sidebar panel o
 |----------|--------|
 | `/api/admin/customers/{customer_id}/compare-items` | GET |
 
+Permission: `customers.customers` (the customer menu).
+
 ## Response Fields
 
 Returns the standard `{ data, meta }` envelope. Each row in `data`:

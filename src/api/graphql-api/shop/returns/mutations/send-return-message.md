@@ -55,8 +55,11 @@ examples:
         cause: Missing or invalid customer Bearer token
         solution: Log in and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: The return does not exist or is not owned by the authenticated customer
+        cause: The return does not exist
         solution: Only return IDs belonging to the logged-in customer can be messaged
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # Send a Return Message
@@ -85,7 +88,7 @@ This mutation requires an authenticated customer — send the storefront key and
 | `customerReturnMessage.message` | `String!` | The message text. |
 | `customerReturnMessage.isAdmin` | `Boolean!` | `false` — the message was sent by the customer. |
 | `customerReturnMessage.attachment` | `String` | File name as the customer uploaded it, or `null` when the message has no attachment. |
-| `customerReturnMessage.attachmentUrl` | `String` | Public URL of the attachment, or `null`. |
+| `customerReturnMessage.attachmentUrl` | `String` | URL of the attachment, `GET /api/shop/return-messages/{id}/attachment`, which needs the customer access token and the storefront key, or `null`. |
 | `customerReturnMessage.createdAt` | `DateTime!` | Message timestamp. |
 
 ## Attaching a File
@@ -95,7 +98,7 @@ A binary part cannot travel in a JSON GraphQL request, so a message that carries
 ```bash
 curl -X POST "https://your-store.com/api/shop/return-messages" \
   -H "X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy" \
-  -H "Authorization: Bearer 438|aSV6JyFn299xuoR6wr5KKOodyIlMA26h0IgHiqLW" \
+  -H "Authorization: Bearer <accessToken>" \
   -F "return_id=12" \
   -F "message=Photo of the broken zipper" \
   -F "file=@/home/john/Pictures/zipper.png"

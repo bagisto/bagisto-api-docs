@@ -45,6 +45,8 @@ the sum across all sources.
 |----------|--------|
 | `/api/admin/catalog/products/{product_id}/inventories` | GET |
 
+Permission: `catalog.products.edit` — reading a product's inventory needs the edit permission, not only `catalog.products`.
+
 ## Response
 
 `200 OK`
