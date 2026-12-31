@@ -809,6 +809,7 @@ This API has two separate surfaces. Pick one and do not mix them:
 - [Remove the Coupon from the Cart](/api/graphql-api/shop/mutations/remove-coupon): Remove an applied coupon code from the cart.
 - [Reorder an Order of the Customer](/api/graphql-api/shop/mutations/reorder-customer-order): Add all items from a previous order to the customer's cart.
 - [Resend Customer Verification Email](/api/graphql-api/shop/mutations/resend-customer-verification): Issue a fresh verification token and send the verification email again.
+- [Reset a Password](/api/graphql-api/shop/mutations/reset-password): Set a new password with the token from the reset email.
 - [Save the Billing and Shipping Addresses](/api/graphql-api/shop/mutations/set-billing-address): Set the billing address and use it as the shipping address too by setting useForShipping to true.
 - [Select the Payment Method](/api/graphql-api/shop/mutations/set-payment-method): Set the payment method for a cart.
 - [Select the Shipping Method](/api/graphql-api/shop/mutations/set-shipping-method): Set the shipping method for a checkout.
@@ -876,6 +877,7 @@ This API has two separate surfaces. Pick one and do not mix them:
 - [Get One of the Customer's Reviews](/api/graphql-api/shop/queries/get-customer-review): Retrieve a specific product review by ID for the authenticated customer.
 - [List Reviews Submitted by the Authenticated Customer](/api/graphql-api/shop/queries/get-customer-reviews): Retrieve all product reviews submitted by the authenticated customer with pagination.
 - [List the Signed-in Customer's Active Sessions](/api/graphql-api/shop/queries/get-customer-sessions): Read every live session of the signed-in customer, with where each was last used from.
+- [Get the Default Channel](/api/graphql-api/shop/queries/get-default-channel): The store's default channel with its code, theme and maintenance state. The locales, currencies and inventory sources are returned whole, with no sub-selection.
 - [Get a CMS Page by ID or URL Key](/api/graphql-api/shop/queries/get-page): Retrieve a single CMS page by its ID, including the resolved-locale translation and every stored translation.
 - [Get a Single CMS Page Translation by ID](/api/graphql-api/shop/queries/get-page-translation): Read a single CMS page translation, body and meta fields included, by its IRI.
 - [List CMS Page Translations](/api/graphql-api/shop/queries/get-page-translations): Read CMS page translations with their body, meta fields and locale.
@@ -901,6 +903,7 @@ This API has two separate surfaces. Pick one and do not mix them:
 - [List Products with Search, Filters, Sorting and Pagination](/api/graphql-api/shop/queries/get-products): For a signed-in customer, every product carries 'isInWishlist' and 'isInCompare' fields.
 - [Get the Redirect of a Search Term](/api/graphql-api/shop/queries/get-search-redirect): Look up the redirect URL an admin set on a search term, skipping the "did you mean" lookup.
 - [Get the Available Shipping Methods](/api/graphql-api/shop/queries/get-shipping-methods): Retrieve available shipping methods for checkout.
+- [Resolve a Storefront URL](/api/graphql-api/shop/queries/get-url-resolver): A category slug resolves to the category type and its id, which is the row to fetch next.
 - [Get a Wishlist Item by ID](/api/graphql-api/shop/queries/get-wishlist): Retrieve a specific wishlist item by its IRI.
 - [List the Customer's Wishlist Items](/api/graphql-api/shop/queries/get-wishlists): Retrieve paginated wishlist items for the authenticated customer using cursor-based pagination.
 - [Search Products with Filters and Sorting](/api/graphql-api/shop/queries/search-products): Search products by query term with sorting and filtering options.
@@ -933,6 +936,10 @@ This API has two separate surfaces. Pick one and do not mix them:
 - [Sections](/api/graphql-api/shop/sections): Sections are the blocks a storefront page is built from — carousels, static content, the footer links. A merchandiser arranges them per channel, and the…
 - [Get a Storefront Section by ID](/api/graphql-api/shop/sections/detail): One published section of the current channel's active theme.
 - [List Storefront Sections](/api/graphql-api/shop/sections/list): The published sections of the current channel's active theme, in render order, as a cursor-paginated connection.
+
+## GraphQL API › Shop › Store Config
+
+- [Get the Public Store Settings of the Current Channel](/api/graphql-api/shop/store-config): Every non-secret setting of the current channel in one query. All 105 fields are selectable, and a setting that is not configured comes back as null, 0 or an…
 
 ## GraphQL API › Shop › Theme
 
@@ -1413,6 +1420,7 @@ This API has two separate surfaces. Pick one and do not mix them:
 ## REST API › Admin › Sales › Transactions
 
 - [Record a Payment](/api/rest-api/admin/sales/transactions/create): Record a full or partial payment against an invoice. Returns the created transaction. When the recorded payments reach the invoice total the invoice is marked…
+- [Get a Transaction by ID](/api/rest-api/admin/sales/transactions/detail): A single payment transaction, with every column, the raw gateway data blob and a short summary of the linked order.
 - [Export Transactions as CSV, XLS or XLSX](/api/rest-api/admin/sales/transactions/export): Download the transactions datagrid as a CSV file — the same data the admin Transactions "Export" button produces. Honours the same filters as the listing.
 - [List Order Transactions](/api/rest-api/admin/sales/transactions/list): One row per payment transaction. Every column plus the raw gateway data blob and the linked order summary is populated on each row.
 
@@ -1648,6 +1656,10 @@ This API has two separate surfaces. Pick one and do not mix them:
 - [List Countries and Get One by ID](/api/rest-api/shop/countries/get-countries): Retrieve a paginated list of countries with their inline translations.
 - [Country States](/api/rest-api/shop/countries/get-country-states): Retrieve every state for a single country. Recommended for country/state cascade pickers.
 
+## REST API › Shop › Currencies
+
+- [List Store Currencies and Get One by ID](/api/rest-api/shop/currencies/get-currencies): Every currency the store supports, with the details needed to format a price in it.
+
 ## REST API › Shop › Customer Downloadable Products
 
 - [Download Purchased Downloadable Product](/api/rest-api/shop/customer-downloadable-products/download-customer-downloadable-product): Stream the file behind a downloadable purchase. The response is binary, and each successful call consumes one of the customer's remaining downloads.
@@ -1786,7 +1798,7 @@ This API has two separate surfaces. Pick one and do not mix them:
 
 ## REST API › Shop › Store Config
 
-- [Get the Public Store Settings of the Current Channel](/api/rest-api/shop/store-config): Every non-secret setting of the current channel in one call. All 104 fields are present, nulls included.
+- [Get the Public Store Settings of the Current Channel](/api/rest-api/shop/store-config): Every non-secret setting of the current channel in one call. All 105 fields are present, nulls included.
 
 ## REST API › Shop › Theme
 

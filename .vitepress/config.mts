@@ -208,6 +208,22 @@ export default defineConfig(({ command, mode }) => {
                         ]
                       },
                       {
+                        text: 'URL Resolver',
+                        collapsed: true,
+                        link: '/api/graphql-api/shop/queries/get-url-resolver',
+                        items: [
+                          { text: 'Resolve a Storefront URL', link: '/api/graphql-api/shop/queries/get-url-resolver' }
+                        ]
+                      },
+                      {
+                        text: 'Store Configuration',
+                        collapsed: true,
+                        link: '/api/graphql-api/shop/store-config/',
+                        items: [
+                          { text: 'Get the Public Store Settings of the Current Channel', link: '/api/graphql-api/shop/store-config/' }
+                        ]
+                      },
+                      {
                         text: 'Theme',
                         collapsed: true,
                         link: '/api/graphql-api/shop/theme/',
@@ -336,6 +352,7 @@ export default defineConfig(({ command, mode }) => {
                             items: [
                               { text: 'List Channels', link: '/api/graphql-api/shop/queries/get-channels' },
                               { text: 'Get a Channel by ID', link: '/api/graphql-api/shop/queries/get-channel' },
+                              { text: 'Get the Default Channel', link: '/api/graphql-api/shop/queries/get-default-channel' },
                             ]
                           }
                         ]
@@ -409,6 +426,7 @@ export default defineConfig(({ command, mode }) => {
                               { text: 'Update the Customer Profile', link: '/api/graphql-api/shop/mutations/update-customer-profile' },
                               { text: 'Delete the Customer Account', link: '/api/graphql-api/shop/mutations/delete-customer-profile' },
                               { text: 'Request a Password Reset Link', link: '/api/graphql-api/shop/mutations/forgot-password' },
+                              { text: 'Reset a Password', link: '/api/graphql-api/shop/mutations/reset-password' },
                               { text: 'Create a Customer Address', link: '/api/graphql-api/shop/mutations/create-customer-address' },
                               { text: 'Update a Customer Address', link: '/api/graphql-api/shop/mutations/update-customer-address' },
                               { text: 'Delete a Customer Address', link: '/api/graphql-api/shop/mutations/delete-customer-address' },
@@ -1568,6 +1586,14 @@ export default defineConfig(({ command, mode }) => {
                     ]
                   },
                   {
+                    text: 'Currencies',
+                    collapsed: true,
+                    link: '/api/rest-api/shop/currencies/get-currencies',
+                    items: [
+                      { text: 'List Currencies and Get One by ID', link: '/api/rest-api/shop/currencies/get-currencies' },
+                    ]
+                  },
+                  {
                     text: 'Store Configuration',
                     collapsed: true,
                     link: '/api/rest-api/shop/store-config/',
@@ -2055,6 +2081,7 @@ export default defineConfig(({ command, mode }) => {
                         collapsed: true,
                         items: [
                           { text: 'List Order Transactions', link: '/api/rest-api/admin/sales/transactions/list' },
+                          { text: 'Get a Transaction by ID', link: '/api/rest-api/admin/sales/transactions/detail' },
                           { text: 'Record a Payment', link: '/api/rest-api/admin/sales/transactions/create' },
                           { text: 'Export Transactions as CSV, XLS or XLSX', link: '/api/rest-api/admin/sales/transactions/export' },
                         ]

@@ -218,6 +218,7 @@ Building a cart and checking out are **not** login-only — a guest can do both 
 - **Channel-bound** — a token is tied to the channel it was issued on; another channel's token answers `401 unauthenticated`
 - **Not cacheable** — personal data should not be cached
 - **Both headers** — the storefront key **and** the Bearer
+- **Audited** — customer logins, failed logins, lockouts, refreshes, refresh token reuse, logouts and session endings are recorded under *Settings → API Audit* in the admin panel, with the token kind `customer_session`
 
 ### Guest Checkout — Order Without an Account
 

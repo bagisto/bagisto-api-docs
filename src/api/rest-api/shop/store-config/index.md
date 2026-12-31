@@ -3,7 +3,7 @@ outline: false
 examples:
   - id: store-config
     title: Get the Public Store Settings of the Current Channel
-    description: Every non-secret setting of the current channel in one call. All 104 fields are present, nulls included.
+    description: Every non-secret setting of the current channel in one call. All 105 fields are present, nulls included.
     request: |
       curl -X GET "http://localhost/api/shop/store-config" \
         -H "Accept: application/json" \
@@ -199,9 +199,9 @@ No `Authorization` header: the response is the same for a guest and for a signed
 
 A single-entry array, the shape the other single-resource storefront endpoints use. Read `[0]`.
 
-**All 104 fields are always present.** The resource switches off null-stripping, so a setting that is not configured comes back as `null`, `0` or `[]` rather than disappearing from the payload — test values, not key presence. The field set is the same for every channel and locale; only the values differ.
+**All 105 fields are always present.** The resource switches off null-stripping, so a setting that is not configured comes back as `null`, `0` or `[]` rather than disappearing from the payload — test values, not key presence. The field set is the same for every channel and locale; only the values differ.
 
-The example in the OpenAPI document lists the same 104 keys the provider builds, so it is complete; one of its values is not, and that is called out under [Returns](#returns).
+The example in the OpenAPI document lists the same 105 keys the provider builds, so it is complete; one of its values is not, and that is called out under [Returns](#returns).
 
 ### Channel and Locale
 

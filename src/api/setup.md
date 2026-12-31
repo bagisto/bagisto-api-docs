@@ -91,6 +91,19 @@ The package registers its own maintenance commands — pruning expired refresh t
 * * * * * cd /path/to/bagisto && php artisan schedule:run >> /dev/null 2>&1
 ```
 
+The maintenance commands the scheduler runs:
+
+| Command | Runs | What it deletes |
+|---------|------|-----------------|
+| `bagisto-api:prune-admin-tokens` | Hourly | Expired admin refresh tokens and two-factor challenges, long-ended admin sessions, and signing keys nothing uses any more |
+| `bagisto-api:prune-customer-tokens` | Hourly | Expired customer refresh tokens and long-ended customer sessions |
+| `bagisto-api:prune-audits` | Daily | Admin API audit rows older than the retention set under **Configuration → API → Admin Authentication** |
+| `bagisto-api:prune-cart-uploads` | Every two hours | Abandoned customizable-option file uploads |
+
+You can run any of them by hand. Without the scheduler, expired refresh tokens, ended sessions and audit rows are never deleted.
+
+To rebuild only the API Platform metadata cache after an endpoint change, run `php artisan bagisto-api-platform:warm-cache`. `bagisto-api-platform:optimize` does this as part of a full deploy.
+
 ### Run a Queue Worker for Request Logs
 
 API request logging is on and **asynchronous** by default, dispatching to the `api-logs` queue. Without a worker consuming that queue, no request log is written. Either run one, or turn the async hand-off off:
