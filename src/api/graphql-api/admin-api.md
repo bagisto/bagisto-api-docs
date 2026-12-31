@@ -6,7 +6,7 @@ and gives one runnable operation per job, so you can see the shape of the schema
 reference page for a single endpoint.
 
 Every operation here runs against `POST /api/admin/graphql` and is written the way the schema
-declares it on v3.0.0. The per-operation pages — [Catalog](/api/graphql-api/admin/catalog/products/),
+declares it on v3.0.0-beta1. The per-operation pages — [Catalog](/api/graphql-api/admin/catalog/products/),
 [Customers](/api/graphql-api/admin/customers/), [Sales](/api/graphql-api/admin/sales/),
 [Marketing](/api/graphql-api/admin/marketing/), [Configuration](/api/graphql-api/admin/configuration/),
 [Reporting](/api/graphql-api/admin/reporting/) and [Settings](/api/graphql-api/admin/settings/) —
@@ -98,7 +98,7 @@ Two id fields appear on nearly every type, and they are not the same thing:
 - **`_id`** is the numeric primary key. Arguments that name a related row — `productId`, `orderId`,
   `cartRuleId` — take `_id`, not the IRI.
 
-IRIs changed in v3.0.0: generated path segments moved from snake_case to kebab-case, so an IRI
+IRIs changed in v3.0.0-beta1: generated path segments moved from snake_case to kebab-case, so an IRI
 stored from an earlier release has to be re-fetched rather than rewritten. See
 [Identifiers](/api/graphql-api/identifiers).
 

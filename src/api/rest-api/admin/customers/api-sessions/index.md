@@ -11,7 +11,7 @@ A customer session is created when a shopper logs in or registers against the st
 
 ## What replaced impersonation
 
-This menu is what an admin reaches for in place of **"Login as Customer"**, which was removed in v3.0.0. A token minted on a customer's behalf sat outside the session model, so sessions are now inspected and ended rather than borrowed. To see the storefront as a shopper sees it, sign in as a test customer with [`POST /api/shop/customer/login`](/api/rest-api/shop/customers/customer-login) and use that session's own access token.
+This menu is what an admin reaches for in place of **"Login as Customer"**, which was removed in v3.0.0-beta1. A token minted on a customer's behalf sat outside the session model, so sessions are now inspected and ended rather than borrowed. To see the storefront as a shopper sees it, sign in as a test customer with [`POST /api/shop/customer/login`](/api/rest-api/shop/customers/customer-login) and use that session's own access token.
 
 ## What "active" means
 

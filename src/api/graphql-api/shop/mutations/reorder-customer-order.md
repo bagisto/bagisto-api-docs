@@ -123,7 +123,7 @@ X-STOREFRONT-KEY: <storefrontKey>
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
-| `input.orderId` | `Int!` | ✅ Yes | The numeric ID of the order to reorder items from. Mandatory in v3.0.0 — the schema rejects the mutation without it. |
+| `input.orderId` | `Int!` | ✅ Yes | The numeric ID of the order to reorder items from. Mandatory in v3.0.0-beta1 — the schema rejects the mutation without it. |
 
 `orderId` and `clientMutationId` are the only fields `reorderCustomerOrderInput` accepts.
 

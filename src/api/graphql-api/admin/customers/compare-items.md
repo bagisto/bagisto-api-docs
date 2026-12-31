@@ -70,4 +70,6 @@ Lists the products the customer has added to their compare list. The admin Creat
 |----------|------|----------|-------------|
 | `customerId` | Int! | yes | The customer whose compare list to read. |
 
+Each item also exposes `type`, `isSaleable`, `qtyAvailable` and `isOptionsRequired`.
+
 See the [Customers overview](/api/graphql-api/admin/customers/) for how the Create-Order sidebar panels work.

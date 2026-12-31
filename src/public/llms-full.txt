@@ -33,7 +33,7 @@ There are two surfaces, each with a fixed scheme:
 - **Shop API** (`/api/shop/*`, `POST /api/graphql`) — always send the `X-STOREFRONT-KEY`. That alone covers browsing plus the handful of writes any visitor may make. For anything tied to a customer account, add that customer's **access token** as the Bearer. A guest can shop and check out without an account by using a **guest cart token** as the Bearer instead.
 - **Admin API** (`/api/admin/*`, `POST /api/admin/graphql`) — send an admin Bearer token, and no storefront key. It is either an **access token** from signing in, or an **API token** issued to a server integration.
 
-::: warning Changed in v3.0.0
+::: warning Changed in v3.0.0-beta1
 Integration tokens are gone, and so are their screens. Customers no longer authenticate with Laravel Sanctum tokens. Both surfaces now issue short-lived JWT **access tokens** with a **refresh token** beside them, so the old advice — "there is no refresh flow, just get a new credential" — no longer applies. If you are migrating a 2.4 client, read [Credential Lifetimes](#credential-lifetimes) first.
 :::
 
@@ -689,7 +689,7 @@ Together with the Settings menus that configure returns — reasons, statuses, r
 
 The `bagisto-api-develop` skill targets an older Bagisto release and pins an older API Platform dependency set, and it covers extending the API package itself rather than adding endpoints from your own module. For either job on Bagisto v2.5.0, [For Developers](/api/for-developers/) is the current reference — registration wiring, the resource/provider/processor pattern, the naming rules, and the traps. Point the agent there alongside the skill, and treat the skill's install steps as out of date.
 
-::: warning Skills predate the v3.0.0 rename
+::: warning Skills predate the v3.0.0-beta1 rename
 This release renamed most REST paths and GraphQL operations. A skill pinned to an earlier version will confidently generate the old names — `createCartToken`, the old `add-product-in-cart` path and the rest. Until the skills are republished, have the agent verify any operation name against these pages or [`/llms.txt`](/llms.txt) before it writes the call.
 :::
 
@@ -2237,7 +2237,7 @@ and gives one runnable operation per job, so you can see the shape of the schema
 reference page for a single endpoint.
 
 Every operation here runs against `POST /api/admin/graphql` and is written the way the schema
-declares it on v3.0.0. The per-operation pages — [Catalog](/api/graphql-api/admin/catalog/products/),
+declares it on v3.0.0-beta1. The per-operation pages — [Catalog](/api/graphql-api/admin/catalog/products/),
 [Customers](/api/graphql-api/admin/customers/), [Sales](/api/graphql-api/admin/sales/),
 [Marketing](/api/graphql-api/admin/marketing/), [Configuration](/api/graphql-api/admin/configuration/),
 [Reporting](/api/graphql-api/admin/reporting/) and [Settings](/api/graphql-api/admin/settings/) —
@@ -2329,7 +2329,7 @@ Two id fields appear on nearly every type, and they are not the same thing:
 - **`_id`** is the numeric primary key. Arguments that name a related row — `productId`, `orderId`,
   `cartRuleId` — take `_id`, not the IRI.
 
-IRIs changed in v3.0.0: generated path segments moved from snake_case to kebab-case, so an IRI
+IRIs changed in v3.0.0-beta1: generated path segments moved from snake_case to kebab-case, so an IRI
 stored from an earlier release has to be re-fetched rather than rewritten. See
 [Identifiers](/api/graphql-api/identifiers).
 
@@ -13942,7 +13942,7 @@ The Customers section is where you manage everyone who shops on the storefront a
 | [Customers](/api/graphql-api/admin/customers/main/) | The shopper accounts — create, view, edit, delete, suspend, and bulk-manage them. Each customer belongs to a Customer Group and carries order/spend totals. |
 | [Addresses](/api/graphql-api/admin/customers/addresses/) | A customer's address book — billing/shipping addresses, with one marked default. Used at checkout and when an admin places an order for the customer. |
 | [Notes](/api/graphql-api/admin/customers/notes/) | Append-only internal notes attached to a customer, optionally emailing the customer when added. |
-| [Customer API Sessions](/api/graphql-api/admin/customers/api-sessions/) | Inspect and end a customer's storefront sessions. Replaces "Login as Customer", which was removed in v3.0.0. |
+| [Customer API Sessions](/api/graphql-api/admin/customers/api-sessions/) | Inspect and end a customer's storefront sessions. Replaces "Login as Customer", which was removed in v3.0.0-beta1. |
 | [Customer Groups](/api/graphql-api/admin/customers/groups/) | The named groups customers are sorted into (e.g. *general*, *wholesale*, *guest*). Groups drive group-specific pricing and promotions. |
 | [Reviews](/api/graphql-api/admin/customers/reviews/) | Moderation queue for the product reviews customers submit on the storefront — approve, disapprove, delete. |
 | [GDPR Requests](/api/graphql-api/admin/customers/gdpr/) | The privacy requests customers raise (data export or account deletion) and the workflow to action them. |
@@ -14050,6 +14050,8 @@ Lists the items in the customer's **own** active storefront cart (`carts.is_acti
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
 | `customerId` | Int! | yes | The customer whose active cart to read. Returns an empty connection if the customer has no active cart. |
+
+Each item can also select `cartId`, `type`, `priceInclTax`, `formattedPriceInclTax`, `totalInclTax`, `formattedTotalInclTax`, `options`, `productImage`, `isSaleable`, `qtyAvailable` and `isOptionsRequired`.
 
 See the [Customers overview](/api/graphql-api/admin/customers/) for how the Create-Order sidebar panels work.
 
@@ -14583,7 +14585,7 @@ outline: false
 Every storefront login starts a **customer API session**: the record behind a customer's access and refresh token pair, holding the device the session began on and where its tokens have been used since. This menu is the admin side of that — seeing a customer's open sessions, and ending them.
 
 ::: warning Impersonation is gone
-Earlier releases offered an impersonation call that minted a short-lived customer token so an admin could act as the customer — the headless version of the panel's *Login as Customer*. **It was removed in v3.0.0 with no replacement**, on both REST and GraphQL. Nothing issues a customer token to an admin any more; a customer token comes only from that customer signing in. If your client calls it, remove the call.
+Earlier releases offered an impersonation call that minted a short-lived customer token so an admin could act as the customer — the headless version of the panel's *Login as Customer*. **It was removed in v3.0.0-beta1 with no replacement**, on both REST and GraphQL. Nothing issues a customer token to an admin any more; a customer token comes only from that customer signing in. If your client calls it, remove the call.
 :::
 
 What an admin *can* do is read and end these sessions. That covers both halves of what impersonation was reached for in practice: the support question ("is this person still signed in on the phone they lost?") and the security answer ("end everything now"). What it deliberately does not cover is acting as the customer.
@@ -15129,6 +15131,8 @@ Lists the products the customer has added to their compare list. The admin Creat
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
 | `customerId` | Int! | yes | The customer whose compare list to read. |
+
+Each item also exposes `type`, `isSaleable`, `qtyAvailable` and `isOptionsRequired`.
 
 See the [Customers overview](/api/graphql-api/admin/customers/) for how the Create-Order sidebar panels work.
 
@@ -15705,6 +15709,8 @@ Each filter narrows the result; supplying more than one combines with logical **
 |----------|------|-------|
 | `status` | `String` | Exact status (e.g. `pending`, `processing`, `declined`, `approved`, `revoked`). |
 | `type` | `String` | Exact type (`update` or `delete`). |
+
+Each request also exposes `typeLabel`, the label the admin panel's GDPR grid shows next to the raw `type`: `Update` or `Delete`.
 | `customer_id` | `Int` | Exact customer id. |
 | `email` | `String` | Partial email. |
 | `customer_name` | `String` | Partial customer name. |
@@ -18175,6 +18181,8 @@ Lists the customer's full wishlist. The admin Create-Order screen shows this in 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
 | `customerId` | Int! | yes | The customer whose wishlist to read. |
+
+Each item also exposes `type`, `isSaleable`, `qtyAvailable` and `isOptionsRequired`.
 
 See the [Customers overview](/api/graphql-api/admin/customers/) for how the Create-Order sidebar panels work.
 
@@ -38710,7 +38718,7 @@ Runs the **indexing** stage — the final step. It makes the imported records se
 
 ## Quirks
 
-- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0; sending it is now a validation error.
+- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0-beta1; sending it is now a validation error.
 - Select `_id` for the numeric import id; the payload `id` IRI does not resolve on mutation results.
 
 The example uses an illustrative import. Replace it with an import in your store that has finished linking.
@@ -38778,7 +38786,7 @@ Only `pending` or `processing` imports can be cancelled. Any other state (e.g. `
 
 ## Quirks
 
-- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0; sending it is now a validation error.
+- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0-beta1; sending it is now a validation error.
 - Select `_id` for the numeric import id; the payload `id` IRI does not resolve on mutation results.
 
 The example uses an illustrative import. Replace it with a pending/processing import in your store — use the [`adminSettingsDataTransferImports`](./list.md) query to discover valid ids.
@@ -39083,7 +39091,7 @@ Run the [index](./index.md) stage to finish the import.
 
 ## Quirks
 
-- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0; sending it is now a validation error.
+- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0-beta1; sending it is now a validation error.
 - Select `_id` for the numeric import id; the payload `id` IRI does not resolve on mutation results.
 
 The example uses an illustrative import. Replace it with an import in your store that has finished processing.
@@ -39508,7 +39516,7 @@ The mutation reports an error when there is nothing left to import, when the imp
 
 ## Quirks
 
-- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0; sending it is now a validation error.
+- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0-beta1; sending it is now a validation error.
 - Select `_id` for the numeric import id; the payload `id` IRI does not resolve on mutation results.
 
 The example uses an illustrative import. Replace it with a validated import in your store.
@@ -39659,7 +39667,7 @@ Runs validation over the uploaded file **without importing any data**. This is t
 
 ## Quirks
 
-- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0; sending it is now a validation error.
+- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0-beta1; sending it is now a validation error.
 - The response carries an `isValid` flag. When `isValid` is `false`, read `errorsCount` / `invalidRowsCount`, or download the error report over REST to see which rows failed.
 - Select `_id` for the numeric import id; the payload `id` IRI does not resolve on mutation results.
 
@@ -49682,7 +49690,7 @@ per route — see [Coming From Page Numbers](#coming-from-page-numbers).
   the capped number of rows, so always read `pageInfo.hasNextPage` rather than assuming you received
   everything you asked for.
 
-  > **Changed in v3.0.0.** The cap was already declared before this release, but several
+  > **Changed in v3.0.0-beta1.** The cap was already declared before this release, but several
   > hand-written collection providers ignored it, so `first: 200` really returned 200 rows. They now
   > honour it. If your client asked for a large page and read the whole answer in one go, it is now
   > receiving a page and has to follow `endCursor`.
@@ -50399,7 +50407,7 @@ query GetAdminOrders {
 
 **Cause:** the page size was reduced to the collection's maximum — 50 on most collections. This is
 not an error: check `pageInfo.hasNextPage` and keep paging. If the same query used to return all 200
-rows, that is the v3.0.0 change described under
+rows, that is the v3.0.0-beta1 change described under
 [Page Size Limits](#page-size-limits).
 
 ### Pagination Queries Are Slow
@@ -50778,7 +50786,7 @@ the wishlist — and gives one runnable operation per job, so you can see how th
 together before you open the reference page for a single endpoint.
 
 Every operation here runs against `POST /api/graphql` and is written the way the schema declares it
-on v3.0.0. The per-operation pages — [Queries](/api/graphql-api/shop/queries/get-products) and
+on v3.0.0-beta1. The per-operation pages — [Queries](/api/graphql-api/shop/queries/get-products) and
 [Mutations](/api/graphql-api/shop/mutations/add-to-cart) — carry the full argument lists and error
 cases.
 
@@ -50904,7 +50912,7 @@ A refused sign-in is an HTTP error — `401 invalid_credentials`, `403 account_i
 - **`_id`** is the numeric primary key, and is what arguments like `productId` and `product_id`
   expect.
 
-IRIs changed in v3.0.0, so one stored from an earlier release has to be re-fetched rather than
+IRIs changed in v3.0.0-beta1, so one stored from an earlier release has to be re-fetched rather than
 rewritten. See [Identifiers](/api/graphql-api/identifiers).
 
 ## Categories
@@ -51422,7 +51430,7 @@ query Attribute($id: ID!) {
 ## Shopping Cart
 
 The cart is resolved from the bearer token — the guest cart token or the customer's access token —
-so no cart mutation takes a `cartId`. That is the single biggest change in v3.0.0 for a storefront
+so no cart mutation takes a `cartId`. That is the single biggest change in v3.0.0-beta1 for a storefront
 client: every cart call that used to pass one now passes nothing but the item it acts on.
 
 ### Create a Cart
@@ -59067,7 +59075,7 @@ mutation cancelCustomerOrder($input: cancelCustomerOrderInput!) {
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `orderId` | `Int!` | Yes | The numeric ID of the order to cancel. Mandatory in v3.0.0 — the schema rejects the mutation without it |
+| `orderId` | `Int!` | Yes | The numeric ID of the order to cancel. Mandatory in v3.0.0-beta1 — the schema rejects the mutation without it |
 
 `orderId` and `clientMutationId` are the only fields `cancelCustomerOrderInput` accepts.
 
@@ -60388,7 +60396,7 @@ examples:
 
 Create a new address for the authenticated customer.
 
-In v2.4.4 a single `createAddUpdateCustomerAddress` mutation both created and updated an address, deciding which from whether `addressId` was sent. v3.0.0 splits it in two: `createCustomerAddress` only creates, and its input has no `addressId`. To change an existing address, use [Update Customer Address](/api/graphql-api/shop/mutations/update-customer-address).
+In v2.4.4 a single `createAddUpdateCustomerAddress` mutation both created and updated an address, deciding which from whether `addressId` was sent. v3.0.0-beta1 splits it in two: `createCustomerAddress` only creates, and its input has no `addressId`. To change an existing address, use [Update Customer Address](/api/graphql-api/shop/mutations/update-customer-address).
 
 ## Authentication
 
@@ -61532,7 +61540,7 @@ The `deviceToken` field applies only when the [Bagisto Push Notification](https:
 | `message` | String | Success or error message |
 | `success` | Boolean | Login success status |
 
-::: warning Removed in v3.0.0
+::: warning Removed in v3.0.0-beta1
 `apiToken` is gone from the login payload and from the `Customer` type. Selecting it now fails validation — use `accessToken` or `token` instead.
 :::
 
@@ -61810,7 +61818,7 @@ The account's **channel** and **customer group** are not arguments. The server a
 | `channelId` | String | Channel the account is registered under. Assigned automatically from the request's storefront — not a client argument. |
 | `customerGroupId` | String | Customer group the account is placed in (the store's default group). Assigned automatically — not a client argument. |
 
-::: warning Removed in v3.0.0
+::: warning Removed in v3.0.0-beta1
 The `Customer` type no longer carries `apiToken` or `rememberToken`. Selecting either now fails validation — use `token` or `accessToken` instead.
 :::
 
@@ -62446,7 +62454,7 @@ Authorization: Bearer <accessToken>
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `addressId` | Int! | ✅ Yes | Address to delete. Mandatory in v3.0.0 — the schema rejects the mutation without it |
+| `addressId` | Int! | ✅ Yes | Address to delete. Mandatory in v3.0.0-beta1 — the schema rejects the mutation without it |
 
 ## Response
 
@@ -62538,7 +62546,7 @@ Authorization: Bearer <accessToken>
 |------|------|----------|-------------|
 | `password` | String | ❌ No | The account's current password, confirming the deletion. Required for an account that has one; an account created through [Social Login](/api/graphql-api/shop/mutations/social-login) has no password to confirm. |
 
-The input accepts nothing else. In v2.4.4 this mutation shared the profile-update input and took all 18 profile fields; in v3.0.0 every one of them but `password` is gone, and sending one is a validation error rather than an ignored field.
+The input accepts nothing else. In v2.4.4 this mutation shared the profile-update input and took all 18 profile fields; in v3.0.0-beta1 every one of them but `password` is gone, and sending one is a validation error rather than an ignored field.
 
 ## Response
 
@@ -64543,7 +64551,7 @@ X-STOREFRONT-KEY: <storefrontKey>
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
-| `input.orderId` | `Int!` | ✅ Yes | The numeric ID of the order to reorder items from. Mandatory in v3.0.0 — the schema rejects the mutation without it. |
+| `input.orderId` | `Int!` | ✅ Yes | The numeric ID of the order to reorder items from. Mandatory in v3.0.0-beta1 — the schema rejects the mutation without it. |
 
 `orderId` and `clientMutationId` are the only fields `reorderCustomerOrderInput` accepts.
 
@@ -65822,7 +65830,7 @@ Send `idToken` for Google, or `accessToken` for Facebook and LinkedIn — one to
 | `message` | String | Human-readable result. |
 | `code` | String | A stable machine-readable error code on failure, `null` on success. |
 
-::: warning Removed in v3.0.0
+::: warning Removed in v3.0.0-beta1
 `apiToken` is gone from this payload and from the `Customer` type. Selecting it now fails validation — use `accessToken` or `token` instead.
 :::
 
@@ -66496,7 +66504,7 @@ examples:
 
 Update an existing customer address.
 
-In v2.4.4 a single `createAddUpdateCustomerAddress` mutation both created and updated an address, deciding which from whether `addressId` was sent. v3.0.0 splits it in two: `updateCustomerAddress` only updates, and `addressId` is now a mandatory `Int!` on its input. To add an address, use [Create Customer Address](/api/graphql-api/shop/mutations/create-customer-address).
+In v2.4.4 a single `createAddUpdateCustomerAddress` mutation both created and updated an address, deciding which from whether `addressId` was sent. v3.0.0-beta1 splits it in two: `updateCustomerAddress` only updates, and `addressId` is now a mandatory `Int!` on its input. To add an address, use [Create Customer Address](/api/graphql-api/shop/mutations/create-customer-address).
 
 ## Authentication
 
@@ -66510,7 +66518,7 @@ Authorization: Bearer <accessToken>
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `addressId` | Int! | ✅ Yes | Address to update. Mandatory in v3.0.0 — the schema rejects the mutation without it |
+| `addressId` | Int! | ✅ Yes | Address to update. Mandatory in v3.0.0-beta1 — the schema rejects the mutation without it |
 | `firstName` | String | ❌ No | First name |
 | `lastName` | String | ❌ No | Last name |
 | `companyName` | String | ❌ No | Company name |
@@ -66754,7 +66762,7 @@ mutation updateCustomerProfile($input: updateCustomerProfileInput!) {
 | `image` | String | ❌ No | Profile image as a base64 data URI (e.g. `data:image/jpeg;base64,...`) |
 | `deleteImage` | Boolean | ❌ No | Set to `true` to remove the existing profile image |
 
-The input accepts nothing else. `status`, `isVerified`, `isSuspended`, `_id`, `message` and `success` were accepted in v2.4.4 and ignored; in v3.0.0 they are gone from `updateCustomerProfileInput`, and sending one is a validation error. They remain readable in the response, where the server decides them.
+The input accepts nothing else. `status`, `isVerified`, `isSuspended`, `_id`, `message` and `success` were accepted in v2.4.4 and ignored; in v3.0.0-beta1 they are gone from `updateCustomerProfileInput`, and sending one is a validation error. They remain readable in the response, where the server decides them.
 
 ## Response Fields
 
@@ -72142,6 +72150,8 @@ A cart exists only once a product has been added to it. Reading before that — 
 | `cartToken` | `String` | Cart token for guest users. |
 | `sessionToken` | `String` | Unique session token for a guest cart. |
 | `isGuest` | `Boolean!` | Whether this is a guest cart. |
+| `miniCartOfferInfo` | `String` | The offer text the mini cart shows. |
+| `miniCartOfferInfoEnabled` | `Boolean` | Whether the store shows that offer text in the mini cart. |
 | `customerId` | `Int` | Owning customer id, when the cart belongs to a customer. |
 | `channelId` | `Int` | Channel the cart was created in. |
 | `items` | `CartItemCursorConnection` | Paginated cart line items. |
@@ -96584,7 +96594,7 @@ URL: /api/introduction
 
 Bagisto exposes its whole commerce platform over REST and GraphQL, so you can build a mobile app, a headless storefront, a back-office tool or a server integration against the same store the admin panel and the default storefront run on.
 
-These docs describe **API v3.0.0**, which supports **Bagisto v2.5.0 to v2.5.3** (see [Supported Bagisto versions](/api/setup#supported-bagisto-versions) for the few differences). Every endpoint page reflects what that release actually does — the same validation, the same rules and the same events the admin panel and storefront run — so what you read here is what the store does.
+These docs describe **API v3.0.0-beta1**, which supports **Bagisto v2.5.0 to v2.5.3** (see [Supported Bagisto versions](/api/setup#supported-bagisto-versions) for the few differences). Every endpoint page reflects what that release actually does — the same validation, the same rules and the same events the admin panel and storefront run — so what you read here is what the store does.
 
 Both transports expose the **same** data and behaviour; pick the one that fits how you build. Full CRUD, pagination and token authentication are on both, and the credentials are identical, so nothing stops you mixing them in one application. The differences below are what genuinely set them apart.
 
@@ -96792,7 +96802,7 @@ Two consequences worth planning for. A storefront key's limit is counted per cli
 
 `STOREFRONT_DEFAULT_RATE_LIMIT` is the only rate-limit environment variable. The admin and customer limits live in the admin panel's configuration, not in `.env`.
 
-::: tip Removed in v3.0.0
+::: tip Removed in v3.0.0-beta1
 The `rate_limit` block of `config/api-platform.php` and the `RATE_LIMIT_*` environment variables are gone. They were read only by a middleware no route used, so removing them changed no limit. If you set them, delete them from `.env`; a published `config/api-platform.php` may still carry the block, which is now ignored.
 :::
 
@@ -108310,7 +108320,7 @@ The Customers section is where you manage everyone who shops on the storefront a
 | [Customers](/api/rest-api/admin/customers/main/) | The shopper accounts — create, view, edit, delete, suspend, and bulk-manage them. Each customer belongs to a Customer Group and carries order/spend totals. |
 | [Addresses](/api/rest-api/admin/customers/addresses/) | A customer's address book — billing/shipping addresses, with one marked default. Used at checkout and when an admin places an order for the customer. |
 | [Notes](/api/rest-api/admin/customers/notes/) | Append-only internal notes attached to a customer, optionally emailing the customer when added. |
-| [Customer API Sessions](/api/rest-api/admin/customers/api-sessions/) | Inspect and end a customer's storefront sessions. Replaces "Login as Customer", which was removed in v3.0.0. |
+| [Customer API Sessions](/api/rest-api/admin/customers/api-sessions/) | Inspect and end a customer's storefront sessions. Replaces "Login as Customer", which was removed in v3.0.0-beta1. |
 | [Customer Groups](/api/rest-api/admin/customers/groups/) | The named groups customers are sorted into (e.g. *general*, *wholesale*, *guest*). Groups drive group-specific pricing and promotions. |
 | [Reviews](/api/rest-api/admin/customers/reviews/) | Moderation queue for the product reviews customers submit on the storefront — approve, disapprove, delete. |
 | [GDPR Requests](/api/rest-api/admin/customers/gdpr/) | The privacy requests customers raise (data export or account deletion) and the workflow to action them. |
@@ -108399,6 +108409,16 @@ Returns the standard `{ data, meta }` envelope. Each row in `data`:
 | `total` | number | Line total. |
 | `formattedTotal` | string | Currency-formatted line total. |
 | `additional` | object \| null | Extra item attributes (options, quantity). |
+| `cartId` | integer | The cart the item belongs to. |
+| `priceInclTax` | number | Unit price including tax. |
+| `formattedPriceInclTax` | string | Currency-formatted unit price including tax. |
+| `totalInclTax` | number | Line total including tax. |
+| `formattedTotalInclTax` | string | Currency-formatted line total including tax. |
+| `options` | array | The options chosen for the item. |
+| `productImage` | string \| null | Product thumbnail URL. |
+| `isSaleable` | boolean | Whether the product can be bought now. |
+| `qtyAvailable` | integer | Quantity available for sale. |
+| `isOptionsRequired` | boolean | `true` when the product needs options chosen before it can be added, so the panel opens its configuration. |
 
 Returns only **top-level** items (`cart_items.parent_id IS NULL`). Empty `data`
 array when the customer has no active cart. Requires an admin Bearer token.
@@ -108818,7 +108838,7 @@ A customer session is created when a shopper logs in or registers against the st
 
 ## What replaced impersonation
 
-This menu is what an admin reaches for in place of **"Login as Customer"**, which was removed in v3.0.0. A token minted on a customer's behalf sat outside the session model, so sessions are now inspected and ended rather than borrowed. To see the storefront as a shopper sees it, sign in as a test customer with [`POST /api/shop/customer/login`](/api/rest-api/shop/customers/customer-login) and use that session's own access token.
+This menu is what an admin reaches for in place of **"Login as Customer"**, which was removed in v3.0.0-beta1. A token minted on a customer's behalf sat outside the session model, so sessions are now inspected and ended rather than borrowed. To see the storefront as a shopper sees it, sign in as a test customer with [`POST /api/shop/customer/login`](/api/rest-api/shop/customers/customer-login) and use that session's own access token.
 
 ## What "active" means
 
@@ -109531,6 +109551,10 @@ Returns the standard `{ data, meta }` envelope. Each row in `data`:
 | `price` | number | Unit price. |
 | `formattedPrice` | string | Currency-formatted unit price. |
 | `productImage` | string \| null | Product thumbnail URL for the badge. |
+| `type` | string | Product type. |
+| `isSaleable` | boolean | Whether the product can be bought now. |
+| `qtyAvailable` | integer | Quantity available for sale. |
+| `isOptionsRequired` | boolean | `true` when the product needs options chosen before it can be added, so the panel opens its configuration. |
 
 Requires an admin Bearer token.
 
@@ -109901,6 +109925,8 @@ See the [GDPR Requests overview](/api/rest-api/admin/customers/gdpr/) for the fu
 | `created_at_from` / `_to` | date | Range. |
 | `sort` | string | `id` (default desc), `status`, `type`, `created_at`. |
 | `order` | string | `asc`, `desc`. |
+
+Each request row also carries `typeLabel`, the label the admin panel's GDPR grid shows next to the raw `type`: `Update` or `Delete`.
 
 
 
@@ -111536,6 +111562,10 @@ Returns the standard `{ data, meta }` envelope. Each row in `data`:
 | `formattedPrice` | string | Currency-formatted unit price. |
 | `productImage` | string \| null | Product thumbnail URL for the badge. |
 | `additional` | object \| null | Extra item attributes. |
+| `type` | string | Product type. |
+| `isSaleable` | boolean | Whether the product can be bought now. |
+| `qtyAvailable` | integer | Quantity available for sale. |
+| `isOptionsRequired` | boolean | `true` when the product needs options chosen before it can be added, so the panel opens its configuration. |
 
 Requires an admin Bearer token.
 
@@ -132733,7 +132763,7 @@ curl "https://your-domain.com/api/shop/attribute-translations/23" \
   -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 ```
 
-::: warning Every stored IRI changed in v3.0.0
+::: warning Every stored IRI changed in v3.0.0-beta1
 Generated path segments moved from snake_case to kebab-case — the segment once spelled
 `attribute_translations` is now `attribute-translations`, and every other generated segment follows
 the same rule. Because that segment also builds the GraphQL `id` and the JSON-LD `@id`, **every
@@ -132768,7 +132798,7 @@ is balanced against how often a client needs the data.
 ### Why Follow IRIs Instead of Building URLs
 
 - **Stability** — the API can change a route prefix or restructure a sub-resource without breaking
-  clients that follow links rather than assemble them. The v3.0.0 kebab-case move is exactly that
+  clients that follow links rather than assemble them. The v3.0.0-beta1 kebab-case move is exactly that
   kind of change.
 - **No guessing** — you never have to work out how a sub-resource URL is spelled; the server hands
   you the exact string.
@@ -135883,6 +135913,8 @@ The response is the cart itself, returned as a bare object with no wrapper.
 | `formattedSubtotal`, `formattedDiscountAmount`, `formattedTaxAmount`, `formattedShippingAmount`, `formattedGrandTotal` | string | The same amounts, currency-formatted. |
 | `couponCode` | string | Applied coupon, or `null`. |
 | `isGuest` | boolean | Whether the cart belongs to a guest. |
+| `miniCartOfferInfo` | string \| null | The offer text the mini cart shows. |
+| `miniCartOfferInfoEnabled` | boolean | Whether the store shows that offer text in the mini cart. |
 
 ### Item Fields
 
@@ -157469,7 +157501,7 @@ URL: /api/setup
 
 Install the Bagisto API package on an existing Bagisto store and confirm it answers. This page covers the install, what the installer changes in your application, and the handful of things to set afterwards. If the API is already running and you want to make your first call, go to [Authentication](./authentication).
 
-This is **API v3.0.0**, which supports **Bagisto v2.5.0, v2.5.1, v2.5.2 and v2.5.3**. An older store has to be upgraded to one of those versions first.
+This is **API v3.0.0-beta1**, which supports **Bagisto v2.5.0, v2.5.1, v2.5.2 and v2.5.3**. An older store has to be upgraded to one of those versions first.
 
 ## Requirements
 
@@ -157505,10 +157537,12 @@ Three more points apply across versions:
 Two commands, from the root of the store:
 
 ```bash
-composer require bagisto/bagisto-api
+composer require bagisto/bagisto-api:3.0.0-beta1
 
 php artisan bagisto-api-platform:install
 ```
+
+`3.0.0-beta1` is a pre-release, so name the version. A plain `composer require bagisto/bagisto-api` does not install a pre-release when the store's `minimum-stability` is `stable`.
 
 The API answers as soon as the installer finishes. No cache command is needed afterwards — the installer clears and re-warms the caches itself.
 
@@ -158170,7 +158204,7 @@ php artisan bagisto-api:key:maintain --all
 
 **Recommended Scheduler Setup:**
 
-Bagisto 2.4 runs on Laravel 12, where scheduled commands live in `routes/console.php`:
+Bagisto 2.5 runs on Laravel 13, where scheduled commands live in `routes/console.php`:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -158755,7 +158789,7 @@ Authorization: Bearer <accessToken or API token>
 
 ## 1. Dashboard & Reporting
 
-- **[Dashboard](/api/rest-api/admin/dashboard/)** — the headline stats behind the admin home (`?type=` picks a stat group; `?start`/`?end`/`?channel` bound the window). Three `?type=` values were removed in v3.0.0 — the dashboard's `total-visitors`, the customer report's `customers-traffic` and the product report's `products-with-most-visits`. Core had no method behind them, so they always failed; they now answer with the invalid-type error instead of a `500`.
+- **[Dashboard](/api/rest-api/admin/dashboard/)** — the headline stats behind the admin home (`?type=` picks a stat group; `?start`/`?end`/`?channel` bound the window). Three `?type=` values were removed in v3.0.0-beta1 — the dashboard's `total-visitors`, the customer report's `customers-traffic` and the product report's `products-with-most-visits`. Core had no method behind them, so they always failed; they now answer with the invalid-type error instead of a `500`.
 - **[Reporting](/api/rest-api/admin/reporting/)** — sales / customers / products report groups, a table "view details" mode, and CSV export.
 
 ## 2. Sales
@@ -159052,7 +159086,7 @@ Most of the Customers menu is straight CRUD — customers, groups, review modera
 ## Customer Storefront Sessions
 
 ::: warning Impersonation is gone
-Earlier releases offered an impersonation call that minted a short-lived customer token so an admin could act as the customer — the headless version of the panel's *Login as Customer*. **It was removed in v3.0.0 with no replacement**, on both REST and GraphQL. Nothing issues a customer token to an admin any more; a customer token comes only from that customer signing in. If your client calls it, remove the call.
+Earlier releases offered an impersonation call that minted a short-lived customer token so an admin could act as the customer — the headless version of the panel's *Login as Customer*. **It was removed in v3.0.0-beta1 with no replacement**, on both REST and GraphQL. Nothing issues a customer token to an admin any more; a customer token comes only from that customer signing in. If your client calls it, remove the call.
 :::
 
 What an admin *can* do is see and end the storefront sessions a customer has open. Every customer login starts a session, which holds a refresh token and a trail of where the access tokens were last used — so this is both the support tool ("why is this person still signed in on a lost phone?") and the security tool ("end everything now").
@@ -159481,7 +159515,7 @@ flowchart TD
 - **A GraphQL admin client uses REST only for the binary.** All uploads are REST multipart (a file cannot travel in GraphQL); reading, reordering, and deleting work over GraphQL. The GraphQL upload mutation is a placeholder that rejects with a pointer to REST.
 
 ::: tip Rich text is sanitised on save
-HTML sent to the admin API for a WYSIWYG product attribute — and for CMS pages, email templates and category descriptions — is cleaned before it is stored. Markup your client sends may not be the markup it reads back, so render from the response rather than from what you submitted. Content saved through the API before v3.0.0 keeps its original markup until it is next saved.
+HTML sent to the admin API for a WYSIWYG product attribute — and for CMS pages, email templates and category descriptions — is cleaned before it is stored. Markup your client sends may not be the markup it reads back, so render from the response rather than from what you submitted. Content saved through the API before v3.0.0-beta1 keeps its original markup until it is next saved.
 :::
 
 ## Copy & Mass-Actions
@@ -159608,7 +159642,7 @@ The customer raises and tracks the request through the [storefront RMA flow](/ap
 
 A file an admin attaches to a return message is written to the **private** disk, so there is no URL a client can hand to a browser. Fetch it through the attachment endpoint, which streams it after checking the caller — that is the only way to read one.
 
-Files attached before v3.0.0 were written to the public disk and keep working: the endpoint reads the private disk first and falls back to the default one, as core does. The upgrade does not move them, so a store that wants them off a public URL has to move the folder itself during a maintenance window.
+Files attached before v3.0.0-beta1 were written to the public disk and keep working: the endpoint reads the private disk first and falls back to the default one, as core does. The upgrade does not move them, so a store that wants them off a public URL has to move the folder itself during a maintenance window.
 
 Customer attachments sent from the storefront are a different case — those are still stored publicly and their `attachmentUrl` is a direct link. Do not assume the two sides behave the same way.
 

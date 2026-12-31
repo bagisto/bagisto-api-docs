@@ -74,7 +74,7 @@ examples:
 
 Update an existing customer address.
 
-In v2.4.4 a single `createAddUpdateCustomerAddress` mutation both created and updated an address, deciding which from whether `addressId` was sent. v3.0.0 splits it in two: `updateCustomerAddress` only updates, and `addressId` is now a mandatory `Int!` on its input. To add an address, use [Create Customer Address](/api/graphql-api/shop/mutations/create-customer-address).
+In v2.4.4 a single `createAddUpdateCustomerAddress` mutation both created and updated an address, deciding which from whether `addressId` was sent. v3.0.0-beta1 splits it in two: `updateCustomerAddress` only updates, and `addressId` is now a mandatory `Int!` on its input. To add an address, use [Create Customer Address](/api/graphql-api/shop/mutations/create-customer-address).
 
 ## Authentication
 
@@ -88,7 +88,7 @@ Authorization: Bearer <accessToken>
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `addressId` | Int! | ✅ Yes | Address to update. Mandatory in v3.0.0 — the schema rejects the mutation without it |
+| `addressId` | Int! | ✅ Yes | Address to update. Mandatory in v3.0.0-beta1 — the schema rejects the mutation without it |
 | `firstName` | String | ❌ No | First name |
 | `lastName` | String | ❌ No | Last name |
 | `companyName` | String | ❌ No | Company name |

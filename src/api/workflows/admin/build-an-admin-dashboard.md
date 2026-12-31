@@ -23,7 +23,7 @@ Authorization: Bearer <accessToken or API token>
 
 ## 1. Dashboard & Reporting
 
-- **[Dashboard](/api/rest-api/admin/dashboard/)** — the headline stats behind the admin home (`?type=` picks a stat group; `?start`/`?end`/`?channel` bound the window). Three `?type=` values were removed in v3.0.0 — the dashboard's `total-visitors`, the customer report's `customers-traffic` and the product report's `products-with-most-visits`. Core had no method behind them, so they always failed; they now answer with the invalid-type error instead of a `500`.
+- **[Dashboard](/api/rest-api/admin/dashboard/)** — the headline stats behind the admin home (`?type=` picks a stat group; `?start`/`?end`/`?channel` bound the window). Three `?type=` values were removed in v3.0.0-beta1 — the dashboard's `total-visitors`, the customer report's `customers-traffic` and the product report's `products-with-most-visits`. Core had no method behind them, so they always failed; they now answer with the invalid-type error instead of a `500`.
 - **[Reporting](/api/rest-api/admin/reporting/)** — sales / customers / products report groups, a table "view details" mode, and CSV export.
 
 ## 2. Sales

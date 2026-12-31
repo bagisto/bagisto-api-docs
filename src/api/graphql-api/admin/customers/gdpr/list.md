@@ -178,6 +178,8 @@ Each filter narrows the result; supplying more than one combines with logical **
 |----------|------|-------|
 | `status` | `String` | Exact status (e.g. `pending`, `processing`, `declined`, `approved`, `revoked`). |
 | `type` | `String` | Exact type (`update` or `delete`). |
+
+Each request also exposes `typeLabel`, the label the admin panel's GDPR grid shows next to the raw `type`: `Update` or `Delete`.
 | `customer_id` | `Int` | Exact customer id. |
 | `email` | `String` | Partial email. |
 | `customer_name` | `String` | Partial customer name. |

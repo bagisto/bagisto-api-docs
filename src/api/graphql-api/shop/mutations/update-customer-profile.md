@@ -191,7 +191,7 @@ mutation updateCustomerProfile($input: updateCustomerProfileInput!) {
 | `image` | String | ❌ No | Profile image as a base64 data URI (e.g. `data:image/jpeg;base64,...`) |
 | `deleteImage` | Boolean | ❌ No | Set to `true` to remove the existing profile image |
 
-The input accepts nothing else. `status`, `isVerified`, `isSuspended`, `_id`, `message` and `success` were accepted in v2.4.4 and ignored; in v3.0.0 they are gone from `updateCustomerProfileInput`, and sending one is a validation error. They remain readable in the response, where the server decides them.
+The input accepts nothing else. `status`, `isVerified`, `isSuspended`, `_id`, `message` and `success` were accepted in v2.4.4 and ignored; in v3.0.0-beta1 they are gone from `updateCustomerProfileInput`, and sending one is a validation error. They remain readable in the response, where the server decides them.
 
 ## Response Fields
 

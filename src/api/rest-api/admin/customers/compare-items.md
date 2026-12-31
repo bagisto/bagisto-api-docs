@@ -45,6 +45,10 @@ Returns the standard `{ data, meta }` envelope. Each row in `data`:
 | `price` | number | Unit price. |
 | `formattedPrice` | string | Currency-formatted unit price. |
 | `productImage` | string \| null | Product thumbnail URL for the badge. |
+| `type` | string | Product type. |
+| `isSaleable` | boolean | Whether the product can be bought now. |
+| `qtyAvailable` | integer | Quantity available for sale. |
+| `isOptionsRequired` | boolean | `true` when the product needs options chosen before it can be added, so the panel opens its configuration. |
 
 Requires an admin Bearer token.
 

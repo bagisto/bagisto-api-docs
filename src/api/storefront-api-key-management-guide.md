@@ -351,7 +351,7 @@ php artisan bagisto-api:key:maintain --all
 
 **Recommended Scheduler Setup:**
 
-Bagisto 2.4 runs on Laravel 12, where scheduled commands live in `routes/console.php`:
+Bagisto 2.5 runs on Laravel 13, where scheduled commands live in `routes/console.php`:
 
 ```php
 use Illuminate\Support\Facades\Schedule;

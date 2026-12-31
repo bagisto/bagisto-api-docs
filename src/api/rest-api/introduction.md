@@ -261,7 +261,7 @@ curl "https://your-domain.com/api/shop/attribute-translations/23" \
   -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 ```
 
-::: warning Every stored IRI changed in v3.0.0
+::: warning Every stored IRI changed in v3.0.0-beta1
 Generated path segments moved from snake_case to kebab-case — the segment once spelled
 `attribute_translations` is now `attribute-translations`, and every other generated segment follows
 the same rule. Because that segment also builds the GraphQL `id` and the JSON-LD `@id`, **every
@@ -296,7 +296,7 @@ is balanced against how often a client needs the data.
 ### Why Follow IRIs Instead of Building URLs
 
 - **Stability** — the API can change a route prefix or restructure a sub-resource without breaking
-  clients that follow links rather than assemble them. The v3.0.0 kebab-case move is exactly that
+  clients that follow links rather than assemble them. The v3.0.0-beta1 kebab-case move is exactly that
   kind of change.
 - **No guessing** — you never have to work out how a sub-resource URL is spelled; the server hands
   you the exact string.

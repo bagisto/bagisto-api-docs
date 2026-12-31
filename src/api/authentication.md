@@ -7,7 +7,7 @@ There are two surfaces, each with a fixed scheme:
 - **Shop API** (`/api/shop/*`, `POST /api/graphql`) — always send the `X-STOREFRONT-KEY`. That alone covers browsing plus the handful of writes any visitor may make. For anything tied to a customer account, add that customer's **access token** as the Bearer. A guest can shop and check out without an account by using a **guest cart token** as the Bearer instead.
 - **Admin API** (`/api/admin/*`, `POST /api/admin/graphql`) — send an admin Bearer token, and no storefront key. It is either an **access token** from signing in, or an **API token** issued to a server integration.
 
-::: warning Changed in v3.0.0
+::: warning Changed in v3.0.0-beta1
 Integration tokens are gone, and so are their screens. Customers no longer authenticate with Laravel Sanctum tokens. Both surfaces now issue short-lived JWT **access tokens** with a **refresh token** beside them, so the old advice — "there is no refresh flow, just get a new credential" — no longer applies. If you are migrating a 2.4 client, read [Credential Lifetimes](#credential-lifetimes) first.
 :::
 

@@ -129,7 +129,7 @@ The `deviceToken` field applies only when the [Bagisto Push Notification](https:
 | `message` | String | Success or error message |
 | `success` | Boolean | Login success status |
 
-::: warning Removed in v3.0.0
+::: warning Removed in v3.0.0-beta1
 `apiToken` is gone from the login payload and from the `Customer` type. Selecting it now fails validation — use `accessToken` or `token` instead.
 :::
 

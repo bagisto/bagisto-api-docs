@@ -50,7 +50,7 @@ Authorization: Bearer <accessToken>
 |------|------|----------|-------------|
 | `password` | String | ❌ No | The account's current password, confirming the deletion. Required for an account that has one; an account created through [Social Login](/api/graphql-api/shop/mutations/social-login) has no password to confirm. |
 
-The input accepts nothing else. In v2.4.4 this mutation shared the profile-update input and took all 18 profile fields; in v3.0.0 every one of them but `password` is gone, and sending one is a validation error rather than an ignored field.
+The input accepts nothing else. In v2.4.4 this mutation shared the profile-update input and took all 18 profile fields; in v3.0.0-beta1 every one of them but `password` is gone, and sending one is a validation error rather than an ignored field.
 
 ## Response
 

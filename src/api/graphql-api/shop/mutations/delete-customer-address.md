@@ -46,7 +46,7 @@ Authorization: Bearer <accessToken>
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `addressId` | Int! | ✅ Yes | Address to delete. Mandatory in v3.0.0 — the schema rejects the mutation without it |
+| `addressId` | Int! | ✅ Yes | Address to delete. Mandatory in v3.0.0-beta1 — the schema rejects the mutation without it |
 
 ## Response
 

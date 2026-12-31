@@ -264,7 +264,7 @@ Send `idToken` for Google, or `accessToken` for Facebook and LinkedIn — one to
 | `message` | String | Human-readable result. |
 | `code` | String | A stable machine-readable error code on failure, `null` on success. |
 
-::: warning Removed in v3.0.0
+::: warning Removed in v3.0.0-beta1
 `apiToken` is gone from this payload and from the `Customer` type. Selecting it now fails validation — use `accessToken` or `token` instead.
 :::
 

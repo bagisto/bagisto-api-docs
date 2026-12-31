@@ -7,7 +7,7 @@ outline: false
 Every storefront login starts a **customer API session**: the record behind a customer's access and refresh token pair, holding the device the session began on and where its tokens have been used since. This menu is the admin side of that — seeing a customer's open sessions, and ending them.
 
 ::: warning Impersonation is gone
-Earlier releases offered an impersonation call that minted a short-lived customer token so an admin could act as the customer — the headless version of the panel's *Login as Customer*. **It was removed in v3.0.0 with no replacement**, on both REST and GraphQL. Nothing issues a customer token to an admin any more; a customer token comes only from that customer signing in. If your client calls it, remove the call.
+Earlier releases offered an impersonation call that minted a short-lived customer token so an admin could act as the customer — the headless version of the panel's *Login as Customer*. **It was removed in v3.0.0-beta1 with no replacement**, on both REST and GraphQL. Nothing issues a customer token to an admin any more; a customer token comes only from that customer signing in. If your client calls it, remove the call.
 :::
 
 What an admin *can* do is read and end these sessions. That covers both halves of what impersonation was reached for in practice: the support question ("is this person still signed in on the phone they lost?") and the security answer ("end everything now"). What it deliberately does not cover is acting as the customer.

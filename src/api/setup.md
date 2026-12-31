@@ -2,7 +2,7 @@
 
 Install the Bagisto API package on an existing Bagisto store and confirm it answers. This page covers the install, what the installer changes in your application, and the handful of things to set afterwards. If the API is already running and you want to make your first call, go to [Authentication](./authentication).
 
-This is **API v3.0.0**, which supports **Bagisto v2.5.0, v2.5.1, v2.5.2 and v2.5.3**. An older store has to be upgraded to one of those versions first.
+This is **API v3.0.0-beta1**, which supports **Bagisto v2.5.0, v2.5.1, v2.5.2 and v2.5.3**. An older store has to be upgraded to one of those versions first.
 
 ## Requirements
 
@@ -38,10 +38,12 @@ Three more points apply across versions:
 Two commands, from the root of the store:
 
 ```bash
-composer require bagisto/bagisto-api
+composer require bagisto/bagisto-api:3.0.0-beta1
 
 php artisan bagisto-api-platform:install
 ```
+
+`3.0.0-beta1` is a pre-release, so name the version. A plain `composer require bagisto/bagisto-api` does not install a pre-release when the store's `minimum-stability` is `stable`.
 
 The API answers as soon as the installer finishes. No cache command is needed afterwards — the installer clears and re-warms the caches itself.
 

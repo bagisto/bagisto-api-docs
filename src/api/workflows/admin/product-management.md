@@ -153,7 +153,7 @@ flowchart TD
 - **A GraphQL admin client uses REST only for the binary.** All uploads are REST multipart (a file cannot travel in GraphQL); reading, reordering, and deleting work over GraphQL. The GraphQL upload mutation is a placeholder that rejects with a pointer to REST.
 
 ::: tip Rich text is sanitised on save
-HTML sent to the admin API for a WYSIWYG product attribute — and for CMS pages, email templates and category descriptions — is cleaned before it is stored. Markup your client sends may not be the markup it reads back, so render from the response rather than from what you submitted. Content saved through the API before v3.0.0 keeps its original markup until it is next saved.
+HTML sent to the admin API for a WYSIWYG product attribute — and for CMS pages, email templates and category descriptions — is cleaned before it is stored. Markup your client sends may not be the markup it reads back, so render from the response rather than from what you submitted. Content saved through the API before v3.0.0-beta1 keeps its original markup until it is next saved.
 :::
 
 ## Copy & Mass-Actions

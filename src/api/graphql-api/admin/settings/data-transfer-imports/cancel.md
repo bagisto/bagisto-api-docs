@@ -52,7 +52,7 @@ Only `pending` or `processing` imports can be cancelled. Any other state (e.g. `
 
 ## Quirks
 
-- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0; sending it is now a validation error.
+- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0-beta1; sending it is now a validation error.
 - Select `_id` for the numeric import id; the payload `id` IRI does not resolve on mutation results.
 
 The example uses an illustrative import. Replace it with a pending/processing import in your store — use the [`adminSettingsDataTransferImports`](./list.md) query to discover valid ids.

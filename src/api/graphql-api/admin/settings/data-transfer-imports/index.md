@@ -52,7 +52,7 @@ Runs the **indexing** stage — the final step. It makes the imported records se
 
 ## Quirks
 
-- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0; sending it is now a validation error.
+- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0-beta1; sending it is now a validation error.
 - Select `_id` for the numeric import id; the payload `id` IRI does not resolve on mutation results.
 
 The example uses an illustrative import. Replace it with an import in your store that has finished linking.

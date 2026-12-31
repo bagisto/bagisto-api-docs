@@ -78,4 +78,6 @@ Lists the items in the customer's **own** active storefront cart (`carts.is_acti
 |----------|------|----------|-------------|
 | `customerId` | Int! | yes | The customer whose active cart to read. Returns an empty connection if the customer has no active cart. |
 
+Each item can also select `cartId`, `type`, `priceInclTax`, `formattedPriceInclTax`, `totalInclTax`, `formattedTotalInclTax`, `options`, `productImage`, `isSaleable`, `qtyAvailable` and `isOptionsRequired`.
+
 See the [Customers overview](/api/graphql-api/admin/customers/) for how the Create-Order sidebar panels work.

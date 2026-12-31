@@ -111,6 +111,8 @@ The response is the cart itself, returned as a bare object with no wrapper.
 | `formattedSubtotal`, `formattedDiscountAmount`, `formattedTaxAmount`, `formattedShippingAmount`, `formattedGrandTotal` | string | The same amounts, currency-formatted. |
 | `couponCode` | string | Applied coupon, or `null`. |
 | `isGuest` | boolean | Whether the cart belongs to a guest. |
+| `miniCartOfferInfo` | string \| null | The offer text the mini cart shows. |
+| `miniCartOfferInfoEnabled` | boolean | Whether the store shows that offer text in the mini cart. |
 
 ### Item Fields
 

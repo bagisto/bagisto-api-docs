@@ -50,7 +50,7 @@ Runs validation over the uploaded file **without importing any data**. This is t
 
 ## Quirks
 
-- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0; sending it is now a validation error.
+- The input takes the import's `importId` only. The `id` field these mutations used to require was dropped in v3.0.0-beta1; sending it is now a validation error.
 - The response carries an `isValid` flag. When `isValid` is `false`, read `errorsCount` / `invalidRowsCount`, or download the error report over REST to see which rows failed.
 - Select `_id` for the numeric import id; the payload `id` IRI does not resolve on mutation results.
 

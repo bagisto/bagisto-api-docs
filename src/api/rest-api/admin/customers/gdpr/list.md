@@ -48,3 +48,5 @@ See the [GDPR Requests overview](/api/rest-api/admin/customers/gdpr/) for the fu
 | `created_at_from` / `_to` | date | Range. |
 | `sort` | string | `id` (default desc), `status`, `type`, `created_at`. |
 | `order` | string | `asc`, `desc`. |
+
+Each request row also carries `typeLabel`, the label the admin panel's GDPR grid shows next to the raw `type`: `Update` or `Delete`.

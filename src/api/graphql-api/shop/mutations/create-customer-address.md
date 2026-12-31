@@ -74,7 +74,7 @@ examples:
 
 Create a new address for the authenticated customer.
 
-In v2.4.4 a single `createAddUpdateCustomerAddress` mutation both created and updated an address, deciding which from whether `addressId` was sent. v3.0.0 splits it in two: `createCustomerAddress` only creates, and its input has no `addressId`. To change an existing address, use [Update Customer Address](/api/graphql-api/shop/mutations/update-customer-address).
+In v2.4.4 a single `createAddUpdateCustomerAddress` mutation both created and updated an address, deciding which from whether `addressId` was sent. v3.0.0-beta1 splits it in two: `createCustomerAddress` only creates, and its input has no `addressId`. To change an existing address, use [Update Customer Address](/api/graphql-api/shop/mutations/update-customer-address).
 
 ## Authentication
 

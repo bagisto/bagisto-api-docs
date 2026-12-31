@@ -14,7 +14,7 @@ Most of the Customers menu is straight CRUD — customers, groups, review modera
 ## Customer Storefront Sessions
 
 ::: warning Impersonation is gone
-Earlier releases offered an impersonation call that minted a short-lived customer token so an admin could act as the customer — the headless version of the panel's *Login as Customer*. **It was removed in v3.0.0 with no replacement**, on both REST and GraphQL. Nothing issues a customer token to an admin any more; a customer token comes only from that customer signing in. If your client calls it, remove the call.
+Earlier releases offered an impersonation call that minted a short-lived customer token so an admin could act as the customer — the headless version of the panel's *Login as Customer*. **It was removed in v3.0.0-beta1 with no replacement**, on both REST and GraphQL. Nothing issues a customer token to an admin any more; a customer token comes only from that customer signing in. If your client calls it, remove the call.
 :::
 
 What an admin *can* do is see and end the storefront sessions a customer has open. Every customer login starts a session, which holds a refresh token and a trail of where the access tokens were last used — so this is both the support tool ("why is this person still signed in on a lost phone?") and the security tool ("end everything now").

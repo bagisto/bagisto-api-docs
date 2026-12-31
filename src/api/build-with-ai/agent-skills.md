@@ -88,7 +88,7 @@ Together with the Settings menus that configure returns — reasons, statuses, r
 
 The `bagisto-api-develop` skill targets an older Bagisto release and pins an older API Platform dependency set, and it covers extending the API package itself rather than adding endpoints from your own module. For either job on Bagisto v2.5.0, [For Developers](/api/for-developers/) is the current reference — registration wiring, the resource/provider/processor pattern, the naming rules, and the traps. Point the agent there alongside the skill, and treat the skill's install steps as out of date.
 
-::: warning Skills predate the v3.0.0 rename
+::: warning Skills predate the v3.0.0-beta1 rename
 This release renamed most REST paths and GraphQL operations. A skill pinned to an earlier version will confidently generate the old names — `createCartToken`, the old `add-product-in-cart` path and the rest. Until the skills are republished, have the agent verify any operation name against these pages or [`/llms.txt`](/llms.txt) before it writes the call.
 :::
 

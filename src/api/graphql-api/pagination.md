@@ -48,7 +48,7 @@ per route — see [Coming From Page Numbers](#coming-from-page-numbers).
   the capped number of rows, so always read `pageInfo.hasNextPage` rather than assuming you received
   everything you asked for.
 
-  > **Changed in v3.0.0.** The cap was already declared before this release, but several
+  > **Changed in v3.0.0-beta1.** The cap was already declared before this release, but several
   > hand-written collection providers ignored it, so `first: 200` really returned 200 rows. They now
   > honour it. If your client asked for a large page and read the whole answer in one go, it is now
   > receiving a page and has to follow `endCursor`.
@@ -765,7 +765,7 @@ query GetAdminOrders {
 
 **Cause:** the page size was reduced to the collection's maximum — 50 on most collections. This is
 not an error: check `pageInfo.hasNextPage` and keep paging. If the same query used to return all 200
-rows, that is the v3.0.0 change described under
+rows, that is the v3.0.0-beta1 change described under
 [Page Size Limits](#page-size-limits).
 
 ### Pagination Queries Are Slow

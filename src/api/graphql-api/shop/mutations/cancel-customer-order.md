@@ -113,7 +113,7 @@ mutation cancelCustomerOrder($input: cancelCustomerOrderInput!) {
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `orderId` | `Int!` | Yes | The numeric ID of the order to cancel. Mandatory in v3.0.0 — the schema rejects the mutation without it |
+| `orderId` | `Int!` | Yes | The numeric ID of the order to cancel. Mandatory in v3.0.0-beta1 — the schema rejects the mutation without it |
 
 `orderId` and `clientMutationId` are the only fields `cancelCustomerOrderInput` accepts.
 

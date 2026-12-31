@@ -99,6 +99,6 @@ The customer raises and tracks the request through the [storefront RMA flow](/ap
 
 A file an admin attaches to a return message is written to the **private** disk, so there is no URL a client can hand to a browser. Fetch it through the attachment endpoint, which streams it after checking the caller — that is the only way to read one.
 
-Files attached before v3.0.0 were written to the public disk and keep working: the endpoint reads the private disk first and falls back to the default one, as core does. The upgrade does not move them, so a store that wants them off a public URL has to move the folder itself during a maintenance window.
+Files attached before v3.0.0-beta1 were written to the public disk and keep working: the endpoint reads the private disk first and falls back to the default one, as core does. The upgrade does not move them, so a store that wants them off a public URL has to move the folder itself during a maintenance window.
 
 Customer attachments sent from the storefront are a different case — those are still stored publicly and their `attachmentUrl` is a direct link. Do not assume the two sides behave the same way.

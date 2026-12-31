@@ -53,6 +53,16 @@ Returns the standard `{ data, meta }` envelope. Each row in `data`:
 | `total` | number | Line total. |
 | `formattedTotal` | string | Currency-formatted line total. |
 | `additional` | object \| null | Extra item attributes (options, quantity). |
+| `cartId` | integer | The cart the item belongs to. |
+| `priceInclTax` | number | Unit price including tax. |
+| `formattedPriceInclTax` | string | Currency-formatted unit price including tax. |
+| `totalInclTax` | number | Line total including tax. |
+| `formattedTotalInclTax` | string | Currency-formatted line total including tax. |
+| `options` | array | The options chosen for the item. |
+| `productImage` | string \| null | Product thumbnail URL. |
+| `isSaleable` | boolean | Whether the product can be bought now. |
+| `qtyAvailable` | integer | Quantity available for sale. |
+| `isOptionsRequired` | boolean | `true` when the product needs options chosen before it can be added, so the panel opens its configuration. |
 
 Returns only **top-level** items (`cart_items.parent_id IS NULL`). Empty `data`
 array when the customer has no active cart. Requires an admin Bearer token.

@@ -212,6 +212,8 @@ A cart exists only once a product has been added to it. Reading before that — 
 | `cartToken` | `String` | Cart token for guest users. |
 | `sessionToken` | `String` | Unique session token for a guest cart. |
 | `isGuest` | `Boolean!` | Whether this is a guest cart. |
+| `miniCartOfferInfo` | `String` | The offer text the mini cart shows. |
+| `miniCartOfferInfoEnabled` | `Boolean` | Whether the store shows that offer text in the mini cart. |
 | `customerId` | `Int` | Owning customer id, when the cart belongs to a customer. |
 | `channelId` | `Int` | Channel the cart was created in. |
 | `items` | `CartItemCursorConnection` | Paginated cart line items. |

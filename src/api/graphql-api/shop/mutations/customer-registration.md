@@ -122,7 +122,7 @@ The account's **channel** and **customer group** are not arguments. The server a
 | `channelId` | String | Channel the account is registered under. Assigned automatically from the request's storefront — not a client argument. |
 | `customerGroupId` | String | Customer group the account is placed in (the store's default group). Assigned automatically — not a client argument. |
 
-::: warning Removed in v3.0.0
+::: warning Removed in v3.0.0-beta1
 The `Customer` type no longer carries `apiToken` or `rememberToken`. Selecting either now fails validation — use `token` or `accessToken` instead.
 :::
 

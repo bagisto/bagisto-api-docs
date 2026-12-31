@@ -6,7 +6,7 @@ the wishlist — and gives one runnable operation per job, so you can see how th
 together before you open the reference page for a single endpoint.
 
 Every operation here runs against `POST /api/graphql` and is written the way the schema declares it
-on v3.0.0. The per-operation pages — [Queries](/api/graphql-api/shop/queries/get-products) and
+on v3.0.0-beta1. The per-operation pages — [Queries](/api/graphql-api/shop/queries/get-products) and
 [Mutations](/api/graphql-api/shop/mutations/add-to-cart) — carry the full argument lists and error
 cases.
 
@@ -132,7 +132,7 @@ A refused sign-in is an HTTP error — `401 invalid_credentials`, `403 account_i
 - **`_id`** is the numeric primary key, and is what arguments like `productId` and `product_id`
   expect.
 
-IRIs changed in v3.0.0, so one stored from an earlier release has to be re-fetched rather than
+IRIs changed in v3.0.0-beta1, so one stored from an earlier release has to be re-fetched rather than
 rewritten. See [Identifiers](/api/graphql-api/identifiers).
 
 ## Categories
@@ -650,7 +650,7 @@ query Attribute($id: ID!) {
 ## Shopping Cart
 
 The cart is resolved from the bearer token — the guest cart token or the customer's access token —
-so no cart mutation takes a `cartId`. That is the single biggest change in v3.0.0 for a storefront
+so no cart mutation takes a `cartId`. That is the single biggest change in v3.0.0-beta1 for a storefront
 client: every cart call that used to pass one now passes nothing but the item it acts on.
 
 ### Create a Cart

@@ -22,7 +22,7 @@ Two consequences worth planning for. A storefront key's limit is counted per cli
 
 `STOREFRONT_DEFAULT_RATE_LIMIT` is the only rate-limit environment variable. The admin and customer limits live in the admin panel's configuration, not in `.env`.
 
-::: tip Removed in v3.0.0
+::: tip Removed in v3.0.0-beta1
 The `rate_limit` block of `config/api-platform.php` and the `RATE_LIMIT_*` environment variables are gone. They were read only by a middleware no route used, so removing them changed no limit. If you set them, delete them from `.env`; a published `config/api-platform.php` may still carry the block, which is now ignored.
 :::
 
