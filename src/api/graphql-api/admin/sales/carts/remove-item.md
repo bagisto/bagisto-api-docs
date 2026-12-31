@@ -42,7 +42,7 @@ examples:
 
 # Remove a Cart Item
 
-GraphQL counterpart of `DELETE /api/admin/carts/{id}/items/{itemId}`. Mutation
+GraphQL counterpart of `DELETE /api/admin/carts/{id}/items/{item_id}`. Mutation
 field is `removeItemAdminCart`, and unlike REST it takes the item id in the
 input rather than in a path.
 

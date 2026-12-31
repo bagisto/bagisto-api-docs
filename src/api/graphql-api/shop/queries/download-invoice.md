@@ -181,7 +181,7 @@ fetch(downloadUrl, {
 import requests
 
 invoice_id = 1
-download_url = f"https://api-demo.bagisto.com/api/shop/customer-invoices/{invoice_id}/pdf"
+download_url = f"https://api-demo.bagisto.com/api/shop/customer-invoices/{id}/pdf"
 access_token = '<your-access-token>'
 storefront_key = '<your-storefront-key>'
 

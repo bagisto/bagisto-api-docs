@@ -6950,7 +6950,7 @@ examples:
           first: $first
           after: $after
           type: $type
-          isConfigurable: $isConfigurable
+          is_configurable: $isConfigurable
           locale: $locale
         ) {
           edges {
@@ -8841,7 +8841,7 @@ examples:
     title: List Catalog Products (AND-Combined Filters)
     description: Filters are AND-combined — more arguments narrow the result. Here only active simple products of attribute family 1 within a price band are returned. GraphQL can also pull the relation blocks in the same single round trip on the detail query.
     query: |
-      query AdminCatalogProducts($first: Int, $status: Int, $type: String, $attribute_family: Int, $price_from: Float, $price_to: Float, $sort: String, $order: String) {
+      query AdminCatalogProducts($first: Int, $status: Int, $type: String, $attribute_family: String, $price_from: Float, $price_to: Float, $sort: String, $order: String) {
         adminCatalogProducts(first: $first, status: $status, type: $type, attribute_family: $attribute_family, price_from: $price_from, price_to: $price_to, sort: $sort, order: $order) {
           edges { node { id _id sku name type status price formattedPrice specialPrice attributeFamilyName } }
           pageInfo { hasNextPage endCursor }
@@ -8853,7 +8853,7 @@ examples:
         "first": 10,
         "status": 1,
         "type": "simple",
-        "attribute_family": 1,
+        "attribute_family": "1",
         "price_from": 50,
         "price_to": 200,
         "sort": "price",
@@ -8967,7 +8967,7 @@ All filter arguments are **combined with AND** — every one you add **narrows**
 | `channel` | `String` | Channel code used to resolve per-channel values. |
 | `name` | `String` | Partial product-name match. |
 | `sku` | `String` | Partial SKU match. |
-| `attribute_family` | `Int` | Attribute-family ID. |
+| `attribute_family` | `String` | Attribute-family ID. |
 | `price_from` / `price_to` | `Float` | Price band (inclusive). |
 | `product_id` | `String` | A single ID, or a comma-separated list (e.g. `"1,22,2705"`). |
 | `status` | `Int` | `0` (disabled) or `1` (active). |
@@ -9795,8 +9795,8 @@ examples:
     title: Add a Customer-Group Price to a Product
     description: "Adds a new tier-price row to a product. A null customerGroupId makes the price apply to every group."
     query: |
-      mutation AddCGP($input: createAdminCatalogProductCustomerGroupPriceInput!, $productId: Int!) {
-        createAdminCatalogProductCustomerGroupPrice(input: $input, productId: $productId) {
+      mutation AddCGP($input: createAdminCatalogProductCustomerGroupPriceInput!) {
+        createAdminCatalogProductCustomerGroupPrice(input: $input) {
           adminCatalogProductCustomerGroupPrice {
             _id
             productId
@@ -9810,8 +9810,8 @@ examples:
       }
     variables: |
       {
-        "productId": 1,
         "input": {
+          "productId": 1,
           "qty": 5,
           "valueType": "fixed",
           "value": 90.0,
@@ -9868,8 +9868,8 @@ examples:
     title: Delete a Customer-Group Price Row
     description: Deletes a single tier-price row and echoes a snapshot of the row as it was just before deletion. Pass the product as productId and the row IRI as input.id.
     query: |
-      mutation DeleteCGP($input: deleteAdminCatalogProductCustomerGroupPriceInput!, $productId: Int!) {
-        deleteAdminCatalogProductCustomerGroupPrice(input: $input, productId: $productId) {
+      mutation DeleteCGP($input: deleteAdminCatalogProductCustomerGroupPriceInput!) {
+        deleteAdminCatalogProductCustomerGroupPrice(input: $input) {
           adminCatalogProductCustomerGroupPrice {
             _id
             productId
@@ -9883,8 +9883,8 @@ examples:
       }
     variables: |
       {
-        "productId": 1,
         "input": {
+          "productId": 1,
           "id": "/api/admin/catalog/products/1/customer-group-prices/12"
         }
       }
@@ -9997,8 +9997,8 @@ examples:
     title: Update a Customer-Group Price Row
     description: Partially updates a tier-price row. Pass only the fields you change.
     query: |
-      mutation UpdateCGP($input: updateAdminCatalogProductCustomerGroupPriceInput!, $productId: Int!) {
-        updateAdminCatalogProductCustomerGroupPrice(input: $input, productId: $productId) {
+      mutation UpdateCGP($input: updateAdminCatalogProductCustomerGroupPriceInput!) {
+        updateAdminCatalogProductCustomerGroupPrice(input: $input) {
           adminCatalogProductCustomerGroupPrice {
             _id
             productId
@@ -10012,8 +10012,8 @@ examples:
       }
     variables: |
       {
-        "productId": 1,
         "input": {
+          "productId": 1,
           "id": "/api/admin/catalog/products/1/customer-group-prices/12",
           "qty": 5,
           "value": 17.5,
@@ -21689,8 +21689,22 @@ examples:
             usesAttributeConditions
             sortOrder
             couponCode
-            channels
-            customerGroups
+            channels {
+              edges {
+                node {
+                  _id
+                  code
+                }
+              }
+            }
+            customerGroups {
+              edges {
+                node {
+                  _id
+                  code
+                }
+              }
+            }
             createdAt
             updatedAt
           }
@@ -21731,8 +21745,8 @@ examples:
               "usesAttributeConditions": 0,
               "sortOrder": 0,
               "couponCode": null,
-              "channels": [1],
-              "customerGroups": [2],
+              "channels": { "edges": [ { "node": { "_id": 1, "code": "default" } } ] },
+              "customerGroups": { "edges": [ { "node": { "_id": 2, "code": "general" } } ] },
               "createdAt": "2026-06-09T14:10:55+05:30",
               "updatedAt": "2026-06-09T14:10:55+05:30"
             }
@@ -21817,8 +21831,22 @@ examples:
             usesAttributeConditions
             sortOrder
             couponCode
-            channels
-            customerGroups
+            channels {
+              edges {
+                node {
+                  _id
+                  code
+                }
+              }
+            }
+            customerGroups {
+              edges {
+                node {
+                  _id
+                  code
+                }
+              }
+            }
             createdAt
             updatedAt
           }
@@ -21881,8 +21909,8 @@ examples:
               "usesAttributeConditions": 0,
               "sortOrder": 0,
               "couponCode": "QALIVE99",
-              "channels": [1],
-              "customerGroups": [2],
+              "channels": { "edges": [ { "node": { "_id": 1, "code": "default" } } ] },
+              "customerGroups": { "edges": [ { "node": { "_id": 2, "code": "general" } } ] },
               "createdAt": "2026-06-09T13:48:29+05:30",
               "updatedAt": "2026-06-09T13:48:29+05:30"
             }
@@ -22059,8 +22087,22 @@ examples:
           usesAttributeConditions
           sortOrder
           couponCode
-          channels
-          customerGroups
+          channels {
+            edges {
+              node {
+                _id
+                code
+              }
+            }
+          }
+          customerGroups {
+            edges {
+              node {
+                _id
+                code
+              }
+            }
+          }
           createdAt
           updatedAt
         }
@@ -22097,8 +22139,8 @@ examples:
             "usesAttributeConditions": 0,
             "sortOrder": 0,
             "couponCode": "QALIVE99",
-            "channels": [1],
-            "customerGroups": [2],
+            "channels": { "edges": [ { "node": { "_id": 1, "code": "default" } } ] },
+            "customerGroups": { "edges": [ { "node": { "_id": 2, "code": "general" } } ] },
             "createdAt": "2026-06-09T13:48:29+05:30",
             "updatedAt": "2026-06-09T13:48:29+05:30"
           }
@@ -22499,8 +22541,22 @@ examples:
             usesAttributeConditions
             sortOrder
             couponCode
-            channels
-            customerGroups
+            channels {
+              edges {
+                node {
+                  _id
+                  code
+                }
+              }
+            }
+            customerGroups {
+              edges {
+                node {
+                  _id
+                  code
+                }
+              }
+            }
             createdAt
             updatedAt
           }
@@ -22543,8 +22599,8 @@ examples:
               "usesAttributeConditions": 0,
               "sortOrder": 0,
               "couponCode": "QALIVE99",
-              "channels": [1],
-              "customerGroups": [2],
+              "channels": { "edges": [ { "node": { "_id": 1, "code": "default" } } ] },
+              "customerGroups": { "edges": [ { "node": { "_id": 2, "code": "general" } } ] },
               "createdAt": "2026-06-09T13:48:29+05:30",
               "updatedAt": "2026-06-09T14:02:11+05:30"
             }
@@ -24502,7 +24558,7 @@ examples:
         adminMarketingSearchTerms(
           first: $first
           term: $term
-          channelId: $channelId
+          channel_id: $channelId
           locale: $locale
           sort: $sort
           order: $order
@@ -24595,7 +24651,7 @@ datagrid filters):
 | Argument | Description |
 |----------|-------------|
 | `term` | Search phrase — partial match |
-| `channelId` | Channel id — exact match |
+| `channel_id` | Channel id — exact match |
 | `locale` | Locale code (e.g. `en`) — exact match |
 | `sort`, `order` | Sort field (`id`, `term`, `uses`, `results`) + `asc` / `desc` (default `id desc`). Sort by `uses desc` for the most-searched terms. |
 
@@ -25307,7 +25363,7 @@ examples:
       ) {
         adminMarketingSitemaps(
           first: $first
-          fileName: $fileName
+          file_name: $fileName
           sort: $sort
           order: $order
         ) {
@@ -25395,7 +25451,7 @@ datagrid filters):
 
 | Argument | Description |
 |----------|-------------|
-| `fileName` | File name — partial match |
+| `file_name` | File name — partial match |
 | `sort`, `order` | Sort field (`id`, `file_name`) + `asc` / `desc` (default `id desc`) |
 
 
@@ -25885,9 +25941,9 @@ examples:
       ) {
         adminMarketingUrlRewrites(
           first: $first
-          entityType: $entityType
-          requestPath: $requestPath
-          redirectType: $redirectType
+          entity_type: $entityType
+          request_path: $requestPath
+          redirect_type: $redirectType
           locale: $locale
           sort: $sort
           order: $order
@@ -25979,9 +26035,9 @@ datagrid filters):
 
 | Argument | Description |
 |----------|-------------|
-| `entityType` | `product` / `category` / `cms_page` |
-| `requestPath` | Source path — partial match |
-| `redirectType` | `301` (permanent) / `302` (temporary) |
+| `entity_type` | `product` / `category` / `cms_page` |
+| `request_path` | Source path — partial match |
+| `redirect_type` | `301` (permanent) / `302` (temporary) |
 | `locale` | Locale code (e.g. `en`) |
 | `sort`, `order` | Sort field (`id`, `entity_type`, `locale`, `redirect_type`) + `asc` / `desc` (default `id desc`) |
 
@@ -26481,7 +26537,7 @@ The query takes **no arguments**. The token alone selects the record, so there i
 | `status` | String | `"1"` when the account is active, `"0"` when disabled. |
 | `roleId` | Int | Id of the assigned role, or `null` when the admin has no role. |
 | `roleName` | String | Name of the assigned role, or `null` when the admin has no role. |
-| `tokenKind` | String | How the request authenticated — `session` for a login access token, `api_token` for an Integration token. |
+| `tokenKind` | String | How the request authenticated — `session` for a login access token, `api_token` for an API token. |
 | `tokenId` | Int | Id of the session or API token the request was made with. |
 | `tokenExpiresAt` | String | When that token expires, or `null` for an API token with no expiry. |
 | `success` | Boolean | Always `true`. Present so the payload matches the REST response shape. |
@@ -26516,7 +26572,7 @@ The query is read-only, but the account it returns is not. Two mutations act on 
 
 | Mutation | Purpose |
 |----------|---------|
-| `updateAdminAccount(input:)` | Change the signed-in admin's own name, email or password. `currentPassword` is required, and the call needs a login session access token rather than an Integration token. |
+| `updateAdminAccount(input:)` | Change the signed-in admin's own name, email or password. `currentPassword` is required, and the call needs a login session access token rather than an API token. |
 | `deleteAdminAccount(input:)` | [Delete your own account](/api/graphql-api/admin/settings/users/delete-self), password-confirmed. |
 
 To edit *another* admin's record, use the [Settings → Users](/api/graphql-api/admin/settings/users/update) mutations, which act on any admin by id and are permission-gated.
@@ -30232,7 +30288,7 @@ examples:
 
 # Remove a Cart Item
 
-GraphQL counterpart of `DELETE /api/admin/carts/{id}/items/{itemId}`. Mutation
+GraphQL counterpart of `DELETE /api/admin/carts/{id}/items/{item_id}`. Mutation
 field is `removeItemAdminCart`, and unlike REST it takes the item id in the
 input rather than in a path.
 
@@ -58668,7 +58724,7 @@ Authorization: Bearer <accessToken>
 | `booking` | `String` | Booking only | JSON string containing booking details. Structure varies by booking type (see [Booking Input Reference](#booking-input-reference) below). |
 | `bookingNote` | `String` | Table booking only | Special note or request for table bookings. Required for table booking type. |
 | `customizableOptions` | `Iterable` | Customizable products | Map of each customizable-option `_id` → array of chosen value `_id`s (from the product's `customizableOptions`), e.g. `{"9":[9],"10":[12]}`. Available on **simple and virtual** products. See [Customizable Options](#customizable-options). |
-| `isBuyNow` | `Int` | No | Set to `1` for buy-now flow (creates a new cart for immediate checkout). Default: `0`. |
+| `isBuyNow` | `Int` | No | Set to `1` for buy-now flow (creates a new cart for immediate checkout). Default: `0`. On Bagisto v2.5.1 and later the shopper's basket stays active and a guest receives a second `cartToken` for the buy-now cart. On v2.5.0 the basket is deactivated and a guest receives a new `cartToken` to use from then on. See [Supported Bagisto versions](/api/setup#supported-bagisto-versions). |
 
 ## Input Requirements by Product Type
 
@@ -58987,7 +59043,7 @@ The Cancel Order API allows authenticated customers to cancel their pending orde
 
 ## Authentication
 
-**Required**: Bearer Token (Sanctum)  
+**Required**: Customer access token (Bearer)  
 **Scope**: Customer only (order must belong to authenticated customer)
 
 ## Request
@@ -59227,7 +59283,7 @@ HTTP 401 Unauthorized
 ### Key Components
 
 **CancelOrderProcessor**:
-- Authenticates request via `Auth::guard('sanctum')`
+- Authenticates the request through the `customer-api` guard (`CurrentCustomer::user()`)
 - Scopes orders to authenticated customer only
 - Delegates to `OrderRepository::cancel()` for business logic
 - Returns `CancelOrder` response model
@@ -68755,7 +68811,7 @@ fetch(downloadUrl, {
 import requests
 
 invoice_id = 1
-download_url = f"https://api-demo.bagisto.com/api/shop/customer-invoices/{invoice_id}/pdf"
+download_url = f"https://api-demo.bagisto.com/api/shop/customer-invoices/{id}/pdf"
 access_token = '<your-access-token>'
 storefront_key = '<your-storefront-key>'
 
@@ -85972,6 +86028,10 @@ The **Type** column below records what the field carries on the wire. The schema
 | Field | Type | Description |
 |-------|------|-------------|
 | `isSaleable` | `String` | Whether the product can be purchased (`1` = yes) |
+| `onSale` | `Int` | `1` when the product has a discount, as the storefront product card decides it, otherwise `0` |
+| `averageRating` | `Float` | The average approved rating, to one decimal |
+| `totalRating` | `Int` | The sum of the approved ratings |
+| `reviewsCount` | `Int` | The number of approved reviews |
 | `new` | `String` | Whether the product is marked as "new" (`1` = yes) |
 | `featured` | `String` | Whether the product is featured (`1` = yes) |
 | `visibleIndividually` | `String` | Whether the product appears in catalog listings (`1` = yes) |
@@ -85987,6 +86047,14 @@ The **Type** column below records what the field carries on the wire. The schema
 |-------|------|-------------|
 | `superAttributeOptions` | `String` | JSON-encoded array of configurable attributes and their selectable options. See [Configurable Products](#configurable-products). |
 | `combinations` | `String` | JSON-encoded object mapping variant IDs to their attribute option combinations. See [Configurable Products](#configurable-products). |
+| `configurableConfig` | `String` | JSON-encoded option configuration the storefront's option picker reads: the `attributes` with their options, the `index` mapping each variant to its options, the `variant_prices`, `variant_images` and `variant_videos` of each variant, and the product's price fields. It is the same data REST `GET /api/shop/products/{id}` returns as an object. It was `null` over GraphQL in earlier releases. |
+
+### Specification and Offers
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `additionalAttributes` | `String` | JSON-encoded array of the attributes the storefront shows in its specification table, each with `id`, `code`, `label`, `adminName`, `type` and `value` |
+| `customerGroupOffers` | `String` | JSON-encoded array of the customer group's quantity offers, as the storefront words them. Empty when no quantity offer applies |
 
 ### Media
 
@@ -91863,6 +91931,20 @@ The same catalog operations use different shapes on each transport. Common equiv
 | `pageInfo.endCursor` | `String` | Cursor of the last product on the current page. |
 | `totalCount` | `Int!` | Total number of products matching the query criteria. |
 
+## Card Fields
+
+Each product in `edges.node` carries what the storefront card shows, besides the price fields below:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `isSaleable` | `String` | Whether the product can be purchased (`1` = yes) |
+| `onSale` | `Int` | `1` when the product has a discount, as the storefront card decides it, otherwise `0` |
+| `averageRating` | `Float` | The average approved rating, to one decimal |
+| `totalRating` | `Int` | The sum of the approved ratings |
+| `reviewsCount` | `Int` | The number of approved reviews. The review figures are loaded with the page, not per product |
+
+The same fields are on the product embedded in wishlist and compare items.
+
 ## Price Fields
 
 | Field | Type | Description |
@@ -96502,7 +96584,7 @@ URL: /api/introduction
 
 Bagisto exposes its whole commerce platform over REST and GraphQL, so you can build a mobile app, a headless storefront, a back-office tool or a server integration against the same store the admin panel and the default storefront run on.
 
-These docs describe **API v3.0.0**, which targets **Bagisto v2.5.0**. Every endpoint page reflects what that release actually does — the same validation, the same rules and the same events the admin panel and storefront run — so what you read here is what the store does.
+These docs describe **API v3.0.0**, which supports **Bagisto v2.5.0 to v2.5.3** (see [Supported Bagisto versions](/api/setup#supported-bagisto-versions) for the few differences). Every endpoint page reflects what that release actually does — the same validation, the same rules and the same events the admin panel and storefront run — so what you read here is what the store does.
 
 Both transports expose the **same** data and behaviour; pick the one that fits how you build. Full CRUD, pagination and token authentication are on both, and the credentials are identical, so nothing stops you mixing them in one application. The differences below are what genuinely set them apart.
 
@@ -100963,7 +101045,7 @@ examples:
         solution: Verify the attribute id
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
   - id: admin-catalog-attribute-option-update
     title: Update an Attribute Option
@@ -101149,7 +101231,7 @@ examples:
         solution: Send a unique snake_case code that matches `^[a-z][a-z0-9_]*$`
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Create a New Attribute
@@ -101241,7 +101323,7 @@ examples:
         solution: Verify the id via the listing endpoint
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Delete an Attribute
@@ -101358,7 +101440,7 @@ examples:
 
       - error: Unauthorized (401)
         cause: Missing, invalid, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
@@ -101528,7 +101610,7 @@ examples:
     commonErrors:
       - error: Unauthorized (401)
         cause: Missing, invalid, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
@@ -101689,7 +101771,7 @@ examples:
         solution: Remove system-attribute ids from the batch before retrying — the operation is all-or-nothing
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Mass Delete Attributes
@@ -101783,7 +101865,7 @@ examples:
         solution: Verify the id via the listing endpoint
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Update an Attribute
@@ -101933,7 +102015,7 @@ examples:
         solution: Send a unique slug and the required core fields
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Create a New Category
@@ -102104,7 +102186,7 @@ examples:
 
       - error: Unauthorized (401)
         cause: Missing, invalid, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
@@ -102240,7 +102322,7 @@ examples:
     commonErrors:
       - error: Unauthorized (401)
         cause: Missing, invalid, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
@@ -102463,7 +102545,7 @@ examples:
     commonErrors:
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Mass Update Category Status
@@ -102567,7 +102649,7 @@ examples:
     commonErrors:
       - error: Unauthorized (401)
         cause: Missing, invalid, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
@@ -102850,7 +102932,7 @@ examples:
         solution: Send a unique snake_case code that matches the Code rule
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Create a New Attribute Family
@@ -103018,7 +103100,7 @@ examples:
 
       - error: Unauthorized (401)
         cause: Missing, invalid, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
@@ -103153,7 +103235,7 @@ examples:
     commonErrors:
       - error: Unauthorized (401)
         cause: Missing, invalid, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
@@ -103703,7 +103785,7 @@ examples:
     commonErrors:
       - error: Unauthorized (401)
         cause: Missing, invalid, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
@@ -105411,7 +105493,7 @@ examples:
     commonErrors:
       - error: Unauthenticated (401)
         cause: Missing, malformed, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
   - id: admin-products-search
     title: Free-Text Search
     description: The `query` parameter matches SKU or product name partially, which is what the modal's search box sends as the admin types.
@@ -105808,7 +105890,7 @@ examples:
 
       - error: Unauthorized (401)
         cause: Missing, invalid, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
@@ -106708,8 +106790,8 @@ ignored and noted in the `warnings` array on the response:
 
 ```json
 "warnings": [
-  "Images must be managed via POST /api/admin/catalog/products/{id}/images. The images field was ignored.",
-  "Inventories must be managed via PUT /api/admin/catalog/products/{id}/inventories. The inventories field was ignored."
+  "Images must be managed via POST /api/admin/catalog/products/{product_id}/images. The images field was ignored.",
+  "Inventories must be managed via PUT /api/admin/catalog/products/{product_id}/inventories. The inventories field was ignored."
 ]
 ```
 
@@ -109490,7 +109572,7 @@ examples:
         solution: Confirm a default channel + valid customer; review the error message
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Create an Empty Draft Cart for a Customer
@@ -117435,7 +117517,7 @@ examples:
     commonErrors:
       - error: Unauthenticated (401)
         cause: Missing, malformed, expired, or revoked Bearer token, or a client IP outside the token's allowlist
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Get My Account
@@ -120144,7 +120226,7 @@ examples:
         solution: This endpoint only mutates draft carts. Storefront carts are owned by the customer's session
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Get a Draft Cart
@@ -120202,7 +120284,7 @@ examples:
         solution: Only draft carts can be modified
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # List Supported Payment Methods for the Draft Cart
@@ -120279,7 +120361,7 @@ examples:
         solution: This endpoint only works for draft carts
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # List Available Shipping Rates for the Draft Cart
@@ -120354,7 +120436,7 @@ examples:
         solution: Confirm the cart ID returned by Create-Cart / Reorder
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Place an Order from a Draft Cart
@@ -120490,7 +120572,7 @@ answers 200, with `success` set to `false` and the reason in `message`. Read
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/carts/{id}/items/{itemId}` | DELETE |
+| `/api/admin/carts/{id}/items/{item_id}` | DELETE |
 
 ## Path Parameters
 
@@ -120638,7 +120720,7 @@ examples:
 
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
@@ -120712,7 +120794,7 @@ examples:
 
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
@@ -121730,7 +121812,7 @@ examples:
         solution: Verify the order ID
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Add a Comment to an Order
@@ -121820,7 +121902,7 @@ examples:
         solution: Verify the order ID
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Cancel an Order
@@ -121959,7 +122041,7 @@ examples:
         solution: Verify the order ID
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Create an Invoice for an Order
@@ -122101,7 +122183,7 @@ examples:
         solution: Verify the order ID
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Create a Refund for an Order
@@ -122235,7 +122317,7 @@ examples:
         solution: Verify the order ID
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Create a Shipment for an Order
@@ -122532,7 +122614,7 @@ examples:
         solution: Verify the invoice ID
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Get Invoice Detail
@@ -123064,7 +123146,7 @@ examples:
         solution: Verify the order ID
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # List Comments on an Order
@@ -123256,7 +123338,7 @@ examples:
         solution: Verify the order ID
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Get Order Detail
@@ -123426,7 +123508,7 @@ examples:
         solution: Verify the order ID
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Preview Refund Totals Without Saving
@@ -123490,7 +123572,7 @@ examples:
         solution: Verify the order ID
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # Reorder an Order
@@ -135006,7 +135088,7 @@ Get a guest cart token first with [Create a Cart](/api/rest-api/shop/cart/create
 | `customizableOptions` | object | simple / virtual / downloadable | `{ "<optionId>": [<valueId>, …] }` — chosen customizable-option values. See below. |
 | `booking` | object | booking | The booking data for the product's booking type — appointment, default, table, rental, or event. |
 | `specialNote` | string | booking | A note on a table booking. |
-| `isBuyNow` | integer | all | `1` to buy the product straight away instead of leaving it in the cart; `0` (the default) adds it to the cart. |
+| `isBuyNow` | integer | all | `1` to buy the product straight away instead of leaving it in the cart; `0` (the default) adds it to the cart. On Bagisto v2.5.1 and later the shopper's basket stays active and a guest receives a second `cartToken` for the buy-now checkout. On v2.5.0 the basket is deactivated, and a guest receives a new `cartToken` to use from then on. See [Supported Bagisto versions](/api/setup#supported-bagisto-versions). |
 
 The option IDs (variant product IDs, bundle-option-product IDs, associated product IDs, link IDs) come from the **product detail** response — fetch the product first to discover them. The product, variant, and bundle-option products must be **active and in stock**, or the item is rejected.
 
@@ -151439,6 +151521,15 @@ The `isInWishlist` and `isInCompare` flags report whether the signed-in customer
 | `createdAt`       | string (ISO)    | Creation timestamp                                                       |
 | `updatedAt`       | string (ISO)    | Last update timestamp                                                    |
 | `isSaleable`      | boolean         | Whether the product passes saleability checks (stock, status, …)         |
+| `guestCheckout`   | boolean         | Whether a guest may buy the product without an account                    |
+| `visibleIndividually` | boolean     | Whether the product shows in catalog listings on its own                  |
+| `onSale`          | integer         | `1` when the product has a discount, as the storefront product card decides it, otherwise `0`           |
+| `averageRating`   | number          | The average approved rating, to one decimal                               |
+| `totalRating`     | integer         | The sum of the approved ratings                                           |
+| `reviewsCount`    | integer         | The number of approved reviews                                            |
+| `additionalAttributes` | array      | The attributes the storefront shows in its specification table — see below |
+| `customerGroupOffers`  | array      | The customer group's quantity offers, as the storefront words them — see below |
+| `configurableConfig`   | object     | **Configurable type only** — the option configuration the storefront's option picker reads — see below |
 | `attributeFamily` | object          | `{ id, code, name }`                                                     |
 
 ### Filterable attribute summary
@@ -151447,11 +151538,28 @@ The default-family product output includes top-level shortcuts for the common fi
 
 | Field    | Type            | Description                              |
 |----------|-----------------|------------------------------------------|
-| `color`  | object \| null  | `{ id, code, label }` for the assigned color option |
-| `size`   | object \| null  | Same shape, for `size`                   |
-| `brand`  | object \| null  | Same shape, for `brand`                  |
+| `color`  | string \| null  | The label of the assigned color option, for example `Red` |
+| `size`   | string \| null  | The label of the assigned size option    |
+| `brand`  | string \| null  | The label of the assigned brand option   |
 
 The exact set depends on the product's attribute family. These three are present for the default family.
+
+### Specification table, offers and option configuration
+
+`additionalAttributes` lists the attributes the storefront prints in its specification table. Each entry is an object:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | integer | The attribute id |
+| `code` | string | The attribute code |
+| `label` | string | The attribute's label in the request locale |
+| `adminName` | string | The attribute's admin name |
+| `type` | string | The attribute type, such as `text` or `select` |
+| `value` | string | The product's value, with an option shown by its label |
+
+`customerGroupOffers` lists the customer group's quantity offers, already worded as the storefront words them. It is an empty array when no quantity offer applies.
+
+`configurableConfig` is present for a `configurable` product and `null` for the other types. It holds the option configuration the storefront's option picker reads: the `attributes` with their options, the `index` that maps each variant to its options, the `variant_prices`, `variant_images` and `variant_videos` of each variant, and the product's price fields. Match a variant by the option ids in `index`, then read its price and images from the `variant_*` maps. The `color`, `size` and `brand` options are indexed by their option id, and each option lists the variants under it.
 
 ### Embedded relations (always present, may be empty `[]`)
 
@@ -151865,6 +151973,11 @@ These ~20 fields are returned for every product in the list. The PDP endpoint re
 | `status`                 | boolean         | Whether the product is published                                     |
 | `shortDescription`       | string          | Short marketing description                                          |
 | `price`                  | number          | Default price                                                        |
+| `isSaleable`             | boolean         | Whether the product passes saleability checks (stock, status, …)     |
+| `onSale`                 | integer         | `1` when the product has a discount, as the storefront card decides it, otherwise `0` |
+| `averageRating`          | number          | The average approved rating, to one decimal                          |
+| `totalRating`            | integer         | The sum of the approved ratings                                      |
+| `reviewsCount`           | integer         | The number of approved reviews. The review figures are loaded with the page, not per product |
 | `specialPrice`           | number \| null  | Sale price when in promotion window                                  |
 | `new`                    | boolean         | "New" flag set in admin                                              |
 | `featured`               | boolean         | "Featured" flag set in admin                                         |
@@ -155902,6 +156015,7 @@ examples:
           "addressStateRequired": true,
           "addressPostcodeRequired": true,
           "addressStreetLines": 1,
+          "addressAllowedCountries": [],
           "taxCalculationBasedOn": "shipping_address",
           "taxProductPrices": "excluding_tax",
           "taxShippingPrices": "excluding_tax",
@@ -156118,6 +156232,7 @@ What the registration, login and address forms must ask for.
 | `addressStateRequired` | boolean | `true` when an address must carry a state. |
 | `addressPostcodeRequired` | boolean | `true` when an address must carry a postcode. |
 | `addressStreetLines` | integer | How many street lines the address form shows. At least `1`. |
+| `addressAllowedCountries` | array | The country codes the channel allows in an address, for example `["US", "IN"]`. It is the channel's list on Bagisto v2.5.2 and v2.5.3 and an empty list on v2.5.0 and v2.5.1, where the API cannot read one. An empty list means no restriction is reported. |
 
 ### Returns
 
@@ -157354,17 +157469,36 @@ URL: /api/setup
 
 Install the Bagisto API package on an existing Bagisto store and confirm it answers. This page covers the install, what the installer changes in your application, and the handful of things to set afterwards. If the API is already running and you want to make your first call, go to [Authentication](./authentication).
 
-This is **API v3.0.0**, which targets **Bagisto v2.5.0**. It supports that core version only — an older store has to be upgraded first.
+This is **API v3.0.0**, which supports **Bagisto v2.5.0, v2.5.1, v2.5.2 and v2.5.3**. An older store has to be upgraded to one of those versions first.
 
 ## Requirements
 
 | | |
 |---|---|
-| **Bagisto** | **v2.5.0** ([Bagisto installation guide](https://devdocs.bagisto.com/getting-started/installation)) |
+| **Bagisto** | **v2.5.0, v2.5.1, v2.5.2 or v2.5.3** ([Bagisto installation guide](https://devdocs.bagisto.com/getting-started/installation)) |
 | **PHP** | **8.4** or newer |
 | **Composer** | 2.0 or newer |
 
 Everything else the API needs — API Platform and the Symfony components it runs on — is declared by the package, so Composer resolves it for you. There is no separate API Platform install step.
+
+### Supported Bagisto versions
+
+The API has the same operations and fields on all four Bagisto versions. A few behaviours follow the Bagisto version underneath:
+
+| Behaviour | v2.5.0 | v2.5.1 | v2.5.2 | v2.5.3 |
+|---|---|---|---|---|
+| Buy now | Replaces the basket | Separate cart | Separate cart | Separate cart |
+| `storeConfig.addressAllowedCountries` | `[]` | `[]` | The channel's list | The channel's list |
+| Purchased download limit counts | The order's invoiced quantity | The order item's | The order item's | The order item's |
+| Image search uploads are stored in | `product-search/` | Dated folders in `search-images/` | Dated folders in `search-images/` | Dated folders in `search-images/` |
+
+**Buy now on v2.5.0 works differently.** Bagisto v2.5.0 has no separate buy-now cart. The API deactivates the shopper's basket and puts the product in a new cart, so the basket is not kept for later. A guest receives a new `cartToken` in the response and has to use it from then on. On v2.5.1 and later the basket stays active, a guest receives a second `cartToken` for the buy-now checkout, and the original token still opens the basket.
+
+Three more points apply across versions:
+
+- A product attribute with the code `family` is left out of the product's serialized attributes on every version.
+- The storefront and admin APIs answer `422` when an address's street lines taken together, or its name, company, email, city, state, country, postcode or phone, are longer than 255 characters. Bagisto v2.5.0's own admin panel does not check these lengths, so on v2.5.0 the admin API is stricter than the panel.
+- The admin configuration schema endpoints (`/api/admin/configuration`, `/api/admin/configuration/slugs` and `/api/admin/configuration/menu`) report the configuration tree of the installed Bagisto, so slugs and fields differ between versions. A slug that only a newer version has answers `404` on an older one: `about.system_health` does so on v2.5.0 and v2.5.1. Read the slugs from the store you are connected to instead of hard-coding them.
 
 ## Install
 
@@ -158829,7 +158963,7 @@ Each panel returns product rows (id, sku, name, price, image); take the product 
 
 - Add: `POST /api/admin/carts/{id}/items` — the body forwards to add-product, so every type works (configurable / grouped / bundle / downloadable need their option selections).
 - Update qty: `PUT /api/admin/carts/{id}/items` (`{ qty: { itemId: newQty } }`).
-- Remove: `DELETE /api/admin/carts/{id}/items/{itemId}` (no body).
+- Remove: `DELETE /api/admin/carts/{id}/items/{item_id}` (no body).
 
 ## GraphQL Variant
 

@@ -39,7 +39,7 @@ answers 200, with `success` set to `false` and the reason in `message`. Read
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/carts/{id}/items/{itemId}` | DELETE |
+| `/api/admin/carts/{id}/items/{item_id}` | DELETE |
 
 ## Path Parameters
 

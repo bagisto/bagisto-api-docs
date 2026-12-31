@@ -77,7 +77,7 @@ Each panel returns product rows (id, sku, name, price, image); take the product 
 
 - Add: `POST /api/admin/carts/{id}/items` — the body forwards to add-product, so every type works (configurable / grouped / bundle / downloadable need their option selections).
 - Update qty: `PUT /api/admin/carts/{id}/items` (`{ qty: { itemId: newQty } }`).
-- Remove: `DELETE /api/admin/carts/{id}/items/{itemId}` (no body).
+- Remove: `DELETE /api/admin/carts/{id}/items/{item_id}` (no body).
 
 ## GraphQL Variant
 

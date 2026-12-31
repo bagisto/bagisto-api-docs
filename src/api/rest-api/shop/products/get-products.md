@@ -173,6 +173,11 @@ These ~20 fields are returned for every product in the list. The PDP endpoint re
 | `status`                 | boolean         | Whether the product is published                                     |
 | `shortDescription`       | string          | Short marketing description                                          |
 | `price`                  | number          | Default price                                                        |
+| `isSaleable`             | boolean         | Whether the product passes saleability checks (stock, status, …)     |
+| `onSale`                 | integer         | `1` when the product has a discount, as the storefront card decides it, otherwise `0` |
+| `averageRating`          | number          | The average approved rating, to one decimal                          |
+| `totalRating`            | integer         | The sum of the approved ratings                                      |
+| `reviewsCount`           | integer         | The number of approved reviews. The review figures are loaded with the page, not per product |
 | `specialPrice`           | number \| null  | Sale price when in promotion window                                  |
 | `new`                    | boolean         | "New" flag set in admin                                              |
 | `featured`               | boolean         | "Featured" flag set in admin                                         |

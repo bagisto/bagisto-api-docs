@@ -89,7 +89,7 @@ The Cancel Order API allows authenticated customers to cancel their pending orde
 
 ## Authentication
 
-**Required**: Bearer Token (Sanctum)  
+**Required**: Customer access token (Bearer)  
 **Scope**: Customer only (order must belong to authenticated customer)
 
 ## Request
@@ -329,7 +329,7 @@ HTTP 401 Unauthorized
 ### Key Components
 
 **CancelOrderProcessor**:
-- Authenticates request via `Auth::guard('sanctum')`
+- Authenticates the request through the `customer-api` guard (`CurrentCustomer::user()`)
 - Scopes orders to authenticated customer only
 - Delegates to `OrderRepository::cancel()` for business logic
 - Returns `CancelOrder` response model

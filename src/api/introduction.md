@@ -2,7 +2,7 @@
 
 Bagisto exposes its whole commerce platform over REST and GraphQL, so you can build a mobile app, a headless storefront, a back-office tool or a server integration against the same store the admin panel and the default storefront run on.
 
-These docs describe **API v3.0.0**, which targets **Bagisto v2.5.0**. Every endpoint page reflects what that release actually does — the same validation, the same rules and the same events the admin panel and storefront run — so what you read here is what the store does.
+These docs describe **API v3.0.0**, which supports **Bagisto v2.5.0 to v2.5.3** (see [Supported Bagisto versions](/api/setup#supported-bagisto-versions) for the few differences). Every endpoint page reflects what that release actually does — the same validation, the same rules and the same events the admin panel and storefront run — so what you read here is what the store does.
 
 Both transports expose the **same** data and behaviour; pick the one that fits how you build. Full CRUD, pagination and token authentication are on both, and the credentials are identical, so nothing stops you mixing them in one application. The differences below are what genuinely set them apart.
 

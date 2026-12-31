@@ -38,7 +38,7 @@ examples:
     commonErrors:
       - error: Unauthenticated (401)
         cause: Missing, malformed, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
   - id: admin-products-search
     title: Free-Text Search
     description: The `query` parameter matches SKU or product name partially, which is what the modal's search box sends as the admin types.

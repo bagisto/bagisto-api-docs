@@ -48,7 +48,7 @@ examples:
         solution: This endpoint only works for draft carts
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
 # List Available Shipping Rates for the Draft Cart

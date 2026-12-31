@@ -5,8 +5,8 @@ examples:
     title: Update a Customer-Group Price Row
     description: Partially updates a tier-price row. Pass only the fields you change.
     query: |
-      mutation UpdateCGP($input: updateAdminCatalogProductCustomerGroupPriceInput!, $productId: Int!) {
-        updateAdminCatalogProductCustomerGroupPrice(input: $input, productId: $productId) {
+      mutation UpdateCGP($input: updateAdminCatalogProductCustomerGroupPriceInput!) {
+        updateAdminCatalogProductCustomerGroupPrice(input: $input) {
           adminCatalogProductCustomerGroupPrice {
             _id
             productId
@@ -20,8 +20,8 @@ examples:
       }
     variables: |
       {
-        "productId": 1,
         "input": {
+          "productId": 1,
           "id": "/api/admin/catalog/products/1/customer-group-prices/12",
           "qty": 5,
           "value": 17.5,

@@ -79,9 +79,9 @@ examples:
       ) {
         adminMarketingUrlRewrites(
           first: $first
-          entityType: $entityType
-          requestPath: $requestPath
-          redirectType: $redirectType
+          entity_type: $entityType
+          request_path: $requestPath
+          redirect_type: $redirectType
           locale: $locale
           sort: $sort
           order: $order
@@ -173,8 +173,8 @@ datagrid filters):
 
 | Argument | Description |
 |----------|-------------|
-| `entityType` | `product` / `category` / `cms_page` |
-| `requestPath` | Source path — partial match |
-| `redirectType` | `301` (permanent) / `302` (temporary) |
+| `entity_type` | `product` / `category` / `cms_page` |
+| `request_path` | Source path — partial match |
+| `redirect_type` | `301` (permanent) / `302` (temporary) |
 | `locale` | Locale code (e.g. `en`) |
 | `sort`, `order` | Sort field (`id`, `entity_type`, `locale`, `redirect_type`) + `asc` / `desc` (default `id desc`) |

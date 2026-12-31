@@ -690,8 +690,8 @@ ignored and noted in the `warnings` array on the response:
 
 ```json
 "warnings": [
-  "Images must be managed via POST /api/admin/catalog/products/{id}/images. The images field was ignored.",
-  "Inventories must be managed via PUT /api/admin/catalog/products/{id}/inventories. The inventories field was ignored."
+  "Images must be managed via POST /api/admin/catalog/products/{product_id}/images. The images field was ignored.",
+  "Inventories must be managed via PUT /api/admin/catalog/products/{product_id}/inventories. The inventories field was ignored."
 ]
 ```
 

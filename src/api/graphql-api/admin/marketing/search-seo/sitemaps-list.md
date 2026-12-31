@@ -78,7 +78,7 @@ examples:
       ) {
         adminMarketingSitemaps(
           first: $first
-          fileName: $fileName
+          file_name: $fileName
           sort: $sort
           order: $order
         ) {
@@ -166,5 +166,5 @@ datagrid filters):
 
 | Argument | Description |
 |----------|-------------|
-| `fileName` | File name — partial match |
+| `file_name` | File name — partial match |
 | `sort`, `order` | Sort field (`id`, `file_name`) + `asc` / `desc` (default `id desc`) |

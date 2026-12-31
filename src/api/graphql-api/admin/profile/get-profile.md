@@ -70,7 +70,7 @@ The query takes **no arguments**. The token alone selects the record, so there i
 | `status` | String | `"1"` when the account is active, `"0"` when disabled. |
 | `roleId` | Int | Id of the assigned role, or `null` when the admin has no role. |
 | `roleName` | String | Name of the assigned role, or `null` when the admin has no role. |
-| `tokenKind` | String | How the request authenticated — `session` for a login access token, `api_token` for an Integration token. |
+| `tokenKind` | String | How the request authenticated — `session` for a login access token, `api_token` for an API token. |
 | `tokenId` | Int | Id of the session or API token the request was made with. |
 | `tokenExpiresAt` | String | When that token expires, or `null` for an API token with no expiry. |
 | `success` | Boolean | Always `true`. Present so the payload matches the REST response shape. |
@@ -105,7 +105,7 @@ The query is read-only, but the account it returns is not. Two mutations act on 
 
 | Mutation | Purpose |
 |----------|---------|
-| `updateAdminAccount(input:)` | Change the signed-in admin's own name, email or password. `currentPassword` is required, and the call needs a login session access token rather than an Integration token. |
+| `updateAdminAccount(input:)` | Change the signed-in admin's own name, email or password. `currentPassword` is required, and the call needs a login session access token rather than an API token. |
 | `deleteAdminAccount(input:)` | [Delete your own account](/api/graphql-api/admin/settings/users/delete-self), password-confirmed. |
 
 To edit *another* admin's record, use the [Settings → Users](/api/graphql-api/admin/settings/users/update) mutations, which act on any admin by id and are permission-gated.

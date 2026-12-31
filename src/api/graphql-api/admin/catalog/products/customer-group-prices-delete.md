@@ -5,8 +5,8 @@ examples:
     title: Delete a Customer-Group Price Row
     description: Deletes a single tier-price row and echoes a snapshot of the row as it was just before deletion. Pass the product as productId and the row IRI as input.id.
     query: |
-      mutation DeleteCGP($input: deleteAdminCatalogProductCustomerGroupPriceInput!, $productId: Int!) {
-        deleteAdminCatalogProductCustomerGroupPrice(input: $input, productId: $productId) {
+      mutation DeleteCGP($input: deleteAdminCatalogProductCustomerGroupPriceInput!) {
+        deleteAdminCatalogProductCustomerGroupPrice(input: $input) {
           adminCatalogProductCustomerGroupPrice {
             _id
             productId
@@ -20,8 +20,8 @@ examples:
       }
     variables: |
       {
-        "productId": 1,
         "input": {
+          "productId": 1,
           "id": "/api/admin/catalog/products/1/customer-group-prices/12"
         }
       }

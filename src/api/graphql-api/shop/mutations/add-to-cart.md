@@ -2060,7 +2060,7 @@ Authorization: Bearer <accessToken>
 | `booking` | `String` | Booking only | JSON string containing booking details. Structure varies by booking type (see [Booking Input Reference](#booking-input-reference) below). |
 | `bookingNote` | `String` | Table booking only | Special note or request for table bookings. Required for table booking type. |
 | `customizableOptions` | `Iterable` | Customizable products | Map of each customizable-option `_id` → array of chosen value `_id`s (from the product's `customizableOptions`), e.g. `{"9":[9],"10":[12]}`. Available on **simple and virtual** products. See [Customizable Options](#customizable-options). |
-| `isBuyNow` | `Int` | No | Set to `1` for buy-now flow (creates a new cart for immediate checkout). Default: `0`. |
+| `isBuyNow` | `Int` | No | Set to `1` for buy-now flow (creates a new cart for immediate checkout). Default: `0`. On Bagisto v2.5.1 and later the shopper's basket stays active and a guest receives a second `cartToken` for the buy-now cart. On v2.5.0 the basket is deactivated and a guest receives a new `cartToken` to use from then on. See [Supported Bagisto versions](/api/setup#supported-bagisto-versions). |
 
 ## Input Requirements by Product Type
 

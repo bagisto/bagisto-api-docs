@@ -326,7 +326,7 @@ Get a guest cart token first with [Create a Cart](/api/rest-api/shop/cart/create
 | `customizableOptions` | object | simple / virtual / downloadable | `{ "<optionId>": [<valueId>, …] }` — chosen customizable-option values. See below. |
 | `booking` | object | booking | The booking data for the product's booking type — appointment, default, table, rental, or event. |
 | `specialNote` | string | booking | A note on a table booking. |
-| `isBuyNow` | integer | all | `1` to buy the product straight away instead of leaving it in the cart; `0` (the default) adds it to the cart. |
+| `isBuyNow` | integer | all | `1` to buy the product straight away instead of leaving it in the cart; `0` (the default) adds it to the cart. On Bagisto v2.5.1 and later the shopper's basket stays active and a guest receives a second `cartToken` for the buy-now checkout. On v2.5.0 the basket is deactivated, and a guest receives a new `cartToken` to use from then on. See [Supported Bagisto versions](/api/setup#supported-bagisto-versions). |
 
 The option IDs (variant product IDs, bundle-option-product IDs, associated product IDs, link IDs) come from the **product detail** response — fetch the product first to discover them. The product, variant, and bundle-option products must be **active and in stock**, or the item is rejected.
 

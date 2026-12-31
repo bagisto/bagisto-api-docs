@@ -74,7 +74,7 @@ examples:
     title: List Catalog Products (AND-Combined Filters)
     description: Filters are AND-combined — more arguments narrow the result. Here only active simple products of attribute family 1 within a price band are returned. GraphQL can also pull the relation blocks in the same single round trip on the detail query.
     query: |
-      query AdminCatalogProducts($first: Int, $status: Int, $type: String, $attribute_family: Int, $price_from: Float, $price_to: Float, $sort: String, $order: String) {
+      query AdminCatalogProducts($first: Int, $status: Int, $type: String, $attribute_family: String, $price_from: Float, $price_to: Float, $sort: String, $order: String) {
         adminCatalogProducts(first: $first, status: $status, type: $type, attribute_family: $attribute_family, price_from: $price_from, price_to: $price_to, sort: $sort, order: $order) {
           edges { node { id _id sku name type status price formattedPrice specialPrice attributeFamilyName } }
           pageInfo { hasNextPage endCursor }
@@ -86,7 +86,7 @@ examples:
         "first": 10,
         "status": 1,
         "type": "simple",
-        "attribute_family": 1,
+        "attribute_family": "1",
         "price_from": 50,
         "price_to": 200,
         "sort": "price",
@@ -200,7 +200,7 @@ All filter arguments are **combined with AND** — every one you add **narrows**
 | `channel` | `String` | Channel code used to resolve per-channel values. |
 | `name` | `String` | Partial product-name match. |
 | `sku` | `String` | Partial SKU match. |
-| `attribute_family` | `Int` | Attribute-family ID. |
+| `attribute_family` | `String` | Attribute-family ID. |
 | `price_from` / `price_to` | `Float` | Price band (inclusive). |
 | `product_id` | `String` | A single ID, or a comma-separated list (e.g. `"1,22,2705"`). |
 | `status` | `Int` | `0` (disabled) or `1` (active). |

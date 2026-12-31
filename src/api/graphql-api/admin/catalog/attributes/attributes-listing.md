@@ -16,7 +16,7 @@ examples:
           first: $first
           after: $after
           type: $type
-          isConfigurable: $isConfigurable
+          is_configurable: $isConfigurable
           locale: $locale
         ) {
           edges {

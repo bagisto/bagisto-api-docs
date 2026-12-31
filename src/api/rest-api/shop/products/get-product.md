@@ -258,6 +258,15 @@ The `isInWishlist` and `isInCompare` flags report whether the signed-in customer
 | `createdAt`       | string (ISO)    | Creation timestamp                                                       |
 | `updatedAt`       | string (ISO)    | Last update timestamp                                                    |
 | `isSaleable`      | boolean         | Whether the product passes saleability checks (stock, status, …)         |
+| `guestCheckout`   | boolean         | Whether a guest may buy the product without an account                    |
+| `visibleIndividually` | boolean     | Whether the product shows in catalog listings on its own                  |
+| `onSale`          | integer         | `1` when the product has a discount, as the storefront product card decides it, otherwise `0`           |
+| `averageRating`   | number          | The average approved rating, to one decimal                               |
+| `totalRating`     | integer         | The sum of the approved ratings                                           |
+| `reviewsCount`    | integer         | The number of approved reviews                                            |
+| `additionalAttributes` | array      | The attributes the storefront shows in its specification table — see below |
+| `customerGroupOffers`  | array      | The customer group's quantity offers, as the storefront words them — see below |
+| `configurableConfig`   | object     | **Configurable type only** — the option configuration the storefront's option picker reads — see below |
 | `attributeFamily` | object          | `{ id, code, name }`                                                     |
 
 ### Filterable attribute summary
@@ -266,11 +275,28 @@ The default-family product output includes top-level shortcuts for the common fi
 
 | Field    | Type            | Description                              |
 |----------|-----------------|------------------------------------------|
-| `color`  | object \| null  | `{ id, code, label }` for the assigned color option |
-| `size`   | object \| null  | Same shape, for `size`                   |
-| `brand`  | object \| null  | Same shape, for `brand`                  |
+| `color`  | string \| null  | The label of the assigned color option, for example `Red` |
+| `size`   | string \| null  | The label of the assigned size option    |
+| `brand`  | string \| null  | The label of the assigned brand option   |
 
 The exact set depends on the product's attribute family. These three are present for the default family.
+
+### Specification table, offers and option configuration
+
+`additionalAttributes` lists the attributes the storefront prints in its specification table. Each entry is an object:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | integer | The attribute id |
+| `code` | string | The attribute code |
+| `label` | string | The attribute's label in the request locale |
+| `adminName` | string | The attribute's admin name |
+| `type` | string | The attribute type, such as `text` or `select` |
+| `value` | string | The product's value, with an option shown by its label |
+
+`customerGroupOffers` lists the customer group's quantity offers, already worded as the storefront words them. It is an empty array when no quantity offer applies.
+
+`configurableConfig` is present for a `configurable` product and `null` for the other types. It holds the option configuration the storefront's option picker reads: the `attributes` with their options, the `index` that maps each variant to its options, the `variant_prices`, `variant_images` and `variant_videos` of each variant, and the product's price fields. Match a variant by the option ids in `index`, then read its price and images from the `variant_*` maps. The `color`, `size` and `brand` options are indexed by their option id, and each option lists the variants under it.
 
 ### Embedded relations (always present, may be empty `[]`)
 

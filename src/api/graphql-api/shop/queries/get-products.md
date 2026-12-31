@@ -1951,6 +1951,20 @@ The same catalog operations use different shapes on each transport. Common equiv
 | `pageInfo.endCursor` | `String` | Cursor of the last product on the current page. |
 | `totalCount` | `Int!` | Total number of products matching the query criteria. |
 
+## Card Fields
+
+Each product in `edges.node` carries what the storefront card shows, besides the price fields below:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `isSaleable` | `String` | Whether the product can be purchased (`1` = yes) |
+| `onSale` | `Int` | `1` when the product has a discount, as the storefront card decides it, otherwise `0` |
+| `averageRating` | `Float` | The average approved rating, to one decimal |
+| `totalRating` | `Int` | The sum of the approved ratings |
+| `reviewsCount` | `Int` | The number of approved reviews. The review figures are loaded with the page, not per product |
+
+The same fields are on the product embedded in wishlist and compare items.
+
 ## Price Fields
 
 | Field | Type | Description |

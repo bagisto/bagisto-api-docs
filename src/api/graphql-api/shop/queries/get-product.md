@@ -1855,6 +1855,10 @@ The **Type** column below records what the field carries on the wire. The schema
 | Field | Type | Description |
 |-------|------|-------------|
 | `isSaleable` | `String` | Whether the product can be purchased (`1` = yes) |
+| `onSale` | `Int` | `1` when the product has a discount, as the storefront product card decides it, otherwise `0` |
+| `averageRating` | `Float` | The average approved rating, to one decimal |
+| `totalRating` | `Int` | The sum of the approved ratings |
+| `reviewsCount` | `Int` | The number of approved reviews |
 | `new` | `String` | Whether the product is marked as "new" (`1` = yes) |
 | `featured` | `String` | Whether the product is featured (`1` = yes) |
 | `visibleIndividually` | `String` | Whether the product appears in catalog listings (`1` = yes) |
@@ -1870,6 +1874,14 @@ The **Type** column below records what the field carries on the wire. The schema
 |-------|------|-------------|
 | `superAttributeOptions` | `String` | JSON-encoded array of configurable attributes and their selectable options. See [Configurable Products](#configurable-products). |
 | `combinations` | `String` | JSON-encoded object mapping variant IDs to their attribute option combinations. See [Configurable Products](#configurable-products). |
+| `configurableConfig` | `String` | JSON-encoded option configuration the storefront's option picker reads: the `attributes` with their options, the `index` mapping each variant to its options, the `variant_prices`, `variant_images` and `variant_videos` of each variant, and the product's price fields. It is the same data REST `GET /api/shop/products/{id}` returns as an object. It was `null` over GraphQL in earlier releases. |
+
+### Specification and Offers
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `additionalAttributes` | `String` | JSON-encoded array of the attributes the storefront shows in its specification table, each with `id`, `code`, `label`, `adminName`, `type` and `value` |
+| `customerGroupOffers` | `String` | JSON-encoded array of the customer group's quantity offers, as the storefront words them. Empty when no quantity offer applies |
 
 ### Media
 

@@ -34,8 +34,22 @@ examples:
             usesAttributeConditions
             sortOrder
             couponCode
-            channels
-            customerGroups
+            channels {
+              edges {
+                node {
+                  _id
+                  code
+                }
+              }
+            }
+            customerGroups {
+              edges {
+                node {
+                  _id
+                  code
+                }
+              }
+            }
             createdAt
             updatedAt
           }
@@ -76,8 +90,8 @@ examples:
               "usesAttributeConditions": 0,
               "sortOrder": 0,
               "couponCode": null,
-              "channels": [1],
-              "customerGroups": [2],
+              "channels": { "edges": [ { "node": { "_id": 1, "code": "default" } } ] },
+              "customerGroups": { "edges": [ { "node": { "_id": 2, "code": "general" } } ] },
               "createdAt": "2026-06-09T14:10:55+05:30",
               "updatedAt": "2026-06-09T14:10:55+05:30"
             }

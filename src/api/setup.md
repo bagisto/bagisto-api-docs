@@ -2,17 +2,36 @@
 
 Install the Bagisto API package on an existing Bagisto store and confirm it answers. This page covers the install, what the installer changes in your application, and the handful of things to set afterwards. If the API is already running and you want to make your first call, go to [Authentication](./authentication).
 
-This is **API v3.0.0**, which targets **Bagisto v2.5.0**. It supports that core version only — an older store has to be upgraded first.
+This is **API v3.0.0**, which supports **Bagisto v2.5.0, v2.5.1, v2.5.2 and v2.5.3**. An older store has to be upgraded to one of those versions first.
 
 ## Requirements
 
 | | |
 |---|---|
-| **Bagisto** | **v2.5.0** ([Bagisto installation guide](https://devdocs.bagisto.com/getting-started/installation)) |
+| **Bagisto** | **v2.5.0, v2.5.1, v2.5.2 or v2.5.3** ([Bagisto installation guide](https://devdocs.bagisto.com/getting-started/installation)) |
 | **PHP** | **8.4** or newer |
 | **Composer** | 2.0 or newer |
 
 Everything else the API needs — API Platform and the Symfony components it runs on — is declared by the package, so Composer resolves it for you. There is no separate API Platform install step.
+
+### Supported Bagisto versions
+
+The API has the same operations and fields on all four Bagisto versions. A few behaviours follow the Bagisto version underneath:
+
+| Behaviour | v2.5.0 | v2.5.1 | v2.5.2 | v2.5.3 |
+|---|---|---|---|---|
+| Buy now | Replaces the basket | Separate cart | Separate cart | Separate cart |
+| `storeConfig.addressAllowedCountries` | `[]` | `[]` | The channel's list | The channel's list |
+| Purchased download limit counts | The order's invoiced quantity | The order item's | The order item's | The order item's |
+| Image search uploads are stored in | `product-search/` | Dated folders in `search-images/` | Dated folders in `search-images/` | Dated folders in `search-images/` |
+
+**Buy now on v2.5.0 works differently.** Bagisto v2.5.0 has no separate buy-now cart. The API deactivates the shopper's basket and puts the product in a new cart, so the basket is not kept for later. A guest receives a new `cartToken` in the response and has to use it from then on. On v2.5.1 and later the basket stays active, a guest receives a second `cartToken` for the buy-now checkout, and the original token still opens the basket.
+
+Three more points apply across versions:
+
+- A product attribute with the code `family` is left out of the product's serialized attributes on every version.
+- The storefront and admin APIs answer `422` when an address's street lines taken together, or its name, company, email, city, state, country, postcode or phone, are longer than 255 characters. Bagisto v2.5.0's own admin panel does not check these lengths, so on v2.5.0 the admin API is stricter than the panel.
+- The admin configuration schema endpoints (`/api/admin/configuration`, `/api/admin/configuration/slugs` and `/api/admin/configuration/menu`) report the configuration tree of the installed Bagisto, so slugs and fields differ between versions. A slug that only a newer version has answers `404` on an older one: `about.system_health` does so on v2.5.0 and v2.5.1. Read the slugs from the store you are connected to instead of hard-coding them.
 
 ## Install
 

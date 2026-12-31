@@ -5,8 +5,8 @@ examples:
     title: Add a Customer-Group Price to a Product
     description: "Adds a new tier-price row to a product. A null customerGroupId makes the price apply to every group."
     query: |
-      mutation AddCGP($input: createAdminCatalogProductCustomerGroupPriceInput!, $productId: Int!) {
-        createAdminCatalogProductCustomerGroupPrice(input: $input, productId: $productId) {
+      mutation AddCGP($input: createAdminCatalogProductCustomerGroupPriceInput!) {
+        createAdminCatalogProductCustomerGroupPrice(input: $input) {
           adminCatalogProductCustomerGroupPrice {
             _id
             productId
@@ -20,8 +20,8 @@ examples:
       }
     variables: |
       {
-        "productId": 1,
         "input": {
+          "productId": 1,
           "qty": 5,
           "valueType": "fixed",
           "value": 90.0,

@@ -113,6 +113,7 @@ examples:
           "addressStateRequired": true,
           "addressPostcodeRequired": true,
           "addressStreetLines": 1,
+          "addressAllowedCountries": [],
           "taxCalculationBasedOn": "shipping_address",
           "taxProductPrices": "excluding_tax",
           "taxShippingPrices": "excluding_tax",
@@ -329,6 +330,7 @@ What the registration, login and address forms must ask for.
 | `addressStateRequired` | boolean | `true` when an address must carry a state. |
 | `addressPostcodeRequired` | boolean | `true` when an address must carry a postcode. |
 | `addressStreetLines` | integer | How many street lines the address form shows. At least `1`. |
+| `addressAllowedCountries` | array | The country codes the channel allows in an address, for example `["US", "IN"]`. It is the channel's list on Bagisto v2.5.2 and v2.5.3 and an empty list on v2.5.0 and v2.5.1, where the API cannot read one. An empty list means no restriction is reported. |
 
 ### Returns
 
