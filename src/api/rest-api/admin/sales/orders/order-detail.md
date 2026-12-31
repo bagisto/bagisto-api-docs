@@ -54,13 +54,15 @@ examples:
         solution: Verify the order ID
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
-# Order Detail
+# Get Order Detail
 
 Returns the complete order-view payload for a single order — the data behind
 the admin **Sales → Orders → View** screen.
+
+Requires the `sales.orders.view` permission.
 
 ## Endpoint
 
@@ -76,6 +78,9 @@ returns the whole screen:
 - Flat order fields + totals (grand / sub / tax / discount / shipping, invoiced
   and refunded variants, **total due**, with `formatted*` strings) plus
   `paymentMethod` / `paymentTitle`.
+  Also `subTotalInclTax` and `shippingAmountInclTax` (each with a `formatted*`
+  twin) and the base-currency `baseShippingAmount`, `baseTaxAmount`,
+  `baseDiscountAmount`, `baseGrandTotalInvoiced` and `baseGrandTotalRefunded`.
 - `customer` (with `group`) and `addresses` — a flat array of the order's
   billing + shipping addresses; read `addressType` (`order_billing` /
   `order_shipping`) on each entry to tell them apart (each includes `vatId`).
@@ -85,7 +90,7 @@ returns the whole screen:
 - `invoices`, `shipments`, `refunds` — the order's documents.
 - `comments` — the order's comment thread, **newest first**, each with
   `comment`, `customerNotified`, `createdAt`. (Add a comment with
-  `POST /api/admin/orders/{id}/comments`.)
+  `POST /api/admin/orders/{order_id}/comments`.)
 
 Eager-loading everything for one order is bounded (~constant query count,
 measured ~20 ms), so no sub-resource round trips are needed.

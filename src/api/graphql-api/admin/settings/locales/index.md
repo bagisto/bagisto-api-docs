@@ -49,6 +49,6 @@ In a single delete the guard surfaces as an `errors[]` entry; in mass delete the
 | [Create a locale](./create.md) | `createAdminSettingsLocale` mutation |
 | [Update a locale](./update.md) | `updateAdminSettingsLocale` mutation |
 | [Delete a locale](./delete.md) | `deleteAdminSettingsLocale` mutation |
-| [Mass delete locales](./mass-delete.md) | `createAdminSettingsLocaleMassDelete` mutation |
+| [Mass delete locales](./mass-delete.md) | `massDeleteAdminSettingsLocale` mutation |
 
 Permissions: `settings.locales.create` / `.edit` / `.delete`.

@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: list-eu-withdrawals
-    title: List Own EU Withdrawals
+    title: List the Authenticated Customer's EU Right-of-Withdrawal Declarations
     description: Retrieve a paginated list of the authenticated customer's own EU right-of-withdrawal declarations, newest first.
     request: |
       GET /api/shop/eu-withdrawals
@@ -31,15 +31,15 @@ examples:
         }
       ]
     commonErrors:
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 401 Unauthorized
         cause: Storefront key is missing or invalid
         solution: Provide a valid X-STOREFRONT-KEY header
 ---
 
-# List EU Withdrawals
+# List the Authenticated Customer's EU Right-of-Withdrawal Declarations
 
 Retrieve a list of the authenticated customer's **own** EU right-of-withdrawal declarations. Declarations are always scoped to the logged-in customer — a customer can never see another customer's declarations. Results are ordered newest first.
 
@@ -60,6 +60,13 @@ This endpoint requires an authenticated customer — send the storefront key and
 | `Content-Type` | Yes | application/json |
 | `X-STOREFRONT-KEY` | Yes | Your storefront API key |
 | `Authorization` | Yes | Bearer token (customer login required) |
+
+## Query Parameters
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `page` | integer | `1` | The collection page number. |
+| `per_page` | integer | `10` | Items per page, up to a maximum of 50. |
 
 ## Response Fields (200 OK)
 
@@ -98,10 +105,10 @@ When the customer has no declarations, the response is an empty array:
 |--------|---------|
 | `200 OK` | Declarations returned. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
 
 ## Related Resources
 
-- [View EU Withdrawal](/api/rest-api/shop/eu-withdrawal/view-eu-withdrawal) — one declaration by id
-- [File a Withdrawal](/api/rest-api/shop/eu-withdrawal/create-eu-withdrawal) — file against one of the customer's own orders
-- [EU Withdrawal Overview](/api/rest-api/shop/eu-withdrawal/) — the withdrawal menu overview, including the setting that gates it
+- [Get One of the Customer's Withdrawal Declarations](/api/rest-api/shop/eu-withdrawal/view-eu-withdrawal) — one declaration by id
+- [File a Withdrawal Declaration as a Customer](/api/rest-api/shop/eu-withdrawal/create-eu-withdrawal) — file against one of the customer's own orders
+- [EU Right of Withdrawal](/api/rest-api/shop/eu-withdrawal/) — the menu overview, including the setting that gates it

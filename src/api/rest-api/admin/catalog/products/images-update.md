@@ -32,11 +32,11 @@ examples:
         cause: Neither an alt text nor a position was sent
         solution: Send at least one of the two fields
       - error: Not Found (404)
-        cause: The image does not belong to `{productId}`, or the product does not exist
+        cause: The image does not belong to `{product_id}`, or the product does not exist
         solution: Verify both ids
 ---
 
-# Product Images — Update
+# Update a Product Image
 
 Edits what is stored alongside an uploaded image: its alt text and its position.
 
@@ -46,7 +46,7 @@ The file itself is fixed once uploaded — to replace the picture, [upload](/api
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/catalog/products/{productId}/images/{id}` | PUT |
+| `/api/admin/catalog/products/{product_id}/images/{id}` | PUT |
 
 ## Request body
 

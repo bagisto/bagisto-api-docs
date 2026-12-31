@@ -5,9 +5,9 @@ examples:
     title: Mass Delete Exchange Rates
     description: Delete several exchange rates at once by their numeric ids.
     query: |
-      mutation MassDelete($input: createAdminSettingsExchangeRateMassDeleteInput!) {
-        createAdminSettingsExchangeRateMassDelete(input: $input) {
-          adminSettingsExchangeRateMassDelete {
+      mutation MassDelete($input: massDeleteAdminSettingsExchangeRateInput!) {
+        massDeleteAdminSettingsExchangeRate(input: $input) {
+          adminSettingsExchangeRate {
             deleted
             message
           }
@@ -22,8 +22,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminSettingsExchangeRateMassDelete": {
-            "adminSettingsExchangeRateMassDelete": {
+          "massDeleteAdminSettingsExchangeRate": {
+            "adminSettingsExchangeRate": {
               "deleted": [32, 33],
               "message": "Exchange rates deleted successfully."
             }
@@ -40,7 +40,7 @@ Deletes multiple exchange rates in one call, identified by their numeric ids.
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminSettingsExchangeRateMassDelete(input:)` | Mutation | Bulk-delete exchange rates |
+| `massDeleteAdminSettingsExchangeRate(input:)` | Mutation | Bulk-delete exchange rates |
 
 ## Input
 

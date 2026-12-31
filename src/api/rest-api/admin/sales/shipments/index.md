@@ -29,7 +29,7 @@ The shipment detail also surfaces the order's Payment and Shipping info — the 
 |--------|----------|
 | [List shipments](/api/rest-api/admin/sales/shipments/list) | `GET /api/admin/shipments` |
 | [Get a single shipment](/api/rest-api/admin/sales/orders/get-shipment) | `GET /api/admin/shipments/{id}` |
-| [Create shipment](/api/rest-api/admin/sales/orders/create-shipment) | `POST /api/admin/orders/{id}/shipments` |
+| [Create shipment](/api/rest-api/admin/sales/orders/create-shipment) | `POST /api/admin/orders/{order_id}/shipments` |
 
 Shipment **creation** runs against an order — see [Create Shipment](/api/rest-api/admin/sales/orders/create-shipment).
 

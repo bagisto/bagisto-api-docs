@@ -24,7 +24,7 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: Invoice with specified ID does not exist or does not belong to the customer
+        cause: Invoice with specified ID does not exist
         solution: Verify the invoice ID and ensure it belongs to the authenticated customer
       - error: FORBIDDEN
         cause: Customer is trying to download another customer's invoice
@@ -63,7 +63,7 @@ examples:
 
 ---
 
-# Download Invoice
+# Download Invoice PDF
 
 ## About
 
@@ -122,14 +122,14 @@ query GetInvoiceList {
 ### URL Format
 
 ```
-GET /api/shop/customer-invoices/{invoiceId}/pdf
+GET /api/shop/customer-invoices/{id}/pdf
 ```
 
 ### Parameters
 
 | Parameter | Type | Location | Required | Description |
 |-----------|------|----------|----------|-------------|
-| `invoiceId` | Integer | URL Path | ✅ Yes | The numeric invoice ID to download. |
+| `id` | Integer | URL Path | ✅ Yes | The numeric invoice ID to download. |
 
 ### Headers
 
@@ -145,7 +145,7 @@ GET /api/shop/customer-invoices/{invoiceId}/pdf
 ```bash
 curl -X GET "https://api-demo.bagisto.com/api/shop/customer-invoices/1/pdf" \
   -H "X-STOREFRONT-KEY: pk_storefront_qrr4vsdbs6xNpL7DN0GHUcB0XnhjnjIS" \
-  -H "Authorization: Bearer 4|RZI3ySNlzbcz5osLbnfuAcTgy2eqRN5i987eUsMS22e18f1c" \
+  -H "Authorization: Bearer <accessToken>" \
   -o invoice-1.pdf
 ```
 
@@ -181,7 +181,7 @@ fetch(downloadUrl, {
 import requests
 
 invoice_id = 1
-download_url = f"https://api-demo.bagisto.com/api/shop/customer-invoices/{invoice_id}/pdf"
+download_url = f"https://api-demo.bagisto.com/api/shop/customer-invoices/{id}/pdf"
 access_token = '<your-access-token>'
 storefront_key = '<your-storefront-key>'
 
@@ -262,7 +262,7 @@ Redirects to login page
 }
 ```
 
-**Cause**: Invoice does not exist or belongs to another customer
+**Cause**: Invoice does not exist (an invoice that belongs to another customer is refused as forbidden)
 
 **Solution**: Verify the invoice ID and ensure it belongs to the authenticated customer
 

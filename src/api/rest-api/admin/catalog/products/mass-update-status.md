@@ -33,7 +33,7 @@ examples:
         solution: Grant the permission to the admin role
 ---
 
-# Catalog Products — Mass Update Status
+# Mass Update Catalog Product Status
 
 Bulk-flips status across a batch of catalog products. Each ID fires the same
 core event hooks the single-product update does

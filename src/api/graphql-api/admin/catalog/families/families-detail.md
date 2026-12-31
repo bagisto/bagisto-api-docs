@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-family-detail
-    title: Attribute Family Detail (with attribute groups and attributes)
+    title: Get an Attribute Family
     description: Fetch a single attribute family by IRI including all attribute groups and — within each group — all associated attributes with pivot position. The attributeGroups field is returned as whole JSON — query it as a bare field; the entire structure resolves over GraphQL.
     query: |
       query AdminAttributeFamily($id: ID!) {
@@ -58,7 +58,7 @@ examples:
       }
 ---
 
-# Catalog Attribute Family — Detail (GraphQL)
+# Get an Attribute Family (GraphQL)
 
 GraphQL item query that returns a single attribute family by its IRI, including
 all **attribute groups** and — within each group — all **attributes** associated
@@ -137,6 +137,6 @@ Every id inside is numeric, not an IRI: a group's `id`, and each attribute's `id
 - **`attributeGroups` is a plain JSON scalar**, not a typed GraphQL object list. You access it as a regular JSON array in the response. This avoids API Platform serializing nested objects as IRI strings instead of inline objects — a known behavior when using nested DTO types in API Platform GraphQL.
 - **`attributeGroups` is returned whole** — query it as a bare field (not with a sub-selection); the entire structure resolves over GraphQL. The REST detail endpoint returns the same array.
 - **GraphQL and REST return identical data** for this query — both embed every group with its nested attributes including the `column` and `position` fields.
-- **The `id` argument is the IRI**, not the numeric integer. Construct it as `"/api/admin/catalog/families/{_id}"` using the `_id` field from a listing query, or pass the `id` field directly from a listing result.
+- **The `id` argument is the IRI**, not the numeric integer. Construct it as `"/api/admin/catalog/families/<_id>"` using the `_id` field from a listing query, or pass the `id` field directly from a listing result.
 - **No timestamps.** The `attribute_families` table has `$timestamps = false`, so `createdAt` and `updatedAt` are not available on either transport.
 - **Attribute detail fields are slim.** Each attribute inside `attributeGroups[].attributes` carries only the fields needed for family-structure display: `id`, `code`, `type`, `isRequired`, `column`, `position`. For the full attribute payload (translations, options, validation), use `adminAttribute(id: ID!)` or `GET /api/admin/catalog/attributes/{id}`.

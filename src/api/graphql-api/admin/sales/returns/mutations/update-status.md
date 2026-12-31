@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-return-update-status-gql
-    title: Update Status
+    title: Update the Status of an RMA Request
     description: Set the RMA status. "Received package" creates a refund for the returned item (send shipping to include shipping); "Item canceled" cancels the order item and restores inventory; any other status just updates the status. A status note is added and the customer is notified.
     query: |
       mutation UpdateReturnStatus($input: updateStatusAdminReturnInput!) {
@@ -83,7 +83,7 @@ examples:
       }
 ---
 
-# Update Status (GraphQL)
+# Update the Status of an RMA Request (GraphQL)
 
 Moves an RMA request to a new status. Pass a status id taken from the request's `availableStatuses` (see [View Return](../queries/view-return.md)).
 

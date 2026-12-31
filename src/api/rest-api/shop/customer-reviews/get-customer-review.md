@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: get-customer-review
-    title: Get Single Customer Review
+    title: Get One of the Customer's Reviews
     description: Retrieve a specific product review by ID for the authenticated customer.
     request: |
       GET /api/shop/customer-reviews/1
@@ -26,15 +26,18 @@ examples:
       }
     commonErrors:
       - error: 404 Not Found — Customer review with ID "2" not found
-        cause: No such review, or it belongs to another customer
-        solution: Use an ID returned by Get Customer Reviews for this customer
-      - error: 403 Forbidden — Unauthenticated
-        cause: No customer Bearer token was sent
+        cause: No such review
+        solution: Use an ID returned by List Reviews Submitted by the Authenticated Customer
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
+      - error: 401 Unauthorized — Unauthenticated
+        cause: No customer Bearer token was sent, or it has expired
         solution: Log the customer in and retry
 
 ---
 
-# Get Customer Review
+# Get One of the Customer's Reviews
 
 Retrieve detailed information for a specific product review submitted by the authenticated customer. Customers can only access their own reviews.
 
@@ -73,11 +76,11 @@ One review written by the authenticated customer. Product and customer are **pat
 | `customer` | string | Path of the author — always the authenticated customer. |
 | `createdAt` / `updatedAt` | string | ISO 8601 timestamps. |
 
-A review written by someone else answers `404`, the same as an ID that does not exist. The message names the ID that was asked for, so do not surface it verbatim as proof the review is missing store-wide.
+A review written by someone else answers `403`. An ID that does not exist answers `404`, and its message names the ID that was asked for, so do not surface it verbatim as proof the review is missing store-wide.
 
 ## Use Cases
 
-- **Detail view in "my reviews"** — read one row to render an edit form, then submit through [Update Product Review](/api/rest-api/shop/product-reviews/update-product-review), which addresses the same review at `/api/shop/reviews/{id}`.
+- **Detail view in "my reviews"** — read one row to render an edit form, then submit through [Update an Existing Product Review](/api/rest-api/shop/product-reviews/update-product-review), which addresses the same review at `/api/shop/reviews/{id}`.
 - **Poll for approval** — re-read after submission to see `status` move from `pending` to `approved`.
 
 ## Best Practices
@@ -87,7 +90,7 @@ A review written by someone else answers `404`, the same as an ID that does not 
 
 ## Related Resources
 
-- [Get All Customer Reviews](/api/rest-api/shop/customer-reviews/get-customer-reviews) — the reviews this customer has written, pending ones included
-- [Get Product Reviews](/api/rest-api/shop/product-reviews/get-product-reviews) — a product's reviews, approved only by default
-- [Create Product Review](/api/rest-api/shop/product-reviews/create-product-review) — submit a review; it starts as pending
-- [Get Customer Profile](/api/rest-api/shop/customers/get-customer-profile) — read the authenticated customer's account details
+- [List Reviews Submitted by the Authenticated Customer](/api/rest-api/shop/customer-reviews/get-customer-reviews) — the reviews this customer has written, pending ones included
+- [List Reviews for a Product](/api/rest-api/shop/product-reviews/get-product-reviews) — a product's reviews, approved only by default
+- [Create a Product Review](/api/rest-api/shop/product-reviews/create-product-review) — submit a review; it starts as pending
+- [Get the Customer Profile](/api/rest-api/shop/customers/get-customer-profile) — read the authenticated customer's account details

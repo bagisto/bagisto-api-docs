@@ -34,14 +34,17 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: Not Found
-        cause: The purchase ID does not exist or belongs to another customer
+        cause: The purchase ID does not exist
         solution: Verify the purchase ID from the Get Downloadable Products query
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: Download Limit Reached
         cause: All allowed downloads have been used
         solution: Check remainingDownloads via the Get Downloadable Products query
 ---
 
-# Download Downloadable Product
+# Download Purchased Downloadable Product
 
 ## About
 
@@ -55,10 +58,10 @@ After a customer purchases a downloadable product and the order is completed, th
 
 **Endpoint:**
 ```
-GET /api/shop/customer-downloadable-products/{purchase_id}/download
+GET /api/shop/customer-downloadable-products/{id}/download
 ```
 
-The `{purchase_id}` is the `_id` field from the [Get Downloadable Products](/api/graphql-api/shop/queries/get-customer-downloadable-products) query.
+The `{id}` is the `_id` field from the [Get Downloadable Products](/api/graphql-api/shop/queries/get-customer-downloadable-products) query.
 
 ### Authentication
 
@@ -74,7 +77,7 @@ X-STOREFRONT-KEY: pk_storefront_your_key_here
 ```bash
 curl -X GET "https://your-domain.com/api/shop/customer-downloadable-products/403/download" \
   -H "X-STOREFRONT-KEY: pk_storefront_your_key_here" \
-  -H "Authorization: Bearer 2879|mZB2airbqULCamPo5LmADjzYawSRYUM8lyvWIM3e" \
+  -H "Authorization: Bearer <accessToken>" \
   -o purchased-product.png
 ```
 

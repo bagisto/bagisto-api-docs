@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-group-delete
-    title: Delete Customer Group
+    title: Delete a Customer Group
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/customers/groups/4" \
         -H "Authorization: Bearer <token>"
@@ -11,7 +11,7 @@ examples:
       { "message": "Customer group deleted." }
 ---
 
-# Delete Customer Group
+# Delete a Customer Group
 
 Removes a customer group. Returns a confirmation message.
 

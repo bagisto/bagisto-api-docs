@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-attribute-delete
-    title: Delete Attribute
+    title: Delete an Attribute
     description: Deletes a user-defined attribute. Returns HTTP 403 for system attributes, HTTP 409 if the attribute is referenced by any attribute family.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/catalog/attributes/50" \
@@ -26,10 +26,10 @@ examples:
         solution: Verify the id via the listing endpoint
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
-# Catalog Attribute — Delete
+# Delete an Attribute
 
 Deletes a user-defined attribute.
 

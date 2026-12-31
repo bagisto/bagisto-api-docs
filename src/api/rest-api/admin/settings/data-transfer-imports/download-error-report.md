@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Download Error Report
+    title: Download the Import Error Report
     query: |
       curl -X GET "https://your-domain.com/api/admin/settings/data-transfer/imports/12/download-error-report" \
         -H "Authorization: Bearer <token>" \
@@ -13,7 +13,7 @@ examples:
       (binary file download — the import error report)
 ---
 
-# Download Error Report
+# Download the Import Error Report
 
 | Endpoint | Method |
 |----------|--------|
@@ -27,4 +27,4 @@ Returns `404` when no error report exists for the import.
 
 Binary file downloads are not available over GraphQL.
 
-Permission: `settings.data_transfer.imports.view`.
+Permission: `settings.data_transfer.imports.import`.

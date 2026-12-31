@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customers-list-gql
-    title: List Customers (Datagrid)
+    title: List Customers
     description: Cursor pagination. The customer group is a nested object. Detail-only counters are null on the listing.
     query: |
       query AdminCustomers($first: Int, $after: String, $customer_group_id: Int) {
@@ -78,7 +78,7 @@ examples:
         }
       }
   - id: admin-customers-list-filtered
-    title: Filtered + Sorted
+    title: List Customers (Filtered and Sorted)
     description: Active customers in a group, born in a date range, sorted by email ascending. Filter args, sorting and pagination all combine in one query (multiple filters narrow the result — logical AND).
     query: |
       query AdminCustomers(
@@ -180,13 +180,15 @@ examples:
       }
 ---
 
-# List Customers (Datagrid)
+# List Customers (GraphQL)
 
 Returns the paginated, filterable customer list that backs the admin Customers datagrid. The customer's group comes back as a nested `group` object.
 
 The three counters — `totalOrders`, `totalAddresses`, and `totalAmountSpent` — **do resolve on this listing**, with real per-customer values, so there is no need to call the detail query per row just to show them. They arrive as **strings** (`"13"`, `"689.98"`), so cast before doing arithmetic. Over REST the same three are omitted from listing rows entirely and appear only on the detail endpoint, which is the one place the two transports genuinely differ here.
 
 The nested `group` node carries a **routeless `id`** (`/api/admin_customer_group_refs/<id>`) — not a queryable path. Read `group { _id code name }`, and use [Customer Groups](/api/graphql-api/admin/customers/groups/list) to work with the group itself.
+
+Requires the `customers.customers` permission.
 
 ## Arguments
 

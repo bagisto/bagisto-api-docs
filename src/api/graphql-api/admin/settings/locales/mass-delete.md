@@ -5,9 +5,9 @@ examples:
     title: Mass Delete Locales
     description: Delete several locales in one call by their numeric ids.
     query: |
-      mutation MassDelete($input: createAdminSettingsLocaleMassDeleteInput!) {
-        createAdminSettingsLocaleMassDelete(input: $input) {
-          adminSettingsLocaleMassDelete {
+      mutation MassDelete($input: massDeleteAdminSettingsLocaleInput!) {
+        massDeleteAdminSettingsLocale(input: $input) {
+          adminSettingsLocale {
             deleted
             skipped
             message
@@ -23,8 +23,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminSettingsLocaleMassDelete": {
-            "adminSettingsLocaleMassDelete": {
+          "massDeleteAdminSettingsLocale": {
+            "adminSettingsLocale": {
               "deleted": {
                 "data": [46],
                 "meta": {
@@ -62,7 +62,7 @@ Deletes multiple locales in a single request. Ids that can't be deleted (the las
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminSettingsLocaleMassDelete` | Mutation | Bulk-delete locales by id |
+| `massDeleteAdminSettingsLocale` | Mutation | Bulk-delete locales by id |
 
 ## Input
 

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-bookings-list
-    title: List Bookings (Datagrid)
+    title: List Bookings
     description: One row per booking line. Every booking column plus the linked order / order-item summary is populated on each row.
     query: |
       curl -X GET "https://your-domain.com/api/admin/bookings?per_page=10" \
@@ -80,4 +80,4 @@ For what a booking row is, the booking sub-types, and the time-window fields, se
 
 ## Permission
 
-`sales.bookings.view`
+`sales.bookings`

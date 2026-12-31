@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-group-detail
-    title: Customer Group Detail
+    title: Get a Customer Group
     query: |
       curl -X GET "https://your-domain.com/api/admin/customers/groups/4" \
         -H "Authorization: Bearer <token>"
@@ -19,7 +19,7 @@ examples:
       }
 ---
 
-# Customer Group Detail
+# Get a Customer Group
 
 Returns a single customer group, including the `customersCount` that the listing omits.
 

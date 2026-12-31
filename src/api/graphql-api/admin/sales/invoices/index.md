@@ -47,8 +47,8 @@ Invoice **creation** is not in this menu — it runs against an order; see [Crea
 | [List invoices](/api/graphql-api/admin/sales/invoices/list) | `adminInvoices` query |
 | [Get a single invoice](/api/graphql-api/admin/sales/orders/get-invoice) | `adminInvoice(id:)` query |
 | [Print invoice (PDF)](/api/graphql-api/admin/sales/orders/print-invoice) | REST only (binary) |
-| [Send duplicate invoice email](/api/graphql-api/admin/sales/orders/send-duplicate-invoice) | `createAdminInvoiceSendDuplicate` mutation |
-| [Mass update status](/api/graphql-api/admin/sales/invoices/mass-update-status) | `createAdminInvoiceMassUpdateStatus` mutation |
+| [Send duplicate invoice email](/api/graphql-api/admin/sales/orders/send-duplicate-invoice) | `sendDuplicateAdminInvoice` mutation |
+| [Mass update status](/api/graphql-api/admin/sales/invoices/mass-update-status) | `massUpdateStatusAdminInvoice` mutation |
 | [Export invoices (CSV)](/api/rest-api/admin/sales/invoices/export) | REST only — `GET /api/admin/invoices/export` |
 
 All Invoice operations require the `sales.invoices.view` permission and an admin Bearer token — see [Authentication](/api/graphql-api/admin/authentication).

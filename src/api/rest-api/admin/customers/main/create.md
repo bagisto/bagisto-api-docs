@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-create
-    title: Create Customer
+    title: Create a New Customer
     description: Creates a new customer and returns the full customer record. When `send_password` is true (default) a random password is generated and the credentials are emailed to the customer.
     query: |
       curl -X POST "https://your-domain.com/api/admin/customers" \
@@ -38,7 +38,7 @@ examples:
       }
 ---
 
-# Create Customer
+# Create a New Customer
 
 Creates a customer and returns the full customer record (group nested under `group`).
 

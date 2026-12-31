@@ -3,14 +3,14 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Delete Channel
+    title: Delete a Channel
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/settings/channels/2" -H "Authorization: Bearer <token>"
     response: |
       { "message": "Channel deleted." }
 ---
 
-# Delete Channel
+# Delete a Channel
 
 ### Two guards (HTTP 400)
 

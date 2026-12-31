@@ -33,7 +33,7 @@ examples:
       {
         "data": {
           "customerOrderShipment": {
-            "id": "/api/shop/shipments/5",
+            "id": "/api/shop/customer-order-shipments/5",
             "_id": 5,
             "status": "shipped",
             "trackNumber": "794698949845",
@@ -44,7 +44,7 @@ examples:
               "edges": [
                 {
                   "node": {
-                    "id": "/api/shop/shipment-items/1",
+                    "id": "/api/shop/customer-order-shipment-items/1",
                     "name": "Acme Drawstring Bag",
                     "sku": "ACME-DRAWBAG-001",
                     "qty": 2
@@ -61,19 +61,22 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: Shipment with specified ID does not exist or does not belong to the customer's order
+        cause: Shipment with specified ID does not exist
         solution: Verify the shipment ID and ensure it belongs to one of the authenticated customer's orders
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: INVALID_ID
         cause: Invalid or missing shipment ID
         solution: Provide a valid shipment ID as an integer
 
 ---
 
-# Get Customer Order Shipment
+# Get a Shipment of the Customer
 
 ## About
 
-The `customerOrderShipment` query retrieves detailed information for a specific shipment identified by its ID. Customers can only access shipments from their own orders — requesting another customer's shipment returns a not found error, preventing enumeration attacks. Use this query to:
+The `customerOrderShipment` query retrieves detailed information for a specific shipment identified by its ID. Customers can only access shipments from their own orders — requesting another customer's shipment is refused with the message `You are not authorized to access this resource.` A record that does not exist is a not-found error. Use this query to:
 
 - Display shipment details on a tracking page
 - Show tracking number and carrier information
@@ -97,24 +100,24 @@ X-STOREFRONT-KEY: <storefrontKey>
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
-| `id` | `Int!` | ✅ Yes | The numeric ID of the shipment to retrieve. |
+| `id` | `ID!` | ✅ Yes | Identifier of the shipment — the numeric ID (`5`) or the IRI form (`/api/shop/customer-order-shipments/5`). |
 
 ## Possible Returns
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | `ID!` | IRI identifier of the shipment. |
-| `_id` | `ID!` | Numeric shipment ID. |
-| `status` | `String!` | Shipment status: `pending`, `shipped`, `delivered`, `cancelled`. |
+| `_id` | `Int!` | Numeric shipment ID. |
+| `status` | `String` | Shipment status: `pending`, `shipped`, `delivered`, `cancelled`. |
 | `trackNumber` | `String` | Carrier tracking number for shipment tracking. |
 | `carrierTitle` | `String` | Carrier name (e.g. `FedEx`, `UPS`, `Standard Post`). |
-| `totalQty` | `Int!` | Total quantity of items in the shipment. |
-| `createdAt` | `DateTime!` | Shipment creation timestamp. |
-| `items` | `ShipmentItemConnection` | Paginated list of shipment line items. |
+| `totalQty` | `Int` | Total quantity of items in the shipment. |
+| `createdAt` | `String` | Shipment creation timestamp. |
+| `items` | `CustomerOrderShipmentItemCursorConnection` | Paginated list of shipment line items. |
 | `items.edges.node.id` | `ID!` | IRI identifier of the shipment item. |
-| `items.edges.node.name` | `String!` | Product name in the shipment. |
-| `items.edges.node.sku` | `String!` | Product SKU. |
-| `items.edges.node.qty` | `Int!` | Quantity shipped. |
+| `items.edges.node.name` | `String` | Product name in the shipment. |
+| `items.edges.node.sku` | `String` | Product SKU. |
+| `items.edges.node.qty` | `Int` | Quantity shipped. |
 | `shippingNumber` | `String` | Unique shipping number for the shipment. |
 
 ## Error Handling
@@ -172,7 +175,7 @@ X-STOREFRONT-KEY: <storefrontKey>
 
 ## Notes
 
-- **Customer isolation:** A customer can only view shipments from their own orders. Requesting another customer's shipment returns a 404, preventing enumeration attacks.
+- **Customer isolation:** A customer can only view shipments from their own orders. Requesting another customer's shipment is refused with `You are not authorized to access this resource.`
 - **Read-only:** Only `GET` operations are available. Shipments cannot be modified through this API.
 - **Tracking information:** The `trackNumber` field can be used to track the shipment on the carrier's website.
 - **Item-level details:** Each shipment item includes SKU and quantity for order fulfillment verification.

@@ -3,7 +3,7 @@ outline: false
 examples:
   - id: admin-cart-get
     title: Get Cart
-    description: Read a draft cart by IRI. `id` is the resource IRI `/api/admin/carts/{cartId}`.
+    description: Read a draft cart by IRI. `id` is the resource IRI `/api/admin/carts/{id}`.
     query: |
       query AdminCart($id: ID!) {
         adminCart(id: $id) {

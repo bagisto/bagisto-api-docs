@@ -38,8 +38,8 @@ examples:
               "rmaId": 12,
               "message": "The hoodie zipper is broken.",
               "isAdmin": false,
-              "attachment": "rma/12/messages/zipper.jpg",
-              "attachmentUrl": "https://example.com/storage/rma/12/messages/zipper.jpg",
+              "attachment": "zipper.jpg",
+              "attachmentUrl": "https://example.com/api/shop/return-messages/87/attachment",
               "createdAt": "2026-07-20T10:20:00+00:00"
             }
           ]
@@ -53,8 +53,11 @@ examples:
         cause: Missing or invalid customer Bearer token
         solution: Log in and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: The return does not exist or is not owned by the authenticated customer
+        cause: The return does not exist
         solution: Only return IDs belonging to the logged-in customer can be queried
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # List Return Messages
@@ -83,8 +86,8 @@ The query returns a plain list of messages, not a cursor connection — there is
 | `rmaId` | `Int!` | Id of the return the message belongs to. |
 | `message` | `String!` | The message text. |
 | `isAdmin` | `Boolean!` | `true` if sent by the store, `false` if sent by the customer. |
-| `attachment` | `String` | Stored attachment path, or `null`. |
-| `attachmentUrl` | `String` | Public URL of the attachment, or `null`. |
+| `attachment` | `String` | The file name as the sender uploaded it, or `null`. |
+| `attachmentUrl` | `String` | URL of the attachment, `GET /api/shop/return-messages/{id}/attachment`, which needs the customer access token and the storefront key, or `null`. |
 | `createdAt` | `DateTime!` | Message timestamp. |
 
 ## Related Resources

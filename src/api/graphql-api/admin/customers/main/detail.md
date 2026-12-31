@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-detail-gql
-    title: Customer Detail
+    title: Get a Customer
     description: Single customer with the linked group as a nested object and the detail-only counters resolved.
     query: |
       query AdminCustomer($id: ID!) {
@@ -62,10 +62,12 @@ examples:
       }
 ---
 
-# Customer Detail
+# Get a Customer (GraphQL)
 
 Returns a single customer by IRI. The linked group is a nested `group` object (`id` / `code` / `name`). This query additionally resolves the detail-only counters `totalAddresses`, `totalOrders` and `totalAmountSpent`, which are not populated on the listing.
 
 The `id` argument is the customer IRI (`/api/admin/customers/{id}`).
 
 See the [Customers overview](/api/graphql-api/admin/customers/main/) for how the menu works.
+
+Requires the `customers.customers` permission.

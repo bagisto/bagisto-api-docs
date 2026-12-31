@@ -14,7 +14,7 @@ examples:
       <empty body — HTTP 204>
 ---
 
-# CMS Page — Delete
+# Delete a CMS Page
 
 Deletes a single CMS page.
 

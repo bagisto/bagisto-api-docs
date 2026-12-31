@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: delete
-    title: Delete Cart Rule
+    title: Delete a Cart Rule
     description: Delete a cart rule by id.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/marketing/cart-rules/47" \
@@ -16,7 +16,7 @@ examples:
       }
 ---
 
-# Delete Cart Rule
+# Delete a Cart Rule
 
 Deletes a cart rule — the **Delete** row action on the admin **Marketing →
 Promotions → Cart Rules** screen.

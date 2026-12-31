@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: delete
-    title: Delete Event
+    title: Delete a Marketing Event
     description: Delete a marketing event by id.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/marketing/events/14" \
@@ -16,7 +16,7 @@ examples:
       }
 ---
 
-# Delete Event
+# Delete a Marketing Event
 
 Deletes a marketing event — the **Delete** row action on the admin **Marketing →
 Communications → Events** screen.

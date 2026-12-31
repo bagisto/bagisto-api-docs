@@ -181,42 +181,6 @@ examples:
         }
       }
 
-  - id: gql-total-visitors
-    title: Total Visitors (chart)
-    description: Powers the "Visitors" chart — total vs. unique visitor progress plus an `over_time` series (one bucket per day). Requires visitor/analytics data to be populated.
-    query: |
-      query AdminDashboard($type: String, $start: String, $end: String, $channel: String) {
-        statsAdminDashboard(type: $type, start: $start, end: $end, channel: $channel) {
-          type
-          dateRange
-          statistics
-        }
-      }
-    variables: |
-      {
-        "type": "total-visitors",
-        "start": "2026-05-03",
-        "end": "2026-06-02"
-      }
-    response: |
-      {
-        "data": {
-          "statsAdminDashboard": {
-            "type": "total-visitors",
-            "dateRange": null,
-            "statistics": {
-              "total": { "previous": 0, "current": 0, "progress": 0 },
-              "unique": { "previous": 0, "current": 0, "progress": 0 },
-              "over_time": [
-                { "label": "31 May", "total": 0 },
-                { "label": "01 Jun", "total": 0 },
-                { "label": "02 Jun", "total": 0 }
-              ]
-            }
-          }
-        }
-      }
-
   - id: gql-top-selling-products
     title: Top Selling Products
     description: Up to 5 best-selling products by revenue. `statistics` is a flat array; each row carries a nested `images` array.
@@ -312,7 +276,7 @@ examples:
       }
 ---
 
-# Dashboard Statistics (GraphQL)
+# Get the Dashboard Statistics (GraphQL)
 
 Returns the aggregate statistics that power the Bagisto admin **Dashboard** screen — sales, orders, customers, visitors, stock alerts, top products and top customers.
 
@@ -338,7 +302,6 @@ So a single call returns **one section** of the dashboard. To render the full sc
 | **Today's Details** + today's order list | `today` | object |
 | **Stock Threshold** product list | `stock-threshold-products` | array |
 | **Store Stats** sales chart | `total-sales` | object (with `over_time` series) |
-| **Visitors** chart | `total-visitors` | object (with `over_time` series) |
 | **Top Selling Products** list | `top-selling-products` | array |
 | **Customer With Most Sales** list | `top-customers` | array |
 
@@ -413,16 +376,6 @@ The `items` field is a **pre-rendered admin-panel Blade snippet** (an HTML strin
 | `total_orders` | `{ previous, current, progress }` | Orders in the window. |
 | `total_sales` | `{ previous, current, formatted_total, progress }` | Sales in the window. |
 | `over_time` | `array` of `{ label, total, count }` | One bucket **per day** across `start`→`end` for the chart line. `total` is sales, `count` is order count. |
-
-### `total-visitors`
-
-| Key | Shape | Meaning |
-|---|---|---|
-| `total` | `{ previous, current, progress }` | All visits. |
-| `unique` | `{ previous, current, progress }` | Unique visitors. |
-| `over_time` | `array` of `{ label, total }` | One bucket per day for the chart. |
-
-Visitor figures depend on the Bagisto visitor/analytics tables being populated; on a fresh store they are `0`.
 
 ### `top-selling-products`
 

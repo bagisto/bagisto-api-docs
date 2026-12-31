@@ -53,7 +53,6 @@ examples:
           logo
           favicon
           isMaintenanceOn
-          allowedIps
           createdAt
           updatedAt
           logoUrl
@@ -110,16 +109,15 @@ examples:
             "hostname": "https://api-demo.bagisto.com",
             "logo": "channels/default-logo.png",
             "favicon": "channels/default-favicon.ico",
-            "isMaintenanceOn": "0",
-            "allowedIps": "",
+            "isMaintenanceOn": false,
             "createdAt": null,
             "updatedAt": "2026-04-07T13:10:17+05:30",
             "logoUrl": "https://api-demo.bagisto.com/storage/channels/default-logo.png",
             "faviconUrl": "https://api-demo.bagisto.com/storage/channels/default-favicon.ico",
             "translation": {
-              "id": "/api/shop/channel_translations/1",
+              "id": "/api/shop/channel-translations/1",
               "_id": 1,
-              "channelId": "1",
+              "channelId": 1,
               "locale": "en",
               "name": "bagisto store",
               "description": "",
@@ -131,9 +129,9 @@ examples:
               "edges": [
                 {
                   "node": {
-                    "id": "/api/shop/channel_translations/1",
+                    "id": "/api/shop/channel-translations/1",
                     "_id": 1,
-                    "channelId": "1",
+                    "channelId": 1,
                     "locale": "en",
                     "name": "bagisto store",
                     "description": "",
@@ -145,9 +143,9 @@ examples:
                 },
                 {
                   "node": {
-                    "id": "/api/shop/channel_translations/5",
+                    "id": "/api/shop/channel-translations/5",
                     "_id": 5,
-                    "channelId": "1",
+                    "channelId": 1,
                     "locale": "es",
                     "name": "Default",
                     "description": null,
@@ -159,9 +157,9 @@ examples:
                 },
                 {
                   "node": {
-                    "id": "/api/shop/channel_translations/2",
+                    "id": "/api/shop/channel-translations/2",
                     "_id": 2,
-                    "channelId": "1",
+                    "channelId": 1,
                     "locale": "fr",
                     "name": "Default",
                     "description": null,
@@ -173,9 +171,9 @@ examples:
                 },
                 {
                   "node": {
-                    "id": "/api/shop/channel_translations/3",
+                    "id": "/api/shop/channel-translations/3",
                     "_id": 3,
-                    "channelId": "1",
+                    "channelId": 1,
                     "locale": "nl",
                     "name": "Default",
                     "description": null,
@@ -187,9 +185,9 @@ examples:
                 },
                 {
                   "node": {
-                    "id": "/api/shop/channel_translations/4",
+                    "id": "/api/shop/channel-translations/4",
                     "_id": 4,
-                    "channelId": "1",
+                    "channelId": 1,
                     "locale": "tr",
                     "name": "Default",
                     "description": null,
@@ -280,7 +278,6 @@ examples:
           code
           hostname
           isMaintenanceOn
-          allowedIps
           translation {
             locale
             name
@@ -309,8 +306,7 @@ examples:
             "_id": 1,
             "code": "default",
             "hostname": "https://api-demo.bagisto.com",
-            "isMaintenanceOn": "1",
-            "allowedIps": "192.168.45.51",
+            "isMaintenanceOn": true,
             "translation": {
               "locale": "en",
               "name": "bagisto store",
@@ -355,9 +351,9 @@ examples:
         }
       }
     commonErrors:
-      - error: INVALID_IP_FORMAT
-        cause: Allowed IPs format is invalid
-        solution: Use comma-separated IPs or CIDR notation
+      - error: allowlist is not readable here
+        cause: The storefront schema carries no `allowedIps`, so a query selecting it is rejected
+        solution: Read `isMaintenanceOn` and the localized `maintenanceModeText`; the allowlist belongs to the Admin API
 
   - id: get-channel-with-relationships
     title: Get Channel with Relationships
@@ -549,7 +545,7 @@ examples:
               "edges": [
                 {
                   "node": {
-                    "id": "/api/shop/channel_translations/1",
+                    "id": "/api/shop/channel-translations/1",
                     "locale": "en",
                     "name": "bagisto store",
                     "description": "",
@@ -559,7 +555,7 @@ examples:
                 },
                 {
                   "node": {
-                    "id": "/api/shop/channel_translations/5",
+                    "id": "/api/shop/channel-translations/5",
                     "locale": "es",
                     "name": "Default",
                     "description": null,
@@ -569,7 +565,7 @@ examples:
                 },
                 {
                   "node": {
-                    "id": "/api/shop/channel_translations/2",
+                    "id": "/api/shop/channel-translations/2",
                     "locale": "fr",
                     "name": "Default",
                     "description": null,
@@ -579,7 +575,7 @@ examples:
                 },
                 {
                   "node": {
-                    "id": "/api/shop/channel_translations/3",
+                    "id": "/api/shop/channel-translations/3",
                     "locale": "nl",
                     "name": "Default",
                     "description": null,
@@ -589,7 +585,7 @@ examples:
                 },
                 {
                   "node": {
-                    "id": "/api/shop/channel_translations/4",
+                    "id": "/api/shop/channel-translations/4",
                     "locale": "tr",
                     "name": "Default",
                     "description": null,
@@ -614,7 +610,7 @@ examples:
 
 ---
 
-# Get Channel
+# Get a Channel by ID
 
 ## About
 
@@ -623,7 +619,7 @@ The `channel` query retrieves detailed information about a single channel by its
 - Display channel-specific information and branding
 - Fetch channel configuration for your application
 - Get channel translations for multi-language support
-- Check maintenance mode status and allowed IPs
+- Check maintenance mode status
 - Retrieve channel themes and display settings
 - Access channel logos and branding assets
 - Build channel-specific pages and configurations
@@ -644,42 +640,49 @@ This query returns comprehensive channel data including logos, favicons, themes,
 | `id` | `ID!` | Unique channel API identifier. |
 | `_id` | `Int!` | Numeric channel ID. |
 | `code` | `String!` | Unique channel code (e.g., 'default', 'mobile'). |
-| `timezone` | `String!` | Channel timezone (e.g., 'UTC', 'US/Eastern'). |
+| `timezone` | `String` | Channel timezone (e.g., 'UTC', 'US/Eastern'). |
 | `theme` | `String` | Theme name assigned to this channel. |
-| `hostname` | `String!` | Channel hostname/domain. |
+| `hostname` | `String` | Channel hostname/domain. |
 | `logo` | `String` | File path to channel logo. |
+| `logoFileName` | `String` | Stored file name of the channel logo. |
 | `favicon` | `String` | File path to channel favicon. |
+| `faviconFileName` | `String` | Stored file name of the channel favicon. |
 | `isMaintenanceOn` | `Boolean!` | Whether maintenance mode is enabled. |
-| `allowedIps` | `String` | Comma-separated IPs allowed during maintenance (CIDR notation supported). |
-| `createdAt` | `DateTime!` | Channel creation timestamp. |
-| `updatedAt` | `DateTime!` | Last update timestamp. |
+| `createdAt` | `String` | Channel creation timestamp. |
+| `updatedAt` | `String` | Last update timestamp. |
 | `logoUrl` | `String` | Full URL to channel logo image. |
 | `faviconUrl` | `String` | Full URL to channel favicon image. |
-| `translation` | `ChannelTranslation!` | Default locale translation. |
+| `translation` | `ChannelTranslation` | Default locale translation. |
 | `translation.id` | `ID!` | Translation identifier. |
 | `translation._id` | `Int!` | Numeric translation ID. |
 | `translation.channelId` | `Int!` | Associated channel ID. |
 | `translation.locale` | `String!` | Language locale code (e.g., 'en', 'ar', 'fr'). |
 | `translation.name` | `String!` | Channel name in current language. |
 | `translation.description` | `String` | Channel description. |
+| `translation.logoAlt` | `String` | Translated alternative text for the logo. |
 | `translation.maintenanceModeText` | `String` | Custom maintenance mode message. |
-| `translation.createdAt` | `DateTime!` | Translation creation timestamp. |
-| `translation.updatedAt` | `DateTime!` | Translation update timestamp. |
-| `homeSeo` | `String` | JSON string containing SEO metadata (meta_title, meta_description, meta_keywords). |
-| `locales` | `LocaleCollection!` | All locales (languages) enabled for this channel. |
-| `currencies` | `CurrencyCollection!` | All currencies enabled for this channel. |
-| `defaultLocale` | `Locale!` | The default locale used when no language is explicitly selected. |
-| `baseCurrency` | `Currency!` | The base currency used for pricing on this channel. |
-| `translations` | `ChannelTranslationCollection!` | All available translations. |
-| `translations.edges` | `[Edge!]!` | Translation edges with cursors. |
-| `translations.edges.node` | `ChannelTranslation!` | Individual translation. |
+| `translation.homeSeo` | `Iterable` | SEO metadata for the home page in this locale. |
+| `translation.createdAt` | `String` | Translation creation timestamp. |
+| `translation.updatedAt` | `String` | Translation update timestamp. |
+| `homeSeo` | `Iterable` | SEO metadata for the channel home page (meta_title, meta_description, meta_keywords). |
+| `locales` | `LocaleCursorConnection` | All locales (languages) enabled for this channel. |
+| `currencies` | `CurrencyCursorConnection` | All currencies enabled for this channel. |
+| `defaultLocale` | `Locale` | The default locale used when no language is explicitly selected. |
+| `baseCurrency` | `Currency` | The base currency used for pricing on this channel. |
+| `translations` | `ChannelTranslationCursorConnection` | All available translations. |
+| `translations.edges` | `[ChannelTranslationEdge]` | Translation edges with cursors. |
+| `translations.edges.node` | `ChannelTranslation` | Individual translation. |
 | `translations.edges.cursor` | `String!` | Pagination cursor for this translation. |
-| `translations.pageInfo` | `PageInfo!` | Pagination information. |
-| `translations.pageInfo.hasNextPage` | `Boolean!` | More translations available. |
-| `translations.pageInfo.hasPreviousPage` | `Boolean!` | Previous translations available. |
+| `translations.pageInfo` | `ChannelTranslationPageInfo!` | Pagination information. |
+| `translations.pageInfo.hasNextPage` | `Boolean` | More translations available. |
+| `translations.pageInfo.hasPreviousPage` | `Boolean` | Previous translations available. |
 | `translations.pageInfo.startCursor` | `String` | First translation cursor. |
 | `translations.pageInfo.endCursor` | `String` | Last translation cursor. |
 | `translations.totalCount` | `Int!` | Total translations for this channel. |
+
+`isMaintenanceOn` is declared `Boolean` but arrives as the string `"1"` or `"0"`, so compare it as a string.
+
+The maintenance allowlist is not part of the storefront schema. `allowedIps` is an Admin API field, so a storefront client can read `isMaintenanceOn` and the localized `maintenanceModeText` but never the addresses let through.
 
 ## Channel Relationships
 
@@ -697,17 +700,6 @@ The **Get Channel with Relationships** variant fetches the channel along with it
 - Rendering a locale or currency switcher in the header
 - Determining the channel's default display language for first-time visitors
 - Resolving the base currency before formatting prices
-
-## IP Allowlist Format
-
-The `allowedIps` field supports multiple formats:
-
-| Format | Example | Description |
-|--------|---------|-------------|
-| Single IP | `192.168.1.1` | Exact IP address |
-| Multiple IPs | `192.168.1.1,192.168.1.2` | Comma-separated addresses |
-| CIDR Notation | `192.168.1.0/24` | Subnet range |
-| Mixed | `127.0.0.1,10.0.0.0/8` | Combination of formats |
 
 ## Use Cases
 
@@ -734,7 +726,7 @@ Use the basic query to get channel hostname and timezone for routing and localiz
 1. **Cache Channel Data** - Channels change infrequently, cache the response per channel
 2. **Check Maintenance Mode** - Always verify `isMaintenanceOn` status before displaying content
 3. **Include Translations** - Fetch all translations for multi-language support
-4. **Validate IP Allowlist** - Verify user IP against `allowedIps` during maintenance
+4. **Leave the allowlist to the server** - the storefront schema exposes no `allowedIps`, so the request either reaches the site or is turned away by the maintenance middleware
 5. **Use Correct ID Format** - Use `/api/shop/channels/{id}` format when available
 6. **Apply Theme Dynamically** - Use `theme` field to load theme-specific CSS/configuration
 7. **Display Localized Messages** - Use translations for maintenance messages in user's language
@@ -742,11 +734,10 @@ Use the basic query to get channel hostname and timezone for routing and localiz
 ## Maintenance Mode Details
 
 During maintenance mode:
-- Set `isMaintenanceOn` to `true`
-- Configure `allowedIps` to allow specific IP addresses
+- `isMaintenanceOn` reads `true`
 - Display localized `maintenanceModeText` to users
 - Redirect non-allowed users to maintenance page
-- Support CIDR notation for flexible IP ranges
+- The IP allowlist itself is configured and enforced through the Admin API, not read from here
 
 ## Related Resources
 

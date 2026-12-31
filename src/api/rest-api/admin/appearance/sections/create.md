@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Create Section
+    title: Create a Section
     query: |
       curl -X POST "https://your-domain.com/api/admin/appearance/themes/default/sections?channel=1" \
         -H "Authorization: Bearer <token>" \
@@ -29,7 +29,7 @@ examples:
       }
 ---
 
-# Create Section
+# Create a Section
 
 Adds a section to a theme and channel. The section is created **switched off with a staged on-state**, so it is drawn in the editor and its preview but not on the storefront until it has been built and published.
 

@@ -56,8 +56,8 @@ examples:
                   "type": "text",
                   "swatchType": null,
                   "position": 1,
-                  "isRequired": "1",
-                  "isConfigurable": "0",
+                  "isRequired": true,
+                  "isConfigurable": false,
                   "options": {
                     "edges": [],
                     "totalCount": 0
@@ -74,8 +74,8 @@ examples:
                   "type": "select",
                   "swatchType": "color",
                   "position": 26,
-                  "isRequired": "0",
-                  "isConfigurable": "1",
+                  "isRequired": false,
+                  "isConfigurable": true,
                   "options": {
                     "edges": [
                       {
@@ -236,17 +236,17 @@ examples:
                   "validation": null,
                   "regex": null,
                   "position": 1,
-                  "isRequired": "1",
-                  "isUnique": "1",
-                  "isFilterable": "0",
-                  "isComparable": "0",
-                  "isConfigurable": "0",
-                  "isUserDefined": "0",
-                  "isVisibleOnFront": "0",
-                  "valuePerLocale": "0",
-                  "valuePerChannel": "0",
+                  "isRequired": true,
+                  "isUnique": true,
+                  "isFilterable": false,
+                  "isComparable": false,
+                  "isConfigurable": false,
+                  "isUserDefined": false,
+                  "isVisibleOnFront": false,
+                  "valuePerLocale": false,
+                  "valuePerChannel": false,
                   "defaultValue": null,
-                  "enableWysiwyg": "0",
+                  "enableWysiwyg": false,
                   "createdAt": "2023-11-02T10:30:00+05:30",
                   "updatedAt": "2023-12-06T12:00:00+05:30",
                   "columnName": "text_value",
@@ -265,7 +265,7 @@ examples:
                         "node": {
                           "id": "/api/attribute_translations/1",
                           "_id": 1,
-                          "attributeId": "1",
+                          "attributeId": 1,
                           "locale": "en",
                           "name": "SKU"
                         }
@@ -291,17 +291,17 @@ examples:
                   "validation": null,
                   "regex": null,
                   "position": 26,
-                  "isRequired": "0",
-                  "isUnique": "0",
-                  "isFilterable": "1",
-                  "isComparable": "0",
-                  "isConfigurable": "1",
-                  "isUserDefined": "1",
-                  "isVisibleOnFront": "0",
-                  "valuePerLocale": "0",
-                  "valuePerChannel": "0",
+                  "isRequired": false,
+                  "isUnique": false,
+                  "isFilterable": true,
+                  "isComparable": false,
+                  "isConfigurable": true,
+                  "isUserDefined": true,
+                  "isVisibleOnFront": false,
+                  "valuePerLocale": false,
+                  "valuePerChannel": false,
                   "defaultValue": null,
-                  "enableWysiwyg": "0",
+                  "enableWysiwyg": false,
                   "createdAt": "2023-11-02T16:40:10+05:30",
                   "updatedAt": "2023-12-06T12:52:51+05:30",
                   "columnName": "integer_value",
@@ -319,7 +319,7 @@ examples:
                           "translation": {
                             "id": "/api/attribute_option_translations/1",
                             "_id": 1,
-                            "attributeOptionId": "1",
+                            "attributeOptionId": 1,
                             "locale": "en",
                             "label": "Red"
                           },
@@ -329,7 +329,7 @@ examples:
                                 "node": {
                                   "id": "/api/attribute_option_translations/84",
                                   "_id": 84,
-                                  "attributeOptionId": "1",
+                                  "attributeOptionId": 1,
                                   "locale": "ar",
                                   "label": ""
                                 }
@@ -338,7 +338,7 @@ examples:
                                 "node": {
                                   "id": "/api/attribute_option_translations/1",
                                   "_id": 1,
-                                  "attributeOptionId": "1",
+                                  "attributeOptionId": 1,
                                   "locale": "en",
                                   "label": "Red"
                                 }
@@ -364,7 +364,7 @@ examples:
                           "translation": {
                             "id": "/api/attribute_option_translations/2",
                             "_id": 2,
-                            "attributeOptionId": "2",
+                            "attributeOptionId": 2,
                             "locale": "en",
                             "label": "Green"
                           },
@@ -374,7 +374,7 @@ examples:
                                 "node": {
                                   "id": "/api/attribute_option_translations/85",
                                   "_id": 85,
-                                  "attributeOptionId": "2",
+                                  "attributeOptionId": 2,
                                   "locale": "ar",
                                   "label": ""
                                 }
@@ -383,7 +383,7 @@ examples:
                                 "node": {
                                   "id": "/api/attribute_option_translations/2",
                                   "_id": 2,
-                                  "attributeOptionId": "2",
+                                  "attributeOptionId": 2,
                                   "locale": "en",
                                   "label": "Green"
                                 }
@@ -411,7 +411,7 @@ examples:
                         "node": {
                           "id": "/api/attribute_translations/23",
                           "_id": 23,
-                          "attributeId": "23",
+                          "attributeId": 23,
                           "locale": "en",
                           "name": "Color"
                         }
@@ -447,7 +447,7 @@ examples:
 
 ---
 
-# Get Attributes
+# List All Attributes
 
 ## About
 
@@ -464,9 +464,9 @@ The list is not category-aware. To build a filter sidebar for one category, use 
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
-| `first` | `Int` | ❌ No | Number of attributes to return from the start (forward pagination). Default: `10` |
+| `first` | `Int` | ❌ No | Number of attributes to return from the start (forward pagination). Default: `10`, capped at `50` |
 | `after` | `String` | ❌ No | Cursor to start after for forward pagination. Take it from the previous response's `endCursor`. |
-| `last` | `Int` | ❌ No | Number of attributes to return from the end (backward pagination). Default: `10` |
+| `last` | `Int` | ❌ No | Number of attributes to return from the end (backward pagination). Default: `10`, capped at `50` |
 | `before` | `String` | ❌ No | Cursor to start before for backward pagination. |
 
 There is no argument to filter the list — by code, by type, or by the filterable flag. Fetch the page and narrow it in the client, or use the category-scoped query instead.
@@ -570,7 +570,7 @@ There is no filter argument, so page the list and select the ones flagged filter
 
 ```graphql
 query filterableAttributes {
-  attributes(first: 100) {
+  attributes(first: 50) {
     edges {
       node {
         _id
@@ -597,11 +597,11 @@ Attribute values on a product come back as option IDs. Fetch the attributes with
 
 ```graphql
 query attributeOptionMap {
-  attributes(first: 100) {
+  attributes(first: 50) {
     edges {
       node {
         code
-        options(first: 100) {
+        options(first: 50) {
           edges {
             node {
               _id

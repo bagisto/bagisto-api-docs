@@ -16,6 +16,6 @@ Each channel runs exactly one theme. Sections belong to a theme and a channel to
 | [adminAppearanceThemes](/api/graphql-api/admin/appearance/themes/list) | Every theme with its status and channels |
 | [adminAppearanceTheme](/api/graphql-api/admin/appearance/themes/detail) | One theme by code |
 | [adminAppearanceThemeImpact](/api/graphql-api/admin/appearance/themes/impact) | Sections a switch would leave behind |
-| [createAdminAppearanceThemeActivate](/api/graphql-api/admin/appearance/themes/activate) | Point channels at a theme |
+| [activateAdminAppearanceTheme](/api/graphql-api/admin/appearance/themes/activate) | Point channels at a theme |
 
 See the [Appearance overview](/api/graphql-api/admin/appearance/) for how themes and sections fit together.

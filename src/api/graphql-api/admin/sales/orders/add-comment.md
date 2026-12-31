@@ -29,7 +29,7 @@ examples:
         "data": {
           "createAdminOrderComment": {
             "adminOrderComment": {
-              "id": "/api/admin/admin_order_comments/17",
+              "id": "/api/admin/admin-order-comments/17",
               "orderId": 2392,
               "comment": "Customer called to confirm shipping address.",
               "customerNotified": true,
@@ -45,7 +45,7 @@ examples:
 Adds a comment to an order. When `customerNotified=true`, the customer is sent a
 notification email with the comment.
 
-**No permission gate** — any authenticated admin can add a comment.
+Requires the `sales.orders.view` permission. A role without it is refused with `403`.
 
 ## Operation
 

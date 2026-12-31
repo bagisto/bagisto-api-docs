@@ -3,12 +3,12 @@ outline: false
 apiType: rest
 examples:
   - id: admin-menu
-    title: Get Admin Menu
+    title: Get the Admin Navigation Menu
     description: Returns the admin sidebar as a permission-filtered nested tree. The response below is trimmed to three top-level menus; a full-access token returns the whole sidebar.
     query: |
       curl -X GET "https://your-domain.com/api/admin/menu" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -85,7 +85,7 @@ examples:
       ]
 ---
 
-# Get Admin Menu
+# Get the Admin Navigation Menu
 
 | Endpoint | Method |
 |----------|--------|
@@ -126,7 +126,7 @@ Four details a client will otherwise get wrong:
 `apiResource` is resolved by matching the menu key against the admin API's own registered resources, so it stays correct as resources are added. It is `null` in two cases:
 
 - **Group headers** with no listing of their own — `sales`, `catalog`, `marketing`, `settings`, `sales.rma`, `settings.taxes`.
-- **Panel-only screens** with no API counterpart — `integration.tokens`, `integration.history`, `settings.push_notification`.
+- **Panel-only screens** with no API counterpart — `settings.push_notification`.
 
 Being a parent does not by itself mean `null`: `customers` has children *and* an `apiResource`, and leaf nodes such as `cms` and `configuration` carry one too.
 

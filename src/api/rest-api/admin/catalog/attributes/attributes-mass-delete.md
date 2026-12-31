@@ -25,10 +25,10 @@ examples:
         solution: Remove system-attribute ids from the batch before retrying — the operation is all-or-nothing
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
-# Catalog Attribute — Mass Delete
+# Mass Delete Attributes
 
 Deletes multiple user-defined attributes in a single request. The whole batch
 is pre-validated before any row is touched — if any id is a system attribute,

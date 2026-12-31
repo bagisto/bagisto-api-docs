@@ -3,7 +3,7 @@ outline: false
 apiType: graphql
 examples:
   - id: basic
-    title: Get Section
+    title: Get a Section
     query: |
       query getSection($id: ID!) {
         adminAppearanceSection(id: $id) {
@@ -51,8 +51,8 @@ examples:
             "status": 1,
             "draftStatus": null,
             "draftSortOrder": null,
-            "hasDraft": "0",
-            "isPinned": "0",
+            "hasDraft": 0,
+            "isPinned": 0,
             "createdAt": "2024-04-16T21:44:15+05:30",
             "updatedAt": "2026-08-21T18:05:39+05:30",
             "message": null,
@@ -61,14 +61,24 @@ examples:
                 {
                   "node": {
                     "locale": "en",
-                    "options": { "filters": { "sort": "asc", "limit": "10" } },
+                    "options": {
+                      "filters": {
+                        "sort": "asc",
+                        "limit": "10"
+                      }
+                    },
                     "draftOptions": null
                   }
                 },
                 {
                   "node": {
                     "locale": "ar",
-                    "options": { "filters": { "sort": "asc", "limit": "10" } },
+                    "options": {
+                      "filters": {
+                        "sort": "asc",
+                        "limit": "10"
+                      }
+                    },
                     "draftOptions": null
                   }
                 }
@@ -79,9 +89,15 @@ examples:
       }
 ---
 
-# adminAppearanceSection
+# Get a Section (GraphQL)
 
 One section with every locale's content.
+
+## Operation
+
+| Operation | Type | Purpose |
+|-----------|------|---------|
+| `adminAppearanceSection` | Query | Fetch one section with its translations |
 
 ## Arguments
 
@@ -95,7 +111,7 @@ Identical to [adminAppearanceSections](/api/graphql-api/admin/appearance/section
 
 ## Use cases
 
-- **Read back a copy** — [createAdminAppearanceSectionDuplicate](/api/graphql-api/admin/appearance/sections/duplicate) returns only the new section's identity; this query returns its content.
+- **Read back a copy** — [duplicateAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/duplicate) returns only the new section's identity; this query returns its content.
 
 ## Best practices
 

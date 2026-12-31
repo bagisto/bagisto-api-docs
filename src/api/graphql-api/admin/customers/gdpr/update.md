@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-gdpr-update-gql
-    title: Update GDPR Request
+    title: Update a GDPR Request
     description: Status + message only. Use the process mutation for the destructive cascade.
     query: |
       mutation Update($input: updateAdminCustomerGdprRequestInput!) {
@@ -52,9 +52,9 @@ examples:
       }
 ---
 
-# Update GDPR Request (GraphQL)
+# Update a GDPR Request (GraphQL)
 
-Updates a request's `status` and optional `message`. Allowed status values are `pending`, `processing`, `declined`, `approved` and `revoked`. Use [`createAdminCustomerGdprProcess`](./process.md) to also perform the destructive cascade for delete requests.
+Updates a request's `status` and optional `message`. Allowed status values are `pending`, `processing`, `declined`, `approved` and `revoked`. Use [`processAdminCustomerGdprRequest`](./process.md) to also perform the destructive cascade for delete requests.
 
 Permission: `customers.gdpr_requests.edit`.
 

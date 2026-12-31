@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: detail
-    title: Cart Rule Detail
+    title: Get a Cart Rule
     description: Full payload for a single cart rule, including conditions, channels, and customer groups.
     query: |
       query AdminMarketingCartRule($id: ID!) {
@@ -31,8 +31,22 @@ examples:
           usesAttributeConditions
           sortOrder
           couponCode
-          channels
-          customerGroups
+          channels {
+            edges {
+              node {
+                _id
+                code
+              }
+            }
+          }
+          customerGroups {
+            edges {
+              node {
+                _id
+                code
+              }
+            }
+          }
           createdAt
           updatedAt
         }
@@ -69,8 +83,8 @@ examples:
             "usesAttributeConditions": 0,
             "sortOrder": 0,
             "couponCode": "QALIVE99",
-            "channels": [1],
-            "customerGroups": [2],
+            "channels": { "edges": [ { "node": { "_id": 1, "code": "default" } } ] },
+            "customerGroups": { "edges": [ { "node": { "_id": 2, "code": "general" } } ] },
             "createdAt": "2026-06-09T13:48:29+05:30",
             "updatedAt": "2026-06-09T13:48:29+05:30"
           }
@@ -78,7 +92,7 @@ examples:
       }
 ---
 
-# Cart Rule Detail
+# Get a Cart Rule
 
 Returns a single cart rule with its full field set — the data behind the admin
 **Marketing → Promotions → Cart Rules** view screen.

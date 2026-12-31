@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-active-cart
-    title: Get Customer's Active Cart Items
+    title: Get Items in a Customer's Active Cart
     description: Items in the customer's own active storefront cart (carts.is_active = 1).
     query: |
       query adminCustomerCartItems($customerId: Int!) {
@@ -68,14 +68,18 @@ examples:
       }
 ---
 
-# Customer Active Cart Items (GraphQL)
+# Get Items in a Customer's Active Cart (GraphQL)
 
 Lists the items in the customer's **own** active storefront cart (`carts.is_active = 1`), top-level items only. The admin Create-Order screen shows this in its sidebar so the admin can pull items the customer already added into the draft order. This is distinct from the admin draft cart.
+
+Permission: `customers.customers` (the customer menu).
 
 ## Arguments
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
 | `customerId` | Int! | yes | The customer whose active cart to read. Returns an empty connection if the customer has no active cart. |
+
+Each item can also select `cartId`, `type`, `priceInclTax`, `formattedPriceInclTax`, `totalInclTax`, `formattedTotalInclTax`, `options`, `productImage`, `isSaleable`, `qtyAvailable` and `isOptionsRequired`.
 
 See the [Customers overview](/api/graphql-api/admin/customers/) for how the Create-Order sidebar panels work.

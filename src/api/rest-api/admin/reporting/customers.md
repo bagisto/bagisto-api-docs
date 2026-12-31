@@ -8,7 +8,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/customers?type=total-customers&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -33,40 +33,13 @@ examples:
         }
       ]
 
-  - id: rest-customers-customers-traffic
-    title: Customers Traffic
-    description: Total vs. unique customer visits compared against the previous period, plus an over-time series. Requires visitor/analytics data — on a fresh store these figures are zero or empty.
-    query: |
-      curl -X GET "https://your-domain.com/api/admin/reporting/customers?type=customers-traffic&start=2026-05-10&end=2026-06-09&channel=default" \
-        -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
-    response: |
-      [
-        {
-          "entity": "customers",
-          "type": "customers-traffic",
-          "dateRange": {
-            "previous": "10 Apr 2026 - 10 May 2026",
-            "current": "10 May 2026 - 09 Jun 2026"
-          },
-          "statistics": {
-            "total": { "previous": 0, "current": 0, "progress": 0 },
-            "unique": { "previous": 0, "current": 0, "progress": 0 },
-            "over_time": {
-              "previous": [],
-              "current": []
-            }
-          }
-        }
-      ]
-
   - id: rest-customers-customers-with-most-sales
     title: Customers With Most Sales
     description: Top customers ranked by total spend in the window. `statistics` is a flat array; each row carries the customer's order count and formatted total. `id` may be null for guest checkouts.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/customers?type=customers-with-most-sales&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -105,7 +78,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/customers?type=customers-with-most-orders&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -140,7 +113,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/customers?type=customers-with-most-reviews&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -175,7 +148,7 @@ examples:
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/customers?type=top-customer-groups&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -209,12 +182,12 @@ examples:
       ]
 
   - id: rest-customers-view
-    title: View Details (table form)
+    title: Get the Customers Report Details
     description: The expanded, row-by-row table behind a panel's "View Details" link. Honors the same `type` — here `customers-with-most-sales`. `statistics` carries `columns` + `records`.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/customers/view?type=customers-with-most-sales&start=2026-05-10&end=2026-06-09&channel=default" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     response: |
       [
         {
@@ -240,11 +213,11 @@ examples:
       ]
 
   - id: rest-customers-export
-    title: Export (CSV)
+    title: Export the Customers Report as CSV
     description: Streams the View Details table as a text/csv attachment (the Export button). Header row is built from the column labels; honors the same `type`. CSV only — any other format returns 422.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/customers/export?type=customers-with-most-sales&format=csv&start=2026-05-10&end=2026-06-09&channel=default" \
-        -H "Authorization: Bearer <id>|<token>" \
+        -H "Authorization: Bearer <access_token>" \
         -H "Accept: text/csv" \
         -o customers-report.csv
     response: |
@@ -254,11 +227,11 @@ examples:
       Arlene McCoy,arlene@example.com,"$2,940.25"
 
   - id: rest-customers-export-xlsx
-    title: Export (XLSX)
+    title: Export the Customers Report as XLSX
     description: Streams the View Details table as a text/csv attachment (the Export button). Header row is built from the column labels; honors the same `type`. CSV only — any other format returns 422.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/customers/export?type=customers-with-most-sales&format=xlsx&start=2026-05-10&end=2026-06-09&channel=default" \
-        -H "Authorization: Bearer <id>|<token>" \
+        -H "Authorization: Bearer <access_token>" \
         -H "Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" \
         -o customers-report.xlsx
     response: |
@@ -289,7 +262,6 @@ So a single call returns **one panel** of the report. To render the full screen,
 | Report panel (admin) | `type` | `statistics` is |
 |---|---|---|
 | **Total Customers** chart | `total-customers` | object (with `over_time` series) |
-| **Customers Traffic** chart | `customers-traffic` | object (with `over_time` series) |
 | **Customers With Most Sales** list | `customers-with-most-sales` | array |
 | **Customers With Most Orders** list | `customers-with-most-orders` | array |
 | **Customers With Most Reviews** list | `customers-with-most-reviews` | array |
@@ -328,16 +300,6 @@ Figures with a `previous` / `current` / `progress` shape are period comparisons:
 | `customers` | `{ previous, current, progress }` | New customers registered. |
 | `over_time` | `{ previous: [{ label, total }], current: [{ label, total }] }` | Two series — previous and current windows — one bucket per day for the chart line. |
 
-### `customers-traffic`
-
-| Key | Shape | Meaning |
-|---|---|---|
-| `total` | `{ previous, current, progress }` | All customer visits. |
-| `unique` | `{ previous, current, progress }` | Unique customer visits. |
-| `over_time` | `{ previous: [{ label, total }], current: [{ label, total }] }` | Two daily series for the chart. |
-
-This panel is chart-only — there is **no View Details / Export** table for `customers-traffic`. Traffic figures depend on the Bagisto visitor/analytics tables being populated; on a fresh store the totals are `0` and the `over_time` series are empty.
-
 ### `customers-with-most-sales`
 
 `statistics` is an **array**. Each row: `id` (may be `null` for guest checkouts), `email`, `full_name`, `total`, `orders`, `progress`, `formatted_total`.
@@ -354,7 +316,7 @@ This panel is chart-only — there is **no View Details / Export** table for `cu
 
 `statistics` is an **array**. Each row: `id`, `group_name`, `total`, `progress`.
 
-## View Details
+## Get the Customers Report Details
 
 `GET /api/admin/reporting/customers/view` returns the same statistics as the summary `stats` endpoint, but in a detailed table form — the full list that sits behind a panel's **View Details** link. It honors the same `?type=` parameter. The `statistics` object carries:
 
@@ -371,15 +333,14 @@ The table columns per `type`:
 | `customers-with-most-reviews` | `full_name`, `email`, `reviews` |
 | `top-customer-groups` | `group_name`, `total` |
 
-`customers-traffic` is chart-only and has no table form.
 
-## Export (CSV)
+## Export the Customers Report
 
 `GET /api/admin/reporting/customers/export` streams the same detailed table as a csv, xls or xlsx attachment (the **Export** button). It honors the same `?type=`. The header row is built from the column labels, followed by one line per record. Send the `Accept` header matching the requested format and save the response to a file.
 
 `?format=` accepts `csv` (the default), `xls` and `xlsx` — any other value returns HTTP 422. Send an `Accept` header matching the format: `text/csv`, `application/vnd.ms-excel` or `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`.
 
-Both **View Details** and **Export** require only authentication; reporting has no permission gate.
+Both **View Details** and **Export** need the `reporting.customers` permission.
 
 ## Errors
 

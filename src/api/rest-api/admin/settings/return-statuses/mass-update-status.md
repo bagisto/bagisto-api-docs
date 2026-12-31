@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Mass Update RMA statuses Status
+    title: Mass Update RMA Status Active Flag
     query: |
       curl -X POST "https://your-domain.com/api/admin/rma/statuses/mass-update-status" \
         -H "Authorization: Bearer <token>" \
@@ -19,7 +19,7 @@ examples:
       }
 ---
 
-# Mass Update RMA statuses Status
+# Mass Update RMA Status Active Flag
 
 Sets the active `status` flag on several RMA statuses in one call. Permission: `sales.rma.statuses.edit`.
 

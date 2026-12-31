@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: list-slugs
-    title: List all slugs
+    title: List the Configuration Slugs
     description: Discover every configuration slug (section / group key) you can pass to the Values and Update endpoints.
     query: |
       curl -X GET "https://your-domain.com/api/admin/configuration/slugs" \
@@ -46,7 +46,7 @@ examples:
       ]
 ---
 
-# Configuration Slugs
+# List the Configuration Slugs
 
 | Endpoint | Method |
 |----------|--------|

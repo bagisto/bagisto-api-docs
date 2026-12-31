@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 ---
 
-# Decline EU Withdrawal
+# Decline a Withdrawal
 
 Declines a withdrawal declaration when the purchase is exempt from the right of withdrawal (for example a personalised good). Sets `status` to `declined` and records who declined it, when, and why.
 

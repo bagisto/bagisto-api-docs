@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-products-export
-    title: Export Products (CSV)
+    title: Export Products as CSV
     description: Download the products datagrid as a CSV file — the same data the admin Catalog → Products "Export" button produces. Honours the same filters as the listing and exports EVERY matching row (not just the current page).
     query: |
       curl -X GET "https://your-domain.com/api/admin/catalog/products/export?format=csv" \
@@ -20,7 +20,7 @@ examples:
       22,"Acme Drawstring Bag",bagistoNGRY3424234KJCKJK,Default,"$3,000.00",0,Active,,bundle
       2705,,temporary-sku-8816cd,Default,,1,Disabled,,simple
   - id: admin-products-export-xlsx
-    title: Export Products (XLSX)
+    title: Export Products as XLSX
     description: Download the products datagrid as an XLSX file — the same data the admin Catalog → Products "Export" button produces. Honours the same filters as the listing and exports EVERY matching row (not just the current page).
     query: |
       curl -X GET "https://your-domain.com/api/admin/catalog/products/export?format=xlsx" \
@@ -33,7 +33,7 @@ examples:
       #  Content-Disposition: attachment; filename="products.xlsx").
       # Same columns as the CSV export, as the first sheet's header row plus one row per record.
   - id: admin-products-export-xls
-    title: Export Products (XLS)
+    title: Export Products as XLS
     description: Download the products datagrid as an XLS file — the same data the admin Catalog → Products "Export" button produces. Honours the same filters as the listing and exports EVERY matching row (not just the current page).
     query: |
       curl -X GET "https://your-domain.com/api/admin/catalog/products/export?format=xls" \
@@ -75,7 +75,7 @@ examples:
       }
 ---
 
-# Export Products
+# Export Products as CSV, XLS or XLSX
 
 Downloads the products datagrid as a **csv, xls or xlsx file** — the same data the admin **Catalog → Products** "Export" button produces. The response is a binary file attachment, not JSON.
 

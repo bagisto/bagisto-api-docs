@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-wishlist
-    title: Get Customer's Wishlist
+    title: Get a Customer's Wishlist
     description: The customer's wishlist for the Create-Order sidebar.
     query: |
       query adminCustomerWishlistItems($customerId: Int!) {
@@ -62,14 +62,18 @@ examples:
       }
 ---
 
-# Customer Wishlist Items (GraphQL)
+# Get a Customer's Wishlist (GraphQL)
 
 Lists the customer's full wishlist. The admin Create-Order screen shows this in its sidebar so the admin can add wishlisted products to the draft order.
+
+Permission: `customers.customers` (the customer menu).
 
 ## Arguments
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
 | `customerId` | Int! | yes | The customer whose wishlist to read. |
+
+Each item also exposes `type`, `isSaleable`, `qtyAvailable` and `isOptionsRequired`.
 
 See the [Customers overview](/api/graphql-api/admin/customers/) for how the Create-Order sidebar panels work.

@@ -5,9 +5,9 @@ examples:
     title: Mass Update Category Status
     description: Bulk-set the status (enabled or disabled) on a batch of categories.
     query: |
-      mutation MassUpdateCategoryStatus($input: createAdminCategoryMassUpdateStatusInput!) {
-        createAdminCategoryMassUpdateStatus(input: $input) {
-          adminCategoryMassUpdateStatus {
+      mutation MassUpdateCategoryStatus($input: massUpdateStatusAdminCategoryInput!) {
+        massUpdateStatusAdminCategory(input: $input) {
+          adminCategory {
             _id
             updated
             message
@@ -24,8 +24,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminCategoryMassUpdateStatus": {
-            "adminCategoryMassUpdateStatus": {
+          "massUpdateStatusAdminCategory": {
+            "adminCategory": {
               "_id": 1,
               "updated": [12, 18],
               "message": "Categories status updated successfully."
@@ -35,7 +35,7 @@ examples:
       }
 ---
 
-# Category — Mass Update Status (GraphQL)
+# Mass Update Category Status (GraphQL)
 
 Sets the same status on several categories in one call. `indices` is the list of category ids; `value` is `1` to enable or `0` to disable them. `updated` is the list of ids whose status was changed.
 
@@ -45,5 +45,5 @@ See the [Categories overview](/api/graphql-api/admin/catalog/categories/) for ho
 
 | Field | Type | Notes |
 |-------|------|-------|
-| `indices` | Iterable | Category ids to update |
-| `value` | `Int!` | `0` to disable, `1` to enable |
+| `indices` | Iterable | Category ids to update. Declared nullable in the schema; the API rejects a missing or empty list. |
+| `value` | Int | `0` to disable, `1` to enable. Declared nullable in the schema; a missing value is rejected. |

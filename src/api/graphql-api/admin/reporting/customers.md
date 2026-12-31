@@ -46,47 +46,6 @@ examples:
         }
       }
 
-  - id: gql-customers-customers-traffic
-    title: Customers Traffic
-    description: Total vs. unique customer visits compared against the previous period, plus an over-time series. Requires visitor/analytics data — on a fresh store these figures are zero or empty.
-    query: |
-      query AdminReportingCustomers($type: String, $start: String, $end: String, $channel: String) {
-        statsAdminReportingCustomers(type: $type, start: $start, end: $end, channel: $channel) {
-          entity
-          type
-          dateRange
-          statistics
-        }
-      }
-    variables: |
-      {
-        "type": "customers-traffic",
-        "start": "2026-05-10",
-        "end": "2026-06-09",
-        "channel": "default"
-      }
-    response: |
-      {
-        "data": {
-          "statsAdminReportingCustomers": {
-            "entity": "customers",
-            "type": "customers-traffic",
-            "dateRange": {
-              "previous": "10 Apr 2026 - 10 May 2026",
-              "current": "10 May 2026 - 09 Jun 2026"
-            },
-            "statistics": {
-              "total": { "previous": 0, "current": 0, "progress": 0 },
-              "unique": { "previous": 0, "current": 0, "progress": 0 },
-              "over_time": {
-                "previous": [],
-                "current": []
-              }
-            }
-          }
-        }
-      }
-
   - id: gql-customers-customers-with-most-sales
     title: Customers With Most Sales
     description: Top customers ranked by total spend in the window. `statistics` is a flat array; each row carries the customer's order count and formatted total. `id` may be null for guest checkouts.
@@ -336,7 +295,7 @@ examples:
       }
 ---
 
-# Reporting — Customers (GraphQL)
+# Get the Customers Report (GraphQL)
 
 Returns the aggregate statistics that power the Bagisto admin **Reporting → Customers** report — new customers, traffic, top spenders, most orders, most reviews and top customer groups.
 
@@ -357,7 +316,6 @@ So a single call returns **one panel** of the report. To render the full screen,
 | Report panel (admin) | `type` | `statistics` is |
 |---|---|---|
 | **Total Customers** chart | `total-customers` | object (with `over_time` series) |
-| **Customers Traffic** chart | `customers-traffic` | object (with `over_time` series) |
 | **Customers With Most Sales** list | `customers-with-most-sales` | array |
 | **Customers With Most Orders** list | `customers-with-most-orders` | array |
 | **Customers With Most Reviews** list | `customers-with-most-reviews` | array |
@@ -405,16 +363,6 @@ Figures with a `previous` / `current` / `progress` shape are period comparisons:
 | `customers` | `{ previous, current, progress }` | New customers registered. |
 | `over_time` | `{ previous: [{ label, total }], current: [{ label, total }] }` | Two series — previous and current windows — one bucket per day for the chart line. |
 
-### `customers-traffic`
-
-| Key | Shape | Meaning |
-|---|---|---|
-| `total` | `{ previous, current, progress }` | All customer visits. |
-| `unique` | `{ previous, current, progress }` | Unique customer visits. |
-| `over_time` | `{ previous: [{ label, total }], current: [{ label, total }] }` | Two daily series for the chart. |
-
-This panel is chart-only — there is **no View Details** table for `customers-traffic`. Traffic figures depend on the Bagisto visitor/analytics tables being populated; on a fresh store the totals are `0` and the `over_time` series are empty.
-
 ### `customers-with-most-sales`
 
 `statistics` is an **array**. Each row: `id` (may be `null` for guest checkouts), `email`, `full_name`, `total`, `orders`, `progress`, `formatted_total`.
@@ -445,7 +393,6 @@ The table columns per `type`:
 | `customers-with-most-reviews` | `full_name`, `email`, `reviews` |
 | `top-customer-groups` | `group_name`, `total` |
 
-`customers-traffic` is chart-only and has no table form.
 
 The CSV **Export** is REST only (a binary `text/csv` download); there is no GraphQL equivalent — see the [REST endpoint](/api/rest-api/admin/reporting/customers).
 

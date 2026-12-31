@@ -60,8 +60,11 @@ examples:
         cause: The request is not in a pending or processing state
         solution: Only pending or processing requests can be revoked
       - error: NOT_FOUND
-        cause: The request does not exist or is not owned by the authenticated customer
+        cause: The request does not exist
         solution: Only request IDs belonging to the logged-in customer can be revoked
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: UNAUTHENTICATED
         cause: Missing or invalid customer Bearer token
         solution: Log in and provide a valid customer authentication token

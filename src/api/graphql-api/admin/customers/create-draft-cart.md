@@ -2,12 +2,12 @@
 outline: false
 examples:
   - id: admin-create-draft-cart
-    title: Create Draft Cart
+    title: Create an Empty Draft Cart for a Customer
     description: Bootstrap an empty admin draft cart for a customer (Create-Order entry).
     query: |
-      mutation CreateAdminDraftCart($input: createAdminDraftCartInput!) {
-        createAdminDraftCart(input: $input) {
-          adminDraftCart {
+      mutation CreateAdminCart($input: createAdminCartInput!) {
+        createAdminCart(input: $input) {
+          adminCart {
             cartId
             customerId
             success
@@ -24,8 +24,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminDraftCart": {
-            "adminDraftCart": {
+          "createAdminCart": {
+            "adminCart": {
               "cartId": 412,
               "customerId": 19,
               "success": true,
@@ -36,26 +36,26 @@ examples:
       }
 ---
 
-# Create Draft Cart
+# Create an Empty Draft Cart for a Customer (GraphQL)
 
 Customer-nested Create-Order entry point. Creates an empty admin draft cart
 (`is_active = 0`) for the customer and returns its **`cartId`** — the integer
 handle you pass to every cart-keyed write mutation
 (`addItemAdminCart`, `saveAddressAdminCart`, `setShippingMethodAdminCart`,
-`setPaymentMethodAdminCart`, `createAdminPlaceOrder`) as their `cartId` input.
+`setPaymentMethodAdminCart`, `placeOrderAdminCart`) as their `cartId` input.
 
-### Select `cartId`, not `id`
+### Reading the identifiers
 
-This is an action mutation — its result is not an addressable record, so the
-auto-generated `id` (IRI) field has no value and selecting it returns
-`Internal server error`. Select the result fields instead: **`cartId`**,
-`customerId`, `success`, `message`.
+The payload answers under `adminCart`, so its `id` is the cart's IRI,
+`/api/admin/carts/<cartId>`. **`cartId`** is the same cart as a plain integer —
+the form every cart-keyed mutation takes — alongside `customerId`, `success`
+and `message`.
 
 ## Operation
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminDraftCart(input: createAdminDraftCartInput!)` | Mutation | Bootstrap a fresh draft cart for a customer |
+| `createAdminCart(input: createAdminCartInput!)` | Mutation | Bootstrap a fresh draft cart for a customer |
 
 ## Input
 
@@ -63,7 +63,7 @@ auto-generated `id` (IRI) field has no value and selecting it returns
 |-------|------|-------|
 | `customerId` | `Int!` | The customer the order is being created for. |
 
-Distinct from `createAdminReorder` (which seeds the cart from an existing
+Distinct from `reorderAdminOrder` (which seeds the cart from an existing
 order's items).
 
 See the [Customers overview](/api/graphql-api/admin/customers/) for how the Create-Order flow fits together.

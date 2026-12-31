@@ -46,11 +46,11 @@ examples:
           ],
           "defaultLocale": "/api/shop/locales/1",
           "baseCurrency": "/api/shop/currencies/1",
-          "translation": "/api/shop/channel_translations/1",
+          "translation": "/api/shop/channel-translations/1",
           "translations": [
-            "/api/shop/channel_translations/1",
-            "/api/shop/channel_translations/5",
-            "/api/shop/channel_translations/2"
+            "/api/shop/channel-translations/1",
+            "/api/shop/channel-translations/5",
+            "/api/shop/channel-translations/2"
           ]
         }
       ]
@@ -63,7 +63,7 @@ examples:
         solution: Activate the key or wait for the rate limit window to reset.
 
   - id: get-channel
-    title: Get Single Channel
+    title: Get a Channel by ID
     description: Retrieve a single channel by ID.
     request: |
       curl -X GET "http://localhost/api/shop/channels/1" \
@@ -102,13 +102,13 @@ examples:
         ],
         "defaultLocale": "/api/shop/locales/1",
         "baseCurrency": "/api/shop/currencies/1",
-        "translation": "/api/shop/channel_translations/1",
+        "translation": "/api/shop/channel-translations/1",
         "translations": [
-          "/api/shop/channel_translations/1",
-          "/api/shop/channel_translations/5",
-          "/api/shop/channel_translations/2",
-          "/api/shop/channel_translations/3",
-          "/api/shop/channel_translations/4"
+          "/api/shop/channel-translations/1",
+          "/api/shop/channel-translations/5",
+          "/api/shop/channel-translations/2",
+          "/api/shop/channel-translations/3",
+          "/api/shop/channel-translations/4"
         ]
       }
     commonErrors:
@@ -121,7 +121,7 @@ examples:
 
 ---
 
-# Channels
+# List Channels and Get One by ID
 
 A **channel** represents an individual storefront — its hostname, theme, allowed locales and currencies, default locale, base currency, and SEO defaults. Most stores have one channel; multi-channel installations expose every channel through the same endpoints.
 
@@ -174,7 +174,7 @@ Both endpoints return the same shape — the collection wraps an array of these 
 | `translation`     | string (IRI) \| null  | Channel translation for the request locale (single IRI, **not inline**)    |
 | `translations`    | array of IRI strings  | All locale translations                                                    |
 
-Unlike attributes and categories, a channel's `translation` is a **path reference, not an inline object** — fetch it to read `name`, `description`, and `maintenanceModeText`. The channel object itself therefore carries no human-readable name. See [IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) for how to dereference these paths.
+Unlike attributes and categories, a channel's `translation` is a **path reference, not an inline object** — fetch it to read `name`, `description`, and `maintenanceModeText`. The channel object itself therefore carries no human-readable name. See [IRIs & HATEOAS](/api/rest-api/introduction#iris-and-linked-resources) for how to dereference these paths.
 
 ## Use Cases
 
@@ -193,4 +193,4 @@ Unlike attributes and categories, a channel's `translation` is a **path referenc
 ## Related Resources
 
 - [Channel Translations](/api/rest-api/shop/channels/get-channel-translations) — a channel's localised name and content
-- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) — how to dereference the path references in these payloads
+- [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-and-linked-resources) — how to dereference the path references in these payloads

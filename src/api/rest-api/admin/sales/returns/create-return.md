@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-create-return
-    title: Create Return
+    title: Create an RMA Request for a Customer Order
     description: Open a return (or item cancellation) for any customer order. rma_qty is capped server-side by the item's returnable/cancelable quantity. Optional proof images via multipart images[].
     query: |
       curl -X POST "https://your-domain.com/api/admin/rma/requests" \
@@ -65,7 +65,7 @@ examples:
       }
 ---
 
-# Create Return
+# Create an RMA Request for a Customer Order
 
 Opens an RMA request for an order item. Use [List Returnable Items](./list-returnable-items) to get the eligible items and their caps, and [List Return Reasons](./list-return-reasons) for the reason ids of the chosen resolution type.
 

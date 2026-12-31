@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: update
-    title: Update Email Template
+    title: Update an Email Template
     description: Update a template's name and status. Update is a partial merge — send only the fields you change.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/marketing/templates/21" \
@@ -26,7 +26,7 @@ examples:
       }
 ---
 
-# Update Email Template
+# Update an Email Template
 
 Updates an existing email template — the **Edit Template** action on the admin
 **Marketing → Communications → Email Templates** screen.

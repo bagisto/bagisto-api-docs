@@ -36,6 +36,6 @@ For `by_percent`, `discountAmount` is capped at `100`.
 | [Create](/api/graphql-api/admin/marketing/promotions/catalog-rules-create) | `createAdminMarketingCatalogRule` mutation |
 | [Update](/api/graphql-api/admin/marketing/promotions/catalog-rules-update) | `updateAdminMarketingCatalogRule` mutation |
 | [Delete](/api/graphql-api/admin/marketing/promotions/catalog-rules-delete) | `deleteAdminMarketingCatalogRule` mutation |
-| [Mass Delete](/api/graphql-api/admin/marketing/promotions/catalog-rules-mass-delete) | `createAdminMarketingCatalogRuleMassDelete` mutation |
+| [Mass Delete](/api/graphql-api/admin/marketing/promotions/catalog-rules-mass-delete) | `massDeleteAdminMarketingCatalogRule` mutation |
 
 `conditions`, `channels`, and `customerGroups` resolve only on the **detail** query — they are `null` on list rows. `channels` and `customerGroups` are connections of `{ id, _id, code, name }` (sub-select `edges { node { ... } }`); they do not resolve on a create / update mutation payload, so re-query the detail to read them back.

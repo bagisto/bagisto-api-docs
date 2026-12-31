@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customers-list
-    title: List Customers (Datagrid)
+    title: List Customers
     description: DataGrid-parity listing. Each row carries the customer's group as a nested object. Detail-only counters are not part of listing rows.
     query: |
       curl -X GET "https://your-domain.com/api/admin/customers?per_page=10&customer_group_id=2" \
@@ -38,11 +38,13 @@ examples:
       }
 ---
 
-# List Customers (Datagrid)
+# List Customers
 
 Mirrors the admin **Customers → Customers** datagrid. Each row carries the customer's group as a nested `group` object (`id` / `code` / `name`).
 
 See the [Customers menu overview](/api/rest-api/admin/customers/main/) for the full feature flow.
+
+Requires the `customers.customers` permission.
 
 ## Endpoint
 

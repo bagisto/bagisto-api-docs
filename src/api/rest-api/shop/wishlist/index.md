@@ -28,7 +28,7 @@ Toggle and Create both answer `201`, and Toggle answers `201` even when it remov
 
 ## Reading a Wishlist Page
 
-A wishlist row carries `id`, timestamps, and path references to the product, customer, and channel. It carries no name, price, or image, so rendering a wishlist means taking the numeric id from the end of each `product` path and fetching those products. Pagination lives in the `X-Total-Count`, `X-Page`, `X-Per-Page`, and `X-Total-Pages` headers, not in the body — the default page size here is 30.
+A wishlist row carries `id`, timestamps, and path references to the product, customer, and channel. It carries no name, price, or image, so rendering a wishlist means taking the numeric id from the end of each `product` path and fetching those products. Pagination lives in the `X-Total-Count`, `X-Page`, `X-Per-Page`, and `X-Total-Pages` headers, not in the body — the default page size here is 10, and `per_page` accepts up to 50.
 
 Sorting is limited to `?sort=id|created_at` with `&order=asc|desc`; the default is oldest first, so a "recently saved" view needs `?sort=created_at&order=desc`.
 
@@ -44,11 +44,13 @@ Product listing and detail responses carry an `isInWishlist` flag per product, s
 
 | Operation | Method & Path | Description |
 |-----------|---------------|-------------|
-| [Get Wishlist Items](/api/rest-api/shop/wishlist/list) | `GET /api/shop/wishlists` | List the customer's wishlist items. |
-| [Create Wishlist Item](/api/rest-api/shop/wishlist/create) | `POST /api/shop/wishlists` | Add a product to the wishlist. |
-| [Toggle Wishlist Item](/api/rest-api/shop/wishlist/toggle) | `POST /api/shop/wishlists/toggle` | Add the product if absent, remove it if present. |
-| [Delete Wishlist Item](/api/rest-api/shop/wishlist/delete) | `DELETE /api/shop/wishlists/{id}` | Remove one item. |
-| [Delete All Wishlist Items](/api/rest-api/shop/wishlist/delete-all) | `POST /api/shop/delete-all-wishlists` | Clear the whole wishlist. |
-| [Move Wishlist Item to Cart](/api/rest-api/shop/wishlist/move-to-cart) | `POST /api/shop/move-wishlist-to-carts` | Move a saved item into the cart. |
+| [List the Customer's Wishlist Items](/api/rest-api/shop/wishlist/list) | `GET /api/shop/wishlists` | List the customer's wishlist items. |
+| [Create a Wishlist Item](/api/rest-api/shop/wishlist/create) | `POST /api/shop/wishlists` | Add a product to the wishlist. |
+| [Toggle a Product in Wishlist](/api/rest-api/shop/wishlist/toggle) | `POST /api/shop/wishlists/toggle` | Add the product if absent, remove it if present. |
+| [Remove a Wishlist Item](/api/rest-api/shop/wishlist/delete) | `DELETE /api/shop/wishlists/{id}` | Remove one item. |
+| [Delete All Wishlist Items](/api/rest-api/shop/wishlist/delete-all) | `DELETE /api/shop/wishlists` | Clear the whole wishlist. |
+| [Move a Wishlist Item to the Cart](/api/rest-api/shop/wishlist/move-to-cart) | `POST /api/shop/wishlists/{id}/move-to-cart` | Move a saved item into the cart. |
+
+Clearing the list is a `DELETE` on the collection path, so it shares its URL with the listing `GET` and is told apart only by the method. Move to Cart takes the wishlist row id in the path, not in the body.
 
 All Wishlist endpoints require the storefront key and a customer Bearer token — see [Authentication](/api/rest-api/authentication).

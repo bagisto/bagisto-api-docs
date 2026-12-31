@@ -5,9 +5,9 @@ examples:
     title: Update Configuration
     description: Bulk-upsert a code → value map under a slug. Returns the re-resolved values.
     query: |
-      mutation CreateAdminConfigurationUpdate($input: createAdminConfigurationUpdateInput!) {
-        createAdminConfigurationUpdate(input: $input) {
-          adminConfigurationUpdate {
+      mutation UpdateAdminConfiguration($input: updateAdminConfigurationInput!) {
+        updateAdminConfiguration(input: $input) {
+          adminConfiguration {
             slug
             channel
             locale
@@ -32,8 +32,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminConfigurationUpdate": {
-            "adminConfigurationUpdate": {
+          "updateAdminConfiguration": {
+            "adminConfiguration": {
               "slug": "sales.order_settings",
               "channel": "default",
               "locale": "en",
@@ -49,16 +49,16 @@ examples:
       }
 ---
 
-# Configuration Update (GraphQL)
+# Update the Configuration Values of a Slug (GraphQL)
 
-Mutation field: **`createAdminConfigurationUpdate`**.
+Mutation field: **`updateAdminConfiguration`**.
 
 Bulk-upserts every entry in `values` under the given `slug`. On success the
 mutation returns the freshly-resolved values for that slug (the same shape as the
 [Values](./values) query), so the client can refresh its form state without a
 follow-up read. See the [Configuration overview](./) for the full flow.
 
-The payload wraps the result in `adminConfigurationUpdate` — select `slug`,
+The payload wraps the result in `adminConfiguration` — select `slug`,
 `success`, `message`, `channel`, `locale`, and `values` inside it.
 
 ## Input

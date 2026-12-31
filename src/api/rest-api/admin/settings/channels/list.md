@@ -31,7 +31,7 @@ examples:
         }
       }
   - id: filtered
-    title: Filtered + Sorted
+    title: List Channels — Filtered and Sorted
     description: Narrow by code, name and hostname, sorted by name ascending. Supplying multiple filters narrows the result (logical AND).
     query: |
       curl -X GET "https://your-domain.com/api/admin/settings/channels?code=default&name=Store&hostname=example.com&sort=name&order=asc&per_page=10" \

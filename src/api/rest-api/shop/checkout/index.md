@@ -7,6 +7,8 @@ apiType: rest
 
 The Checkout menu turns a prepared cart into a placed order. It runs as a sequence: set the addresses, choose a shipping method, choose a payment method, then place the order.
 
+Every step sits under `/api/shop/cart`, because each one writes to the cart the bearer token names.
+
 ## The checkout sequence
 
 Checkout is order-sensitive — each step unlocks the next:
@@ -27,19 +29,19 @@ Three of the four write steps have a shape that is easy to guess wrong:
 | Address | Flat `billingFirstName`, `billingAddress`, `billingCity`, … plus `useForShipping` | A nested `billing: { … }` object |
 | Shipping method | `shippingMethod`, holding the rate's **`method`** value | `shippingMethodCode`, or the rate's `id` |
 | Payment method | `paymentMethod` as a top-level string | A nested `payment: { method }` object |
-| Place order | `{}` | Anything — the cart already holds every choice |
+| Place order | No body at all — the operation accepts no request fields | Anything — the cart already holds every choice |
 
 The shipping rate list is where this bites most: a rate carries both `id` (`flatrate_flatrate_flatrate`) and `method` (`flatrate_flatrate`), and only `method` is accepted.
 
-## Failures Report as 500 With a Reason
+## A Step Run Out of Order Answers 422
 
-A step run out of order does not answer `4xx`. Every missing prerequisite comes back as `500` with the cause in `detail` — `Cart is empty`, `Billing address is required`, `Shipping method is required`, `Payment method is required`. Read `detail` to know which step to send the shopper back to; the status code alone says nothing.
+A missing prerequisite comes back as `422` naming the step that is outstanding — no addresses saved, no shipping method saved, or the cart not ready for an order. A body that is malformed or carries a field the operation does not accept answers `400 Invalid input`. Read the problem document to know which step to send the shopper back to; the status code alone only separates "bad request" from "not ready yet".
 
 ## Two Outcomes When Placing an Order
 
-Place Order answers `201` either way, and `redirect` decides what happens next. With `redirect: false` the order exists and `orderId` is set. With `redirect: true` there is **no order yet**: `orderId` is `null` and the shopper must be sent to `redirectUrl`, where the gateway creates the order once payment clears. Treating the missing `orderId` as a failure is the common mistake.
+Place the Order answers `201` either way, and `redirect` decides what happens next. With `redirect: false` the order exists and `orderId` is set. With `redirect: true` there is **no order yet**: `orderId` is `null` and the shopper must be sent to `redirectUrl`, where the gateway creates the order once payment clears. Treating the missing `orderId` as a failure is the common mistake.
 
-Afterwards the cart is emptied, so a repeated call fails with `Cart is empty` rather than duplicating the order. A guest order is not listed under customer orders, so capture `orderId` client-side at that moment.
+Afterwards the cart is emptied, so a repeated call fails rather than duplicating the order. A guest order is not listed under customer orders, so capture `orderId` client-side at that moment.
 
 ## Guest and Customer Checkout
 
@@ -47,19 +49,31 @@ The whole sequence works with a cart token alone — no account required. A logg
 
 ## Operations
 
-Checkout runs as an ordered sequence. Each step depends on the one before, and the read endpoints return an empty array until their prerequisite is saved.
+Checkout runs as an ordered sequence. Each step depends on the one before, and the shipping and payment lists come back empty until their prerequisite is saved.
 
 | Step | Operation | Method & Path |
 |------|-----------|---------------|
-| 1 | [Set Checkout Address](/api/rest-api/shop/checkout/set-billing-address) | `POST /api/shop/checkout-addresses` |
-| 1a | [Set Shipping Address](/api/rest-api/shop/checkout/set-shipping-address) | `POST /api/shop/checkout-addresses` — the same call, with `useForShipping: false` |
-| 2 | [Get Shipping Methods](/api/rest-api/shop/checkout/get-shipping-methods) | `GET /api/shop/checkout-shipping-methods` |
-| 3 | [Set Shipping Method](/api/rest-api/shop/checkout/set-shipping-method) | `POST /api/shop/checkout-shipping-methods` |
-| 4 | [Get Payment Methods](/api/rest-api/shop/checkout/get-payment-methods) | `GET /api/shop/payment-methods` |
-| 5 | [Set Payment Method](/api/rest-api/shop/checkout/set-payment-method) | `POST /api/shop/checkout-payment-methods` |
-| 6 | [Place Order](/api/rest-api/shop/checkout/place-order) | `POST /api/shop/checkout-orders` |
-| — | [Get Addresses](/api/rest-api/shop/checkout/get-addresses) | `GET /api/shop/checkout-addresses` — read back what step 1 saved |
+| 1 | [Save the Billing and Shipping Addresses](/api/rest-api/shop/checkout/set-billing-address) | `POST /api/shop/cart/addresses` |
+| 1a | [Save the Billing and Shipping Addresses](/api/rest-api/shop/checkout/set-billing-address) | `POST /api/shop/cart/addresses` — send `useForShipping: false` for a separate delivery address |
+| 2 | [Get the Available Shipping Methods](/api/rest-api/shop/checkout/get-shipping-methods) | `GET /api/shop/cart/shipping-methods` |
+| 3 | [Select the Shipping Method](/api/rest-api/shop/checkout/set-shipping-method) | `POST /api/shop/cart/shipping-methods` |
+| 4 | [Get the Available Payment Methods](/api/rest-api/shop/checkout/get-payment-methods) | `GET /api/shop/cart/payment-methods` |
+| 5 | [Select the Payment Method](/api/rest-api/shop/checkout/set-payment-method) | `POST /api/shop/cart/payment-methods` |
+| 6 | [Place the Order](/api/rest-api/shop/checkout/place-order) | `POST /api/shop/cart/place-order` |
+| — | [Get the Billing and Shipping Addresses](/api/rest-api/shop/checkout/get-addresses) | `GET /api/shop/cart/addresses` — read back what step 1 saved |
 
-Two paths are easy to get wrong. Reading payment methods is **`GET /api/shop/payment-methods`**, not `checkout-payment-methods`, which accepts POST only. And one endpoint saves both addresses — there is no separate billing and shipping call.
+Reading a list and saving a choice now share one path per step: `GET /api/shop/cart/shipping-methods` lists the rates and `POST` to the same path saves the chosen one, and the payment step works the same way. One endpoint saves both addresses — there is no separate billing and shipping call.
+
+## Online Payment and the Success Message
+
+Three further Checkout operations sit outside the ordered sequence above:
+
+| Operation | Method & Path |
+|-----------|---------------|
+| [Start Payment for an Online Payment Method](/api/rest-api/shop/checkout/initiate-payment) | `POST /api/shop/cart/payments/initiate` |
+| [Confirm a Payment and Return Its Order](/api/rest-api/shop/checkout/confirm-payment) | `POST /api/shop/cart/payments/confirm` |
+| [Generate the Checkout Success Message for a Placed Order](/api/rest-api/shop/checkout/checkout-message) | `GET /api/shop/checkout-messages/{order_id}` |
+
+`payments/initiate` replaces Place the Order for an online payment method, handing the shopper to the gateway instead of creating the order, and `payments/confirm` returns the resulting order afterwards.
 
 All Checkout endpoints require the storefront key and the active cart's token — see [Authentication](/api/rest-api/authentication).

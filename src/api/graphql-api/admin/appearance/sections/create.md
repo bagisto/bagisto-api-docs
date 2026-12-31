@@ -3,7 +3,7 @@ outline: false
 apiType: graphql
 examples:
   - id: basic
-    title: Create Section
+    title: Create a Section
     query: |
       mutation createSection($input: createAdminAppearanceSectionInput!) {
         createAdminAppearanceSection(input: $input) {
@@ -50,8 +50,8 @@ examples:
               "status": 0,
               "draftStatus": true,
               "draftSortOrder": null,
-              "hasDraft": "1",
-              "isPinned": "0",
+              "hasDraft": 1,
+              "isPinned": 0,
               "createdAt": "2026-08-26T11:04:02+05:30",
               "updatedAt": "2026-08-26T11:04:02+05:30",
               "message": "Section created successfully."
@@ -61,11 +61,17 @@ examples:
       }
 ---
 
-# createAdminAppearanceSection
+# Create a Section (GraphQL)
 
 Adds a section to a theme and channel. The section is created **switched off with a staged on-state**, so it is drawn in the editor and its preview but not on the storefront until it has been built and published.
 
-Content is not part of creation. Add it with [createAdminAppearanceSectionDraft](/api/graphql-api/admin/appearance/sections/draft) or [updateAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/update) afterwards.
+Content is not part of creation. Add it with [saveDraftAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/draft) or [updateAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/update) afterwards.
+
+## Operation
+
+| Operation | Type | Purpose |
+|-----------|------|---------|
+| `createAdminAppearanceSection` | Mutation | Add a section to a theme and channel |
 
 ## Input fields
 

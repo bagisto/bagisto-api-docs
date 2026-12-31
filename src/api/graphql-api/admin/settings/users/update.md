@@ -64,4 +64,4 @@ The example uses an illustrative `id`. Replace it with the id of a user that exi
 
 For field meanings and the delete guards, see the [Users overview](./).
 
-Requires the `settings.users.users.edit` permission and an admin Bearer token — see [Authentication](/api/graphql-api/admin/authentication).
+Requires the `settings.users.edit` permission and an admin Bearer token — see [Authentication](/api/graphql-api/admin/authentication).

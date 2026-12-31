@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-active-cart
-    title: Get Customer's Active Cart Items
+    title: Get Items in a Customer's Active Cart
     description: Items in the customer's OWN active storefront cart (carts.is_active = 1) — the right-sidebar "Cart Items" panel on the Create-Order screen.
     query: |
       curl -X GET "https://your-domain.com/api/admin/customers/19/cart-items" \
@@ -25,7 +25,7 @@ examples:
       }
 ---
 
-# Customer Active Cart Items
+# Get Items in a Customer's Active Cart
 
 Items the customer has in their **own** active storefront cart
 (`carts.is_active = 1`) — distinct from the admin draft cart being built. The
@@ -34,7 +34,9 @@ into the draft.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/customers/{customerId}/cart-items` | GET |
+| `/api/admin/customers/{customer_id}/cart-items` | GET |
+
+Permission: `customers.customers` (the customer menu).
 
 ## Response Fields
 
@@ -53,6 +55,16 @@ Returns the standard `{ data, meta }` envelope. Each row in `data`:
 | `total` | number | Line total. |
 | `formattedTotal` | string | Currency-formatted line total. |
 | `additional` | object \| null | Extra item attributes (options, quantity). |
+| `cartId` | integer | The cart the item belongs to. |
+| `priceInclTax` | number | Unit price including tax. |
+| `formattedPriceInclTax` | string | Currency-formatted unit price including tax. |
+| `totalInclTax` | number | Line total including tax. |
+| `formattedTotalInclTax` | string | Currency-formatted line total including tax. |
+| `options` | array | The options chosen for the item. |
+| `productImage` | string \| null | Product thumbnail URL. |
+| `isSaleable` | boolean | Whether the product can be bought now. |
+| `qtyAvailable` | integer | Quantity available for sale. |
+| `isOptionsRequired` | boolean | `true` when the product needs options chosen before it can be added, so the panel opens its configuration. |
 
 Returns only **top-level** items (`cart_items.parent_id IS NULL`). Empty `data`
 array when the customer has no active cart. Requires an admin Bearer token.

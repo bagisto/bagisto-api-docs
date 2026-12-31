@@ -48,9 +48,9 @@ examples:
       }
 ---
 
-# Product Images — Update
+# Update a Product Image (GraphQL)
 
-Equivalent to [`PUT /api/admin/catalog/products/{productId}/images/{id}`](/api/rest-api/admin/catalog/products/images-update).
+Equivalent to [`PUT /api/admin/catalog/products/{product_id}/images/{id}`](/api/rest-api/admin/catalog/products/images-update).
 
 Edits what is stored alongside an uploaded image: its alt text and its position. The file itself is fixed once uploaded — to replace the picture, upload a new one (REST only) and delete this one.
 

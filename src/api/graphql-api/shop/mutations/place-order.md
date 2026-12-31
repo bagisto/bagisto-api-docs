@@ -5,9 +5,9 @@ examples:
     title: Place Order (on-site payment)
     description: Cash-on-delivery or money-transfer — the order is created immediately.
     query: |
-      mutation createCheckoutOrder {
-        createCheckoutOrder(input:{}) {
-          checkoutOrder {
+      mutation placeOrderCart {
+        placeOrderCart(input: {}) {
+          cart {
             id
             orderId
             redirect
@@ -20,8 +20,8 @@ examples:
     response: |
       {
         "data": {
-          "createCheckoutOrder": {
-            "checkoutOrder": {
+          "placeOrderCart": {
+            "cart": {
               "id": "4814",
               "orderId": "554",
               "redirect": false,
@@ -36,9 +36,9 @@ examples:
     title: Place Order (payment gateway)
     description: Stripe / PayU / PhonePe / Razorpay / PayPal — no order yet; redirect the shopper to complete payment.
     query: |
-      mutation createCheckoutOrder {
-        createCheckoutOrder(input:{}) {
-          checkoutOrder {
+      mutation placeOrderCart {
+        placeOrderCart(input: {}) {
+          cart {
             id
             orderId
             redirect
@@ -51,8 +51,8 @@ examples:
     response: |
       {
         "data": {
-          "createCheckoutOrder": {
-            "checkoutOrder": {
+          "placeOrderCart": {
+            "cart": {
               "id": "9372",
               "orderId": null,
               "redirect": true,
@@ -65,9 +65,11 @@ examples:
       }
 ---
 
-# Place Order
+# Place the Order
 
 Create an order from a cart and complete the checkout process.
+
+The `placeOrderCart` mutation takes no input fields: it places the order from the checkout state already saved on the cart, and answers under the `cart` payload key. Addresses go to [Set Checkout Address](/api/graphql-api/shop/mutations/set-billing-address), the shipping method to [Set Shipping Method](/api/graphql-api/shop/mutations/set-shipping-method) and the payment method to [Set Payment Method](/api/graphql-api/shop/mutations/set-payment-method) — passing any of them here is a validation error.
 
 ## Authentication
 
@@ -98,7 +100,7 @@ This mutation has two success shapes — branch on `redirect`:
 - **`redirect: false`** (cash-on-delivery, money-transfer) — the order exists; read `orderId`.
 - **`redirect: true`** (stripe, payu, phonepe, razorpay, paypal) — **no order yet**. `orderId` is `null`; send the shopper to `redirectUrl` to pay. The order is created when the gateway returns to your success URL. `message` explains this so a client that only checks the payload knows why there is no order id.
 
-On a genuine failure (empty cart, missing address/shipping/payment, suspended account, minimum-order not met) the mutation returns `errors[]` with the exact reason and `checkoutOrder` is `null`.
+On a genuine failure (empty cart, missing address/shipping/payment, suspended account, minimum-order not met) the mutation returns `errors[]` with the exact reason and `cart` is `null`.
 
 ## Before the order can be placed
 
@@ -113,6 +115,8 @@ Every step of the checkout must be complete. The mutation fails with `errors[]` 
 | A payment method is selected | [Set Payment Method](/api/graphql-api/shop/mutations/set-payment-method) |
 
 Stock is re-checked at this point as well, so an item that sold out while the shopper was in checkout fails the call even though every step was completed.
+
+The payment method has to be one the cart is offered. `paypal_smart_button` cannot be placed with this mutation: it captures the payment in its own client-side flow, so placing the order without a payment is refused. Finish a Smart Button payment with [`confirmPaymentCart`](/api/graphql-api/shop/mutations/confirm-payment).
 
 A coupon is not a prerequisite. An invalid or expired one blocks the order, but placing an order without any coupon is the normal case.
 

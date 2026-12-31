@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-attribute-create
-    title: Create Attribute
+    title: Create a New Attribute
     description: Creates an attribute with optional translations and options (for select/multiselect/checkbox types). The `code` must be unique, pass the Code rule (letters/digits/underscore), and not be a reserved word.
     query: |
       curl -X POST "https://your-domain.com/api/admin/catalog/attributes" \
@@ -83,10 +83,10 @@ examples:
         solution: Send a unique snake_case code that matches `^[a-z][a-z0-9_]*$`
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
-# Catalog Attribute — Create
+# Create a New Attribute
 
 Creates a new product attribute. Mirrors **Catalog → Attributes → Create** in
 the Bagisto admin panel. The same event hooks fire

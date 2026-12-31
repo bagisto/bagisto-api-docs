@@ -66,7 +66,7 @@ examples:
         }
       }
   - id: admin-customer-gdpr-list-filtered
-    title: Filtered + Sorted
+    title: List GDPR Requests (Filtered and Sorted)
     description: Delete requests for a given email created in a date range, sorted by creation date descending. Filter args, sorting and pagination all combine in one query (multiple filters narrow the result — logical AND).
     query: |
       query AdminGdpr(
@@ -178,6 +178,8 @@ Each filter narrows the result; supplying more than one combines with logical **
 |----------|------|-------|
 | `status` | `String` | Exact status (e.g. `pending`, `processing`, `declined`, `approved`, `revoked`). |
 | `type` | `String` | Exact type (`update` or `delete`). |
+
+Each request also exposes `typeLabel`, the label the admin panel's GDPR grid shows next to the raw `type`: `Update` or `Delete`.
 | `customer_id` | `Int` | Exact customer id. |
 | `email` | `String` | Partial email. |
 | `customer_name` | `String` | Partial customer name. |

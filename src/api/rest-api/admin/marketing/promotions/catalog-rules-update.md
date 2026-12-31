@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: update
-    title: Update Catalog Rule
+    title: Update a Catalog Rule
     description: Update a catalog rule's name and discount. Update is a partial merge — send only the fields you change.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/marketing/catalog-rules/126" \
@@ -48,7 +48,7 @@ examples:
       }
 ---
 
-# Update Catalog Rule
+# Update a Catalog Rule
 
 Updates an existing catalog rule — the **Edit Rule** action on the admin
 **Marketing → Promotions → Catalog Rules** screen. Saving recomputes affected

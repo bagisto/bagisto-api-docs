@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-product-detail
-    title: Catalog Product Detail — type-aware (GraphQL)
+    title: Get a Catalog Product
     description: Fetch a single catalog product by IRI. Every nested block is a field-selectable Relay connection, so sub-select only what you need. Type-specific connections come back with empty edges on non-matching types. The example selects every field the query resolves; `attributes`, `bookingProduct`, and `warnings` are REST-only and omitted.
     query: |
       query AdminCatalogProduct($id: ID!) {
@@ -334,90 +334,177 @@ examples:
             "sku": "SP-001",
             "name": "Classic Watch",
             "type": "simple",
-            "status": "1",
+            "status": 1,
             "price": "99.9900",
             "formattedPrice": "$99.99",
             "specialPrice": null,
             "formattedSpecialPrice": null,
             "specialPriceFrom": null,
             "specialPriceTo": null,
-            "quantity": "42",
+            "quantity": 42,
             "baseImageUrl": "http://localhost:8000/storage/product/42/image.webp",
-            "imagesCount": "3",
-            "categoryId": "5",
+            "imagesCount": 3,
+            "categoryId": 5,
             "categoryName": "Accessories",
             "channel": "default",
             "locale": "en",
             "attributeFamilyId": 1,
             "attributeFamilyName": "Default",
             "urlKey": "classic-watch",
-            "visibleIndividually": "1",
+            "visibleIndividually": true,
             "shortDescription": "A premium timepiece.",
             "description": "Full HTML description.",
             "metaTitle": null,
             "metaDescription": null,
             "metaKeywords": null,
-            "weight": "0.5",
+            "weight": 0.5,
             "taxCategoryId": null,
             "manageStock": null,
-            "inStock": "1",
-            "featured": "",
-            "new": "1",
+            "inStock": true,
+            "featured": false,
+            "new": true,
             "createdAt": "2026-01-12T08:15:00+05:30",
             "updatedAt": "2026-04-30T14:20:09+05:30",
             "translations": {
               "edges": [
-                { "node": { "_id": 91, "locale": "en", "name": "Classic Watch", "description": "Full HTML description.", "shortDescription": "A premium timepiece.", "urlKey": "classic-watch", "metaTitle": null, "metaDescription": null, "metaKeywords": null } }
+                {
+                  "node": {
+                    "_id": 91,
+                    "locale": "en",
+                    "name": "Classic Watch",
+                    "description": "Full HTML description.",
+                    "shortDescription": "A premium timepiece.",
+                    "urlKey": "classic-watch",
+                    "metaTitle": null,
+                    "metaDescription": null,
+                    "metaKeywords": null
+                  }
+                }
               ]
             },
             "images": {
               "edges": [
-                { "node": { "_id": 1, "type": "images", "path": "product/42/img1.webp", "url": "http://localhost/storage/product/42/img1.webp", "position": 1 } }
+                {
+                  "node": {
+                    "_id": 1,
+                    "type": "images",
+                    "path": "product/42/img1.webp",
+                    "url": "http://localhost/storage/product/42/img1.webp",
+                    "position": 1
+                  }
+                }
               ]
             },
-            "videos": { "edges": [] },
+            "videos": {
+              "edges": []
+            },
             "categories": {
               "edges": [
-                { "node": { "_id": 5, "name": "Accessories", "slug": "accessories" } }
+                {
+                  "node": {
+                    "_id": 5,
+                    "name": "Accessories",
+                    "slug": "accessories"
+                  }
+                }
               ]
             },
             "inventories": {
               "edges": [
-                { "node": { "_id": 12, "sourceId": "1", "sourceCode": "default", "qty": 42 } }
+                {
+                  "node": {
+                    "_id": 12,
+                    "sourceId": 1,
+                    "sourceCode": "default",
+                    "qty": 42
+                  }
+                }
               ]
             },
-            "customerGroupPrices": { "edges": [] },
+            "customerGroupPrices": {
+              "edges": []
+            },
             "channels": {
               "edges": [
-                { "node": { "_id": 1, "code": "default", "name": "Default Channel" } }
+                {
+                  "node": {
+                    "_id": 1,
+                    "code": "default",
+                    "name": "Default Channel"
+                  }
+                }
               ]
             },
             "attributeValues": {
               "edges": [
-                { "node": { "_id": 1001, "attributeId": 8, "code": "status", "adminName": "Status", "type": "boolean", "isRequired": "1", "groupCode": "settings", "value": "1" } },
-                { "node": { "_id": 1002, "attributeId": 11, "code": "price", "adminName": "Price", "type": "price", "isRequired": "1", "groupCode": "price", "value": "99.9900" } }
+                {
+                  "node": {
+                    "_id": 1001,
+                    "attributeId": 8,
+                    "code": "status",
+                    "adminName": "Status",
+                    "type": "boolean",
+                    "isRequired": true,
+                    "groupCode": "settings",
+                    "value": "1"
+                  }
+                },
+                {
+                  "node": {
+                    "_id": 1002,
+                    "attributeId": 11,
+                    "code": "price",
+                    "adminName": "Price",
+                    "type": "price",
+                    "isRequired": true,
+                    "groupCode": "price",
+                    "value": "99.9900"
+                  }
+                }
               ]
             },
-            "superAttributes": { "edges": [] },
-            "variants": { "edges": [] },
-            "bundleOptions": { "edges": [] },
-            "linkedProducts": { "edges": [] },
-            "downloadableLinks": { "edges": [] },
-            "downloadableSamples": { "edges": [] },
-            "customizableOptions": { "edges": [] },
-            "relatedProducts": { "edges": [] },
-            "upSells": { "edges": [] },
-            "crossSells": { "edges": [] }
+            "superAttributes": {
+              "edges": []
+            },
+            "variants": {
+              "edges": []
+            },
+            "bundleOptions": {
+              "edges": []
+            },
+            "linkedProducts": {
+              "edges": []
+            },
+            "downloadableLinks": {
+              "edges": []
+            },
+            "downloadableSamples": {
+              "edges": []
+            },
+            "customizableOptions": {
+              "edges": []
+            },
+            "relatedProducts": {
+              "edges": []
+            },
+            "upSells": {
+              "edges": []
+            },
+            "crossSells": {
+              "edges": []
+            }
           }
         }
       }
 ---
 
-# Catalog Product — Detail (GraphQL)
+# Get a Catalog Product (GraphQL)
 
 GraphQL item query that returns a single catalog product by its IRI. Every nested
 block is a **field-selectable Relay connection** — sub-select exactly the fields
 you need with `edges { node { … } }`.
+
+Reading one product needs `catalog.products.edit`, because core opens a product only on its edit screen.
 
 ## Operation
 
@@ -438,7 +525,7 @@ For product types, the two-step create flow, and the per-product sub-resources, 
 Top-level scalars carry the same values as the listing, so the traps are the same:
 
 - **Booleans arrive as `"1"` or the empty string `""`**, never `true`/`false`. `status`, `visibleIndividually`, `featured`, `new`, and `inStock` are all typed String, so `status === "0"` never matches and `featured === false` never matches. Compare against `"1"`, or coerce.
-- **Numbers arrive as strings.** `price`, `quantity`, `imagesCount`, `weight`, and `categoryId` are String; only `_id` and `attributeFamilyId` are Int.
+- **`price` arrives as a string.** `quantity`, `imagesCount`, `categoryId` and `attributeFamilyId` are `Int`, and `weight` is a `Float`.
 - **`taxCategoryId` and `manageStock` are frequently `null`** even on the detail query — they resolve only when the product actually carries that attribute value.
 - **Timestamps are ISO 8601 with offset**, `2026-01-12T08:15:00+05:30`.
 
@@ -491,5 +578,5 @@ An unknown or deleted id returns HTTP `200` with `"Product not found."` in the G
 
 ## Working With This Query
 
-- **The `id` argument is the IRI**, not the numeric id. Build it as `/api/admin/catalog/products/{_id}` from a listing row's `_id`, or pass a listing edge's `id` straight through.
+- **The `id` argument is the IRI**, not the numeric id. Build it as `/api/admin/catalog/products/<_id>` from a listing row's `_id`, or pass a listing edge's `id` straight through.
 - **REST is the flat counterpart.** `GET /api/admin/catalog/products/{id}` returns the same data with every nested block as an inline array, and adds `attributes`, `bookingProduct`, and the full `superAttributes[].options`.

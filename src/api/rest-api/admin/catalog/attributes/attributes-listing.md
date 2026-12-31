@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-attributes-list
-    title: List Catalog Attributes (Datagrid)
+    title: List Attributes
     description: Paginated, filterable, sortable attribute list mirroring the Bagisto admin Catalog → Attributes datagrid. Returns the standard `{ data, meta }` envelope.
     query: |
       curl -X GET "https://your-domain.com/api/admin/catalog/attributes?per_page=10&page=1&type=select&sort=id&order=desc" \
@@ -50,11 +50,11 @@ examples:
     commonErrors:
       - error: Unauthorized (401)
         cause: Missing, invalid, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
-# Catalog Attributes — Datagrid Listing
+# List Attributes
 
 Paginated, filterable, and sortable attribute list that mirrors the Bagisto admin
 **Catalog → Attributes** datagrid 1:1. This is the authoritative attribute-management

@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: create-eu-withdrawal
-    title: File an EU Withdrawal
+    title: File a Withdrawal Declaration as a Customer
     description: File an EU right-of-withdrawal declaration against one of the authenticated customer's own orders.
     request: |
       POST /api/shop/eu-withdrawals
@@ -37,18 +37,21 @@ examples:
       - error: 400 Bad Request
         cause: order_id is missing
         solution: Provide the numeric ID of one of your own orders
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 401 Unauthorized
         cause: Storefront key is missing or invalid
         solution: Provide a valid X-STOREFRONT-KEY header
       - error: 404 Not Found
-        cause: The order is not the customer's, or the channel does not have EU withdrawal enabled
-        solution: File only against your own orders on an EU-withdrawal-enabled channel
+        cause: The order does not exist, or the channel does not have EU withdrawal enabled
+        solution: File only against an existing order on an EU-withdrawal-enabled channel
+      - error: 403 Forbidden
+        cause: The order belongs to another customer
+        solution: Use an id from this customer's own order list
 ---
 
-# File an EU Withdrawal
+# File a Withdrawal Declaration as a Customer
 
 Record an EU right-of-withdrawal declaration against one of the authenticated customer's **own** orders. The declaration is created with status `received` and the durable-medium confirmation email is triggered.
 
@@ -116,11 +119,13 @@ This endpoint requires an authenticated customer — send the storefront key and
 | `201 Created` | Declaration filed (or the existing one returned); status is `received`. |
 | `400 Bad Request` | `order_id` is missing. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
-| `404 Not Found` | The order is not the customer's, or the channel does not have EU withdrawal enabled. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
+| `404 Not Found` | The order does not exist, or the channel does not have EU withdrawal enabled. |
+| `403 Forbidden` | The order belongs to another customer. |
+| `422 Unprocessable Entity` | Validation failed on the request body. |
 
 ## Related Resources
 
-- [File a Guest Withdrawal](/api/rest-api/shop/eu-withdrawal/create-guest-eu-withdrawal) — file for a guest order using its number and email
-- [List EU Withdrawals](/api/rest-api/shop/eu-withdrawal/list-eu-withdrawals) — the customer's own declarations
-- [EU Withdrawal Overview](/api/rest-api/shop/eu-withdrawal/) — the withdrawal menu overview, including the setting that gates it
+- [File a Withdrawal Declaration as a Guest](/api/rest-api/shop/eu-withdrawal/create-guest-eu-withdrawal) — file for a guest order using its number and email
+- [List the Authenticated Customer's EU Right-of-Withdrawal Declarations](/api/rest-api/shop/eu-withdrawal/list-eu-withdrawals)
+- [EU Right of Withdrawal](/api/rest-api/shop/eu-withdrawal/) — the menu overview, including the setting that gates it

@@ -5,8 +5,8 @@ examples:
     title: Get Customer Profile
     description: Retrieve the authenticated customer's profile information.
     query: |
-      query getCustomerProfile {
-        readCustomerProfile {
+      query customerProfile {
+        customerProfile {
           id
           firstName
           lastName
@@ -25,7 +25,7 @@ examples:
     response: |
       {
         "data": {
-          "readCustomerProfile": {
+          "customerProfile": {
             "id": "/api/shop/customer-profiles/122",
             "firstName": "John",
             "lastName": "Doe",
@@ -42,7 +42,7 @@ examples:
       }
 ---
 
-# Get Customer Profile
+# Get the Customer Profile
 
 Retrieve the authenticated customer's profile information.
 
@@ -56,19 +56,32 @@ Authorization: Bearer <accessToken>
 
 ## Arguments
 
-This query has no required arguments.
+The `customerProfile` query takes no arguments — it always resolves the customer the request is authenticated as. A customer cannot be read by id.
 
 ## Response
 
+`customerProfile` returns a `CustomerProfile`.
+
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | String | Customer ID |
-| `firstName` | String | First name |
-| `lastName` | String | Last name |
-| `email` | String | Email address |
-| `dateOfBirth` | String | Date of birth (YYYY-MM-DD) |
-| `gender` | String | Gender (male/female/other) |
-| `phone` | String | Phone number |
+| `id` | `ID!` | Customer profile resource identifier |
+| `_id` | `String` | Numeric customer id |
+| `firstName` | `String` | First name |
+| `lastName` | `String` | Last name |
+| `email` | `String` | Email address |
+| `dateOfBirth` | `String` | Date of birth (YYYY-MM-DD) |
+| `gender` | `String` | Gender (male/female/other) |
+| `phone` | `String` | Phone number |
+| `image` | `String` | Profile image URL, when one is uploaded |
+| `status` | `String` | Account status |
+| `isVerified` | `String` | Whether the email address has been verified |
+| `isSuspended` | `String` | Whether the account is suspended |
+| `subscribedToNewsLetter` | `Boolean` | Newsletter subscription state |
+| `customerGroupId` | `Int` | Customer group id |
+| `customerGroupCode` | `String` | Customer group code |
+| `customerGroupName` | `String` | Customer group name |
+| `success` | `Boolean` | Whether the profile was read successfully |
+| `message` | `String` | Message describing the result |
 
 ## Use Cases
 

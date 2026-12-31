@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-attributes-list
-    title: List Catalog Attributes (Datagrid)
+    title: List Attributes
     description: Cursor-paginated query returning the flat attribute list — the GraphQL equivalent of the admin Catalog → Attributes datagrid. Supports filtering by code, type, admin_name, boolean flags, and locale.
     query: |
       query AdminCatalogAttributes(
@@ -16,7 +16,7 @@ examples:
           first: $first
           after: $after
           type: $type
-          isConfigurable: $isConfigurable
+          is_configurable: $isConfigurable
           locale: $locale
         ) {
           edges {
@@ -99,7 +99,7 @@ examples:
       }
 ---
 
-# Catalog Attributes — Datagrid Listing (GraphQL)
+# List Attributes (GraphQL)
 
 Cursor-paginated GraphQL query that mirrors the Bagisto admin **Catalog →
 Attributes** datagrid. Returns the flat attribute list with filtering, sorting,

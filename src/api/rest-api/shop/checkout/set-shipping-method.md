@@ -2,10 +2,10 @@
 outline: false
 examples:
   - id: set-shipping-method
-    title: Set Shipping Method
+    title: Select the Shipping Method
     description: Select a shipping method for the order.
     request: |
-      POST /api/shop/checkout-shipping-methods
+      POST /api/shop/cart/shipping-methods
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
       Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
@@ -24,23 +24,26 @@ examples:
         "shippingMethod": "flatrate_flatrate"
       }
     commonErrors:
-      - error: 500 Internal Server Error — Shipping method is required
-        cause: shippingMethod was missing from the body
-        solution: Send the method value of a rate from Get Shipping Methods
-      - error: 401 Unauthorized — Authentication token is required
-        cause: No cart or customer token was sent as the Bearer token
-        solution: Send the cartToken from Create Cart, or a logged-in customer's token
+      - error: 422 Unprocessable Entity — no addresses saved, or the shipping method is not available
+        cause: The address step has not run, or the code is not one of the rates offered for this cart
+        solution: Save the addresses first, then send the method value of a rate from Get the Available Shipping Methods
+      - error: 400 Invalid input
+        cause: shippingMethod was missing from the body, or the body carries a field the operation does not accept
+        solution: Send shippingMethod and nothing else
+      - error: 401 Unauthorized
+        cause: The X-STOREFRONT-KEY header is missing, or no bearer token was sent
+        solution: Send the storefront key, and the cartToken from Create a Cart or a logged-in customer's token
 
 ---
 
-# Set Shipping Method
+# Select the Shipping Method
 
 Select a shipping method for the order.
 
 ## Endpoint
 
 ```
-POST /api/shop/checkout-shipping-methods
+POST /api/shop/cart/shipping-methods
 ```
 
 ## Request Headers
@@ -61,9 +64,9 @@ POST /api/shop/checkout-shipping-methods
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `shippingMethod` | string | Yes | The `method` value of the chosen rate from [Get Shipping Methods](/api/rest-api/shop/checkout/get-shipping-methods), e.g. `flatrate_flatrate`. |
+| `shippingMethod` | string | Yes | The `method` value of the chosen rate from [Get the Available Shipping Methods](/api/rest-api/shop/checkout/get-shipping-methods), e.g. `flatrate_flatrate`. |
 
-There is no `shippingMethodCode` field. Send the rate's `method`, not its `id` — `flatrate_flatrate_flatrate` is the id and is not accepted.
+`shippingMethod` is the only field this operation accepts. There is no `shippingMethodCode`. Send the rate's `method`, not its `id` — `flatrate_flatrate_flatrate` is the id and is not accepted.
 
 ## Response Fields (201 Created)
 
@@ -75,19 +78,20 @@ There is no `shippingMethodCode` field. Send the rate's `method`, not its `id` �
 | `success` | boolean | `true` when the method was saved. |
 | `message` | string | `Shipping method saved successfully`. |
 
-The response is a small confirmation object, not the cart. Read the updated totals — shipping now affects the grand total — from [Get Cart](/api/rest-api/shop/cart/get-cart).
+The response is a small confirmation object, not the cart. Read the updated totals — shipping now affects the grand total — from [Get the Cart](/api/rest-api/shop/cart/get-cart).
 
 ## Validation
 
 | Rule | Result |
 |------|--------|
-| `shippingMethod` present | Missing → `500` with `Shipping method is required`. |
-| A Bearer token identifies the cart | Otherwise `401 Authentication token is required`. |
-| An address is saved on the cart | Rates cannot be listed without one, so there is nothing valid to send. |
+| `shippingMethod` present, and nothing else sent | Otherwise `400 Invalid input`. |
+| The code is one of the rates offered for this cart | Otherwise `422`. |
+| An address is saved on the cart | Otherwise `422` — rates cannot be computed without one, so there is nothing valid to send. |
+| A Bearer token identifies the cart | Otherwise `401`, or `403` when the bearer may not act on the cart. |
 
 ## Use Cases
 
-- **Shipping step of checkout** — post the `method` from the rate the shopper picked, then move on to [Set Payment Method](/api/rest-api/shop/checkout/set-payment-method).
+- **Shipping step of checkout** — post the `method` from the rate the shopper picked, then move on to [Select the Payment Method](/api/rest-api/shop/checkout/set-payment-method).
 - **Change of mind** — posting a different method replaces the saved one; there is no separate clear call.
 
 ## Best Practices
@@ -98,6 +102,6 @@ The response is a small confirmation object, not the cart. Read the updated tota
 
 ## Related Resources
 
-- [Get Shipping Methods](/api/rest-api/shop/checkout/get-shipping-methods) — the rates available for the saved address
-- [Set Shipping Address](/api/rest-api/shop/checkout/set-shipping-address) — the same call with a separate delivery address
-- [Set Payment Method](/api/rest-api/shop/checkout/set-payment-method) — save the chosen payment method on the cart
+- [Get the Available Shipping Methods](/api/rest-api/shop/checkout/get-shipping-methods) — the rates available for the saved address
+- [Save the Billing and Shipping Addresses](/api/rest-api/shop/checkout/set-billing-address) — save the billing address, and optionally a separate delivery address
+- [Select the Payment Method](/api/rest-api/shop/checkout/set-payment-method) — save the chosen payment method on the cart

@@ -19,6 +19,7 @@ examples:
             "customerId": null,
             "customerName": null,
             "isSubscribed": true,
+            "channel": null,
             "createdAt": "2025-12-30T18:32:42+05:30",
             "updatedAt": "2026-06-17T12:14:15+05:30"
           }
@@ -42,6 +43,7 @@ examples:
             "customerId": null,
             "customerName": null,
             "isSubscribed": true,
+            "channel": null,
             "createdAt": "2025-12-30T18:32:42+05:30",
             "updatedAt": "2026-06-17T12:14:15+05:30"
           }

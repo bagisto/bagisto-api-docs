@@ -38,7 +38,7 @@ Content is stored per locale. Each section carries `translation` — the block f
 
 | Endpoint | Purpose |
 |----------|---------|
-| [List sections](/api/rest-api/shop/sections/list) | The published sections of the current channel |
-| [Get section](/api/rest-api/shop/sections/detail) | One section by ID |
+| [List Storefront Sections](/api/rest-api/shop/sections/list) | The published sections of the current channel |
+| [Get a Storefront Section by ID](/api/rest-api/shop/sections/detail) | One section by ID |
 
 Both are public — they need only the storefront key, no customer token.

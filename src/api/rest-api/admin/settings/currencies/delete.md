@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-settings-currency-delete
-    title: Delete Currency
+    title: Delete a Currency
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/settings/currencies/2" \
         -H "Authorization: Bearer <token>"
@@ -11,7 +11,7 @@ examples:
       { "message": "Currency deleted." }
 ---
 
-# Delete Currency
+# Delete a Currency
 
 | Endpoint | Method |
 |----------|--------|

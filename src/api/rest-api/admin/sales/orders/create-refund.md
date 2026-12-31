@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-create-refund
-    title: Create Refund
+    title: Create a Refund for an Order
     description: Refund one or more order items, with optional shipping refund and adjustment fee/refund. Quantity is validated against `qty_to_refund`, and the computed total is checked against the maximum refundable amount before saving.
     query: |
       curl -X POST "https://your-domain.com/api/admin/orders/2392/refunds" \
@@ -67,7 +67,7 @@ examples:
       - error: Nothing to refund (422)
         cause: No item has `qty_to_refund > 0` and no outstanding balance remains
         solution: Nothing further can be refunded on this order
-      - error: No permission (422)
+      - error: No permission (403)
         cause: Admin role lacks `sales.refunds.create`
         solution: Grant the role the `sales.refunds.create` permission
       - error: Quantity exceeds (422)
@@ -84,10 +84,10 @@ examples:
         solution: Verify the order ID
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
-# Create Refund
+# Create a Refund for an Order
 
 Refunds one or more order items, with an optional shipping refund and an
 adjustment fee/refund. The same eligibility checks as the admin Refund screen
@@ -100,7 +100,7 @@ cannot exceed the order's remaining refundable balance.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/orders/{orderId}/refunds` | POST |
+| `/api/admin/orders/{order_id}/refunds` | POST |
 
 ## Request body
 
@@ -118,10 +118,10 @@ cannot exceed the order's remaining refundable balance.
 | 422  | `bagistoapi::app.admin.order.actions.refund.closed` | Closed orders cannot be refunded. |
 | 422  | `bagistoapi::app.admin.order.actions.refund.fraud` | Fraud orders cannot be refunded. |
 | 422  | `bagistoapi::app.admin.order.actions.refund.nothing-to-refund` | There is nothing left to refund on this order. |
-| 422  | `bagistoapi::app.admin.order.actions.refund.no-permission` | You do not have permission to create refunds. |
+| 403  | `bagistoapi::app.admin.order.actions.refund.no-permission` | You do not have permission to create refunds. |
 | 422  | `bagistoapi::app.admin.order.actions.refund.qty-exceeds` | Requested quantity (`:requested`) exceeds available quantity (`:available`) for SKU `:sku`. |
 | 422  | `bagistoapi::app.admin.order.actions.refund.amount-zero` | The computed refund amount is zero. Adjust quantity, shipping or adjustment values. |
 | 422  | `bagistoapi::app.admin.order.actions.refund.amount-exceeds-max` | The refund amount (`:amount`) exceeds the maximum refundable amount (`:max`). |
 | 422  | `bagistoapi::app.admin.order.actions.refund.failed` | Could not create the refund. |
 
-To check the computed totals before committing, call **Refund Preview** (`POST /api/admin/orders/{orderId}/refunds/preview`) — it runs the same calculation without saving anything.
+To check the computed totals before committing, call **Refund Preview** (`POST /api/admin/orders/{order_id}/refunds/preview`) — it runs the same calculation without saving anything.

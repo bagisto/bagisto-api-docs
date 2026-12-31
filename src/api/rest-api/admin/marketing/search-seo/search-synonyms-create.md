@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: create
-    title: Create Search Synonym
+    title: Create a Search Synonym
     description: Create a synonym group so a search for any term also matches the others.
     query: |
       curl -X POST "https://your-domain.com/api/admin/marketing/search-synonyms" \
@@ -25,7 +25,7 @@ examples:
       }
 ---
 
-# Create Search Synonym
+# Create a Search Synonym
 
 Creates a search-synonym group — the **Create Synonym** action on the admin
 **Marketing → Search & SEO → Search Synonyms** screen.

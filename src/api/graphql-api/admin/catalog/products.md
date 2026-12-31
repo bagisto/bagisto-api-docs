@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-products-list
-    title: List Products (Datagrid)
+    title: List Catalog Products
     description: The canonical admin product listing — a cursor-paginated query mirroring the Catalog → Products datagrid, with every scalar column the listing can resolve.
     query: |
       query AdminCatalogProducts(
@@ -93,16 +93,16 @@ examples:
                   "name": "Acme Drawstring Bag",
                   "type": "simple",
                   "parentId": null,
-                  "status": "1",
+                  "status": 1,
                   "price": "3000.0000",
                   "formattedPrice": "$3,000.00",
                   "specialPrice": "2700.0000",
                   "formattedSpecialPrice": "$2,700.00",
                   "specialPriceFrom": null,
                   "specialPriceTo": null,
-                  "quantity": "98",
+                  "quantity": 98,
                   "baseImageUrl": "http://localhost:8000/storage/product/22/1qfyoglc5BP46kofrxYrkJ2MXRxu9lAVG3BDFlTZ.webp",
-                  "imagesCount": "1",
+                  "imagesCount": 1,
                   "categoryId": null,
                   "categoryName": null,
                   "channel": "default",
@@ -110,15 +110,15 @@ examples:
                   "attributeFamilyId": 1,
                   "attributeFamilyName": "Default",
                   "urlKey": "acme-drawstring-bag",
-                  "visibleIndividually": "1",
+                  "visibleIndividually": true,
                   "shortDescription": "Many desktop publishing packages and web page editors now use",
                   "description": "A roomy drawstring bag in durable cotton canvas.",
                   "metaTitle": "Acme Drawstring Bag",
                   "metaDescription": "",
                   "metaKeywords": "",
-                  "weight": "32",
-                  "featured": "1",
-                  "new": "",
+                  "weight": 32,
+                  "featured": true,
+                  "new": false,
                   "additional": null,
                   "createdAt": "2026-04-19T11:56:43+05:30",
                   "updatedAt": "2026-04-23T16:36:14+05:30"
@@ -136,7 +136,7 @@ examples:
         }
       }
   - id: admin-catalog-products-sorted
-    title: Sorted and Price-Filtered
+    title: List Products (Sorted and Price-Filtered)
     description: Sorting takes either a column plus a direction, or a single compound token. Both forms below are equivalent.
     query: |
       query AdminCatalogProducts($first: Int, $sort: String, $order: String, $priceFrom: Float, $priceTo: Float) {
@@ -188,7 +188,7 @@ examples:
       }
 ---
 
-# List Products
+# List Catalog Products (GraphQL)
 
 The canonical admin product listing, mirroring the Bagisto admin **Catalog → Products** datagrid. Cursor-paginated, filterable, and sortable — this is the query behind a product-management screen.
 
@@ -268,7 +268,7 @@ Filters combine with AND, so each one you add narrows the result. Four of the ar
 Four traps in these values:
 
 - **Booleans arrive as `"1"` or the empty string `""`, never `true`/`false`.** `status`, `visibleIndividually`, `featured`, and `new` are all typed String. `""` is falsy in JavaScript so a plain `if (node.featured)` happens to work, but `node.featured === false` and `node.status === "0"` never match anything. Compare against `"1"`, or coerce.
-- **Numbers arrive as strings too.** `price`, `quantity`, `imagesCount`, `weight`, and `categoryId` are String; only `_id` and `attributeFamilyId` are Int. Sorting a page client-side on `price` without casting compares `"100.0000"` below `"60.9900"`.
+- **`price` arrives as a string.** `quantity`, `imagesCount`, `categoryId`, `status` and `attributeFamilyId` are `Int`, and `weight` is a `Float`. Sorting a page client-side on `price` without casting compares `"100.0000"` below `"60.9900"`.
 - **`categoryId` and `categoryName` describe the first category only.** A product in three categories reports one, matching what the datagrid shows. Read the full set from the `categories` connection on [Product Detail](/api/graphql-api/admin/catalog/products/products-detail).
 - **`quantity` is a sum across inventory sources**, not a per-source figure. For the breakdown use [List Inventories](/api/graphql-api/admin/catalog/products/inventories-list).
 

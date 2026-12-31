@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-wishlist
-    title: Get Customer's Wishlist
+    title: Get a Customer's Wishlist
     description: The customer's wishlist — the right-sidebar "Wishlist Items" panel on the Create-Order screen.
     query: |
       curl -X GET "https://your-domain.com/api/admin/customers/19/wishlist-items" \
@@ -25,13 +25,15 @@ examples:
       }
 ---
 
-# Customer Wishlist Items
+# Get a Customer's Wishlist
 
 The customer's full wishlist. Right-sidebar panel on the Create-Order screen.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/customers/{customerId}/wishlist-items` | GET |
+| `/api/admin/customers/{customer_id}/wishlist-items` | GET |
+
+Permission: `customers.customers` (the customer menu).
 
 ## Response Fields
 
@@ -47,6 +49,10 @@ Returns the standard `{ data, meta }` envelope. Each row in `data`:
 | `formattedPrice` | string | Currency-formatted unit price. |
 | `productImage` | string \| null | Product thumbnail URL for the badge. |
 | `additional` | object \| null | Extra item attributes. |
+| `type` | string | Product type. |
+| `isSaleable` | boolean | Whether the product can be bought now. |
+| `qtyAvailable` | integer | Quantity available for sale. |
+| `isOptionsRequired` | boolean | `true` when the product needs options chosen before it can be added, so the panel opens its configuration. |
 
 Requires an admin Bearer token.
 

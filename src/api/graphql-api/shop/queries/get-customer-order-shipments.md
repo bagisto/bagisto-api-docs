@@ -41,7 +41,7 @@ examples:
             "edges": [
               {
                 "node": {
-                  "id": "/api/shop/shipments/1",
+                  "id": "/api/shop/customer-order-shipments/1",
                   "_id": 1,
                   "status": "shipped",
                   "trackNumber": "794698949845",
@@ -52,7 +52,7 @@ examples:
                     "edges": [
                       {
                         "node": {
-                          "id": "/api/shop/shipment-items/1",
+                          "id": "/api/shop/customer-order-shipment-items/1",
                           "name": "Acme Drawstring Bag",
                           "sku": "ACME-DRAWBAG-001",
                           "qty": 2
@@ -72,20 +72,17 @@ examples:
       - error: UNAUTHENTICATED
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
-      - error: NOT_FOUND
-        cause: Order with specified ID does not exist or does not belong to the customer
-        solution: Verify the order ID and ensure it belongs to the authenticated customer
-      - error: INVALID_ORDER_ID
-        cause: Invalid or missing order ID
-        solution: Provide a valid order ID as an integer
+      - error: Empty list (no error)
+        cause: The orderId matches no order of this customer — it does not exist, or it belongs to another customer, or it has no shipment in the given status
+        solution: Take the order id from the customer's own order list
 
 ---
 
-# Get Customer Order Shipments
+# List Shipments for the Authenticated Customer
 
 ## About
 
-The `customerOrderShipments` query retrieves all shipments for a specific customer order identified by its order ID. Customers can only access shipments from their own orders — requesting another customer's shipments returns a not found error, preventing enumeration attacks. Use this query to:
+The `customerOrderShipments` query retrieves the shipments of the authenticated customer's orders, newest first — narrowed to one order with `orderId`, and to one state with `status`. Customers can only access shipments from their own orders — an `orderId` that belongs to another customer narrows the list to nothing, so the query answers an empty list rather than a refusal. Use this query to:
 
 - Display shipment tracking information
 - Show shipped items and quantities
@@ -109,7 +106,12 @@ X-STOREFRONT-KEY: <storefrontKey>
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
-| `orderId` | `Int!` | ✅ Yes | The numeric order ID for which to retrieve shipments. |
+| `orderId` | `Int` | ❌ No | Filter shipments by order ID. Omit it to list the shipments of every order the customer has placed. |
+| `status` | `String` | ❌ No | Filter by shipment status: `pending`, `shipped` or `canceled`. |
+| `first` | `Int` | ❌ No | Number of items to return from the start (after `after` when given). Defaults to 10, capped at 50. |
+| `after` | `String` | ❌ No | Cursor for forward pagination. Use `endCursor` from the previous response. |
+| `last` | `Int` | ❌ No | Number of items to return from the end. Defaults to 10, capped at 50. |
+| `before` | `String` | ❌ No | Cursor for backward pagination. Use `startCursor` from the previous response. |
 
 ## Possible Returns
 
@@ -122,11 +124,11 @@ X-STOREFRONT-KEY: <storefrontKey>
 | `carrierTitle` | `String` | Carrier name (e.g. `FedEx`, `UPS`, `Standard Post`). |
 | `totalQty` | `Int!` | Total quantity of items in the shipment. |
 | `createdAt` | `DateTime!` | Shipment creation timestamp. |
-| `items` | `ShipmentItemConnection` | Paginated list of shipment line items. |
+| `items` | `CustomerOrderShipmentItemCursorConnection` | Paginated list of shipment line items. |
 | `items.edges.node.id` | `ID!` | IRI identifier of the shipment item. |
-| `items.edges.node.name` | `String!` | Product name in the shipment. |
-| `items.edges.node.sku` | `String!` | Product SKU. |
-| `items.edges.node.qty` | `Int!` | Quantity shipped. |
+| `items.edges.node.name` | `String` | Product name in the shipment. |
+| `items.edges.node.sku` | `String` | Product SKU. |
+| `items.edges.node.qty` | `Int` | Quantity shipped. |
 | `shippingNumber` | `String` | Unique shipping number for the shipment. |
 | `totalCount` | `Int!` | Total number of shipments for the order. |
 
@@ -185,7 +187,7 @@ X-STOREFRONT-KEY: <storefrontKey>
 
 ## Notes
 
-- **Customer isolation:** A customer can only view shipments from their own orders. Requesting shipments for another customer's order returns a 404, preventing enumeration attacks.
+- **Customer isolation:** A customer can only view shipments from their own orders. Requesting shipments for another customer's order returns an empty list, not a refusal, because `orderId` is a filter and not a lookup.
 - **Read-only:** Only `GET` operations are available. Shipments cannot be modified through this API.
 - **Tracking information:** Tracking numbers are only available for shipments with carrier information.
 - **Item-level details:** Each shipment item includes SKU and quantity information for order fulfillment tracking.

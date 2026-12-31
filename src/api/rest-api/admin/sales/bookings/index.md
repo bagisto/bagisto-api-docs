@@ -38,4 +38,4 @@ In the admin, viewing a booking jumps to the underlying order view. The booking 
 | [List bookings](/api/rest-api/admin/sales/bookings/list) | `GET /api/admin/bookings` |
 | [Get a single booking](/api/rest-api/admin/sales/bookings/detail) | `GET /api/admin/bookings/{id}` |
 
-All Bookings endpoints require the `sales.bookings.view` permission and an admin Bearer token — see [Authentication](/api/rest-api/admin/authentication).
+All Bookings endpoints require the `sales.bookings` permission and an admin Bearer token — see [Authentication](/api/rest-api/admin/authentication).

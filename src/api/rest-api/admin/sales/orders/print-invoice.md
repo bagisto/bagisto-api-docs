@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-print-invoice
-    title: Print Invoice (PDF)
+    title: Download an Invoice as PDF
     description: Downloads the invoice as an `application/pdf` binary attachment — the same PDF the admin panel produces.
     query: |
       curl -X GET "https://your-domain.com/api/admin/invoices/585/print" \
@@ -29,7 +29,7 @@ examples:
         solution: Send a valid admin Bearer token in the Authorization header. See the Authentication page.
 ---
 
-# Print Invoice (PDF)
+# Download an Invoice as PDF
 
 Returns the invoice as an `application/pdf` binary attachment — the same PDF the
 admin panel produces. Requires the `sales.invoices.view` permission.

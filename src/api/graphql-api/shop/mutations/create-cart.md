@@ -6,8 +6,8 @@ examples:
     description: Create a new shopping cart session.
     query: |
       mutation createCart {
-        createCartToken(input: {}) {
-          cartToken {
+        createCart(input: {}) {
+          cart {
             id
             _id
             cartToken
@@ -42,8 +42,8 @@ examples:
     response: |
       {
           "data": {
-              "createCartToken": {
-                  "cartToken": {
+              "createCart": {
+                  "cart": {
                       "id": "4484",
                       "_id": 4484,
                       "cartToken": "4484",
@@ -80,7 +80,7 @@ examples:
         solution: Try again or check server logs
 ---
 
-# Create Cart
+# Create a Cart
 
 ## About
 
@@ -108,15 +108,25 @@ This mutation exists for **guest shoppers**. It returns a `sessionToken` that ev
 Authorization: Bearer <accessToken>
 ```
  
+## Arguments
+
+`createCart` takes no cart-specific arguments — send `input: {}`.
+
+| Argument | Type | Description |
+|----------|------|-------------|
+| `clientMutationId` | `String` | Arbitrary string echoed back in the payload. |
+
 ## Possible Returns
+
+The payload answers under `cart`.
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `cartToken` | `String!` | Unique cart session token. Use this in all subsequent cart operations. |
-| `id` | `String!` | Unique cart identifier. |
-| `message` | `String!` | Success or error message. |
-| `success` | `Boolean!` | Indicates if cart creation was successful. |
-| `isGuest` | `Boolean!` | Indicates whether the cart is for a guest user (`true`) or an authenticated customer (`false`). |
-| `formattedGrandTotal` | `String` | Current cart grand total with currency symbol. |
+| `cart.cartToken` | `String` | Unique cart session token. Use this in all subsequent cart operations. |
+| `cart.id` | `ID!` | Unique cart identifier. |
+| `cart.message` | `String` | Success or error message. |
+| `cart.success` | `Boolean` | Indicates if cart creation was successful. |
+| `cart.isGuest` | `Boolean!` | Indicates whether the cart is for a guest user (`true`) or an authenticated customer (`false`). |
+| `cart.formattedGrandTotal` | `String` | Current cart grand total with currency symbol. |
 | `errors` | `[ErrorMessage!]` | Array of validation or processing errors if applicable. |
 

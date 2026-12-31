@@ -2,13 +2,13 @@
 outline: false
 examples:
   - id: toggle-wishlist-add
-    title: Toggle Wishlist - Add
+    title: Toggle a Product in Wishlist - Add
     description: The product is not saved yet, so this call adds it. The message states which way the toggle went.
     request: |
       POST /api/shop/wishlists/toggle
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
-      Authorization: Bearer 12|Iy8NExampleCustomerAccessToken
+      Authorization: Bearer <accessToken>
 
       {
         "productId": 126
@@ -26,24 +26,24 @@ examples:
         "channel": "/api/shop/channels/1"
       }
     commonErrors:
-      - error: 400 Bad Request — Product ID is required
+      - error: 422 Unprocessable Entity — Product ID is required
         cause: productId was missing from the body
         solution: Send productId as a numeric product ID
-      - error: 404 Not Found — Product not found
+      - error: 422 Unprocessable Entity — Product not found
         cause: No product carries that ID
         solution: Use an ID returned by the product endpoints
-      - error: 403 Forbidden
-        cause: No customer Bearer token was sent
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it has expired
         solution: Log the customer in; guests cannot hold a wishlist
 
   - id: toggle-wishlist-remove
-    title: Toggle Wishlist - Remove
+    title: Toggle a Product in Wishlist - Remove
     description: The product is already saved, so the same call removes it. The row returned is the one that was deleted.
     request: |
       POST /api/shop/wishlists/toggle
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
-      Authorization: Bearer 12|Iy8NExampleCustomerAccessToken
+      Authorization: Bearer <accessToken>
 
       {
         "productId": 126
@@ -61,13 +61,13 @@ examples:
         "channel": "/api/shop/channels/1"
       }
     commonErrors:
-      - error: 400 Bad Request — Product ID is required
+      - error: 422 Unprocessable Entity — Product ID is required
         cause: productId was missing from the body
         solution: Send productId as a numeric product ID
 
 ---
 
-# Toggle Wishlist Item
+# Toggle a Product in Wishlist
 
 Add a product to the wishlist if it is not present, or remove it if it already is.
 
@@ -126,10 +126,10 @@ Both directions answer `201` with the same shape — the wishlist row, plus a `m
 
 - **Branch on `message`, not on the status code** — add and remove both return `201`.
 - **Discard the `id` from a remove response** — the row it names has already been deleted.
-- **Use this rather than [Create](/api/rest-api/shop/wishlist/create) for toggle-style controls** — Create rejects an already-saved product with `400`.
+- **Use this rather than [Create a Wishlist Item](/api/rest-api/shop/wishlist/create) for toggle-style controls** — that call rejects an already-saved product with `400`.
 
 ## Related Resources
 
-- [Get Wishlist Items](/api/rest-api/shop/wishlist/list) — the customer's saved products
-- [Create Wishlist Item](/api/rest-api/shop/wishlist/create) — add a product; rejects one already saved
-- [Delete Wishlist Item](/api/rest-api/shop/wishlist/delete) — remove one saved row by its id
+- [List the Customer's Wishlist Items](/api/rest-api/shop/wishlist/list) — the customer's saved products
+- [Create a Wishlist Item](/api/rest-api/shop/wishlist/create) — add a product; rejects one already saved
+- [Remove a Wishlist Item](/api/rest-api/shop/wishlist/delete) — remove one saved row by its id

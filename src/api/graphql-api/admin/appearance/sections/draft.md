@@ -3,11 +3,11 @@ outline: false
 apiType: graphql
 examples:
   - id: basic
-    title: Stage Edits
+    title: Stage Edits for a Section
     query: |
-      mutation saveDraft($input: createAdminAppearanceSectionDraftInput!) {
-        createAdminAppearanceSectionDraft(input: $input) {
-          adminAppearanceSectionDraft {
+      mutation saveDraft($input: saveDraftAdminAppearanceSectionInput!) {
+        saveDraftAdminAppearanceSection(input: $input) {
+          adminAppearanceSection {
             sectionId
             locale
             hasDraft
@@ -26,8 +26,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminAppearanceSectionDraft": {
-            "adminAppearanceSectionDraft": {
+          "saveDraftAdminAppearanceSection": {
+            "adminAppearanceSection": {
               "sectionId": 15,
               "locale": "en",
               "hasDraft": true,
@@ -38,9 +38,15 @@ examples:
       }
 ---
 
-# createAdminAppearanceSectionDraft
+# Stage Edits for a Section (GraphQL)
 
-Holds a section's content as an unpublished draft for one locale. The storefront keeps drawing the published content until [createAdminAppearanceSectionPublish](/api/graphql-api/admin/appearance/sections/publish) promotes it, and [adminAppearanceSectionPreview](/api/graphql-api/admin/appearance/sections/preview) shows what it would look like meanwhile.
+Holds a section's content as an unpublished draft for one locale. The storefront keeps drawing the published content until [publishSectionsAdminAppearanceTheme](/api/graphql-api/admin/appearance/sections/publish) promotes it, and [adminAppearanceSectionPreview](/api/graphql-api/admin/appearance/sections/preview) shows what it would look like meanwhile.
+
+## Operation
+
+| Operation | Type | Purpose |
+|-----------|------|---------|
+| `saveDraftAdminAppearanceSection` | Mutation | Hold a section’s options as an unpublished draft |
 
 ## Input fields
 

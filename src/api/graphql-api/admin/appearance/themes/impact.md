@@ -3,7 +3,7 @@ outline: false
 apiType: graphql
 examples:
   - id: basic
-    title: Theme Impact
+    title: Preview the Impact of Activating a Theme
     query: |
       query themeImpact($code: String!, $channelIds: [Int!]!) {
         adminAppearanceThemeImpact(code: $code, channelIds: $channelIds) {
@@ -33,7 +33,7 @@ examples:
         }
       }
   - id: none
-    title: Nothing Left Behind
+    title: Preview the Impact When Nothing Is Left Behind
     query: |
       query themeImpact($code: String!, $channelIds: [Int!]!) {
         adminAppearanceThemeImpact(code: $code, channelIds: $channelIds) {
@@ -57,11 +57,17 @@ examples:
       }
 ---
 
-# adminAppearanceThemeImpact
+# Preview the Impact of Activating a Theme (GraphQL)
 
 What activating a theme on the given channels would leave behind. Reports only; nothing is written.
 
 A channel is listed when it currently runs a **different** theme and already holds sections built for it. Those sections are not deleted by activation — they stop being drawn, and return if the channel is pointed back at that theme.
+
+## Operation
+
+| Operation | Type | Purpose |
+|-----------|------|---------|
+| `adminAppearanceThemeImpact` | Query | What activating a theme would leave behind |
 
 ## Arguments
 

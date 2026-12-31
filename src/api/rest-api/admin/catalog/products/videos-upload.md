@@ -24,7 +24,7 @@ examples:
       }
 ---
 
-# Product Videos — Upload
+# Upload a Product Video
 
 Uploads a new video for the given product.
 
@@ -34,7 +34,7 @@ Video upload is REST-only. A binary file part cannot be carried in a JSON GraphQ
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/catalog/products/{productId}/videos` | POST |
+| `/api/admin/catalog/products/{product_id}/videos` | POST |
 
 ## Content type
 

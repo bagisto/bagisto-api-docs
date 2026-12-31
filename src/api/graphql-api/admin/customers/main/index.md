@@ -49,7 +49,7 @@ The activity aggregates (`totalOrders`, `totalAddresses`, `totalAmountSpent`) ar
 | [Create Customer](./create.md) | `createAdminCustomer` mutation |
 | [Update Customer](./update.md) | `updateAdminCustomer` mutation |
 | [Delete Customer](./delete.md) | `deleteAdminCustomer` mutation |
-| [Mass Delete](./mass-delete.md) | `createAdminCustomerMassDelete` mutation |
-| [Mass Update Status](./mass-update-status.md) | `createAdminCustomerMassUpdateStatus` mutation |
+| [Mass Delete](./mass-delete.md) | `massDeleteAdminCustomer` mutation |
+| [Mass Update Status](./mass-update-status.md) | `massUpdateStatusAdminCustomer` mutation |
 
 Permissions: `customers.customers.create` / `.edit` / `.delete`.

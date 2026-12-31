@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-attribute-create
-    title: Create Attribute
+    title: Create a New Attribute
     description: Create a new product attribute with optional translations and options. Returns the full attribute detail.
     query: |
       mutation CreateAttribute($input: createAdminAttributeInput!) {
@@ -104,7 +104,7 @@ examples:
       }
 ---
 
-# Catalog Attribute — Create (GraphQL)
+# Create a New Attribute (GraphQL)
 
 Creates a new product attribute. The `code` must be unique and pass the code rule (letters, digits, underscore) and may not be a reserved word. `code`, `adminName`, and `type` are required. For `select`, `multiselect`, and `checkbox` types you may supply `options`; per-locale labels go under each option's `translations`. The mutation returns the full attribute detail.
 

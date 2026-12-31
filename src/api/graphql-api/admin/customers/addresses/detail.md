@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-address-detail-gql
-    title: Customer Address Detail
+    title: Get a Customer Address
     query: |
       query AdminCustomerAddress($customerId: Int!, $id: ID!) {
         adminCustomerAddress(customerId: $customerId, id: $id) {
@@ -54,7 +54,7 @@ examples:
       }
 ---
 
-# Customer Address Detail (GraphQL)
+# Get a Customer Address (GraphQL)
 
 Fetches a single saved address for a customer by its id. The address must belong to the `customerId` passed in, otherwise an error is returned.
 

@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: delete-gdpr-request
-    title: Delete a GDPR Request
+    title: Delete a GDPR Data Request
     description: Remove a GDPR data request record owned by the authenticated customer.
     request: |
       DELETE /api/shop/gdpr-requests/12
@@ -16,14 +16,17 @@ examples:
         cause: GDPR data requests are turned off in the store's admin configuration
         solution: Re-enable GDPR from the admin configuration before deleting a request
       - error: 404 Not Found
-        cause: The request does not exist or is not owned by the authenticated customer
+        cause: The request does not exist
         solution: Only request IDs belonging to the logged-in customer can be deleted
       - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
 ---
 
-# Delete a GDPR Request
+# Delete a GDPR Data Request
 
 Remove a GDPR data request record owned by the authenticated customer. On success the endpoint returns **HTTP 204 No Content** with an empty body. A customer can only delete their own requests.
 
@@ -66,11 +69,12 @@ A successful delete returns HTTP 204 with no response body.
 | `204 No Content` | Request deleted. |
 | `400 Bad Request` | GDPR is disabled in the store's admin configuration. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
-| `404 Not Found` | The request does not exist or is not owned by the customer. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
+| `404 Not Found` | The request does not exist. |
+| `403 Forbidden` | The request belongs to another customer. |
 
 ## Related Resources
 
-- [Raise a GDPR Request](/api/rest-api/shop/gdpr-requests/create-gdpr-request) — raise a delete or update request
-- [Revoke a GDPR Request](/api/rest-api/shop/gdpr-requests/revoke-gdpr-request) — withdraw a request still being processed
-- [GDPR Requests Overview](/api/rest-api/shop/gdpr-requests/) — the GDPR menu overview, including the setting that gates it
+- [Raise a GDPR Data Request](/api/rest-api/shop/gdpr-requests/create-gdpr-request) — raise a delete or update request
+- [Revoke a GDPR Data Request](/api/rest-api/shop/gdpr-requests/revoke-gdpr-request) — withdraw a request still being processed
+- [GDPR Data Requests](/api/rest-api/shop/gdpr-requests/) — the menu overview, including the setting that gates it

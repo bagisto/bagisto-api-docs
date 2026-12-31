@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-cancel-order
-    title: Cancel Order
+    title: Cancel an Order
     description: Cancel every cancellable item on an order. Returns the updated `OrderDetail` so the client can refresh the order-view screen without a follow-up GET.
     query: |
       curl -X POST "https://your-domain.com/api/admin/orders/2392/cancel" \
@@ -33,7 +33,7 @@ examples:
       - error: Nothing to cancel (422)
         cause: No item has any quantity left to cancel (e.g. already canceled)
         solution: No further cancellation is possible on this order
-      - error: No permission (422)
+      - error: No permission (403)
         cause: Admin's role lacks `sales.orders.cancel`
         solution: Grant the role the `sales.orders.cancel` permission
       - error: Not Found (404)
@@ -41,10 +41,10 @@ examples:
         solution: Verify the order ID
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
-# Cancel Order
+# Cancel an Order
 
 Cancels every cancellable item on an order. This is the same action as the
 **Cancel** button on the admin order-view screen, with the same eligibility
@@ -70,7 +70,8 @@ failure returns **HTTP 422** with the matching message:
 | Order is `fraud`  | `bagistoapi::app.admin.order.actions.cancel.fraud`  | Fraud orders cannot be canceled. |
 | Order has invoiced / shipped items (e.g. `processing`) | `bagistoapi::app.admin.order.actions.cancel.already-processed` | This order has already been invoiced or shipped and can no longer be canceled. You can issue a refund instead. |
 | No item has any quantity left to cancel | `bagistoapi::app.admin.order.actions.cancel.nothing-to-cancel` | There is nothing to cancel on this order. |
-| Admin role lacks `sales.orders.cancel` | `bagistoapi::app.admin.order.actions.cancel.no-permission` | You do not have permission to cancel orders. |
+
+A role without `sales.orders.cancel` is refused with **HTTP 403** and the message `You do not have permission to cancel orders.` (`bagistoapi::app.admin.order.actions.cancel.no-permission`).
 
 ### Sample 422 response
 

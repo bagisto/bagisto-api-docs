@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-cms-pages-update
-    title: Update a CMS Page (locale-nested)
+    title: Update a CMS Page
     description: Validation is LOCALE-NESTED. Top-level `locale` names which block is being updated.
     query: |
       mutation UpdateCmsPage($input: updateAdminCmsPageInput!) {
@@ -104,7 +104,7 @@ examples:
       }
 ---
 
-# CMS Page — Update
+# Update a CMS Page (GraphQL)
 
 Edits **one locale** of an existing CMS page. Equivalent to [`PUT /api/admin/cms/pages/{id}`](/api/rest-api/admin/cms/pages-update).
 

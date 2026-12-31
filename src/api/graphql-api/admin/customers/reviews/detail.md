@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-review-detail-gql
-    title: Customer Review Detail
+    title: Get a Product Review
     description: Single review with nested product, customer and the images as a field-selectable connection.
     query: |
       query AdminCustomerReview($id: ID!) {
@@ -80,9 +80,11 @@ examples:
       }
 ---
 
-# Customer Review Detail (GraphQL)
+# Get a Product Review (GraphQL)
 
 Returns a single review by IRI. The reviewed product and the author are nested objects (`product`, `customer`). The review's attached images come back as a field-selectable Relay connection — sub-select with `images { edges { node { … } } }` and pick the fields you need.
+
+Permission: `customers.reviews.edit` — reading one review needs the edit permission; the list needs `customers.reviews`.
 
 The `id` argument is the review IRI (`/api/admin/customers/reviews/{id}`).
 

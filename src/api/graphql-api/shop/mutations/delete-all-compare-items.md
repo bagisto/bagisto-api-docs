@@ -5,9 +5,9 @@ examples:
     title: Delete All Compare Items
     description: Remove all compare items for the authenticated customer. Returns the count of deleted items.
     query: |
-      mutation DeleteAllCompareItems {
-        createDeleteAllCompareItems(input: {}) {
-          deleteAllCompareItems {
+      mutation deleteAllCompareItem {
+        deleteAllCompareItem(input: {}) {
+          compareItem {
             message
             deletedCount
           }
@@ -18,8 +18,8 @@ examples:
     response: |
       {
         "data": {
-          "createDeleteAllCompareItems": {
-            "deleteAllCompareItems": {
+          "deleteAllCompareItem": {
+            "compareItem": {
               "message": "All compare items have been removed successfully",
               "deletedCount": 3
             }
@@ -37,13 +37,15 @@ examples:
 
 ## About
 
-The `createDeleteAllCompareItems` mutation removes all products from the authenticated customer's comparison list at once. Use this mutation to:
+The `deleteAllCompareItem` mutation removes all products from the authenticated customer's comparison list at once. Use this mutation to:
 
 - Clear the entire comparison list
 - Implement a "Clear All" button for the compare feature
 - Reset the customer's comparison state
 
 The comparison list is resolved from the Bearer token, so there is nothing to identify in the input — the mutation always clears the calling customer's own list.
+
+The root field is singular, and so is its payload key: the mutation is named `deleteAllCompareItem` and answers under `compareItem`, even though it clears every item.
 
 ## Authentication
 
@@ -67,8 +69,10 @@ Pass an empty input object; `clientMutationId` is the only field the mutation ac
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `deleteAllCompareItems.id` | `ID!` | Identifier of the operation result. |
-| `deleteAllCompareItems.message` | `String` | Message confirming the list was cleared. |
-| `deleteAllCompareItems.deletedCount` | `Int` | Number of products removed. `0` when the list was already empty. |
+| `compareItem` | `deleteAllCompareItemPayloadData` | Result of clearing the list. |
+| `compareItem.id` | `ID!` | Identifier of the operation result. |
+| `compareItem._id` | `Int` | Numeric identifier of the operation result. |
+| `compareItem.message` | `String` | Message confirming the list was cleared. |
+| `compareItem.deletedCount` | `Int` | Number of products removed. `0` when the list was already empty. |
 
 Clearing an already-empty list is not an error — the mutation succeeds and returns `deletedCount: 0` with the same message, so a "Clear All" button needs no guard against an empty list.

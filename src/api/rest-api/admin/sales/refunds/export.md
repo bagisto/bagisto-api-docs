@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-refunds-export
-    title: Export Refunds (CSV)
+    title: Export Refunds as CSV
     description: Download the refunds datagrid as a CSV file — the same data the admin Refunds "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/refunds/export?format=csv" \
@@ -17,7 +17,7 @@ examples:
       ID,"Order ID","Refunded Amount","Billed To","Refund Date"
       1,105,"$4,233.00","John Doe","2025-04-16 22:13:30"
   - id: admin-refunds-export-xlsx
-    title: Export Refunds (XLSX)
+    title: Export Refunds as XLSX
     description: Download the refunds datagrid as an XLSX file — the same data the admin Refunds "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/refunds/export?format=xlsx" \
@@ -30,7 +30,7 @@ examples:
       #  Content-Disposition: attachment; filename="refunds.xlsx").
       # Same columns as the CSV export, as the first sheet's header row plus one row per record.
   - id: admin-refunds-export-xls
-    title: Export Refunds (XLS)
+    title: Export Refunds as XLS
     description: Download the refunds datagrid as an XLS file — the same data the admin Refunds "Export" button produces. Honours the same filters as the listing.
     query: |
       curl -X GET "https://your-domain.com/api/admin/refunds/export?format=xls" \
@@ -44,7 +44,7 @@ examples:
       # Same columns as the CSV export, as the first sheet's header row plus one row per record.
 ---
 
-# Export Refunds
+# Export Refunds as CSV, XLS or XLSX
 
 Downloads the refunds datagrid as a **csv, xls or xlsx file** — the same data the admin **Sales → Refunds** "Export" button produces. The response is a binary file attachment, not JSON. Requires the `sales.refunds.view` permission.
 

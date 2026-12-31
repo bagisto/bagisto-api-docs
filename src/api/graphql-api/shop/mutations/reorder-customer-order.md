@@ -5,9 +5,9 @@ examples:
     title: Reorder Items from a Previous Order
     description: Add all items from a previous order to the customer's cart.
     query: |
-      mutation {
-        createReorderOrder(input: { orderId: 5 }) {
-          reorderOrder {
+      mutation reorderCustomerOrder {
+        reorderCustomerOrder(input: { orderId: 5 }) {
+          customerOrder {
             success
             message
             orderId
@@ -20,8 +20,8 @@ examples:
     response: |
       {
         "data": {
-          "createReorderOrder": {
-            "reorderOrder": {
+          "reorderCustomerOrder": {
+            "customerOrder": {
               "success": true,
               "message": "Items have been added to your cart successfully (3 items)",
               "orderId": 5,
@@ -35,8 +35,11 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: Order with specified ID does not exist or does not belong to the customer
+        cause: Order with specified ID does not exist
         solution: Verify the order ID and ensure it belongs to the authenticated customer
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: NO_ITEMS_ADDED
         cause: No items could be added to cart (all out of stock or unavailable)
         solution: Check product availability - some items may be discontinued or out of stock
@@ -46,8 +49,8 @@ examples:
     description: Reorder an order's items, then read the cart the items were added to. Reading the cart is a separate operation — the reorder payload reports only what it added.
     query: |
       mutation reorderThenReadCart {
-        createReorderOrder(input: { orderId: 3 }) {
-          reorderOrder {
+        reorderCustomerOrder(input: { orderId: 3 }) {
+          customerOrder {
             success
             message
             orderId
@@ -60,8 +63,8 @@ examples:
     response: |
       {
         "data": {
-          "createReorderOrder": {
-            "reorderOrder": {
+          "reorderCustomerOrder": {
+            "customerOrder": {
               "success": true,
               "message": "Items have been added to your cart successfully (2 items)",
               "orderId": 3,
@@ -75,15 +78,18 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: Order does not exist or belongs to another customer
+        cause: Order does not exist
         solution: Verify the order ID and ensure it belongs to the authenticated customer
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
-# Reorder Customer Order
+# Reorder an Order of the Customer
 
 ## About
 
-The `createReorderOrder` mutation re-adds every item from a previous order to the customer's cart. It enables:
+The `reorderCustomerOrder` mutation re-adds every item from a previous order to the customer's cart. It enables:
 
 - One-click reordering of frequently purchased items
 - Convenient replenishment of consumables or recurring purchases
@@ -123,7 +129,9 @@ X-STOREFRONT-KEY: <storefrontKey>
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
-| `input.orderId` | `Int!` | ✅ Yes | The numeric ID of the order to reorder items from. |
+| `input.orderId` | `Int!` | ✅ Yes | The numeric ID of the order to reorder items from. Mandatory in v3.0.0-beta1 — the schema rejects the mutation without it. |
+
+`orderId` and `clientMutationId` are the only fields `reorderCustomerOrderInput` accepts.
 
 ## Possible Returns
 
@@ -174,7 +182,7 @@ X-STOREFRONT-KEY: <storefrontKey>
 }
 ```
 
-**Cause**: Order ID doesn't exist or belongs to another customer
+**Cause**: Order ID does not exist (an order of another customer is refused as not authorized)
 
 **Solution**: Verify the order ID and ensure it belongs to the authenticated customer
 
@@ -183,11 +191,13 @@ X-STOREFRONT-KEY: <storefrontKey>
 ```json
 {
   "data": {
-    "reorderOrder": {
-      "success": false,
-      "message": "No items were added to cart. All items are out of stock or unavailable.",
-      "orderId": 5,
-      "itemsAddedCount": 0
+    "reorderCustomerOrder": {
+      "customerOrder": {
+        "success": false,
+        "message": "No items were added to cart. All items are out of stock or unavailable.",
+        "orderId": 5,
+        "itemsAddedCount": 0
+      }
     }
   }
 }
@@ -223,9 +233,9 @@ X-STOREFRONT-KEY: <storefrontKey>
 Customer frequently reorders the same items:
 
 ```graphql
-mutation {
-  createReorderOrder(input: { orderId: 5 }) {
-    reorderOrder {
+mutation reorderCustomerOrder {
+  reorderCustomerOrder(input: { orderId: 5 }) {
+    customerOrder {
       success
       message
       itemsAddedCount
@@ -239,20 +249,24 @@ Result: 3 items (coffee, tea, sugar) added to cart in one click
 ### Check Availability Before Purchase
 
 ```graphql
-query {
-  order(id: 42) {
+query customerOrder {
+  customerOrder(id: "42") {
     id
     items {
-      productId
-      name
-      quantity
+      edges {
+        node {
+          productId
+          name
+          qtyOrdered
+        }
+      }
     }
   }
 }
 
-mutation {
-  createReorderOrder(input: { orderId: 42 }) {
-    reorderOrder {
+mutation reorderCustomerOrder {
+  reorderCustomerOrder(input: { orderId: 42 }) {
+    customerOrder {
       itemsAddedCount
     }
   }
@@ -266,13 +280,15 @@ Then proceed to checkout if `itemsAddedCount > 0`
 Customer adds new items, then reorders previous favorites:
 
 ```graphql
-mutation {
-  addToCart(input: { productId: 10, quantity: 2 }) {
-    success
+mutation addThenReorder {
+  addItemCart(input: { productId: 10, quantity: 2 }) {
+    cart {
+      success
+    }
   }
-  
-  createReorderOrder(input: { orderId: 15 }) {
-    reorderOrder {
+
+  reorderCustomerOrder(input: { orderId: 15 }) {
+    customerOrder {
       success
       itemsAddedCount
     }
@@ -319,7 +335,7 @@ Result: New items + previously ordered items in single cart
 - [Get Customer Orders](/api/graphql-api/shop/queries/get-customer-orders) — Query orders to enable reorder buttons
 - [Get Customer Order](/api/graphql-api/shop/queries/get-customer-order) — Query a specific order details
 - [Get Cart](/api/graphql-api/shop/queries/get-cart) — Check cart after reorder
-- [Add to Cart](/api/graphql-api/shop/mutations/add-to-cart) — Manual item addition
+- [Add Item to Cart](/api/graphql-api/shop/mutations/add-to-cart) — Manual item addition
 - [Cancel Customer Order](/api/graphql-api/shop/mutations/cancel-customer-order) — Cancel orders
 - [Customer Login](/api/graphql-api/shop/mutations/customer-login) — Obtain authentication token
 - [Place Order](/api/graphql-api/shop/mutations/place-order) — Checkout after reorder

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: List Return Custom Fields
+    title: List RMA Custom Fields
     query: |
       curl -X GET "https://your-domain.com/api/admin/rma/custom-fields" -H "Authorization: Bearer <token>"
     response: |
@@ -46,7 +46,7 @@ examples:
       }
 ---
 
-# List RMA custom fields
+# List RMA Custom Fields
 
 Returns the store's return custom fields. `options` is populated only for `select` / `multiselect` / `checkbox` / `radio` types. Rows come back in the standard `{ data, meta }` envelope.
 

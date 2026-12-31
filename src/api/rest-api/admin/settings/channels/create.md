@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Create Channel
+    title: Create a New Channel
     query: |
       curl -X POST "https://your-domain.com/api/admin/settings/channels" -H "Authorization: Bearer <token>" -H "Content-Type: application/json" -d '{ "code": "us", "name": "US Store", "hostname": "us.example.com", "locales": [1], "currencies": [1], "inventory_sources": [1], "default_locale_id": 1, "base_currency_id": 1, "root_category_id": 1, "description": "Our US storefront", "seo_title": "Best products", "seo_description": "Welcome to our shop" }'
     response: |
@@ -25,7 +25,7 @@ examples:
       }
 ---
 
-# Create Channel
+# Create a New Channel
 
 Send the assignments as integer-array inputs named `locales` / `currencies` / `inventory_sources` (snake_case). The create response returns the channel with its assigned `locales` / `currencies` / `inventorySources` as object arrays, the `homeSeo` block, and the per-locale `translations`.
 

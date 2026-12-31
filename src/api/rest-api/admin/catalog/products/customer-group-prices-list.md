@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-product-cgp-list
-    title: List Customer-Group (Tier) Prices
+    title: List the Customer Group Prices of a Product
     description: Lists every customer-group price row attached to the product, in the standard admin `{ data, meta }` envelope.
     query: |
       curl "https://your-domain.com/api/admin/catalog/products/1/customer-group-prices" \
@@ -27,7 +27,7 @@ examples:
       }
 ---
 
-# Product Customer-Group Prices — List
+# List the Customer Group Prices of a Product
 
 Lists every tier-price row attached to a product.
 
@@ -35,7 +35,7 @@ Lists every tier-price row attached to a product.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/catalog/products/{productId}/customer-group-prices` | GET |
+| `/api/admin/catalog/products/{product_id}/customer-group-prices` | GET |
 
 ## Response
 

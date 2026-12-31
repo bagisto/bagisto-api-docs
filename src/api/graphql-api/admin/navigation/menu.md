@@ -5,8 +5,8 @@ examples:
     title: Get Admin Menu
     description: Returns the admin sidebar as a permission-filtered nested tree. The response below is trimmed to three top-level menus; a full-access token returns the whole sidebar.
     query: |
-      query {
-        getAdminMenu {
+      query AdminMenu {
+        adminMenu {
           id
           _id
           tree
@@ -15,8 +15,8 @@ examples:
     response: |
       {
         "data": {
-          "getAdminMenu": {
-            "id": "/api/admin/admin_menus/menu",
+          "adminMenu": {
+            "id": "/api/admin/admin-menus/menu",
             "_id": "menu",
             "tree": [
               {
@@ -99,7 +99,7 @@ Returns the admin sidebar as a nested tree, filtered to what the authenticated t
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | ID! | Resource identifier in IRI form, `/api/admin/admin_menus/menu`. |
+| `id` | ID! | Resource identifier in IRI form — the generated collection path for `AdminMenu` plus the literal `menu`. See the example response. |
 | `_id` | String | The bare identifier, always the literal `menu`. |
 | `tree` | Iterable | The nested menu structure. |
 
@@ -131,7 +131,7 @@ Four details a client will otherwise get wrong:
 `apiResource` is resolved by matching the menu key against the admin API's own registered resources, so it stays correct as resources are added. It is `null` in two cases:
 
 - **Group headers** with no listing of their own — `sales`, `catalog`, `marketing`, `settings`, `sales.rma`, `settings.taxes`.
-- **Panel-only screens** with no API counterpart — `integration.tokens`, `integration.history`, `settings.push_notification`.
+- **Panel-only screens** with no API counterpart — `settings.push_notification`.
 
 Being a parent does not by itself mean `null`: `customers` has children *and* an `apiResource`, and leaf nodes such as `cms` and `configuration` carry one too.
 

@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: list-return-reasons
-    title: List Return Reasons
+    title: List Active Return Reasons for a Resolution Type
     description: List the active reasons a customer can pick when raising a return, filtered by resolution type.
     request: |
       GET /api/shop/return-reasons?resolution_type=return
@@ -19,15 +19,15 @@ examples:
       - error: 400 Bad Request
         cause: The resolution_type parameter is missing or not one of return / cancel_items
         solution: Provide a valid resolution_type — either return or cancel_items
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 401 Unauthorized
         cause: Storefront key is missing or invalid
         solution: Provide a valid X-STOREFRONT-KEY header
 ---
 
-# List Return Reasons
+# List Active Return Reasons for a Resolution Type
 
 List the active reasons a customer can pick when raising a return, filtered by the resolution type. Use a reason's `id` as the `rma_reason_id` when calling [`POST /api/shop/returns`](/api/rest-api/shop/returns/create-return).
 
@@ -72,10 +72,10 @@ The response is a plain JSON array. Each item is a reason object.
 | `200 OK` | Reasons retrieved. |
 | `400 Bad Request` | `resolution_type` is missing or invalid. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
 
 ## Related Resources
 
-- [List Returnable Items](/api/rest-api/shop/returns/list-returnable-items) — which order items are still eligible, and for how many units
-- [Raise a Return](/api/rest-api/shop/returns/create-return) — raise a return against one order item
-- [Returns Overview](/api/rest-api/shop/returns/) — the returns menu overview, including the settings that gate it
+- [List the Return-Eligible Items of One of the Customer's Orders](/api/rest-api/shop/returns/list-returnable-items) — and for how many units
+- [Raise a Return Request](/api/rest-api/shop/returns/create-return) — raise a return against one order item
+- [Returns (RMA)](/api/rest-api/shop/returns/) — the menu overview, including the settings that gate it

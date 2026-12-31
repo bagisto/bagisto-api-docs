@@ -5,13 +5,12 @@ examples:
     title: Mass Delete Search Synonyms
     description: Delete several search synonym groups in one call. Non-existent ids are silently skipped.
     query: |
-      mutation CreateAdminMarketingSearchSynonymMassDelete(
-        $input: createAdminMarketingSearchSynonymMassDeleteInput!
+      mutation MassDeleteAdminMarketingSearchSynonym(
+        $input: massDeleteAdminMarketingSearchSynonymInput!
       ) {
-        createAdminMarketingSearchSynonymMassDelete(input: $input) {
-          adminMarketingSearchSynonymMassDelete {
+        massDeleteAdminMarketingSearchSynonym(input: $input) {
+          adminMarketingSearchSynonym {
             deleted
-            skipped
             message
           }
         }
@@ -25,10 +24,9 @@ examples:
     response: |
       {
         "data": {
-          "createAdminMarketingSearchSynonymMassDelete": {
-            "adminMarketingSearchSynonymMassDelete": {
+          "massDeleteAdminMarketingSearchSynonym": {
+            "adminMarketingSearchSynonym": {
               "deleted": [12, 18],
-              "skipped": [],
               "message": "Search synonyms deleted."
             }
           }
@@ -47,15 +45,14 @@ New here? Read the [Search Synonyms overview](/api/graphql-api/admin/marketing/s
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminMarketingSearchSynonymMassDelete` | Mutation | Delete multiple search synonym groups |
+| `massDeleteAdminMarketingSearchSynonym` | Mutation | Delete multiple search synonym groups |
 
 ## Details
 
 - Requires an admin Bearer token and the `marketing.search_seo.search_synonyms.delete`
   permission.
 - Pass the numeric synonym ids in `indices`. Non-existent ids are **silently
-  skipped** (returned in `skipped`); the ids actually removed are returned in
-  `deleted`.
+  skipped**; the ids actually removed are returned in `deleted`.
 - An empty or missing `indices` list returns a `422` error.
 
 ## Input fields

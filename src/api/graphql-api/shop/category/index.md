@@ -18,7 +18,7 @@ Only active, storefront-visible categories are returned.
 
 | Operation | GraphQL field |
 |-----------|---------------|
-| [Tree Categories](/api/graphql-api/shop/queries/tree-categories) | `categoryTree` query |
+| [Tree Categories](/api/graphql-api/shop/queries/tree-categories) | `treeCategories` query |
 | [Categories](/api/graphql-api/shop/queries/categories) | `categories` query |
 | [Single Category](/api/graphql-api/shop/queries/get-category) | `category(id:)` query |
 

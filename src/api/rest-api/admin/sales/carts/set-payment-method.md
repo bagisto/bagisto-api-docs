@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-cart-set-payment-method
-    title: Set Payment Method
+    title: Select a Payment Method for the Draft Cart
     description: Save the selected payment method on the draft cart and recollect totals.
     query: |
       curl -X POST "https://your-domain.com/api/admin/carts/314/payment-methods" \
@@ -38,11 +38,11 @@ examples:
 
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
-# Set Payment Method
+# Select a Payment Method for the Draft Cart
 
 Saves the chosen payment method on the cart and recollects totals. The
 response is the full updated cart.
@@ -51,7 +51,7 @@ response is the full updated cart.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/carts/{cartId}/payment-methods` | POST |
+| `/api/admin/carts/{id}/payment-methods` | POST |
 
 ## Sequence
 
@@ -60,7 +60,7 @@ HTTP 409 with a precise message identifying the missing step.
 
 ## Note on supported methods
 
-For `POST /api/admin/orders/place/{cartId}` to succeed, the saved method must
+For `POST /api/admin/carts/{id}/place-order` to succeed, the saved method must
 be one of `cashondelivery` or `moneytransfer` (matches the admin Create-Order
 screen). This endpoint will *save* any supported method, but place-order
 returns HTTP 422 for any other choice.

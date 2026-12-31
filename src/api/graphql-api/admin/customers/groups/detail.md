@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-group-detail-gql
-    title: Customer Group Detail
+    title: Get a Customer Group
     query: |
       query AdminCustomerGroup($id: ID!) {
         adminCustomerGroup(id: $id) {
@@ -37,7 +37,7 @@ examples:
       }
 ---
 
-# Customer Group Detail (GraphQL)
+# Get a Customer Group (GraphQL)
 
 Fetches a single customer group by id, including the detail-only `customersCount` (the number of customers currently assigned to the group).
 

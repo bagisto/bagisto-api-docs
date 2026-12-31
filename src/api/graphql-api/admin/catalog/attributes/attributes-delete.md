@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-attribute-delete
-    title: Delete Attribute
+    title: Delete an Attribute
     description: Deletes a user-defined attribute and returns the deleted snapshot. Refused for system attributes and attributes still attached to families.
     query: |
       mutation DeleteAttribute($input: deleteAdminAttributeInput!) {
@@ -38,7 +38,7 @@ examples:
       }
 ---
 
-# Catalog Attribute — Delete (GraphQL)
+# Delete an Attribute (GraphQL)
 
 Deletes a user-defined attribute. `id` is the attribute IRI (`/api/admin/catalog/attributes/{id}`). The mutation returns a snapshot of the deleted attribute.
 
@@ -54,4 +54,4 @@ Each failure returns an `errors[]` entry:
 | Attribute is referenced by one or more attribute families | `Attribute is part of one or more attribute families (group IDs: 12, 20, 28). Remove it from those families first.` — the message names the blocking group ids |
 | Unknown id | `Attribute not found.` |
 
-For bulk deletion, use [`createAdminAttributeMassDelete`](/api/graphql-api/admin/catalog/attributes/attributes-mass-delete).
+For bulk deletion, use [`massDeleteAdminAttribute`](/api/graphql-api/admin/catalog/attributes/attributes-mass-delete).

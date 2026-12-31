@@ -42,7 +42,7 @@ A rule has three parts: **who it applies to**, **when it applies**, and **what i
 | [Update](/api/graphql-api/admin/marketing/promotions/cart-rules-update) | `updateAdminMarketingCartRule` mutation |
 | [Copy](/api/graphql-api/admin/marketing/promotions/cart-rules-copy) | `copyAdminMarketingCartRule` mutation |
 | [Delete](/api/graphql-api/admin/marketing/promotions/cart-rules-delete) | `deleteAdminMarketingCartRule` mutation |
-| [Mass Delete](/api/graphql-api/admin/marketing/promotions/cart-rules-mass-delete) | `createAdminMarketingCartRuleMassDelete` mutation |
+| [Mass Delete](/api/graphql-api/admin/marketing/promotions/cart-rules-mass-delete) | `massDeleteAdminMarketingCartRule` mutation |
 
 `conditions`, `channels`, and `customerGroups` resolve only on the **detail** query — they are `null` on list rows (`couponCode` is present on both).
 

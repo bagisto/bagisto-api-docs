@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-return-detail-gql
-    title: Return Detail
+    title: Get One RMA Request
     description: Full detail of a single return request — the returned item, images, status, order/customer context, whether it can be reopened, and the status transitions the admin may set next.
     query: |
       query AdminReturn($id: ID!) {
@@ -65,8 +65,8 @@ examples:
             "images": [
               {
                 "id": 5,
-                "path": "rma/12/damage-front.png",
-                "url": "https://example.com/storage/rma/12/damage-front.png"
+                "path": "rmas/12/images/damage-front.png",
+                "url": "https://example.com/api/admin/rma/requests/images/5"
               }
             ],
             "availableStatuses": [
@@ -81,7 +81,7 @@ examples:
       }
 ---
 
-# Return Detail (GraphQL)
+# Get One RMA Request (GraphQL)
 
 Returns a single RMA request by IRI, with the returned item, proof images, status, order/customer context, the `canReopen` flag, and the `availableStatuses` transitions the admin may set next.
 

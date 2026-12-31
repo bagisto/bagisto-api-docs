@@ -50,15 +50,18 @@ examples:
         cause: Missing or invalid customer Bearer token
         solution: Log in and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: The request does not exist or is not owned by the authenticated customer
+        cause: The request does not exist
         solution: Only request IDs belonging to the logged-in customer can be viewed
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # View GDPR Request
 
 ## About
 
-The `gdprRequest` query returns a single GDPR data request **owned by the authenticated customer**. If the request does not exist or belongs to a different customer, the query returns a not-found error — a customer can only view their own requests.
+The `gdprRequest` query returns a single GDPR data request **owned by the authenticated customer**. If the request belongs to a different customer, the query is refused with `You are not authorized to access this resource.`; if it does not exist, the query returns a not-found error. A customer can only view their own requests.
 
 ## Authentication
 

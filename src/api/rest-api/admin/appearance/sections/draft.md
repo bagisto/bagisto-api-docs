@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Stage Edits
+    title: Stage Edits for a Section
     query: |
       curl -X POST "https://your-domain.com/api/admin/appearance/sections/15/draft?locale=en" \
         -H "Authorization: Bearer <token>" \
@@ -18,7 +18,7 @@ examples:
       }
 ---
 
-# Stage Edits
+# Stage Edits for a Section
 
 Holds a section's content as an unpublished draft for one locale. The storefront keeps drawing the published content until [Publish](/api/rest-api/admin/appearance/sections/publish) promotes it, and [Preview](/api/rest-api/admin/appearance/sections/preview) shows what it would look like meanwhile.
 

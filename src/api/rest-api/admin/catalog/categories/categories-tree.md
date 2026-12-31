@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-categories-tree
-    title: Category Tree (Nested)
+    title: Get the Category Tree
     description: Full nested category tree. Returns a JSON array of root nodes, each carrying its full subtree under `children`. Supports optional locale, status, and rootId filters.
     query: |
       curl -X GET "https://your-domain.com/api/admin/catalog/categories/tree?locale=en&status=1" \
@@ -58,11 +58,11 @@ examples:
     commonErrors:
       - error: Unauthorized (401)
         cause: Missing, invalid, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
-# Catalog Categories — Tree (Nested)
+# Get the Category Tree
 
 Returns the full nested category hierarchy for the admin **Catalog → Categories**
 tree view. Each node carries the same scalar fields as the flat listing plus a

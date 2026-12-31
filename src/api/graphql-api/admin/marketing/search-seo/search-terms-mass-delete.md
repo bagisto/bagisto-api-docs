@@ -5,13 +5,12 @@ examples:
     title: Mass Delete Search Terms
     description: Delete several search terms in one call. Non-existent ids are silently skipped.
     query: |
-      mutation CreateAdminMarketingSearchTermMassDelete(
-        $input: createAdminMarketingSearchTermMassDeleteInput!
+      mutation MassDeleteAdminMarketingSearchTerm(
+        $input: massDeleteAdminMarketingSearchTermInput!
       ) {
-        createAdminMarketingSearchTermMassDelete(input: $input) {
-          adminMarketingSearchTermMassDelete {
+        massDeleteAdminMarketingSearchTerm(input: $input) {
+          adminMarketingSearchTerm {
             deleted
-            skipped
             message
           }
         }
@@ -25,10 +24,9 @@ examples:
     response: |
       {
         "data": {
-          "createAdminMarketingSearchTermMassDelete": {
-            "adminMarketingSearchTermMassDelete": {
+          "massDeleteAdminMarketingSearchTerm": {
+            "adminMarketingSearchTerm": {
               "deleted": [106, 112],
-              "skipped": [],
               "message": "Search terms deleted."
             }
           }
@@ -47,15 +45,14 @@ New here? Read the [Search Terms overview](/api/graphql-api/admin/marketing/sear
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminMarketingSearchTermMassDelete` | Mutation | Delete multiple search terms |
+| `massDeleteAdminMarketingSearchTerm` | Mutation | Delete multiple search terms |
 
 ## Details
 
 - Requires an admin Bearer token and the `marketing.search_seo.search_terms.delete`
   permission.
 - Pass the numeric term ids in `indices`. Non-existent ids are **silently
-  skipped** (returned in `skipped`); the ids actually removed are returned in
-  `deleted`.
+  skipped**; the ids actually removed are returned in `deleted`.
 - An empty or missing `indices` list returns a `422` error.
 
 ## Input fields

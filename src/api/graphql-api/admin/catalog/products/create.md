@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-product-create-simple
-    title: Create — Simple
+    title: Create a Simple Product
     description: Step-1 create for a simple product. Only sku, attributeFamilyId and type are submitted; everything else is added later via the Update mutation.
     query: |
       mutation CreateCatalogProduct($input: createAdminCatalogProductInput!) {
@@ -39,7 +39,7 @@ examples:
         }
       }
   - id: admin-catalog-product-create-virtual
-    title: Create — Virtual
+    title: Create a Virtual Product
     description: Step-1 create for a virtual (non-shippable) product. Same minimal input as a simple product.
     query: |
       mutation CreateCatalogProduct($input: createAdminCatalogProductInput!) {
@@ -76,7 +76,7 @@ examples:
         }
       }
   - id: admin-catalog-product-create-downloadable
-    title: Create — Downloadable
+    title: Create a Downloadable Product
     description: Step-1 create for a downloadable product. The download links and samples are configured later via the Update mutation.
     query: |
       mutation CreateCatalogProduct($input: createAdminCatalogProductInput!) {
@@ -113,7 +113,7 @@ examples:
         }
       }
   - id: admin-catalog-product-create-grouped
-    title: Create — Grouped
+    title: Create a Grouped Product
     description: Step-1 create for a grouped product. The associated/linked products are added later via the Update mutation.
     query: |
       mutation CreateCatalogProduct($input: createAdminCatalogProductInput!) {
@@ -150,7 +150,7 @@ examples:
         }
       }
   - id: admin-catalog-product-create-bundle
-    title: Create — Bundle
+    title: Create a Bundle Product
     description: Step-1 create for a bundle product. The bundle option groups are configured later via the Update mutation.
     query: |
       mutation CreateCatalogProduct($input: createAdminCatalogProductInput!) {
@@ -187,7 +187,7 @@ examples:
         }
       }
   - id: admin-catalog-product-create-configurable
-    title: Create — Configurable
+    title: Create a Configurable Product
     description: Step-1 create for a configurable product. superAttributes is REQUIRED — a map of attribute code (or id) to a list of option ids. The store generates the cartesian product of variants from these options.
     query: |
       mutation CreateCatalogProduct($input: createAdminCatalogProductInput!) {
@@ -228,7 +228,7 @@ examples:
         }
       }
   - id: admin-catalog-product-create-booking
-    title: Create — Booking
+    title: Create a Booking Product
     description: Step-1 create for a booking product. The booking sub-type (default / appointment / event / rental / table) and its slots/tickets are configured later via the Update mutation.
     query: |
       mutation CreateCatalogProduct($input: createAdminCatalogProductInput!) {
@@ -266,7 +266,7 @@ examples:
       }
 ---
 
-# Catalog Product — Create
+# Create a Catalog Product (GraphQL)
 
 Equivalent to [`POST /api/admin/catalog/products`](/api/rest-api/admin/catalog/products/create).
 

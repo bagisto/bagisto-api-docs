@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-update-gql
-    title: Update Customer
+    title: Update a Customer
     description: Partial update — send only the fields you change.
     query: |
       mutation UpdateAdminCustomer($input: updateAdminCustomerInput!) {
@@ -64,9 +64,9 @@ examples:
       }
 ---
 
-# Update Customer (GraphQL)
+# Update a Customer (GraphQL)
 
-Updates a customer. The update is partial — send only the fields you want to change. Pass `password` to re-hash it.
+Updates a customer. The update is partial — send only the fields you want to change. Pass `password` to re-hash it. `subscribedToNewsLetter` (`true` or `false`) changes the customer's newsletter subscription.
 
 Permission: `customers.customers.edit`. The response carries the updated scalars and the nested `group` object.
 

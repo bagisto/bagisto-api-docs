@@ -5,9 +5,9 @@ examples:
     title: Cancel Order
     description: Cancel every cancellable item on an order. Returns the updated order summary.
     query: |
-      mutation CancelOrder($input: createAdminCancelOrderInput!) {
-        createAdminCancelOrder(input: $input) {
-          adminCancelOrder {
+      mutation CancelOrder($input: cancelAdminOrderInput!) {
+        cancelAdminOrder(input: $input) {
+          adminOrder {
             id
             orderId
             incrementId
@@ -28,9 +28,9 @@ examples:
     response: |
       {
         "data": {
-          "createAdminCancelOrder": {
-            "adminCancelOrder": {
-              "id": "/api/admin/admin_cancel_orders/2392",
+          "cancelAdminOrder": {
+            "adminOrder": {
+              "id": "/api/admin/admin-cancel-orders/2392",
               "orderId": 2392,
               "incrementId": "2392",
               "status": "canceled",
@@ -64,7 +64,7 @@ order after cancelling.
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminCancelOrder` | Mutation | Cancel an order |
+| `cancelAdminOrder` | Mutation | Cancel an order |
 
 ## Errors
 

@@ -5,13 +5,12 @@ examples:
     title: Mass Delete URL Rewrites
     description: Delete several URL rewrites in one call. Non-existent ids are silently skipped.
     query: |
-      mutation CreateAdminMarketingUrlRewriteMassDelete(
-        $input: createAdminMarketingUrlRewriteMassDeleteInput!
+      mutation MassDeleteAdminMarketingUrlRewrite(
+        $input: massDeleteAdminMarketingUrlRewriteInput!
       ) {
-        createAdminMarketingUrlRewriteMassDelete(input: $input) {
-          adminMarketingUrlRewriteMassDelete {
+        massDeleteAdminMarketingUrlRewrite(input: $input) {
+          adminMarketingUrlRewrite {
             deleted
-            skipped
             message
           }
         }
@@ -25,10 +24,9 @@ examples:
     response: |
       {
         "data": {
-          "createAdminMarketingUrlRewriteMassDelete": {
-            "adminMarketingUrlRewriteMassDelete": {
+          "massDeleteAdminMarketingUrlRewrite": {
+            "adminMarketingUrlRewrite": {
               "deleted": [118, 119],
-              "skipped": [],
               "message": "URL rewrites deleted."
             }
           }
@@ -47,15 +45,14 @@ New here? Read the [URL Rewrites overview](/api/graphql-api/admin/marketing/sear
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminMarketingUrlRewriteMassDelete` | Mutation | Delete multiple URL rewrites |
+| `massDeleteAdminMarketingUrlRewrite` | Mutation | Delete multiple URL rewrites |
 
 ## Details
 
 - Requires an admin Bearer token and the `marketing.search_seo.url_rewrites.delete`
   permission.
 - Pass the numeric rewrite ids in `indices`. Non-existent ids are **silently
-  skipped** (returned in `skipped`); the ids actually removed are returned in
-  `deleted`.
+  skipped**; the ids actually removed are returned in `deleted`.
 - An empty or missing `indices` list returns a `422` error.
 
 ## Input fields

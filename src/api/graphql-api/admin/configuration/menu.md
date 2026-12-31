@@ -11,7 +11,7 @@ examples:
         $channel: String
         $locale: String
       ) {
-        menuAdminConfigurationMenu(
+        adminConfigurationMenu(
           slug: $slug
           include_values: $include_values
           channel: $channel
@@ -31,7 +31,7 @@ examples:
     response: |
       {
         "data": {
-          "menuAdminConfigurationMenu": {
+          "adminConfigurationMenu": {
             "slug": "sales.order_settings",
             "tree": [
               {
@@ -94,7 +94,7 @@ examples:
         $channel: String
         $locale: String
       ) {
-        menuAdminConfigurationMenu(
+        adminConfigurationMenu(
           slug: $slug
           include_values: $include_values
           channel: $channel
@@ -114,7 +114,7 @@ examples:
     response: |
       {
         "data": {
-          "menuAdminConfigurationMenu": {
+          "adminConfigurationMenu": {
             "slug": "sales.order_settings.reorder",
             "tree": [
               {
@@ -162,9 +162,9 @@ examples:
       }
 ---
 
-# Configuration Menu (GraphQL)
+# Get the Configuration Menu (GraphQL)
 
-Query field: **`menuAdminConfigurationMenu`**.
+Query field: **`adminConfigurationMenu`**.
 
 This is the **discovery** operation — it returns the configuration schema tree
 (Section → Group → Field group → Field). Call it first to learn which fields a

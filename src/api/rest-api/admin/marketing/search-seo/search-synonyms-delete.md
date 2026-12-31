@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: delete
-    title: Delete Search Synonym
+    title: Delete a Search Synonym
     description: Delete a search-synonym group by id.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/marketing/search-synonyms/19" \
@@ -16,7 +16,7 @@ examples:
       }
 ---
 
-# Delete Search Synonym
+# Delete a Search Synonym
 
 Deletes a search-synonym group — the **Delete** row action on the admin
 **Marketing → Search & SEO → Search Synonyms** screen.

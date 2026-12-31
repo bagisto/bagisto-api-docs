@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: revoke-gdpr-request
-    title: Revoke a GDPR Request
+    title: Revoke a GDPR Data Request
     description: Withdraw a pending or processing GDPR data request owned by the authenticated customer.
     request: |
       POST /api/shop/gdpr-requests/12/revoke
@@ -16,10 +16,10 @@ examples:
         "status": "revoked",
         "message": "Please delete my account data.",
         "email": "jane@example.com",
-        "revokedAt": "2026-06-25T11:05:00.000000Z",
+        "revokedAt": "2026-06-25 11:05:00",
         "createdAt": "2026-06-25T10:30:00.000000Z",
         "updatedAt": "2026-06-25T11:05:00.000000Z",
-        "successMessage": "Your GDPR data request has been revoked successfully.",
+        "successMessage": null,
         "customer": "/api/shop/customers/7"
       }
     commonErrors:
@@ -30,16 +30,19 @@ examples:
         cause: The request is not in a pending or processing state
         solution: Only pending or processing requests can be revoked
       - error: 404 Not Found
-        cause: The request does not exist or is not owned by the authenticated customer
+        cause: The request does not exist
         solution: Only request IDs belonging to the logged-in customer can be revoked
       - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
 ---
 
-# Revoke a GDPR Request
+# Revoke a GDPR Data Request
 
-Withdraw a GDPR data request the customer raised earlier. Revoking sets the request's status to `revoked` and stamps `revokedAt`. A request can only be revoked while it is still `pending` or `processing` — once it has been declined or approved it can no longer be revoked. The response carries a one-time `successMessage`.
+Withdraw a GDPR data request the customer raised earlier. Revoking sets the request's status to `revoked` and stamps `revokedAt`. A request can only be revoked while it is still `pending` or `processing` — once it has been declined or approved it can no longer be revoked. The revoked request is returned in full.
 
 ## Endpoint
 
@@ -47,7 +50,7 @@ Withdraw a GDPR data request the customer raised earlier. Revoking sets the requ
 POST /api/shop/gdpr-requests/{id}/revoke
 ```
 
-Send an empty request body.
+Send an empty JSON body (`{}`).
 
 ## Authentication
 
@@ -80,11 +83,11 @@ If GDPR data requests are disabled in the store's admin configuration, the endpo
 | `status` | string | Request status — `revoked` after a successful revoke. |
 | `message` | string | The message supplied in the request. |
 | `email` | string | Email address tied to the request. |
-| `revokedAt` | string | ISO 8601 timestamp when the request was revoked. |
+| `revokedAt` | string | Timestamp of the revocation, as a plain date-time rather than the ISO 8601 form the other two use. |
 | `createdAt` | string | ISO 8601 creation timestamp. |
 | `updatedAt` | string | ISO 8601 last update timestamp. |
-| `successMessage` | string | Confirmation message — present on create / revoke / delete results. |
-| `customer` | string | Path of the owning customer, e.g. `/api/shop/customers/7`. Not a nested object. |
+| `successMessage` | string | Confirmation message, `null` when the store returns none. |
+| `customer` | string | IRI of the owning customer — a path string, not a nested object. |
 
 ## Status Codes
 
@@ -93,12 +96,13 @@ If GDPR data requests are disabled in the store's admin configuration, the endpo
 | `200 OK` | Request revoked. |
 | `400 Bad Request` | GDPR is disabled in the store's admin configuration. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
-| `404 Not Found` | The request does not exist or is not owned by the customer. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
+| `404 Not Found` | The request does not exist. |
+| `403 Forbidden` | The request belongs to another customer. |
 | `422 Unprocessable Entity` | The request is not in a `pending` or `processing` state. |
 
 ## Related Resources
 
-- [Raise a GDPR Request](/api/rest-api/shop/gdpr-requests/create-gdpr-request) — raise a delete or update request
-- [Delete a GDPR Request](/api/rest-api/shop/gdpr-requests/delete-gdpr-request) — remove the request record
-- [GDPR Requests Overview](/api/rest-api/shop/gdpr-requests/) — the GDPR menu overview, including the setting that gates it
+- [Raise a GDPR Data Request](/api/rest-api/shop/gdpr-requests/create-gdpr-request) — raise a delete or update request
+- [Delete a GDPR Data Request](/api/rest-api/shop/gdpr-requests/delete-gdpr-request) — remove the request record
+- [GDPR Data Requests](/api/rest-api/shop/gdpr-requests/) — the menu overview, including the setting that gates it

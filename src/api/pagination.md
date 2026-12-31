@@ -2,7 +2,7 @@
 
 How to page through list endpoints. The mechanics are the same across every Shop list, so endpoint pages don't repeat them. The two transports page differently — REST uses offset, GraphQL uses cursors.
 
-## REST — offset (`page` + `per_page`)
+## REST — Offset (`page` + `per_page`)
 
 ```
 GET /api/shop/products?page=2&per_page=20
@@ -46,7 +46,7 @@ X-Total-Pages: 69
 ]
 ```
 
-## GraphQL — cursor (`first` + `after`)
+## GraphQL — Cursor (`first` + `after`)
 
 ```graphql
 query {
@@ -66,10 +66,12 @@ query {
 }
 ```
 
-| Argument | Meaning |
-|----------|---------|
-| `first` | Page size (equivalent to `per_page`) |
-| `after` | Cursor to start after — pass the previous page's `pageInfo.endCursor` |
+| Argument | Meaning | Range |
+|----------|---------|-------|
+| `first` | Page size (the equivalent of `per_page`) | **1–50** |
+| `after` | Cursor to start after — pass the previous page's `pageInfo.endCursor` | — |
+
+`first` is capped at 50 on every list, the same ceiling REST applies to `per_page`. Asking for more does not page further; walk the cursors instead.
 
 Response — each edge carries a `cursor`, and `pageInfo` tells you how to continue:
 

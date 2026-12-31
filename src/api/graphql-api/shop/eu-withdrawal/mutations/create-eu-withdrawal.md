@@ -70,8 +70,11 @@ examples:
         cause: The orderId field is missing
         solution: Provide the numeric ID of one of your own orders
       - error: NOT_FOUND
-        cause: The order is not the customer's, or the channel does not have EU withdrawal enabled
-        solution: File only against your own orders, and confirm the order's channel has EU withdrawal enabled — a disabled channel returns this same message
+        cause: The order does not exist, or the channel does not have EU withdrawal enabled
+        solution: File only against an existing order, and confirm the order's channel has EU withdrawal enabled — a disabled channel returns this same message
+      - error: You are not authorized to access this resource.
+        cause: The order belongs to another customer
+        solution: Use an id from this customer's own order list
       - error: UNAUTHENTICATED
         cause: Missing or invalid customer Bearer token
         solution: Log in and provide a valid customer authentication token

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 ---
 
-# Resend EU Withdrawal Confirmation
+# Resend the Durable-Medium Confirmation Email
 
 Re-sends the durable-medium confirmation email for a declaration in its own locale and refreshes `confirmationSentAt`. Use this when the original acknowledgement bounced or the customer requests another copy. The request body is empty.
 

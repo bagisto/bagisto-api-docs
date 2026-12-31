@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-category-detail
-    title: Category Detail (with all translations)
+    title: Get a Category
     description: Single category record including the full translations array (all locales present in the DB) and the list of filterable attribute IDs.
     query: |
       curl -X GET "https://your-domain.com/api/admin/catalog/categories/7" \
@@ -55,11 +55,11 @@ examples:
 
       - error: Unauthorized (401)
         cause: Missing, invalid, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
-# Catalog Category — Detail
+# Get a Category
 
 Returns a single category record by ID, including the **full translations array**
 (every locale present in the database) and the list of **filterable attribute IDs**
@@ -67,6 +67,8 @@ configured for the category.
 
 This is the read endpoint to call when an admin needs the complete metadata for
 a category — e.g. when opening the edit form in the Catalog → Categories UI.
+
+Reading one category needs `catalog.categories.edit`, because core opens a category only on its edit screen.
 
 ## Endpoint
 

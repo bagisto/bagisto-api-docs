@@ -237,7 +237,7 @@ This mutation returns the updated cart — select `itemsCount`, `grandTotal`,
 auto-generated IRI field is `null` and selecting it errors out the whole payload.
 The same applies to every cart-write mutation.
 
-**Prerequisites** — The example uses an illustrative cart id. Admin cart endpoints only operate on **draft carts** (`is_active=0`) — storefront carts are rejected by the admin cart guard. Create a draft cart first with the [`createAdminDraftCart`](../../customers/create-draft-cart.md) mutation and use the returned `cartId`.
+**Prerequisites** — The example uses an illustrative cart id. Admin cart endpoints only operate on **draft carts** (`is_active=0`) — storefront carts are rejected by the admin cart guard. Create a draft cart first with the [`createAdminCart`](../../customers/create-draft-cart.md) mutation and use the returned `cartId`.
 
 ## Operation
 

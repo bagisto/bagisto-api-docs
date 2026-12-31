@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-attribute-update
-    title: Update Attribute
+    title: Update an Attribute
     description: Update an attribute. The `code` field cannot be changed. Changing `type` is refused when product attribute values exist. If `options` is supplied, the full set is replaced — existing options keyed by `id` are updated, omitted ids are deleted, and entries without an `id` are inserted.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/catalog/attributes/50" \
@@ -40,10 +40,10 @@ examples:
         solution: Verify the id via the listing endpoint
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
-# Catalog Attribute — Update
+# Update an Attribute
 
 Updates an existing attribute. Mirrors **Catalog → Attributes → Edit** in the
 Bagisto admin panel.

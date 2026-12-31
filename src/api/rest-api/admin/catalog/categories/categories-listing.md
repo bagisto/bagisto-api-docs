@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-categories-list
-    title: List Catalog Categories (Datagrid)
+    title: List Categories
     description: Paginated, filterable, sortable category list mirroring the Bagisto admin Catalog → Categories datagrid. Returns the standard `{ data, meta }` envelope.
     query: |
       curl -X GET "https://your-domain.com/api/admin/catalog/categories?per_page=10&page=1&status=1&sort=name-asc" \
@@ -44,11 +44,11 @@ examples:
     commonErrors:
       - error: Unauthorized (401)
         cause: Missing, invalid, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
-# Catalog Categories — Datagrid Listing
+# List Categories
 
 Paginated, filterable, and sortable category list that mirrors the Bagisto admin
 **Catalog → Categories** datagrid 1:1. This is the authoritative category-management

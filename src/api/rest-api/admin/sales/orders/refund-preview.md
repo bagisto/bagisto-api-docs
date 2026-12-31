@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-refund-preview
-    title: Refund Preview
+    title: Preview Refund Totals Without Saving
     description: Computes refund totals (subtotal, discount, tax, shipping, grandTotal) for a hypothetical refund body without saving anything. Same body as Create Refund.
     query: |
       curl -X POST "https://your-domain.com/api/admin/orders/2392/refunds/preview" \
@@ -39,18 +39,21 @@ examples:
         "formattedGrandTotal": "$32.99"
       }
     commonErrors:
-      - error: Closed / Fraud / No permission / Nothing to refund (422)
+      - error: Closed / Fraud / Nothing to refund (422)
         cause: Same eligibility gates as Create Refund
         solution: See the Create Refund page for the full list
+      - error: No permission (403)
+        cause: Admin's role lacks the refund permission
+        solution: Grant the role the refund permission
       - error: Not Found (404)
         cause: Unknown order ID
         solution: Verify the order ID
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
-# Refund Preview
+# Preview Refund Totals Without Saving
 
 Computes the refund totals (subtotal, discount, tax, shipping, grandTotal, plus
 pre-formatted variants) for a hypothetical refund body **without saving
@@ -61,8 +64,8 @@ anything**. Same request body as Create Refund — useful for live-updating the
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/orders/{orderId}/refunds/preview` | POST |
+| `/api/admin/orders/{order_id}/refunds/preview` | POST |
 
 Eligibility gates fire here too — if the order cannot be refunded at all
-(closed / fraud / no permission / nothing-to-refund), preview rejects with the
-same 422 messages as Create Refund.
+(closed / fraud / nothing-to-refund), preview rejects with the same 422 messages
+as Create Refund. A role without the refund permission is refused with 403.

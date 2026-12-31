@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-attribute-detail
-    title: Attribute Detail (with translations and options)
+    title: Get an Attribute
     description: Single attribute record including all locale translations and — for select/multiselect/checkbox types — all options, each with their own locale translations.
     query: |
       curl -X GET "https://your-domain.com/api/admin/catalog/attributes/12" \
@@ -71,11 +71,11 @@ examples:
 
       - error: Unauthorized (401)
         cause: Missing, invalid, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
-# Catalog Attribute — Detail
+# Get an Attribute
 
 Returns a single attribute record by ID, including the **full translations array**
 (every locale present in the database) and — for `select`, `multiselect`, and

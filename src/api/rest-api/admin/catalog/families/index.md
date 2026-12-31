@@ -34,4 +34,4 @@ A family **cannot be deleted** if it is the **default** family, which backs ever
 | [Update family](/api/rest-api/admin/catalog/families/families-update) | `PUT /api/admin/catalog/families/{id}` |
 | [Delete family](/api/rest-api/admin/catalog/families/families-delete) | `DELETE /api/admin/catalog/families/{id}` |
 
-Reads require `catalog.families.view`; writes require the matching `catalog.families.create` / `.edit` / `.delete` permission.
+Reads require `catalog.families`; writes require the matching `catalog.families.create` / `.edit` / `.delete` permission.

@@ -3,16 +3,14 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Delete RMA rule
+    title: Delete an RMA Rule
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/rma/rules/3" -H "Authorization: Bearer <token>"
     response: |
-      {
-        "message": "RMA rule deleted successfully."
-      }
+      HTTP/1.1 204 No Content
 ---
 
-# Delete RMA rule
+# Delete an RMA Rule
 
 Deletes a RMA rule by its numeric id. Permission: `sales.rma.rules.delete`.
 
@@ -22,4 +20,4 @@ Deletes a RMA rule by its numeric id. Permission: `sales.rma.rules.delete`.
 DELETE /api/admin/rma/rules/{id}
 ```
 
-Returns `200` with a confirmation message.
+Returns `204 No Content` with an empty body — the status is the confirmation.

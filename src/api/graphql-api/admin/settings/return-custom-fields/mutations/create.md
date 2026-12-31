@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gql
-    title: Create RMA custom field
+    title: Create an RMA Custom Field
     query: |
       mutation CreateAdminRmaCustomField($input: createAdminRmaCustomFieldInput!) {
         createAdminRmaCustomField(input: $input) {
@@ -16,11 +16,7 @@ examples:
             position
             inputValidation
             status
-            options {
-              id
-              name
-              value
-            }
+            options
             message
             createdAt
             updatedAt
@@ -83,7 +79,7 @@ examples:
       }
 ---
 
-# Create RMA custom field
+# Create an RMA Custom Field
 
 Creates a new RMA custom field. Permission: `sales.rma.custom-fields.create`.
 
@@ -107,3 +103,7 @@ Input fields are camelCase.
 | `position` | integer | No | Sort order. |
 | `input_validation` | string | No | Validation rule name. |
 | `status` | integer | No | `1` active / `0` inactive (default `1`). |
+
+On the way back, `options` is typed **`Iterable`** — a JSON scalar. Select it as a **bare
+field**; `options { id name value }` is a schema error. The returned array carries `id`, `name`
+and `value` per entry, as [Get an RMA Custom Field](../queries/get) sets out.

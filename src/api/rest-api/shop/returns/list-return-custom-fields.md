@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: list-return-custom-fields
-    title: List Return Custom Fields
+    title: List the Active Custom Fields of the Return Form
     description: List the active custom fields the storefront return form asks the shopper to fill in.
     request: |
       GET /api/shop/return-custom-fields
@@ -36,15 +36,15 @@ examples:
         }
       ]
     commonErrors:
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 401 Unauthorized
         cause: Storefront key is missing or invalid
         solution: Provide a valid X-STOREFRONT-KEY header
 ---
 
-# List Return Custom Fields
+# List the Active Custom Fields of the Return Form
 
 List the active custom fields the store asks the shopper to fill in while raising a return — the same additional questions the storefront return form renders. Answer them with `custom_attributes` when calling [`POST /api/shop/returns`](/api/rest-api/shop/returns/create-return), keyed by each field's `id`.
 
@@ -111,11 +111,11 @@ A required field left unanswered rejects the whole return with `400 Bad Request`
 |--------|---------|
 | `200 OK` | Custom fields retrieved. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
 
 ## Related Resources
 
-- [Raise a Return](/api/rest-api/shop/returns/create-return) — send the answers as `custom_attributes`
-- [List Return Reasons](/api/rest-api/shop/returns/list-return-reasons) — the reason ids to choose from
-- [List Returnable Items](/api/rest-api/shop/returns/list-returnable-items) — which order items are still eligible, and for how many units
-- [Returns Overview](/api/rest-api/shop/returns/) — the returns menu overview, including the settings that gate it
+- [Raise a Return Request](/api/rest-api/shop/returns/create-return) — send the answers as `custom_attributes`
+- [List Active Return Reasons for a Resolution Type](/api/rest-api/shop/returns/list-return-reasons) — the reason ids to choose from
+- [List the Return-Eligible Items of One of the Customer's Orders](/api/rest-api/shop/returns/list-returnable-items) — and for how many units
+- [Returns (RMA)](/api/rest-api/shop/returns/) — the menu overview, including the settings that gate it

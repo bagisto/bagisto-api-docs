@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-family-detail
-    title: Attribute Family Detail (with attribute groups and attributes)
+    title: Get an Attribute Family
     description: Single attribute family record including all attribute groups and — within each group — all associated attributes with their pivot position. Use this to populate the edit form in Catalog → Attribute Families.
     query: |
       curl -X GET "https://your-domain.com/api/admin/catalog/families/1" \
@@ -51,11 +51,11 @@ examples:
 
       - error: Unauthorized (401)
         cause: Missing, invalid, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
-# Catalog Attribute Family — Detail
+# Get an Attribute Family
 
 Returns a single attribute family record by ID, including all **attribute groups**
 and — within each group — all **attributes** associated via the

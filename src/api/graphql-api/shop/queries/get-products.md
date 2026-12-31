@@ -30,8 +30,8 @@ examples:
                   "id": "/api/shop/products/1",
                   "name": "Coastal Breeze Men's Blue Zipper Hoodie",
                   "sku": "COASTALBREEZEMENSHOODIE",
-                  "isInWishlist": "1",
-                  "isInCompare": "0"
+                  "isInWishlist": 1,
+                  "isInCompare": 0
                 }
               },
               {
@@ -39,8 +39,8 @@ examples:
                   "id": "/api/shop/products/22",
                   "name": "Acme Drawstring Bag",
                   "sku": "ACME-DRAWBAG-001",
-                  "isInWishlist": "0",
-                  "isInCompare": "1"
+                  "isInWishlist": 0,
+                  "isInCompare": 1
                 }
               },
               {
@@ -48,8 +48,8 @@ examples:
                   "id": "/api/shop/products/92",
                   "name": "Bagisto Sticker",
                   "sku": "bagisto-sticker",
-                  "isInWishlist": "0",
-                  "isInCompare": "0"
+                  "isInWishlist": 0,
+                  "isInCompare": 0
                 }
               }
             ]
@@ -96,17 +96,17 @@ examples:
                   "id": "/api/shop/products/1",
                   "name": "Coastal Breeze Men's Blue Zipper Hoodie",
                   "sku": "COASTALBREEZEMENSHOODIE",
-                  "price": "100",
+                  "price": 100,
                   "formattedPrice": "$100.00",
                   "specialPrice": null,
                   "formattedSpecialPrice": null,
-                  "minimumPrice": "100",
+                  "minimumPrice": 100,
                   "formattedMinimumPrice": "$100.00",
-                  "maximumPrice": "100",
+                  "maximumPrice": 100,
                   "formattedMaximumPrice": "$100.00",
-                  "regularMinimumPrice": "100",
+                  "regularMinimumPrice": 100,
                   "formattedRegularMinimumPrice": "$100.00",
-                  "regularMaximumPrice": "100",
+                  "regularMaximumPrice": 100,
                   "formattedRegularMaximumPrice": "$100.00"
                 }
               },
@@ -115,17 +115,17 @@ examples:
                   "id": "/api/shop/products/22",
                   "name": "Acme Drawstring Bag",
                   "sku": "ACME-DRAWBAG-001",
-                  "price": "3000",
+                  "price": 3000,
                   "formattedPrice": "$3,000.00",
-                  "specialPrice": "2700",
+                  "specialPrice": 2700,
                   "formattedSpecialPrice": "$2,700.00",
-                  "minimumPrice": "2700",
+                  "minimumPrice": 2700,
                   "formattedMinimumPrice": "$2,700.00",
-                  "maximumPrice": "2700",
+                  "maximumPrice": 2700,
                   "formattedMaximumPrice": "$2,700.00",
-                  "regularMinimumPrice": "3000",
+                  "regularMinimumPrice": 3000,
                   "formattedRegularMinimumPrice": "$3,000.00",
-                  "regularMaximumPrice": "3000",
+                  "regularMaximumPrice": 3000,
                   "formattedRegularMaximumPrice": "$3,000.00"
                 }
               },
@@ -134,17 +134,17 @@ examples:
                   "id": "/api/shop/products/92",
                   "name": "Bagisto Sticker",
                   "sku": "bagisto-sticker",
-                  "price": "10",
+                  "price": 10,
                   "formattedPrice": "$10.00",
-                  "specialPrice": "8",
+                  "specialPrice": 8,
                   "formattedSpecialPrice": "$8.00",
-                  "minimumPrice": "8",
+                  "minimumPrice": 8,
                   "formattedMinimumPrice": "$8.00",
-                  "maximumPrice": "8",
+                  "maximumPrice": 8,
                   "formattedMaximumPrice": "$8.00",
-                  "regularMinimumPrice": "10",
+                  "regularMinimumPrice": 10,
                   "formattedRegularMinimumPrice": "$10.00",
-                  "regularMaximumPrice": "10",
+                  "regularMaximumPrice": 10,
                   "formattedRegularMaximumPrice": "$10.00"
                 }
               },
@@ -153,17 +153,17 @@ examples:
                   "id": "/api/shop/products/114",
                   "name": "Nike Shoes",
                   "sku": "Nike-Shoes",
-                  "price": "200",
+                  "price": 200,
                   "formattedPrice": "$200.00",
-                  "specialPrice": "123",
+                  "specialPrice": 123,
                   "formattedSpecialPrice": "$123.00",
-                  "minimumPrice": "123",
+                  "minimumPrice": 123,
                   "formattedMinimumPrice": "$123.00",
-                  "maximumPrice": "123",
+                  "maximumPrice": 123,
                   "formattedMaximumPrice": "$123.00",
-                  "regularMinimumPrice": "200",
+                  "regularMinimumPrice": 200,
                   "formattedRegularMinimumPrice": "$200.00",
-                  "regularMaximumPrice": "200",
+                  "regularMaximumPrice": 200,
                   "formattedRegularMaximumPrice": "$200.00"
                 }
               }
@@ -262,7 +262,7 @@ examples:
                   "urlKey": "coastal-breeze-mens-blue-zipper-hoodie",
                   "description": "The Coastal Breeze Men's Blue Zipper Hoodie is your reliable companion for staying warm, comfortable, and stylish...",
                   "shortDescription": "Stay warm and stylish with the Coastal Breeze Men's Blue Zipper Hoodie. This fashionable hoodie features a modern design, making it ideal for casual and active wear.",
-                  "price": "100",
+                  "price": 100,
                   "specialPrice": null,
                   "customizableOptions": {
                     "edges": []
@@ -275,7 +275,7 @@ examples:
                           "publicPath": "https://api-demo.bagisto.com/storage/product/1/zKcWZTLDjcawJmaNg8g1cpARqwVONgEKEflabstT.webp",
                           "altText": "Blue running shoe, side view",
                           "fileName": "product-image",
-                          "position": "1"
+                          "position": 1
                         }
                       }
                     ]
@@ -333,7 +333,7 @@ examples:
                   "urlKey": "purestride-mens-classic-white-sneakers",
                   "description": "Introducing PureStride Men's Classic White Sneakers, a perfect blend of style, comfort, and versatility...",
                   "shortDescription": "Step into timeless style and comfort with our PureStride Men's Classic White Sneakers.",
-                  "price": "189",
+                  "price": 189,
                   "specialPrice": null,
                   "customizableOptions": {
                     "edges": []
@@ -346,7 +346,7 @@ examples:
                           "publicPath": "https://api-demo.bagisto.com/storage/product/2/XmdfIafCjuYEhHiBkHvzmOuDT0mpGHDTi9QhnUoY.webp",
                           "altText": "Blue running shoe, side view",
                           "fileName": "product-image",
-                          "position": "1"
+                          "position": 1
                         }
                       }
                     ]
@@ -386,8 +386,8 @@ examples:
                   "urlKey": "bagisto-sticker",
                   "description": "A collectible Bagisto branded sticker, perfect for laptops and notebooks.",
                   "shortDescription": "Bagisto branded collectible sticker.",
-                  "price": "10",
-                  "specialPrice": "8",
+                  "price": 10,
+                  "specialPrice": 8,
                   "customizableOptions": {
                     "edges": []
                   },
@@ -399,7 +399,7 @@ examples:
                           "publicPath": "https://api-demo.bagisto.com/storage/product/92/JUvPvPCFeYnjPdVOr1HThLzHptZ7BZLp2RQPnSG5.webp",
                           "altText": "Blue running shoe, side view",
                           "fileName": "product-image",
-                          "position": "1"
+                          "position": 1
                         }
                       }
                     ]
@@ -439,7 +439,7 @@ examples:
                   "urlKey": "bagisto-keyboard",
                   "description": "A mechanical keyboard designed for productivity and comfort.",
                   "shortDescription": "Mechanical keyboard for everyday computing.",
-                  "price": "20",
+                  "price": 20,
                   "specialPrice": null,
                   "customizableOptions": {
                     "edges": []
@@ -452,7 +452,7 @@ examples:
                           "publicPath": "https://api-demo.bagisto.com/storage/product/91/E9jCNFXrqr2PYYLKIXUbjFRBURpkYms3MWKJRIba.webp",
                           "altText": "Blue running shoe, side view",
                           "fileName": "product-image",
-                          "position": "1"
+                          "position": 1
                         }
                       }
                     ]
@@ -601,19 +601,25 @@ examples:
                           "id": "/api/shop/products/124",
                           "name": "Zoe Tank - Red / S",
                           "sku": "ZOE-TANK-RED-S",
-                          "price": "2040",
+                          "price": 2040,
                           "attributeValues": {
                             "edges": [
                               {
                                 "node": {
                                   "value": "ZOE-TANK-RED-S",
-                                  "attribute": { "code": "sku", "adminName": "SKU" }
+                                  "attribute": {
+                                    "code": "sku",
+                                    "adminName": "SKU"
+                                  }
                                 }
                               },
                               {
                                 "node": {
                                   "value": "Zoe Tank - Red / S",
-                                  "attribute": { "code": "name", "adminName": "Name" }
+                                  "attribute": {
+                                    "code": "name",
+                                    "adminName": "Name"
+                                  }
                                 }
                               }
                             ]
@@ -625,19 +631,25 @@ examples:
                           "id": "/api/shop/products/129",
                           "name": "Zoe Tank - Red / M",
                           "sku": "ZOE-TANK-RED-M",
-                          "price": "2040",
+                          "price": 2040,
                           "attributeValues": {
                             "edges": [
                               {
                                 "node": {
                                   "value": "ZOE-TANK-RED-M",
-                                  "attribute": { "code": "sku", "adminName": "SKU" }
+                                  "attribute": {
+                                    "code": "sku",
+                                    "adminName": "SKU"
+                                  }
                                 }
                               },
                               {
                                 "node": {
                                   "value": "Zoe Tank - Red / M",
-                                  "attribute": { "code": "name", "adminName": "Name" }
+                                  "attribute": {
+                                    "code": "name",
+                                    "adminName": "Name"
+                                  }
                                 }
                               }
                             ]
@@ -649,7 +661,7 @@ examples:
                   "urlKey": "zoe-tank",
                   "description": "A stylish tank top available in multiple colors and sizes, perfect for layering or wearing solo.",
                   "shortDescription": "Stylish tank top with color and size options.",
-                  "minimumPrice": "2040",
+                  "minimumPrice": 2040,
                   "images": {
                     "edges": [
                       {
@@ -658,7 +670,7 @@ examples:
                           "publicPath": "https://api-demo.bagisto.com/storage/product/123/zoe-tank.webp",
                           "altText": "Blue running shoe, side view",
                           "fileName": "product-image",
-                          "position": "1"
+                          "position": 1
                         }
                       }
                     ]
@@ -668,19 +680,28 @@ examples:
                       {
                         "node": {
                           "value": "ZOE-TANK-001",
-                          "attribute": { "code": "sku", "adminName": "SKU" }
+                          "attribute": {
+                            "code": "sku",
+                            "adminName": "SKU"
+                          }
                         }
                       },
                       {
                         "node": {
                           "value": "Zoe Tank",
-                          "attribute": { "code": "name", "adminName": "Name" }
+                          "attribute": {
+                            "code": "name",
+                            "adminName": "Name"
+                          }
                         }
                       },
                       {
                         "node": {
                           "value": "zoe-tank",
-                          "attribute": { "code": "url_key", "adminName": "URL Key" }
+                          "attribute": {
+                            "code": "url_key",
+                            "adminName": "URL Key"
+                          }
                         }
                       }
                     ]
@@ -705,19 +726,25 @@ examples:
                           "id": "/api/shop/products/2496",
                           "name": "Ivory Frost Classic Overcoat - Blue / S",
                           "sku": "IVORY-OVERCOAT-BLUE-S",
-                          "price": "500",
+                          "price": 500,
                           "attributeValues": {
                             "edges": [
                               {
                                 "node": {
                                   "value": "IVORY-OVERCOAT-BLUE-S",
-                                  "attribute": { "code": "sku", "adminName": "SKU" }
+                                  "attribute": {
+                                    "code": "sku",
+                                    "adminName": "SKU"
+                                  }
                                 }
                               },
                               {
                                 "node": {
                                   "value": "Ivory Frost Classic Overcoat - Blue / S",
-                                  "attribute": { "code": "name", "adminName": "Name" }
+                                  "attribute": {
+                                    "code": "name",
+                                    "adminName": "Name"
+                                  }
                                 }
                               }
                             ]
@@ -729,7 +756,7 @@ examples:
                   "urlKey": "ivory-frost-classic-overcoat",
                   "description": "The Ivory Frost Classic Overcoat blends modern simplicity with timeless winter design. Crafted in a smooth, insulating fabric, it offers dependable warmth while maintaining a lightweight, structured feel.",
                   "shortDescription": "A sleek ivory overcoat with a tailored fit and soft warmth.",
-                  "minimumPrice": "500",
+                  "minimumPrice": 500,
                   "images": {
                     "edges": [
                       {
@@ -738,7 +765,7 @@ examples:
                           "publicPath": "https://api-demo.bagisto.com/storage/product/2495/FFHxE9HE2Ezt9aqvr6s3fPPCc1nrjwMNna1o1wTQ.webp",
                           "altText": "Blue running shoe, side view",
                           "fileName": "product-image",
-                          "position": "1"
+                          "position": 1
                         }
                       }
                     ]
@@ -748,13 +775,19 @@ examples:
                       {
                         "node": {
                           "value": "IVORY-OVERCOAT-001",
-                          "attribute": { "code": "sku", "adminName": "SKU" }
+                          "attribute": {
+                            "code": "sku",
+                            "adminName": "SKU"
+                          }
                         }
                       },
                       {
                         "node": {
                           "value": "Ivory Frost Classic Overcoat",
-                          "attribute": { "code": "name", "adminName": "Name" }
+                          "attribute": {
+                            "code": "name",
+                            "adminName": "Name"
+                          }
                         }
                       }
                     ]
@@ -849,8 +882,8 @@ examples:
                   "urlKey": "professional-photography-session",
                   "description": "Capture high-quality photos with a professional photography session. Suitable for portraits, events, and product shoots.",
                   "shortDescription": "Book a professional photography session for personal or commercial use.",
-                  "price": "100",
-                  "specialPrice": "99",
+                  "price": 100,
+                  "specialPrice": 99,
                   "bookingProducts": {
                     "edges": [
                       {
@@ -859,7 +892,7 @@ examples:
                           "type": "default",
                           "qty": 150,
                           "location": "Noida, Uttar Pradesh",
-                          "showLocation": "0",
+                          "showLocation": false,
                           "availableEveryWeek": null,
                           "availableFrom": "2026-04-06T06:30:00.000000Z",
                           "availableTo": "2026-12-31T06:30:00.000000Z",
@@ -877,12 +910,14 @@ examples:
                           "publicPath": "https://api-demo.bagisto.com/storage/product/2507/1jO3Pb5UA89ZaVsp1cnlICSFgZKlwy6lPlDJynGu.webp",
                           "altText": "Blue running shoe, side view",
                           "fileName": "product-image",
-                          "position": "1"
+                          "position": 1
                         }
                       }
                     ]
                   },
-                  "categories": { "edges": [] }
+                  "categories": {
+                    "edges": []
+                  }
                 }
               },
               {
@@ -894,7 +929,7 @@ examples:
                   "urlKey": "live-music-concert-ticket",
                   "description": "Enjoy a live music concert featuring top artists and an energetic crowd.",
                   "shortDescription": "Book tickets for an exciting live music concert experience.",
-                  "price": "120",
+                  "price": 120,
                   "specialPrice": null,
                   "bookingProducts": {
                     "edges": [
@@ -904,7 +939,7 @@ examples:
                           "type": "event",
                           "qty": 0,
                           "location": "Noida, Uttar Pradesh",
-                          "showLocation": "0",
+                          "showLocation": false,
                           "availableEveryWeek": null,
                           "availableFrom": "2026-04-06T06:30:00.000000Z",
                           "availableTo": "2026-04-30T06:30:00.000000Z",
@@ -922,12 +957,14 @@ examples:
                           "publicPath": "https://api-demo.bagisto.com/storage/product/2508/qXYifNamNZcymBWoGmuh3cauzyujPl23mMH1XYPt.webp",
                           "altText": "Blue running shoe, side view",
                           "fileName": "product-image",
-                          "position": "1"
+                          "position": 1
                         }
                       }
                     ]
                   },
-                  "categories": { "edges": [] }
+                  "categories": {
+                    "edges": []
+                  }
                 }
               },
               {
@@ -939,8 +976,8 @@ examples:
                   "urlKey": "mens-haircut-appointment",
                   "description": "Schedule a haircut with experienced stylists. Choose your preferred date and time slot.",
                   "shortDescription": "Book a professional haircut appointment with flexible time slots.",
-                  "price": "60",
-                  "specialPrice": "55",
+                  "price": 60,
+                  "specialPrice": 55,
                   "bookingProducts": {
                     "edges": [
                       {
@@ -949,8 +986,8 @@ examples:
                           "type": "appointment",
                           "qty": 10,
                           "location": "Noida, Uttar Pradesh",
-                          "showLocation": "0",
-                          "availableEveryWeek": "0",
+                          "showLocation": false,
+                          "availableEveryWeek": false,
                           "availableFrom": "2026-04-06T06:30:00.000000Z",
                           "availableTo": "2026-12-30T06:30:00.000000Z",
                           "createdAt": "2026-04-02T13:52:29.000000Z",
@@ -967,12 +1004,14 @@ examples:
                           "publicPath": "https://api-demo.bagisto.com/storage/product/2509/JaLDOwXAOLJCecJs7hlPwEiDr2G42WlHIjJxFdxF.webp",
                           "altText": "Blue running shoe, side view",
                           "fileName": "product-image",
-                          "position": "1"
+                          "position": 1
                         }
                       }
                     ]
                   },
-                  "categories": { "edges": [] }
+                  "categories": {
+                    "edges": []
+                  }
                 }
               },
               {
@@ -984,8 +1023,8 @@ examples:
                   "urlKey": "wooden-folding-chair-rental",
                   "description": "High-quality wooden folding chairs available for daily rental. Ideal for weddings, parties, and corporate events.",
                   "shortDescription": "Rent durable wooden folding chairs for events and gatherings.",
-                  "price": "109",
-                  "specialPrice": "99",
+                  "price": 109,
+                  "specialPrice": 99,
                   "bookingProducts": {
                     "edges": [
                       {
@@ -994,8 +1033,8 @@ examples:
                           "type": "rental",
                           "qty": 150,
                           "location": "Noida, Uttar Pradesh",
-                          "showLocation": "0",
-                          "availableEveryWeek": "0",
+                          "showLocation": false,
+                          "availableEveryWeek": false,
                           "availableFrom": "2026-04-06T06:30:00.000000Z",
                           "availableTo": "2026-04-30T06:30:00.000000Z",
                           "createdAt": "2026-04-02T14:02:30.000000Z",
@@ -1012,12 +1051,14 @@ examples:
                           "publicPath": "https://api-demo.bagisto.com/storage/product/2510/eDIAyoJLDAshEe3AOwhi2sgoFH9sAjpMvoemDVpo.webp",
                           "altText": "Blue running shoe, side view",
                           "fileName": "product-image",
-                          "position": "1"
+                          "position": 1
                         }
                       }
                     ]
                   },
-                  "categories": { "edges": [] }
+                  "categories": {
+                    "edges": []
+                  }
                 }
               },
               {
@@ -1029,8 +1070,8 @@ examples:
                   "urlKey": "fine-dining-table-reservation",
                   "description": "Book a table for a fine dining experience with comfortable seating and a premium ambiance.",
                   "shortDescription": "Reserve a table at a premium dining restaurant.",
-                  "price": "200",
-                  "specialPrice": "195",
+                  "price": 200,
+                  "specialPrice": 195,
                   "bookingProducts": {
                     "edges": [
                       {
@@ -1039,8 +1080,8 @@ examples:
                           "type": "table",
                           "qty": 5,
                           "location": "Mumbai, Maharashtra",
-                          "showLocation": "0",
-                          "availableEveryWeek": "0",
+                          "showLocation": false,
+                          "availableEveryWeek": false,
                           "availableFrom": "2026-04-06T06:30:00.000000Z",
                           "availableTo": "2026-04-30T06:30:00.000000Z",
                           "createdAt": "2026-04-02T14:10:57.000000Z",
@@ -1057,12 +1098,14 @@ examples:
                           "publicPath": "https://api-demo.bagisto.com/storage/product/2511/lw253CbVba9nRZVUGy9atW9t85ADE2UwldssE8t6.webp",
                           "altText": "Blue running shoe, side view",
                           "fileName": "product-image",
-                          "position": "1"
+                          "position": 1
                         }
                       }
                     ]
                   },
-                  "categories": { "edges": [] }
+                  "categories": {
+                    "edges": []
+                  }
                 }
               }
             ],
@@ -1145,8 +1188,8 @@ examples:
                   "urlKey": "hd-streaming-subscription-1-month-access",
                   "description": "This 1-month HD streaming subscription gives you unlimited access to a wide range of movies, TV series, and exclusive content across multiple genres.",
                   "shortDescription": "Enjoy unlimited access to movies and TV shows with a 1-month HD streaming plan.",
-                  "price": "64",
-                  "specialPrice": "59",
+                  "price": 64,
+                  "specialPrice": 59,
                   "images": {
                     "edges": [
                       {
@@ -1155,7 +1198,7 @@ examples:
                           "publicPath": "https://api-demo.bagisto.com/storage/product/2505/sCwS1QRNlJHLPjw5UzxYSR21oqYbMvo4UNRYklME.webp",
                           "altText": "Blue running shoe, side view",
                           "fileName": "product-image",
-                          "position": "1"
+                          "position": 1
                         }
                       }
                     ]
@@ -1165,18 +1208,26 @@ examples:
                       {
                         "node": {
                           "value": "HD-STREAMING-SUBSCRIPTION-1-MONTH",
-                          "attribute": { "code": "sku", "adminName": "SKU" }
+                          "attribute": {
+                            "code": "sku",
+                            "adminName": "SKU"
+                          }
                         }
                       },
                       {
                         "node": {
                           "value": "HD Streaming Subscription - 1 Month Access",
-                          "attribute": { "code": "name", "adminName": "Name" }
+                          "attribute": {
+                            "code": "name",
+                            "adminName": "Name"
+                          }
                         }
                       }
                     ]
                   },
-                  "categories": { "edges": [] }
+                  "categories": {
+                    "edges": []
+                  }
                 }
               }
             ],
@@ -1276,14 +1327,14 @@ examples:
                     "edges": [
                       {
                         "node": {
-                          "id": "/api/shop/product_grouped_products/1",
+                          "id": "/api/shop/product-grouped-products/1",
                           "qty": 1,
                           "sortOrder": 0,
                           "associatedProduct": {
                             "id": "/api/shop/products/2512",
                             "name": "Arctic Cozy Knit Unisex Beanie",
                             "sku": "SP-001",
-                            "price": "14",
+                            "price": 14,
                             "specialPrice": null,
                             "images": {
                               "edges": [
@@ -1300,15 +1351,15 @@ examples:
                       },
                       {
                         "node": {
-                          "id": "/api/shop/product_grouped_products/2",
+                          "id": "/api/shop/product-grouped-products/2",
                           "qty": 1,
                           "sortOrder": 1,
                           "associatedProduct": {
                             "id": "/api/shop/products/2514",
                             "name": "Arctic Touchscreen Winter Gloves",
                             "sku": "SP-003",
-                            "price": "21",
-                            "specialPrice": "17",
+                            "price": 21,
+                            "specialPrice": 17,
                             "images": {
                               "edges": [
                                 {
@@ -1324,14 +1375,14 @@ examples:
                       },
                       {
                         "node": {
-                          "id": "/api/shop/product_grouped_products/3",
+                          "id": "/api/shop/product-grouped-products/3",
                           "qty": 1,
                           "sortOrder": 2,
                           "associatedProduct": {
                             "id": "/api/shop/products/2515",
                             "name": "Arctic Warmth Wool Blend Socks",
                             "sku": "SP-004",
-                            "price": "21",
+                            "price": 21,
                             "specialPrice": null,
                             "images": {
                               "edges": [
@@ -1356,7 +1407,7 @@ examples:
                           "publicPath": "https://api-demo.bagisto.com/storage/product/2516/5Kgto6KVm6FLMaaDEY6pwCcVoTIhX03D3OGDzwbf.webp",
                           "altText": "Blue running shoe, side view",
                           "fileName": "product-image",
-                          "position": "1"
+                          "position": 1
                         }
                       }
                     ]
@@ -1473,15 +1524,15 @@ examples:
                   "urlKey": "complete-personal-finance-guide-ebook-pdf",
                   "description": "This comprehensive personal finance eBook helps you take control of your money with practical strategies for budgeting, saving, investing, and debt management.",
                   "shortDescription": "Download a practical guide to managing money, saving, and building long-term wealth.",
-                  "price": "70",
-                  "specialPrice": "69",
+                  "price": 70,
+                  "specialPrice": 69,
                   "downloadableLinks": {
                     "edges": [
                       {
                         "node": {
                           "id": "/api/shop/product-downloadable-links/2",
                           "type": "url",
-                          "price": "69",
+                          "price": 69,
                           "downloads": 10,
                           "sortOrder": 0,
                           "fileUrl": "https://api-demo.bagisto.com/storage/",
@@ -1516,7 +1567,7 @@ examples:
                           "publicPath": "https://api-demo.bagisto.com/storage/product/2506/XY0sCaNbWfeXDntNFbYnlL6N5uOJ9tfyR7AtntSf.webp",
                           "altText": "Blue running shoe, side view",
                           "fileName": "product-image",
-                          "position": "1"
+                          "position": 1
                         }
                       }
                     ]
@@ -1526,18 +1577,26 @@ examples:
                       {
                         "node": {
                           "value": "COMPLETE-PERSONAL-FINANCE-GUIDE-EBOOK",
-                          "attribute": { "code": "sku", "adminName": "SKU" }
+                          "attribute": {
+                            "code": "sku",
+                            "adminName": "SKU"
+                          }
                         }
                       },
                       {
                         "node": {
                           "value": "Complete Personal Finance Guide (eBook PDF)",
-                          "attribute": { "code": "name", "adminName": "Name" }
+                          "attribute": {
+                            "code": "name",
+                            "adminName": "Name"
+                          }
                         }
                       }
                     ]
                   },
-                  "categories": { "edges": [] }
+                  "categories": {
+                    "edges": []
+                  }
                 }
               }
             ],
@@ -1648,14 +1707,14 @@ examples:
                   "urlKey": "arctic-frost-winter-accessories-bundle",
                   "description": "A curated bundle of essential winter accessories. Choose from beanies, scarves, gloves, and socks to build your perfect winter kit.",
                   "shortDescription": "Build your perfect winter accessories bundle with beanie, scarf, gloves, and socks.",
-                  "minimumPrice": "69",
+                  "minimumPrice": 69,
                   "bundleOptions": {
                     "edges": [
                       {
                         "node": {
-                          "id": "/api/shop/product_bundle_options/1",
+                          "id": "/api/shop/product-bundle-options/1",
                           "type": "radio",
-                          "isRequired": "1",
+                          "isRequired": true,
                           "sortOrder": 0,
                           "translation": { "label": "Bundle Option 1" },
                           "bundleOptionProducts": {
@@ -1664,14 +1723,14 @@ examples:
                                 "node": {
                                   "id": "/api/shop/product-bundle-option-products/1",
                                   "qty": 1,
-                                  "isDefault": "1",
-                                  "isUserDefined": "1",
+                                  "isDefault": true,
+                                  "isUserDefined": true,
                                   "sortOrder": 0,
                                   "product": {
                                     "id": "/api/shop/products/2512",
                                     "name": "Arctic Cozy Knit Unisex Beanie",
                                     "sku": "SP-001",
-                                    "price": "14",
+                                    "price": 14,
                                     "images": {
                                       "edges": [
                                         {
@@ -1691,9 +1750,9 @@ examples:
                       },
                       {
                         "node": {
-                          "id": "/api/shop/product_bundle_options/3",
+                          "id": "/api/shop/product-bundle-options/3",
                           "type": "checkbox",
-                          "isRequired": "1",
+                          "isRequired": true,
                           "sortOrder": 2,
                           "translation": { "label": "Bundle Option 2" },
                           "bundleOptionProducts": {
@@ -1702,14 +1761,14 @@ examples:
                                 "node": {
                                   "id": "/api/shop/product-bundle-option-products/3",
                                   "qty": 1,
-                                  "isDefault": "1",
-                                  "isUserDefined": "1",
+                                  "isDefault": true,
+                                  "isUserDefined": true,
                                   "sortOrder": 0,
                                   "product": {
                                     "id": "/api/shop/products/2514",
                                     "name": "Arctic Touchscreen Winter Gloves",
                                     "sku": "SP-003",
-                                    "price": "21",
+                                    "price": 21,
                                     "images": {
                                       "edges": [
                                         {
@@ -1737,7 +1796,7 @@ examples:
                           "publicPath": "https://api-demo.bagisto.com/storage/product/2517/lW2A3FH3oKBJnnukyUyKUArdrr8dwTJxxDKthSgq.webp",
                           "altText": "Blue running shoe, side view",
                           "fileName": "product-image",
-                          "position": "1"
+                          "position": 1
                         }
                       }
                     ]
@@ -1756,7 +1815,7 @@ examples:
         solution: Pass filter as a single-line JSON string with escaped quotes
 ---
 
-# Get Products
+# List Products with Search, Filters, Sorting and Pagination
 
 ## About
 
@@ -1784,11 +1843,11 @@ Both need the customer Bearer token and are always `"0"` for guests. GraphQL ret
 
 | Argument | Type | Description |
 |----------|------|-------------|
-| `first` | `Int` | The number of products to return per page. Used for forward pagination. Default: `30` |
+| `first` | `Int` | The number of products to return per page. Used for forward pagination. Default: `30`, capped at `50` |
 | `after` | `String` | The cursor of the product to start after. Used with `first` for pagination. |
-| `last` | `Int` | The number of products to return in reverse. Used for backward pagination. Default: `30` |
+| `last` | `Int` | The number of products to return in reverse. Used for backward pagination. Default: `30`, capped at `50` |
 | `before` | `String` | The cursor to start before. Used with `last` for reverse pagination. |
-| `sortKey` | `String` | Field to sort by: `ID`, `TITLE` (alias `NAME`), `PRICE`, `CREATED_AT`, `UPDATED_AT`. Case-insensitive. Default: `ID` |
+| `sortKey` | `String` | Field to sort by: `ID`, `TITLE` (alias `NAME`), `PRICE`, `CREATED_AT`, `UPDATED_AT`. Case-insensitive. When omitted, the store's configured default sort applies (`defaultSortBy` in [store settings](/api/graphql-api/shop/store-config/)), and `PRICE` descending when none is configured |
 | `reverse` | `Boolean` | Reverse the sort order. Default: `false` |
 | `query` | `String` | Search query string for filtering products. Supports advanced search syntax. |
 | `filter` | `String` | JSON string of filter keys (see below). Pass as a single-line JSON string with escaped quotes. |
@@ -1911,7 +1970,7 @@ Use `sortKey` to pick the column and `reverse` to flip the direction. The common
 | Cheapest first | `"PRICE"` | `false` |
 | Most expensive first | `"PRICE"` | `true` |
 
-Omitting `sortKey` orders by product ID, so a listing that cares about order should always set one.
+Omitting `sortKey` applies the store's configured default sort (Configuration → Catalog → Products → Storefront), and price, highest first, when none is configured. A listing that needs a fixed order should always set `sortKey`.
 
 #### How price sorting works
 
@@ -1941,16 +2000,29 @@ The same catalog operations use different shapes on each transport. Common equiv
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `edges` | `[ProductEdge!]!` | Array of edges containing products and cursors. Each edge represents a connection between nodes. |
-| `edges.node` | `Product!` | The actual product object containing id, name, sku, price, and other product fields. |
+| `edges` | `[ProductEdge]` | Array of edges containing products and cursors. Each edge represents a connection between nodes. |
+| `edges.node` | `Product` | The actual product object containing id, name, sku, price, and other product fields. |
 | `edges.cursor` | `String!` | Pagination cursor for this product. Use with `after` or `before` arguments. |
-| `nodes` | `[Product!]!` | Flattened array of products without edge information. |
-| `pageInfo` | `PageInfo!` | Pagination metadata object. |
+| `pageInfo` | `ProductPageInfo!` | Pagination metadata object. |
 | `pageInfo.hasNextPage` | `Boolean!` | Whether there are more products after the current page. |
 | `pageInfo.hasPreviousPage` | `Boolean!` | Whether there are products before the current page. |
 | `pageInfo.startCursor` | `String` | Cursor of the first product on the current page. |
 | `pageInfo.endCursor` | `String` | Cursor of the last product on the current page. |
 | `totalCount` | `Int!` | Total number of products matching the query criteria. |
+
+## Card Fields
+
+Each product in `edges.node` carries what the storefront card shows, besides the price fields below:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `isSaleable` | `Boolean` | Whether the product can be purchased (`1` = yes) |
+| `onSale` | `Int` | `1` when the product has a discount, as the storefront card decides it, otherwise `0` |
+| `averageRating` | `Float` | The average approved rating, to one decimal |
+| `totalRating` | `Int` | The sum of the approved ratings |
+| `reviewsCount` | `Int` | The number of approved reviews. The review figures are loaded with the page, not per product |
+
+The same fields are on the product embedded in wishlist and compare items.
 
 ## Price Fields
 

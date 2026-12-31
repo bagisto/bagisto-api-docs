@@ -14,6 +14,6 @@ Submit the customer's email to subscribe them to the newsletter for the current 
 
 | Operation | GraphQL field |
 |-----------|---------------|
-| [Create Newsletter](/api/graphql-api/shop/mutations/create-newsletter) | `createNewsletter` mutation |
+| [Create Newsletter Subscription](/api/graphql-api/shop/mutations/create-newsletter) | `createNewsletterSubscription` mutation |
 
 This operation requires a customer Bearer token — see [Authentication](/api/graphql-api/authentication).

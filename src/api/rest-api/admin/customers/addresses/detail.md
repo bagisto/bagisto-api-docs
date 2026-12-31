@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-address-detail
-    title: Customer Address Detail
+    title: Get a Customer Address
     query: |
       curl -X GET "https://your-domain.com/api/admin/customers/14/addresses/27" \
         -H "Authorization: Bearer <token>"
@@ -27,13 +27,13 @@ examples:
       }
 ---
 
-# Customer Address Detail
+# Get a Customer Address
 
 Returns a single saved address for a customer.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/customers/{customerId}/addresses/{id}` | GET |
+| `/api/admin/customers/{customer_id}/addresses/{id}` | GET |
 
 ## Response Fields
 
@@ -51,6 +51,6 @@ Returns a single saved address for a customer.
 | `vatId` | string \| null | VAT identifier. |
 | `defaultAddress` | boolean | Whether this is the customer's default address. |
 
-An address whose owner doesn't match the path `customerId` is rejected with `403`; an unknown address → `404`.
+An address whose owner doesn't match the path `customer_id` is rejected with `403`; an unknown address → `404`.
 
 For address-book behaviour and the default-address rules, see the [Addresses overview](./index.md).

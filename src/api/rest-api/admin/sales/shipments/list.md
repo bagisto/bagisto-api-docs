@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-shipments-list
-    title: List Shipments (Datagrid)
+    title: List Shipments
     description: One row per shipment. Every column plus the order/customer context and both addresses is populated on each row — only the shipped line items are detail-only.
     query: |
       curl -X GET "https://your-domain.com/api/admin/shipments?per_page=10" \
@@ -23,6 +23,13 @@ examples:
             "channelName": "Default",
             "customerName": "John Doe",
             "customerEmail": "john.doe@example.com",
+            "paymentMethod": "cashondelivery",
+            "paymentTitle": "Cash On Delivery",
+            "orderCurrencyCode": "USD",
+            "shippingMethod": "free_free",
+            "shippingTitle": "Free Shipping - Free Shipping",
+            "baseShippingAmount": 0,
+            "formattedBaseShippingAmount": "$0.00",
             "status": null,
             "totalQty": 2,
             "totalWeight": null,
@@ -63,7 +70,7 @@ examples:
       }
 ---
 
-# List Shipments (Datagrid)
+# List Shipments
 
 Mirrors the admin **Sales → Shipments** datagrid. Every shipment **column** plus the order/customer context and both the billing and shipping addresses are populated on each row — the field set is identical to [Shipment Detail](/api/rest-api/admin/sales/orders/get-shipment) except for the shipped line `items`, which are returned only by the detail endpoint (`[]` on the listing).
 

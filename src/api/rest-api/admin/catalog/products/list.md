@@ -3,12 +3,12 @@ outline: false
 apiType: rest
 examples:
   - id: admin-products-list
-    title: Add-Product Search (Create-Order)
+    title: Search Products
     description: The slim product search behind the admin Create-Order "Add Product" modal. Not the product listing — for the full datagrid with every column and filter use List Products. Returns all statuses by default, so disabled and draft products appear.
     query: |
       curl -X GET "https://your-domain.com/api/admin/products?sku=SP-001&type=simple&per_page=30&page=1" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     variables: |
       sku=SP-001&type=simple&per_page=30&page=1
     response: |
@@ -38,14 +38,14 @@ examples:
     commonErrors:
       - error: Unauthenticated (401)
         cause: Missing, malformed, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
   - id: admin-products-search
     title: Free-Text Search
     description: The `query` parameter matches SKU or product name partially, which is what the modal's search box sends as the admin types.
     query: |
       curl -X GET "https://your-domain.com/api/admin/products?query=beanie&per_page=10" \
         -H "Accept: application/json" \
-        -H "Authorization: Bearer <id>|<token>"
+        -H "Authorization: Bearer <access_token>"
     variables: |
       query=beanie&per_page=10
     response: |
@@ -74,7 +74,7 @@ examples:
       }
 ---
 
-# Add-Product Search (Create-Order)
+# Search Products
 
 The slim product **search** behind the admin **Create Order** screen's "Add Product" modal. It answers one question — which product is the admin picking? — and returns just enough to render a picker row.
 

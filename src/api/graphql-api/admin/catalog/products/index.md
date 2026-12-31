@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-products-list
-    title: List Products (datagrid)
+    title: List Catalog Products
     description: The full Catalog → Products datagrid. Cursor pagination via first / after. All scalar fields (including special-price) resolve over GraphQL; relation blocks are detail-only (query them on the single-product query).
     query: |
       query AdminCatalogProducts($first: Int, $after: String, $status: Int, $sort: String, $order: String) {
@@ -71,10 +71,10 @@ examples:
         }
       }
   - id: admin-catalog-products-list-filtered
-    title: List Products (AND-combined filters)
+    title: List Catalog Products (AND-Combined Filters)
     description: Filters are AND-combined — more arguments narrow the result. Here only active simple products of attribute family 1 within a price band are returned. GraphQL can also pull the relation blocks in the same single round trip on the detail query.
     query: |
-      query AdminCatalogProducts($first: Int, $status: Int, $type: String, $attribute_family: Int, $price_from: Float, $price_to: Float, $sort: String, $order: String) {
+      query AdminCatalogProducts($first: Int, $status: Int, $type: String, $attribute_family: String, $price_from: Float, $price_to: Float, $sort: String, $order: String) {
         adminCatalogProducts(first: $first, status: $status, type: $type, attribute_family: $attribute_family, price_from: $price_from, price_to: $price_to, sort: $sort, order: $order) {
           edges { node { id _id sku name type status price formattedPrice specialPrice attributeFamilyName } }
           pageInfo { hasNextPage endCursor }
@@ -86,7 +86,7 @@ examples:
         "first": 10,
         "status": 1,
         "type": "simple",
-        "attribute_family": 1,
+        "attribute_family": "1",
         "price_from": 50,
         "price_to": 200,
         "sort": "price",
@@ -159,12 +159,16 @@ Over GraphQL both arrive as **strings**, `"1"` for on and the empty string `""` 
 On the single-product query every nested block — `translations`, `images`, `videos`, `categories`, `inventories`, `customerGroupPrices`, `channels`, `attributeValues`, and the type-specific blocks such as `variants`, `bundleOptions`, and `downloadableLinks` — is a **Relay connection**. Sub-select it with `edges { node { … } }` and take only the fields you need:
 
 ```graphql
-images {
-  edges {
-    node {
-      _id
-      url
-      position
+query ProductImages {
+  adminCatalogProduct(id: "/api/admin/catalog/products/12") {
+    images {
+      edges {
+        node {
+          _id
+          url
+          position
+        }
+      }
     }
   }
 }
@@ -196,7 +200,7 @@ All filter arguments are **combined with AND** — every one you add **narrows**
 | `channel` | `String` | Channel code used to resolve per-channel values. |
 | `name` | `String` | Partial product-name match. |
 | `sku` | `String` | Partial SKU match. |
-| `attribute_family` | `Int` | Attribute-family ID. |
+| `attribute_family` | `String` | Attribute-family ID. |
 | `price_from` / `price_to` | `Float` | Price band (inclusive). |
 | `product_id` | `String` | A single ID, or a comma-separated list (e.g. `"1,22,2705"`). |
 | `status` | `Int` | `0` (disabled) or `1` (active). |
@@ -253,9 +257,9 @@ Each `node` carries these scalar columns. **Heavy fields are `null` on the listi
 | [Create product](/api/graphql-api/admin/catalog/products/create) | `createAdminCatalogProduct` mutation |
 | [Update product](/api/graphql-api/admin/catalog/products/update) | `updateAdminCatalogProduct` mutation |
 | [Delete product](/api/graphql-api/admin/catalog/products/delete) | `deleteAdminCatalogProduct` mutation |
-| [Copy product](/api/graphql-api/admin/catalog/products/copy) | `createAdminCatalogProductCopy` mutation |
-| [Mass delete](/api/graphql-api/admin/catalog/products/mass-delete) | `createAdminCatalogProductMassDelete` mutation |
-| [Mass update status](/api/graphql-api/admin/catalog/products/mass-update-status) | `createAdminCatalogProductMassUpdateStatus` mutation |
+| [Copy product](/api/graphql-api/admin/catalog/products/copy) | `copyAdminCatalogProduct` mutation |
+| [Mass delete](/api/graphql-api/admin/catalog/products/mass-delete) | `massDeleteAdminCatalogProduct` mutation |
+| [Mass update status](/api/graphql-api/admin/catalog/products/mass-update-status) | `massUpdateStatusAdminCatalogProduct` mutation |
 | [Upload images](/api/graphql-api/admin/catalog/products/images-upload) | REST only (binary) |
 | [Reorder images](/api/graphql-api/admin/catalog/products/images-reorder) | `reorderAdminCatalogProductImage` mutation |
 | [Delete image](/api/graphql-api/admin/catalog/products/images-delete) | `deleteAdminCatalogProductImage` mutation |
@@ -268,4 +272,4 @@ Each `node` carries these scalar columns. **Heavy fields are `null` on the listi
 
 The canonical product listing is [List products](/api/graphql-api/admin/catalog/products) (`adminCatalogProducts` query) above. There is also a separate slim [Add-Product Search](/api/graphql-api/admin/catalog/products/list) (`adminProducts` query) used only by the Create-Order "Add Product" modal — not the product listing.
 
-Reads require `catalog.products.view`; writes require the matching `catalog.products.create` / `.edit` / `.delete` permission.
+Reading the list requires `catalog.products`. Reading one product requires `catalog.products.edit`, because core opens a product only on its edit screen. Writes require the matching `catalog.products.create` / `.edit` / `.delete` permission.

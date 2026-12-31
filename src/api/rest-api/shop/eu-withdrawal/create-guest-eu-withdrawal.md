@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: create-guest-eu-withdrawal
-    title: File a Guest EU Withdrawal
+    title: File a Withdrawal Declaration as a Guest
     description: File an EU right-of-withdrawal declaration for a guest order, proving ownership with the order increment id and email.
     request: |
       POST /api/shop/eu-withdrawals/guest
@@ -40,7 +40,7 @@ examples:
         solution: Ensure both the order number and email match the guest order exactly
 ---
 
-# File a Guest EU Withdrawal
+# File a Withdrawal Declaration as a Guest
 
 Record an EU right-of-withdrawal declaration for a **guest** order. Ownership is proved by supplying the order increment id together with the email used on the order. The declaration is created with status `received` and the durable-medium confirmation email is triggered.
 
@@ -103,10 +103,12 @@ This endpoint requires only the storefront key — no customer token. See the [A
 |--------|---------|
 | `201 Created` | Declaration filed (or the existing one returned); status is `received`. |
 | `400 Bad Request` | `order_increment_id` or `email` is missing. |
-| `401 Unauthorized` | Missing or invalid storefront key. |
+| `401 Unauthorized` | The `X-STOREFRONT-KEY` header is missing. |
+| `403 Forbidden` | The storefront key is invalid or inactive, or not allowed from this IP address. |
 | `404 Not Found` | The order increment id and email do not match a guest order on an EU-withdrawal-enabled channel. |
+| `422 Unprocessable Entity` | Validation failed on the request body. |
 
 ## Related Resources
 
-- [File an EU Withdrawal (authenticated)](/api/rest-api/shop/eu-withdrawal/create-eu-withdrawal) — file against one of the customer's own orders
-- [EU Withdrawal Overview](/api/rest-api/shop/eu-withdrawal/) — the withdrawal menu overview, including the setting that gates it
+- [File a Withdrawal Declaration as a Customer](/api/rest-api/shop/eu-withdrawal/create-eu-withdrawal) — file against one of the customer's own orders
+- [EU Right of Withdrawal](/api/rest-api/shop/eu-withdrawal/) — the menu overview, including the setting that gates it

@@ -27,7 +27,7 @@ features:
     icon: 🔗
     link: /api/rest-api/introduction
   - title: Authentication
-    details: Secure your API requests with token-based authentication. Learn about Bearer tokens, Storefront API keys, and Laravel Sanctum integration for public, customer, and admin APIs.
+    details: Secure your API requests with token-based authentication. Storefront keys, customer and admin access tokens with refresh, guest cart tokens, and domain-bound API tokens for server integrations.
     icon: 🔐
     link: /api/authentication
   - title: Setup & Configuration

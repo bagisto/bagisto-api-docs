@@ -214,7 +214,7 @@ examples:
       }
 ---
 
-# Reporting — Overview (GraphQL)
+# Get the Reporting Overview (GraphQL)
 
 | | |
 |---|---|
@@ -270,7 +270,7 @@ Figures with a `previous` / `current` / `progress` shape are period comparisons:
 
 ### No View Details, no Export
 
-Unlike the Sales / Customers / Products queries, the Overview query has **no View Details and no Export** — it is a top-line summary only. Reporting requires only authentication; there is no permission gate.
+Unlike the Sales / Customers / Products queries, the Overview query has **no View Details and no Export** — it is a top-line summary only. The Overview needs the `reporting` permission.
 
 ## Response shapes by `type`
 

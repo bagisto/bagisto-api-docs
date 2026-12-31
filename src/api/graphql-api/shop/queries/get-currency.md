@@ -171,7 +171,7 @@ examples:
         solution: Use a valid currency ID from the get-currencies query
 ---
 
-# Get Single Currency
+# Get a Currency by ID
 
 ## About
 
@@ -202,7 +202,7 @@ The query allows you to fetch a specific currency with all its properties.
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | `String!` | Unique identifier in format `/api/shop/currencies/{id}` |
+| `id` | `ID!` | Unique identifier in format `/api/shop/currencies/{id}` |
 | `_id` | `Int!` | Numeric identifier for the currency |
 | `code` | `String!` | ISO 4217 currency code (e.g., "USD", "EUR", "INR") |
 | `name` | `String!` | Display name of the currency (e.g., "US Dollar", "Euro") |

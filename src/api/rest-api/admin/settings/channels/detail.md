@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Channel Detail
+    title: Get a Channel
     query: |
       curl -X GET "https://your-domain.com/api/admin/settings/channels/1" -H "Authorization: Bearer <token>"
     response: |
@@ -69,7 +69,7 @@ examples:
       }
 ---
 
-# Channel Detail
+# Get a Channel
 
 Returns a single channel by id, including its assigned locales, currencies, inventory sources, SEO block, and per-locale translations.
 

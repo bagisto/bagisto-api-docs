@@ -5,7 +5,7 @@ examples:
     title: Social Login with Google
     description: Sign in (or sign up) with a Google ID token obtained from Google Identity Services (web) or the Google SDK (mobile).
     request: |
-      POST /api/shop/customers/social-login
+      POST /api/shop/customer/social-login
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxx
 
@@ -14,11 +14,19 @@ examples:
         "idToken": "eyJhbGciOiJSUzI1NiIsImtpZCI6…"
       }
     response: |
+      HTTP/1.1 201 Created
+
       {
         "id": 1782,
         "_id": 1782,
-        "token": "1550|1LMsQ6hVh0mZ8b0c2Jit4uVWAShoK8TfeOxnjEmG",
-        "apiToken": "rjTLsuOsX5qehio2q1cMeMd6TCaIKofwQ4mb7y2zcy0",
+        "tokenType": "Bearer",
+        "accessToken": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "expiresIn": 900,
+        "accessTokenExpiresAt": "2026-10-23T10:15:00+00:00",
+        "refreshToken": "88|7c1f4e2a9b...",
+        "refreshTokenExpiresAt": "2026-11-22T10:00:00+00:00",
+        "session": { "id": 41, "name": null, "clientType": null, "expiresAt": "2027-01-21T10:00:00+00:00" },
+        "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
         "firstName": "Nadia",
         "lastName": "Rahman",
         "email": "nadia@example.com",
@@ -32,7 +40,7 @@ examples:
     title: Social Login with Facebook
     description: Sign in with a Facebook access token obtained from the Facebook Login SDK.
     request: |
-      POST /api/shop/customers/social-login
+      POST /api/shop/customer/social-login
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxx
 
@@ -41,11 +49,19 @@ examples:
         "accessToken": "EAAJZC…"
       }
     response: |
+      HTTP/1.1 201 Created
+
       {
         "id": 1783,
         "_id": 1783,
-        "token": "1551|8b0c2Jit4uVWAShoK8TfeOxnjEmG1LMsQ6hVh0mZ",
-        "apiToken": "q1cMeMd6TCaIKofwQ4mb7y2zcy0rjTLsuOsX5qehio2",
+        "tokenType": "Bearer",
+        "accessToken": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "expiresIn": 900,
+        "accessTokenExpiresAt": "2026-10-23T10:15:00+00:00",
+        "refreshToken": "88|7c1f4e2a9b...",
+        "refreshTokenExpiresAt": "2026-11-22T10:00:00+00:00",
+        "session": { "id": 41, "name": null, "clientType": null, "expiresAt": "2027-01-21T10:00:00+00:00" },
+        "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
         "firstName": "Omar",
         "lastName": "Ali",
         "email": "omar@example.com",
@@ -59,7 +75,7 @@ examples:
     title: Social Login with LinkedIn
     description: Sign in with a LinkedIn access token.
     request: |
-      POST /api/shop/customers/social-login
+      POST /api/shop/customer/social-login
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxx
 
@@ -68,11 +84,19 @@ examples:
         "accessToken": "AQV8…"
       }
     response: |
+      HTTP/1.1 201 Created
+
       {
         "id": 1784,
         "_id": 1784,
-        "token": "1552|4uVWAShoK8TfeOxnjEmG1LMsQ6hVh0mZ8b0c2Jit",
-        "apiToken": "TCaIKofwQ4mb7y2zcy0rjTLsuOsX5qehio2q1cMeMd6",
+        "tokenType": "Bearer",
+        "accessToken": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "expiresIn": 900,
+        "accessTokenExpiresAt": "2026-10-23T10:15:00+00:00",
+        "refreshToken": "88|7c1f4e2a9b...",
+        "refreshTokenExpiresAt": "2026-11-22T10:00:00+00:00",
+        "session": { "id": 41, "name": null, "clientType": null, "expiresAt": "2027-01-21T10:00:00+00:00" },
+        "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9...",
         "firstName": "Chen",
         "lastName": "Wei",
         "email": "chen@example.com",
@@ -86,7 +110,7 @@ examples:
     title: Invalid Token
     description: The provider rejected the token. Obtain a fresh one and retry.
     request: |
-      POST /api/shop/customers/social-login
+      POST /api/shop/customer/social-login
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxx
 
@@ -98,8 +122,9 @@ examples:
       {
         "id": null,
         "_id": null,
+        "accessToken": null,
+        "refreshToken": null,
         "token": null,
-        "apiToken": null,
         "firstName": null,
         "lastName": null,
         "email": null,
@@ -111,9 +136,9 @@ examples:
       }
 ---
 
-# Social Login
+# Log In with a Social Account
 
-Sign a customer in — or sign them up on first sight — with a token their app or browser already holds. The client obtains the token from the provider itself (Google Identity Services or the Google SDK, the Facebook Login SDK, or LinkedIn), so there is no browser redirect; the token is verified server-side and a Bearer `token` is returned, the same credential [Customer Login](/api/rest-api/shop/customers/customer-login) answers with.
+Sign a customer in — or sign them up on first sight — with a token their app or browser already holds. The client obtains the token from the provider itself (Google Identity Services or the Google SDK, the Facebook Login SDK, or LinkedIn), so there is no browser redirect; the token is verified server-side and a Bearer `token` is returned, which is used exactly like the `accessToken` returned by [Log In with Email and Password](/api/rest-api/shop/customers/customer-login).
 
 One endpoint both signs in and signs up, so the app never has to check first whether the email exists:
 
@@ -121,12 +146,12 @@ One endpoint both signs in and signs up, so the app never has to check first whe
 - A known email links the provider to that account and signs in.
 - Neither creates the account, links it, and signs in — `isNewCustomer` is `true`.
 
-Accounts created this way have no password; a customer who wants one uses [Forgot Password](/api/rest-api/shop/customers/forgot-password).
+Accounts created this way have no password; a customer who wants one sets it through [Request a Password Reset Link](/api/rest-api/shop/customers/forgot-password).
 
 ## Endpoint
 
 ```
-POST /api/shop/customers/social-login
+POST /api/shop/customer/social-login
 ```
 
 ## Supported Providers
@@ -164,15 +189,18 @@ A provider must be enabled and configured under **Configure → Customer → Set
 
 Send `idToken` for Google, or `accessToken` for Facebook and LinkedIn — one token is enough.
 
-## Response Fields
+## Response Fields (201 Created)
 
 The response is flat — the token is at the top level. Field names are camelCase.
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` / `_id` | integer | Customer ID. |
-| `token` | string | **The authentication credential.** Format `<id>\|<secret>` — send as `Authorization: Bearer <token>` on all authenticated requests. |
-| `apiToken` | string | Legacy field, kept for backward compatibility. **Not** an auth Bearer. |
+| `accessToken` | string | **The authentication credential**, a JWT valid for 15 minutes by default. Send it as `Authorization: Bearer <accessToken>`. |
+| `refreshToken` | string | Exchanged once at `POST /api/shop/customer/refresh` for a new token pair. Valid for 30 days by default. |
+| `expiresIn` | integer | Seconds until the access token expires. |
+| `session` | object | The login session: `id`, `name`, `clientType`, `expiresAt`. |
+| `token` | string | A copy of `accessToken` kept for clients of the older flow. It will be removed, so read `accessToken`. |
 | `firstName` | string | Customer first name. |
 | `lastName` | string | Customer last name. |
 | `email` | string | Customer email. |
@@ -201,11 +229,11 @@ Every failure returns `success: false`, a translated `message`, and a stable `co
 Send the returned `token` on customer-scoped requests:
 
 ```bash
-Authorization: Bearer 1550|1LMsQ6hVh0mZ8b0c2Jit4uVWAShoK8TfeOxnjEmG
+Authorization: Bearer <accessToken>
 ```
 
 ## Related Resources
 
-- [Customer Login](/api/rest-api/shop/customers/customer-login) — email and password sign-in returning the same token.
-- [Forgot Password](/api/rest-api/shop/customers/forgot-password) — set a password on a social account.
-- [Get Customer Profile](/api/rest-api/shop/customers/get-customer-profile) — read the authenticated customer's account details.
+- [Log In with Email and Password](/api/rest-api/shop/customers/customer-login) — email and password sign-in, which returns an access and refresh token pair.
+- [Request a Password Reset Link](/api/rest-api/shop/customers/forgot-password) — set a password on a social account.
+- [Get the Customer Profile](/api/rest-api/shop/customers/get-customer-profile) — read the authenticated customer's account details.

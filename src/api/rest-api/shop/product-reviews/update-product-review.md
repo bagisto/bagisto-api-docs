@@ -2,13 +2,13 @@
 outline: false
 examples:
   - id: update-product-review
-    title: Update Product Review
+    title: Update an Existing Product Review
     description: Edit a review the authenticated customer wrote. The method is PATCH and the body must be sent as merge-patch JSON.
     request: |
       PATCH /api/shop/reviews/40
       Content-Type: application/merge-patch+json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
-      Authorization: Bearer 12|Iy8NExampleCustomerAccessToken
+      Authorization: Bearer <accessToken>
 
       {
         "title": "Great air fryer",
@@ -34,8 +34,8 @@ examples:
       - error: 403 Forbidden — This review was not written by you
         cause: The review belongs to another customer, or to a guest
         solution: A review can only be edited by the customer who wrote it
-      - error: 403 Forbidden — Please login to manage your review
-        cause: No customer Bearer token was sent
+      - error: 401 Unauthorized — Please login to manage your review
+        cause: No customer Bearer token was sent, or it has expired
         solution: Log the customer in and retry
       - error: 400 Bad Request — Rating must be between 1 and 5
         cause: rating fell outside 1–5
@@ -46,14 +46,14 @@ examples:
 
 ---
 
-# Update Product Review
+# Update an Existing Product Review
 
 Edit a review the authenticated customer wrote.
 
 ## Endpoint
 
 ```
-PATCH /api/shop/reviews/{reviewId}
+PATCH /api/shop/reviews/{id}
 ```
 
 The verb is `PATCH`, and the body must carry `Content-Type: application/merge-patch+json`. `PUT` is not routed, and a plain `application/json` body is rejected with `415`.
@@ -70,7 +70,7 @@ The verb is `PATCH`, and the body must carry `Content-Type: application/merge-pa
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `reviewId` | integer | Yes | The review to edit. No product ID is part of the path. |
+| `id` | integer | Yes | The review to edit. No product ID is part of the path. |
 
 ## Request Body
 
@@ -92,7 +92,7 @@ Every field is optional — the update is a partial patch, and anything omitted 
 
 ## Response Fields (200 OK)
 
-The updated review, flat — the same shape [Create](/api/rest-api/shop/product-reviews/create-product-review) returns.
+The updated review, flat — the same shape [Create a Product Review](/api/rest-api/shop/product-reviews/create-product-review) returns.
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -124,6 +124,6 @@ A review may only be edited by the customer who wrote it. The check is on the st
 
 ## Related Resources
 
-- [Create Product Review](/api/rest-api/shop/product-reviews/create-product-review) — submit a review; it starts as pending
-- [Delete Product Review](/api/rest-api/shop/product-reviews/delete-product-review) — remove the customer's own review
-- [Get Product Review](/api/rest-api/shop/product-reviews/get-product-review) — one review by id, whatever its status
+- [Create a Product Review](/api/rest-api/shop/product-reviews/create-product-review) — submit a review; it starts as pending
+- [Delete a Product Review](/api/rest-api/shop/product-reviews/delete-product-review) — remove the customer's own review
+- [Get a Single Product Review by ID](/api/rest-api/shop/product-reviews/get-product-review) — approved reviews only

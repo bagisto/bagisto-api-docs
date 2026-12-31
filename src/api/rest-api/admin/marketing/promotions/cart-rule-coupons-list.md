@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: list
-    title: List Cart Rule Coupons
+    title: List Coupons for a Cart Rule
     description: Paginated list of every coupon belonging to a cart rule, returned in the { data, meta } envelope.
     query: |
       curl -X GET "https://your-domain.com/api/admin/marketing/cart-rules/47/coupons?per_page=10&page=1" \
@@ -31,7 +31,7 @@ examples:
       }
 ---
 
-# List Cart Rule Coupons
+# List Coupons for a Cart Rule
 
 Lists every coupon code attached to a cart rule — the data behind the **Coupons**
 tab of the admin **Marketing → Promotions → Cart Rules** screen.
@@ -42,7 +42,7 @@ New here? Read the [Cart Rule Coupons overview](/api/rest-api/admin/marketing/pr
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/marketing/cart-rules/{cartRuleId}/coupons` | GET |
+| `/api/admin/marketing/cart-rules/{cart_rule_id}/coupons` | GET |
 
 ## Response envelope
 

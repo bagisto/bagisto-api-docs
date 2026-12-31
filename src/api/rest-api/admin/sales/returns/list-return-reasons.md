@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-return-reasons
-    title: List Return Reasons
+    title: List Active Return Reasons for a Resolution Type
     description: The active return reasons available when creating a return, filtered by resolution type. Returned as a plain JSON array (no envelope).
     query: |
       curl -X GET "https://your-domain.com/api/admin/rma/requests/resolution-reasons?resolution_type=return" \
@@ -16,7 +16,7 @@ examples:
       ]
 ---
 
-# List Return Reasons
+# List Active Return Reasons for a Resolution Type
 
 Returns the active reasons available when creating a return, ordered by `position`. Returned as a **plain JSON array** (no `{ data, meta }` envelope). The reason set differs per resolution type — pass the chosen reason's `id` as `rma_reason_id` when [creating a return](./create-return).
 

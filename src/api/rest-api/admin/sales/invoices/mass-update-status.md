@@ -28,12 +28,12 @@ examples:
         solution: Send a valid admin Bearer token in the Authorization header. See the Authentication page.
       - error: Forbidden (403)
         cause: Admin role lacks the invoices permission
-        solution: Use an admin whose role grants sales.invoices.view.
+        solution: Use an admin whose role grants sales.invoices.update.
 ---
 
 # Mass Update Invoice Status
 
-Bulk-sets the status of a batch of invoices in one call — the API behind the admin Invoices datagrid's "Update Status" bulk action. Requires the `sales.invoices.view` permission.
+Bulk-sets the status of a batch of invoices in one call — the API behind the admin Invoices datagrid's "Update Status" bulk action. Requires the `sales.invoices.update` permission.
 
 ### This is a manual status override
 

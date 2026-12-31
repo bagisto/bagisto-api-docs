@@ -5,9 +5,9 @@ examples:
     title: Cancel a Pending Customer Order
     description: Cancel a customer order that is in pending status, restoring inventory to stock.
     query: |
-      mutation {
-        createCancelOrder(input: { orderId: 2 }) {
-          cancelOrder {
+      mutation cancelCustomerOrder {
+        cancelCustomerOrder(input: { orderId: 2 }) {
+          customerOrder {
             success
             message
             orderId
@@ -20,8 +20,8 @@ examples:
     response: |
       {
         "data": {
-          "createCancelOrder": {
-            "cancelOrder": {
+          "cancelCustomerOrder": {
+            "customerOrder": {
               "success": true,
               "message": "Order has been canceled successfully",
               "orderId": 2,
@@ -35,8 +35,11 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: Order with specified ID does not exist or does not belong to the customer
+        cause: Order with specified ID does not exist
         solution: Verify the order ID and ensure it belongs to the authenticated customer
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: CANNOT_CANCEL
         cause: Order cannot be canceled (already completed, shipped, or canceled)
         solution: Check order status - only pending orders can be canceled
@@ -45,9 +48,9 @@ examples:
     title: Cancel Order - Already Canceled (Error)
     description: Attempt to cancel an order that is already canceled (should fail).
     query: |
-      mutation {
-        createCancelOrder(input: { orderId: 2 }) {
-          cancelOrder {
+      mutation cancelCustomerOrder {
+        cancelCustomerOrder(input: { orderId: 2 }) {
+          customerOrder {
             success
             message
             orderId
@@ -60,8 +63,8 @@ examples:
     response: |
       {
         "data": {
-          "createCancelOrder": {
-            "cancelOrder": {
+          "cancelCustomerOrder": {
+            "customerOrder": {
               "success": false,
               "message": "Order cannot be canceled. It may have already been processed, shipped, or canceled",
               "orderId": 2,
@@ -77,7 +80,7 @@ examples:
 
 ---
 
-# Cancel Customer Order
+# Cancel an Order of the Customer
 
 ## Overview
 
@@ -89,7 +92,7 @@ The Cancel Order API allows authenticated customers to cancel their pending orde
 
 ## Authentication
 
-**Required**: Bearer Token (Sanctum)  
+**Required**: Customer access token (Bearer)  
 **Scope**: Customer only (order must belong to authenticated customer)
 
 ## Request
@@ -97,9 +100,9 @@ The Cancel Order API allows authenticated customers to cancel their pending orde
 ### GraphQL Mutation Schema
 
 ```graphql
-mutation CreateCancelOrder($input: CancelOrderInput!) {
-  createCancelOrder(input: $input) {
-    cancelOrder {
+mutation cancelCustomerOrder($input: cancelCustomerOrderInput!) {
+  cancelCustomerOrder(input: $input) {
+    customerOrder {
       success      # Boolean: true if cancel succeeded
       message      # String: response message
       orderId      # Int: the order ID
@@ -113,7 +116,9 @@ mutation CreateCancelOrder($input: CancelOrderInput!) {
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `orderId` | Integer | Yes | The numeric ID of the order to cancel |
+| `orderId` | `Int!` | Yes | The numeric ID of the order to cancel. Mandatory in v3.0.0-beta1 — the schema rejects the mutation without it |
+
+`orderId` and `clientMutationId` are the only fields `cancelCustomerOrderInput` accepts.
 
 ## Response
 
@@ -122,8 +127,8 @@ mutation CreateCancelOrder($input: CancelOrderInput!) {
 ```json
 {
   "data": {
-    "createCancelOrder": {
-      "cancelOrder": {
+    "cancelCustomerOrder": {
+      "customerOrder": {
         "success": true,
         "message": "Order has been canceled successfully",
         "orderId": 2,
@@ -141,8 +146,8 @@ When order cannot be canceled (already canceled, shipped, or completed):
 ```json
 {
   "data": {
-    "createCancelOrder": {
-      "cancelOrder": {
+    "cancelCustomerOrder": {
+      "customerOrder": {
         "success": false,
         "message": "Order cannot be canceled. It may have already been processed, shipped, or canceled",
         "orderId": 2,
@@ -168,14 +173,14 @@ When order cannot be canceled (already canceled, shipped, or completed):
 }
 ```
 
-### Error Response - Order Not Found (404)
+### Error Response - Order Not Found
 
-When order ID doesn't exist or belongs to a different customer:
+When the order ID does not exist. An order that belongs to a different customer is refused with `You are not authorized to access this resource.`:
 
 ```json
 {
   "data": {
-    "createCancelOrder": null
+    "cancelCustomerOrder": null
   }
 }
 ```
@@ -230,9 +235,9 @@ canceled → (cannot re-cancel)
 
 **Query**:
 ```graphql
-mutation {
-  createCancelOrder(input: { orderId: 2 }) {
-    cancelOrder {
+mutation cancelCustomerOrder {
+  cancelCustomerOrder(input: { orderId: 2 }) {
+    customerOrder {
       success
       message
       orderId
@@ -267,9 +272,9 @@ SELECT order_id, qty_ordered, qty_canceled FROM order_items WHERE order_id = 2;
 
 **Query**:
 ```graphql
-mutation {
-  createCancelOrder(input: { orderId: 2 }) {
-    cancelOrder {
+mutation cancelCustomerOrder {
+  cancelCustomerOrder(input: { orderId: 2 }) {
+    customerOrder {
       success
       message
       orderId
@@ -298,7 +303,7 @@ mutation {
 curl -X POST https://api-demo.bagisto.com/api/graphql \
   -H "Content-Type: application/json" \
   -H "X-STOREFRONT-KEY: pk_storefront_qrr4vsdbs6xNpL7DN0GHUcB0XnhjnjIS" \
-  -d '{"query":"mutation { createCancelOrder(input: { orderId: 2 }) { cancelOrder { success message } } }"}'
+  -d '{"query":"mutation { cancelCustomerOrder(input: { orderId: 2 }) { customerOrder { success message } } }"}'
 ```
 
 **Expected Result**:
@@ -327,7 +332,7 @@ HTTP 401 Unauthorized
 ### Key Components
 
 **CancelOrderProcessor**:
-- Authenticates request via `Auth::guard('sanctum')`
+- Authenticates the request through the `customer-api` guard (`CurrentCustomer::user()`)
 - Scopes orders to authenticated customer only
 - Delegates to `OrderRepository::cancel()` for business logic
 - Returns `CancelOrder` response model

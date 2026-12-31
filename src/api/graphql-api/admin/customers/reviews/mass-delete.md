@@ -4,9 +4,9 @@ examples:
   - id: admin-customer-review-mass-delete-gql
     title: Mass Delete Reviews
     query: |
-      mutation MassDelete($input: createAdminCustomerReviewMassDeleteInput!) {
-        createAdminCustomerReviewMassDelete(input: $input) {
-          adminCustomerReviewMassDelete {
+      mutation MassDelete($input: massDeleteAdminCustomerReviewInput!) {
+        massDeleteAdminCustomerReview(input: $input) {
+          adminCustomerReview {
             deleted
             skipped
             message
@@ -22,8 +22,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminCustomerReviewMassDelete": {
-            "adminCustomerReviewMassDelete": {
+          "massDeleteAdminCustomerReview": {
+            "adminCustomerReview": {
               "deleted": [9, 10, 11],
               "skipped": [],
               "message": "Reviews deleted."

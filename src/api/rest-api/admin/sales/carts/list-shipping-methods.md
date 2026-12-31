@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-cart-list-shipping-methods
-    title: List Shipping Methods
+    title: List Available Shipping Rates for the Draft Cart
     description: Returns the available shipping rates for a draft cart, flattened across carriers. Requires both addresses to already be saved on the cart.
     query: |
       curl -X GET "https://your-domain.com/api/admin/carts/314/shipping-methods" \
@@ -48,10 +48,10 @@ examples:
         solution: This endpoint only works for draft carts
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
-# List Shipping Methods
+# List Available Shipping Rates for the Draft Cart
 
 Returns the available shipping rates for the draft cart. The grouped result is
 flattened into one row per rate so the client can render a flat selector.
@@ -60,7 +60,7 @@ flattened into one row per rate so the client can render a flat selector.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/carts/{cartId}/shipping-methods` | GET |
+| `/api/admin/carts/{id}/shipping-methods` | GET |
 
 ## Sequence
 

@@ -69,7 +69,7 @@ query {
 
 ## Filtering (products)
 
-### REST — query-string params
+### REST — Query-String Params
 
 ```
 GET /api/shop/products?type=configurable&category_id=2&price=10,200&new=1
@@ -86,24 +86,34 @@ GET /api/shop/products?type=configurable&category_id=2&price=10,200&new=1
 
 Multiple filters combine with AND. Any query-string key that isn't a reserved one (`query`, `sort`, `order`, `page`, `per_page`, `locale`, `channel`, `filter`) is treated as an attribute filter.
 
-### GraphQL — a JSON `filter` string
+### GraphQL — a JSON `filter` String
 
 The same filters go into a single JSON-encoded `filter` argument:
 
 ```graphql
-products(filter: "{\"type\":\"configurable\",\"category_id\":2,\"price\":\"10,200\",\"new\":1}") {
-  edges {
-    node {
-      id
-      name
+query FilteredProducts($filter: String) {
+  products(filter: $filter, first: 10) {
+    edges {
+      node {
+        _id
+        name
+      }
     }
   }
 }
 ```
 
+```json
+{
+  "filter": "{\"type\":\"configurable\",\"category_id\":2,\"price\":\"10,200\",\"new\":1}"
+}
+```
+
+Passing the filter as a variable avoids escaping a JSON string inside a GraphQL string, which is the usual source of a silently ignored filter.
+
 This is the one shape that does not carry over literally between transports — REST spreads filters across query params, GraphQL packs them into the `filter` string.
 
-## Category children — a common trip-up
+## Category Children — a Common Trip-Up
 
 REST fetches a category's children with `?parent_id=<id>`. GraphQL has **no `parentId` argument on `categories`** — children come from `treeCategories(parentId: <id>)`. Sending the REST shape into the GraphQL `categories` field returns everything, not the children.
 

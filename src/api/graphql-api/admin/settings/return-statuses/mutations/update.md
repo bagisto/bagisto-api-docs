@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gql
-    title: Update RMA status
+    title: Update an RMA Status
     query: |
       mutation UpdateAdminRmaStatus($input: updateAdminRmaStatusInput!) {
         updateAdminRmaStatus(input: $input) {
@@ -47,7 +47,7 @@ examples:
       }
 ---
 
-# Update RMA status
+# Update an RMA Status
 
 Partial update — send only the fields you want to change. Pass the resource IRI as `id`. Permission: `sales.rma.statuses.edit`.
 

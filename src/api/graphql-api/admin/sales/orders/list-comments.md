@@ -89,6 +89,7 @@ thread shown on the admin **Sales → Orders → View** screen.
 ## Details
 
 - Requires an admin Bearer token in the `Authorization` header.
+- Requires the `sales.orders.view` permission.
 - **`orderId` is required** — it scopes the list to a single order. Omitting it
   returns an "order not found" error.
 - **Cursor pagination** — pass `first` for the page size and `after` (the
@@ -107,5 +108,5 @@ thread shown on the admin **Sales → Orders → View** screen.
 | `customerNotified` | `true` if the customer was emailed when the comment was added. |
 | `createdAt`, `updatedAt` | Timestamps. |
 
-The REST equivalent (`GET /api/admin/orders/{orderId}/comments`) returns the
+The REST equivalent (`GET /api/admin/orders/{order_id}/comments`) returns the
 same fields in a `{ data, meta }` envelope instead of a cursor connection.

@@ -24,4 +24,4 @@ The full order-building flow lives under [Sales → Orders](/api/graphql-api/adm
 | [Active Cart Items](../active-cart-items.md) | `adminCustomerCartItems(customerId:)` query |
 | [Wishlist Items](../wishlist-items.md) | `adminCustomerWishlistItems(customerId:)` query |
 | [Recent Order Items](../recent-order-items.md) | `adminCustomerRecentOrderItems(customerId:)` query |
-| [Create Draft Cart](../create-draft-cart.md) | `createAdminDraftCart` mutation |
+| [Create Draft Cart](../create-draft-cart.md) | `createAdminCart` mutation |

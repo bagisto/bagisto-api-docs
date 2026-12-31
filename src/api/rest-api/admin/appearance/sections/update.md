@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Update Section
+    title: Update a Section
     query: |
       curl -X PUT "https://your-domain.com/api/admin/appearance/sections/12?locale=en" \
         -H "Authorization: Bearer <token>" \
@@ -73,7 +73,7 @@ examples:
       }
 ---
 
-# Update Section
+# Update a Section
 
 Writes a section's **published** values — what the storefront draws immediately. To hold a change back until publishing, use [Stage edits](/api/rest-api/admin/appearance/sections/draft) instead.
 

@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: get-product-reviews
-    title: Get Product Reviews
+    title: List Reviews for a Product
     description: Approved reviews for a product (default).
     request: |
       GET /api/shop/products/1/reviews
@@ -51,26 +51,6 @@ examples:
           "updatedAt": "2025-09-03T18:10:50+05:30"
         }
       ]
-  - id: filter-by-status
-    title: Filter by Status
-    description: Override the approved-only default to fetch pending reviews.
-    request: |
-      GET /api/shop/products/1/reviews?status=pending
-      Content-Type: application/json
-      X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
-    response: |
-      [
-        {
-          "id": 7,
-          "name": "Sam Patel",
-          "title": "Waiting on moderation",
-          "rating": 5,
-          "comment": "Just submitted this review.",
-          "status": "pending",
-          "createdAt": "2025-06-01T10:00:00+05:30",
-          "updatedAt": "2025-06-01T10:00:00+05:30"
-        }
-      ]
   - id: paginate
     title: Pagination
     description: Two reviews per page, second page.
@@ -101,15 +81,17 @@ examples:
 
 ---
 
-# Get Product Reviews
+# List Reviews for a Product
 
 Retrieve reviews and ratings for a specific product. By default only **approved**
-reviews are returned; pass the `status` parameter to fetch a different status.
+reviews are returned. There is no parameter that returns another status.
+
+While **Censor Reviewer Name** is on (Configuration → Catalog → Products → Review; core's default), the reviewer's name comes back censored as the storefront shows it, so `John Doe` becomes `J*** D**`. The review's own author still sees their name in full.
 
 ## Endpoint
 
 ```
-GET /api/shop/products/{productId}/reviews
+GET /api/shop/products/{product_id}/reviews
 ```
 
 ## Request Headers
@@ -123,20 +105,19 @@ GET /api/shop/products/{productId}/reviews
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `productId` | integer | Yes | Product ID |
+| `product_id` | integer | Yes | Product ID |
 
 ## Query Parameters
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `status` | string | `approved` | Filter by status (`approved`, `pending`). Omit to get approved reviews only. |
 | `rating` | integer | – | Filter by star rating (1–5). |
 | `page` | integer | 1 | Page number (1-based). |
 | `per_page` | integer | 30 | Reviews per page. Alias: `limit`. Maximum 50. |
 
-Combining filters narrows the result — `?status=approved&rating=4` returns only four-star approved reviews. Sorting is not configurable; rows always come back oldest first, by ID.
+Combining filters narrows the result — `?rating=4` returns only four-star approved reviews. Sorting is not configurable; rows always come back oldest first, by ID.
 
-A storefront product page shows approved reviews only, which is why `status` defaults to `approved`. Moderation or preview tooling has to ask for another status explicitly, one value per request.
+A storefront product page shows approved reviews only, and this endpoint always returns approved reviews. A `status` query parameter is ignored. A customer's own pending reviews are read from [Customer Reviews](/api/rest-api/shop/customer-reviews/get-customer-reviews).
 
 ## Response (200 OK)
 
@@ -168,17 +149,16 @@ Pagination metadata is returned in **response headers** (not the body):
 
 - **Review block on a product page** — call with no parameters; the default already excludes anything unapproved, so nothing needs filtering client-side.
 - **Rating breakdown** — the endpoint returns rows, not aggregates, so a "5 star (12)" histogram needs one call per rating with `?rating=n`, reading `X-Total-Count` from each.
-- **"Your review is awaiting approval" state** — after a customer submits, `?status=pending` is the only way to show it back to them; it is absent from the default list.
+- **"Your review is awaiting approval" state** — after a customer submits, show it back to them from [Customer Reviews](/api/rest-api/shop/customer-reviews/get-customer-reviews); it is absent from this list until it is approved.
 
 ## Best Practices
 
 - **Read the count from `X-Total-Count`** — the body is one page, so `array.length` under-reports whenever a product has more than 30 reviews.
 - **Raise the page size instead of looping** — `per_page` accepts up to 50 and silently caps there; a larger value does not error, it just returns 50.
 - **Do not expect newest-first** — the order is by ID ascending, so a "latest reviews" widget must request the last page or reverse the array itself.
-- **Ask for one status at a time** — `status` takes a single value; a moderation queue showing both pending and approved needs two calls.
 
 ## Related Resources
 
-- [Get Product Review](/api/rest-api/shop/product-reviews/get-product-review) — one review by id, whatever its status
-- [Create Product Review](/api/rest-api/shop/product-reviews/create-product-review) — submit a review; it starts as pending
-- [Get Product](/api/rest-api/shop/products/get-product) — one product's full detail with its relations inlined
+- [Get a Single Product Review by ID](/api/rest-api/shop/product-reviews/get-product-review) — approved reviews only
+- [Create a Product Review](/api/rest-api/shop/product-reviews/create-product-review) — submit a review; it starts as pending
+- [Get a Single Product by ID](/api/rest-api/shop/products/get-product) — one product's full detail with its relations inlined

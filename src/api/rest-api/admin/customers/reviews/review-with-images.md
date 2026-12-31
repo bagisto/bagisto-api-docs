@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-review-with-images
-    title: Review with Images
+    title: Get a Product Review with Images
     description: A single customer review whose attached images come back as a flat JSON array. This is the REST counterpart of the GraphQL images connection — the same data, served as a plain array instead of edges / node.
     query: |
       curl -X GET "https://your-domain.com/api/admin/customers/reviews/9" \
@@ -43,7 +43,7 @@ examples:
       }
 ---
 
-# Review with Images
+# Get a Product Review with Images
 
 The same endpoint as [Customer Review Detail](/api/rest-api/admin/customers/reviews/detail), highlighting a review that carries attachments. REST has no connections, so the review's `images` come back as a **flat JSON array** — the same data the GraphQL endpoint serves as an `images { edges { node } }` connection. Each image carries its `id`, storage `path`, and a ready-to-use `url`.
 

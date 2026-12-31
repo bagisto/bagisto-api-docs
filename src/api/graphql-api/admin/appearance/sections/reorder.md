@@ -3,11 +3,11 @@ outline: false
 apiType: graphql
 examples:
   - id: basic
-    title: Stage Order
+    title: Stage a New Section Order
     query: |
-      mutation reorder($input: createAdminAppearanceSectionReorderInput!) {
-        createAdminAppearanceSectionReorder(input: $input) {
-          adminAppearanceSectionReorder {
+      mutation reorder($input: reorderAdminAppearanceSectionInput!) {
+        reorderAdminAppearanceSection(input: $input) {
+          adminAppearanceSection {
             sectionIds
             hasDraft
             message
@@ -23,8 +23,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminAppearanceSectionReorder": {
-            "adminAppearanceSectionReorder": {
+          "reorderAdminAppearanceSection": {
+            "adminAppearanceSection": {
               "sectionIds": [5, 3, 8],
               "hasDraft": { "5": true, "3": true, "8": true },
               "message": "Section order staged successfully."
@@ -34,9 +34,15 @@ examples:
       }
 ---
 
-# createAdminAppearanceSectionReorder
+# Stage a New Section Order (GraphQL)
 
 Stages the order sections are drawn in. `footer_links` is moved back to the end of whatever order is sent, and the payload returns the order that was actually stored.
+
+## Operation
+
+| Operation | Type | Purpose |
+|-----------|------|---------|
+| `reorderAdminAppearanceSection` | Mutation | Stage a new render order |
 
 ## Input fields
 

@@ -2,10 +2,10 @@
 outline: false
 examples:
   - id: update-customer-profile
-    title: Update Customer Profile
+    title: Update the Customer Profile
     description: Update the authenticated customer's profile information.
     request: |
-      PUT /api/shop/customer-profile-updates/{id}
+      PUT /api/shop/customer/profile
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
       Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
@@ -15,7 +15,7 @@ examples:
         "lastName": "Doe",
         "email": "john.doe@example.com",
         "phone": "1234567890",
-        "gender": "M",
+        "gender": "Male",
         "dateOfBirth": "1990-01-15"
       }
     response: |
@@ -48,14 +48,14 @@ examples:
 
 ---
 
-# Update Customer Profile
+# Update the Customer Profile
 
 Update the authenticated customer's profile information.
 
 ## Endpoint
 
 ```
-PUT /api/shop/customer-profile-updates/{id}
+PUT /api/shop/customer/profile
 ```
 
 ## Request Headers
@@ -74,14 +74,14 @@ PUT /api/shop/customer-profile-updates/{id}
   "lastName": "Doe",
   "email": "john.doe@example.com",
   "phone": "1234567890",
-  "gender": "M",
+  "gender": "Male",
   "dateOfBirth": "1990-01-15"
 }
 ```
 
 ## Request Parameters
 
-Every field is optional — the update is a partial patch. Send only what changes; omitted fields keep their stored value.
+Every field is optional — the update is a partial patch. Send only what changes; omitted fields keep their stored value. `status`, `isVerified` and `isSuspended` cannot be changed by the customer and are not accepted here.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
@@ -91,8 +91,11 @@ Every field is optional — the update is a partial patch. Send only what change
 | `phone` | string | Digits only — a value carrying `+`, spaces, or dashes is rejected with "Mobile number can only contain digits. Special characters are not allowed". |
 | `gender` | string | `Male`, `Female`, or `Other`. |
 | `dateOfBirth` | string | Birth date as `YYYY-MM-DD`. |
-| `currentPassword` | string | Required only when changing the password — see [Change Password](/api/rest-api/shop/customers/change-password). |
+| `currentPassword` | string | Required only when changing the password — see [Change the Customer Password](/api/rest-api/shop/customers/change-password). |
 | `password` / `confirmPassword` | string | The new password and its confirmation. Both are needed together, and they must match. |
+| `subscribedToNewsLetter` | boolean | Newsletter subscription state. |
+| `image` | string | Profile image as a base64-encoded data URI, such as `data:image/jpeg;base64,…`. |
+| `deleteImage` | boolean | `true` removes the existing profile image. |
 
 ## Response Fields (200 OK)
 
@@ -116,7 +119,7 @@ The response is the updated profile itself — a flat object, not a wrapper.
 
 - **Save a partial edit** — an account form that posts only the touched fields works as-is; the endpoint patches what it receives and leaves the rest alone.
 - **Complete a profile after signup** — `gender` and `dateOfBirth` are absent from the profile until first written, and appear in every later read once set.
-- **Rotate a password** — send `currentPassword`, `password`, and `confirmPassword` together; see [Change Password](/api/rest-api/shop/customers/change-password) for the failure cases.
+- **Rotate a password** — send `currentPassword`, `password`, and `confirmPassword` together; see [Change the Customer Password](/api/rest-api/shop/customers/change-password) for the failure cases.
 
 ## Best Practices
 
@@ -127,5 +130,5 @@ The response is the updated profile itself — a flat object, not a wrapper.
 
 ## Related Resources
 
-- [Get Customer Profile](/api/rest-api/shop/customers/get-customer-profile) — read the authenticated customer's account details
-- [Delete Customer Profile](/api/rest-api/shop/customers/delete-customer-profile) — permanently close the account
+- [Get the Customer Profile](/api/rest-api/shop/customers/get-customer-profile) — read the authenticated customer's account details
+- [Delete the Customer Account](/api/rest-api/shop/customers/delete-customer-profile) — permanently close the account

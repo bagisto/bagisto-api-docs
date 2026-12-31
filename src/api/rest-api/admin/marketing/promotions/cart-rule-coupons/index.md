@@ -37,10 +37,10 @@ deleted across rules.
 
 | Action | Endpoint |
 |--------|----------|
-| [List](/api/rest-api/admin/marketing/promotions/cart-rule-coupons-list) | `GET /api/admin/marketing/cart-rules/{cartRuleId}/coupons` |
-| [Create](/api/rest-api/admin/marketing/promotions/cart-rule-coupons-create) | `POST /api/admin/marketing/cart-rules/{cartRuleId}/coupons` |
-| [Generate](/api/rest-api/admin/marketing/promotions/cart-rule-coupons-generate) | `POST /api/admin/marketing/cart-rules/{cartRuleId}/coupons/generate` |
-| [Delete](/api/rest-api/admin/marketing/promotions/cart-rule-coupons-delete) | `DELETE /api/admin/marketing/cart-rules/{cartRuleId}/coupons/{id}` |
-| [Mass Delete](/api/rest-api/admin/marketing/promotions/cart-rule-coupons-mass-delete) | `POST /api/admin/marketing/cart-rules/{cartRuleId}/coupons/mass-delete` |
+| [List](/api/rest-api/admin/marketing/promotions/cart-rule-coupons-list) | `GET /api/admin/marketing/cart-rules/{cart_rule_id}/coupons` |
+| [Create](/api/rest-api/admin/marketing/promotions/cart-rule-coupons-create) | `POST /api/admin/marketing/cart-rules/{cart_rule_id}/coupons` |
+| [Generate](/api/rest-api/admin/marketing/promotions/cart-rule-coupons-generate) | `POST /api/admin/marketing/cart-rules/{cart_rule_id}/coupons/generate` |
+| [Delete](/api/rest-api/admin/marketing/promotions/cart-rule-coupons-delete) | `DELETE /api/admin/marketing/cart-rules/{cart_rule_id}/coupons/{id}` |
+| [Mass Delete](/api/rest-api/admin/marketing/promotions/cart-rule-coupons-mass-delete) | `POST /api/admin/marketing/cart-rules/{cart_rule_id}/coupons/mass-delete` |
 
 These coupons belong to [Cart Rules](/api/rest-api/admin/marketing/promotions/cart-rules/) — the parent rule decides whether a code is required and what discount it applies.

@@ -87,7 +87,7 @@ examples:
     response: |
       {
         "data": {
-          "customerOrder": { 
+          "customerOrder": {
             "incrementId": "1",
             "status": "pending",
             "channelName": "Default",
@@ -99,18 +99,18 @@ examples:
             "couponCode": null,
             "totalItemCount": 1,
             "totalQtyOrdered": 2,
-            "grandTotal": 150.00,
-            "baseGrandTotal": 150.00,
-            "grandTotalInvoiced": 150.00,
-            "grandTotalRefunded": 0.00,
-            "subTotal": 140.00,
-            "baseSubTotal": 140.00,
-            "taxAmount": 0.00,
-            "baseTaxAmount": 0.00,
-            "discountAmount": 0.00,
-            "baseDiscountAmount": 0.00,
-            "shippingAmount": 10.00,
-            "baseShippingAmount": 10.00,
+            "grandTotal": 150,
+            "baseGrandTotal": 150,
+            "grandTotalInvoiced": 150,
+            "grandTotalRefunded": 0,
+            "subTotal": 140,
+            "baseSubTotal": 140,
+            "taxAmount": 0,
+            "baseTaxAmount": 0,
+            "discountAmount": 0,
+            "baseDiscountAmount": 0,
+            "shippingAmount": 10,
+            "baseShippingAmount": 10,
             "baseCurrencyCode": "USD",
             "channelCurrencyCode": "USD",
             "orderCurrencyCode": "USD",
@@ -118,7 +118,7 @@ examples:
               "edges": [
                 {
                   "node": {
-                    "id": "/api/shop/order-items/1",
+                    "id": "/api/shop/customer-order-items/1",
                     "sku": "ACME-DRAWBAG-001",
                     "name": "Acme Drawstring Bag",
                     "additional": "{\"locale\": \"en\", \"quantity\": 2, \"attributes\": [{\"option_id\": \"2\", \"option_label\": \"Blue\", \"attribute_name\": \"Color\"}, {\"option_id\": \"7\", \"option_label\": \"M\", \"attribute_name\": \"Size\"}], \"is_buy_now\": \"0\", \"product_id\": \"22\"}",
@@ -136,12 +136,12 @@ examples:
                 {
                   "node": {
                     "id": "/api/shop/customer-addresses/1",
-                    "_id": "1",
+                    "_id": 1,
                     "addressType": "billing",
                     "parentAddressId": null,
-                    "customerId": "1",
+                    "customerId": 1,
                     "cartId": null,
-                    "orderId": "5",
+                    "orderId": 5,
                     "name": "John Doe",
                     "firstName": "John",
                     "lastName": "Doe",
@@ -173,8 +173,11 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: Order with specified ID does not exist or does not belong to the customer
+        cause: Order with specified ID does not exist
         solution: Verify the order ID and ensure it belongs to the authenticated customer
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
       - error: MISSING_ID
         cause: Order ID not provided
         solution: Provide a valid order IRI identifier
@@ -279,16 +282,19 @@ examples:
         cause: Missing or invalid Bearer token
         solution: Login and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: Order with specified ID does not exist or does not belong to the customer
+        cause: Order with specified ID does not exist
         solution: Verify the order ID and ensure it belongs to the authenticated customer
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 
 ---
 
-# Get Customer Order
+# Get an Order of the Customer
 
 ## About
 
-The `customerOrder` query retrieves detailed information for a specific order by its IRI identifier. Customers can only access their own orders — requesting another customer's order returns a not found error, preventing enumeration attacks. Use this query to:
+The `customerOrder` query retrieves detailed information for a specific order by its IRI identifier. Customers can only access their own orders — requesting another customer's order is refused with the message `You are not authorized to access this resource.` A record that does not exist is a not-found error. Use this query to:
 
 - Display detailed order information
 - Show order summary with line items and totals
@@ -320,53 +326,54 @@ The lookup key is the order's IRI `id` (`/api/shop/customer-orders/{id}`), not t
 | Field | Type | Description |
 |-------|------|-------------| 
 | `incrementId` | `String!` | Human-readable order number. |
-| `status` | `String!` | Order status: `pending`, `processing`, `completed`, `canceled`, `closed`, `fraud`. |
-| `channelName` | `String!` | Channel the order was placed on. |
-| `isGuest` | `Int` | Whether the order was placed as guest. |
-| `customerEmail` | `String!` | Customer email address. |
-| `customerFirstName` | `String!` | Customer first name. |
-| `customerLastName` | `String!` | Customer last name. |
+| `status` | `String` | Order status: `pending`, `processing`, `completed`, `canceled`, `closed`, `fraud`. |
+| `hasNonCancelableBooking` | `Boolean` | `true` when the order holds an item the customer may not cancel, such as a booking product sold without cancellation. It follows core's own rule, so an app can show the notice the storefront order page shows beside the disabled cancel button. |
+| `channelName` | `String` | Channel the order was placed on. |
+| `isGuest` | `Boolean` | Whether the order was placed as guest. |
+| `customerEmail` | `String` | Customer email address. |
+| `customerFirstName` | `String` | Customer first name. |
+| `customerLastName` | `String` | Customer last name. |
 | `shippingMethod` | `String` | Shipping method code. |
 | `shippingTitle` | `String` | Shipping method display name. |
 | `couponCode` | `String` | Applied coupon code. |
-| `isGift` | `Int` | Whether the order is a gift. |
-| `totalItemCount` | `Int!` | Number of distinct items. |
-| `totalQtyOrdered` | `Int!` | Total quantity ordered. |
-| `grandTotal` | `Float!` | Grand total. |
-| `baseGrandTotal` | `Float!` | Base grand total. |
+| `isGift` | `Boolean!` | Whether the order is a gift. |
+| `totalItemCount` | `Int` | Number of distinct items. |
+| `totalQtyOrdered` | `Int` | Total quantity ordered. |
+| `grandTotal` | `Float` | Grand total. |
+| `baseGrandTotal` | `Float` | Base grand total. |
 | `grandTotalInvoiced` | `Float` | Grand total invoiced. |
 | `baseGrandTotalInvoiced` | `Float` | Base grand total invoiced. |
 | `grandTotalRefunded` | `Float` | Grand total refunded. |
 | `baseGrandTotalRefunded` | `Float` | Base grand total refunded. |
-| `subTotal` | `Float!` | Sub total. |
-| `baseSubTotal` | `Float!` | Base sub total. |
+| `subTotal` | `Float` | Sub total. |
+| `baseSubTotal` | `Float` | Base sub total. |
 | `taxAmount` | `Float` | Tax amount. |
 | `baseTaxAmount` | `Float` | Base tax amount. |
 | `discountAmount` | `Float` | Discount amount. |
 | `baseDiscountAmount` | `Float` | Base discount amount. |
 | `shippingAmount` | `Float` | Shipping amount. |
 | `baseShippingAmount` | `Float` | Base shipping amount. |
-| `baseCurrencyCode` | `String!` | Base currency code. |
+| `baseCurrencyCode` | `String` | Base currency code. |
 | `channelCurrencyCode` | `String` | Channel currency code. |
-| `orderCurrencyCode` | `String!` | Order currency code. |
-| `items` | `OrderItemConnection` | Paginated list of order line items. |
+| `orderCurrencyCode` | `String` | Order currency code. |
+| `items` | `CustomerOrderItemCursorConnection` | Paginated list of order line items. |
 | `items.edges.node.id` | `ID!` | IRI identifier of the order item. |
-| `items.edges.node.sku` | `String!` | Product SKU. |
-| `items.edges.node.name` | `String!` | Product name at time of order. |
-| `items.edges.node.additional` | `String (JSON)` | JSON-encoded string containing additional details captured at order time — selected attributes (e.g. color, size), booking slots, event tickets, configurable options, etc. The structure varies by product type. |
-| `items.edges.node.qtyOrdered` | `Int!` | Quantity ordered. |
-| `items.edges.node.qtyShipped` | `Int!` | Quantity shipped. |
-| `items.edges.node.qtyInvoiced` | `Int!` | Quantity invoiced. |
-| `items.edges.node.qtyCanceled` | `Int!` | Quantity canceled. |
-| `items.edges.node.qtyRefunded` | `Int!` | Quantity refunded. |
-| `addresses` | `OrderAddressConnection` | Paginated list of order addresses. |
+| `items.edges.node.sku` | `String` | Product SKU. |
+| `items.edges.node.name` | `String` | Product name at time of order. |
+| `items.edges.node.additional` | `String` | JSON-encoded string containing additional details captured at order time — selected attributes (e.g. color, size), booking slots, event tickets, configurable options, etc. The structure varies by product type. |
+| `items.edges.node.qtyOrdered` | `Int` | Quantity ordered. |
+| `items.edges.node.qtyShipped` | `Int` | Quantity shipped. |
+| `items.edges.node.qtyInvoiced` | `Int` | Quantity invoiced. |
+| `items.edges.node.qtyCanceled` | `Int` | Quantity canceled. |
+| `items.edges.node.qtyRefunded` | `Int` | Quantity refunded. |
+| `addresses` | `CustomerOrderAddressCursorConnection` | Paginated list of order addresses. |
 | `addresses.edges.node.id` | `ID!` | IRI identifier of the address. |
-| `addresses.edges.node._id` | `ID!` | Internal address identifier. |
+| `addresses.edges.node._id` | `Int!` | Internal address identifier. |
 | `addresses.edges.node.addressType` | `String!` | Address type: `billing` or `shipping`. |
-| `addresses.edges.node.parentAddressId` | `ID` | Parent address ID if applicable. |
-| `addresses.edges.node.customerId` | `ID` | Associated customer ID. |
-| `addresses.edges.node.cartId` | `ID` | Associated cart ID if applicable. |
-| `addresses.edges.node.orderId` | `ID` | Associated order ID. |
+| `addresses.edges.node.parentAddressId` | `Int` | Parent address ID if applicable. |
+| `addresses.edges.node.customerId` | `Int` | Associated customer ID. |
+| `addresses.edges.node.cartId` | `Int` | Associated cart ID if applicable. |
+| `addresses.edges.node.orderId` | `Int` | Associated order ID. |
 | `addresses.edges.node.name` | `String` | Full name for the address. |
 | `addresses.edges.node.firstName` | `String!` | First name. |
 | `addresses.edges.node.lastName` | `String!` | Last name. |
@@ -374,16 +381,16 @@ The lookup key is the order's IRI `id` (`/api/shop/customer-orders/{id}`), not t
 | `addresses.edges.node.address` | `String!` | Street address. |
 | `addresses.edges.node.city` | `String!` | City name. |
 | `addresses.edges.node.state` | `String` | State/Province code. |
-| `addresses.edges.node.country` | `String!` | Country code. |
+| `addresses.edges.node.country` | `String` | Country code. |
 | `addresses.edges.node.postcode` | `String` | Postal code. |
-| `addresses.edges.node.useForShipping` | `Boolean` | Whether address is used for shipping. |
+| `addresses.edges.node.useForShipping` | `Boolean!` | Whether address is used for shipping. |
 | `addresses.edges.node.email` | `String` | Email address. |
 | `addresses.edges.node.phone` | `String` | Phone number. |
 | `addresses.edges.node.gender` | `String` | Gender. |
 | `addresses.edges.node.vatId` | `String` | VAT ID for the address. |
-| `addresses.edges.node.defaultAddress` | `Boolean` | Whether this is the default address. |
-| `createdAt` | `DateTime!` | Order creation timestamp. |
-| `updatedAt` | `DateTime!` | Order last update timestamp. |
+| `addresses.edges.node.defaultAddress` | `Boolean!` | Whether this is the default address. |
+| `createdAt` | `String` | Order creation timestamp. |
+| `updatedAt` | `String` | Order last update timestamp. |
 
 ## Order Item `additional` Field
 
@@ -498,7 +505,7 @@ Parse this field as JSON before use — read the `attributes` array to render th
 
 ## Notes
 
-- **Customer isolation:** A customer can never see another customer's orders. Requesting another customer's order returns a 404, preventing enumeration attacks.
+- **Customer isolation:** A customer can never see another customer's orders. Requesting another customer's order is refused with `You are not authorized to access this resource.`
 - **Read-only:** Only `GET` operations are available. Orders cannot be modified through this API.
 - **Channel scoping:** Orders are filtered by the customer's channel for multi-tenant isolation.
 

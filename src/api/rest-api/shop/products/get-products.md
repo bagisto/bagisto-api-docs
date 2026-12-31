@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: list-products
-    title: List Products
+    title: List Products with Search, Filters, Sorting and Pagination
     description: Default paginated list — no filters, default sort, page 1, 30 items.
     request: |
       curl -X GET "http://localhost/api/shop/products" \
@@ -55,7 +55,7 @@ examples:
       curl -X GET "http://localhost/api/shop/products?per_page=3" \
         -H "Accept: application/json" \
         -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
-        -H "Authorization: Bearer 1|customer_token_xxxxxxxxxxxxxxxxxxxxxxxx"
+        -H "Authorization: Bearer <accessToken>"
     response: |
       HTTP/1.1 200 OK
       X-Total-Count: 84
@@ -125,9 +125,9 @@ examples:
 
 ---
 
-# Products
+# List Products with Search, Filters, Sorting and Pagination
 
-Paginated list of catalog products. The response is a **slim card-level payload** — fields needed to render listing/grid/search results. For the full PDP shape (categories, variants, bundle options, booking config, customizable options, related products, …) use [Single Product](/api/rest-api/shop/products/get-product).
+Paginated list of catalog products. The response is a **slim card-level payload** — fields needed to render listing/grid/search results. For the full PDP shape (categories, variants, bundle options, booking config, customizable options, related products, …) use [Get a Single Product by ID](/api/rest-api/shop/products/get-product).
 
 ## Endpoint
 
@@ -173,6 +173,11 @@ These ~20 fields are returned for every product in the list. The PDP endpoint re
 | `status`                 | boolean         | Whether the product is published                                     |
 | `shortDescription`       | string          | Short marketing description                                          |
 | `price`                  | number          | Default price                                                        |
+| `isSaleable`             | boolean         | Whether the product passes saleability checks (stock, status, …)     |
+| `onSale`                 | integer         | `1` when the product has a discount, as the storefront card decides it, otherwise `0` |
+| `averageRating`          | number          | The average approved rating, to one decimal                          |
+| `totalRating`            | integer         | The sum of the approved ratings                                      |
+| `reviewsCount`           | integer         | The number of approved reviews. The review figures are loaded with the page, not per product |
 | `specialPrice`           | number \| null  | Sale price when in promotion window                                  |
 | `new`                    | boolean         | "New" flag set in admin                                              |
 | `featured`               | boolean         | "Featured" flag set in admin                                         |
@@ -186,7 +191,7 @@ These ~20 fields are returned for every product in the list. The PDP endpoint re
 | `isInWishlist`           | integer (0/1)   | `1` if this product is in the signed-in customer's wishlist (active channel), else `0`. `0` for guests. |
 | `isInCompare`            | integer (0/1)   | `1` if this product is in the signed-in customer's compare list, else `0`. `0` for guests. |
 
-Heavy relations are omitted from the list response — `images`, `videos`, `categories`, `channels`, `variants`, `bookingProducts`, `bundleOptions`, `customizableOptions`, `relatedProducts` and the rest. Read [Single Product](/api/rest-api/shop/products/get-product) to get them inlined.
+Heavy relations are omitted from the list response — `images`, `videos`, `categories`, `channels`, `variants`, `bookingProducts`, `bundleOptions`, `customizableOptions`, `relatedProducts` and the rest. Read [Get a Single Product by ID](/api/rest-api/shop/products/get-product) to get them inlined.
 
 ## Wishlist & compare flags
 
@@ -210,13 +215,13 @@ Why they exist: the wishlist and compare lists are their own endpoints and pagin
 - **Ask for the page size you need** — the default is 30 and the cap is 50; a larger `per_page` is silently clamped rather than rejected.
 - **Read `X-Total-Count` for the result count** — the body is one page, and the endpoint returns no totals in the payload.
 - **Send the customer token when one exists** — `isInWishlist` and `isInCompare` are `0` for guests, so a signed-in shopper would otherwise see empty heart and compare icons.
-- **Do not expect images or variants here** — the card carries `baseImageUrl` only; the gallery, variants, and options come from [Single Product](/api/rest-api/shop/products/get-product).
+- **Do not expect images or variants here** — the card carries `baseImageUrl` only; the gallery, variants, and options come from [Get a Single Product by ID](/api/rest-api/shop/products/get-product).
 - **Check a sort token against the supported list** — an unrecognised value falls back to the default order with a `200`, so a typo fails silently.
 
 ## Related Resources
 
-- [Single Product](/api/rest-api/shop/products/get-product) — full PDP-ready document with every relation embedded
+- [Get a Single Product by ID](/api/rest-api/shop/products/get-product) — full PDP-ready document with every relation embedded
 - [Search Products](/api/rest-api/shop/products/search-product) — full filter / sort / search reference
-- [Booking Slots](/api/rest-api/shop/products/get-booking-slots) — runtime availability for `booking` products
-- [Categories](/api/rest-api/shop/categories/get-categories) — `?category_id=N` to scope by category
-- [Attributes](/api/rest-api/shop/attributes/get-attributes) — discover filterable attribute codes
+- [Get Available Booking Slots for a Product on a Specific Date](/api/rest-api/shop/products/get-booking-slots) — runtime availability for `booking` products
+- [List Categories and Get One by ID](/api/rest-api/shop/categories/get-categories) — `?category_id=N` to scope by category
+- [List Attributes and Get One by ID](/api/rest-api/shop/attributes/get-attributes) — discover filterable attribute codes

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-create-invoice
-    title: Create Invoice
+    title: Create an Invoice for an Order
     description: Create an invoice for one or more order items. Quantity is validated against `qty_to_invoice`, and a per-SKU error is returned when the requested quantity exceeds what remains.
     query: |
       curl -X POST "https://your-domain.com/api/admin/orders/2392/invoices" \
@@ -73,7 +73,7 @@ examples:
       - error: Nothing to invoice (422)
         cause: Every item has already been fully invoiced
         solution: No further invoice can be created
-      - error: No permission (422)
+      - error: No permission (403)
         cause: Admin role lacks `sales.invoices.create`
         solution: Grant the role the `sales.invoices.create` permission
       - error: Items required (422)
@@ -88,10 +88,10 @@ examples:
         solution: Verify the order ID
       - error: Unauthorized (401)
         cause: Missing or invalid admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 ---
 
-# Create Invoice
+# Create an Invoice for an Order
 
 Creates an invoice for one or more order items. The same eligibility checks as
 the admin Invoice screen apply (the order must not be closed, marked fraud, or
@@ -104,7 +104,7 @@ created.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/orders/{orderId}/invoices` | POST |
+| `/api/admin/orders/{order_id}/invoices` | POST |
 
 ## Request body
 
@@ -121,7 +121,7 @@ created.
 | 422  | Fraud orders cannot be invoiced. |
 | 422  | Invoices cannot be created for orders paid through PayPal Standard. |
 | 422  | There is nothing to invoice on this order. |
-| 422  | You do not have permission to create invoices. |
+| 403  | You do not have permission to create invoices. |
 | 422  | At least one item with a positive quantity is required. |
 | 422  | Requested quantity exceeds the available quantity for the given SKU (the message names the SKU and both quantities). |
 | 422  | Could not create the invoice. |

@@ -19,8 +19,8 @@ The wishlist is per-customer and scoped to the current channel. A customer can a
 | Add a product | [`createWishlist`](/api/graphql-api/shop/mutations/create-wishlist) | Save a product to the wishlist. |
 | Toggle a product | [`toggleWishlist`](/api/graphql-api/shop/mutations/toggle-wishlist) | Add the product if absent, remove it if present. |
 | Remove an item | [`deleteWishlist`](/api/graphql-api/shop/mutations/delete-wishlist) | Drop one saved product. |
-| Move to cart | [`moveWishlistToCart`](/api/graphql-api/shop/mutations/move-wishlist-to-cart) | Move a saved product into the cart. Returns the updated **cart**. |
-| Clear the wishlist | [`createDeleteAllWishlists`](/api/graphql-api/shop/mutations/delete-all-wishlists) | Remove every saved product in one call. |
+| Move to cart | [`moveToCartWishlist`](/api/graphql-api/shop/mutations/move-wishlist-to-cart) | Move a saved product into the cart. The updated **cart** comes back under the payload key `wishlist`. |
+| Clear the wishlist | [`deleteAllWishlist`](/api/graphql-api/shop/mutations/delete-all-wishlists) | Remove every saved product in one call. |
 
 Toggling reports a removal through `errors[]` rather than a success payload — see [Toggle Wishlist](/api/graphql-api/shop/mutations/toggle-wishlist) before wiring a heart icon to it.
 

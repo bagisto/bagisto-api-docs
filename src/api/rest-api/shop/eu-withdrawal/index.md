@@ -20,7 +20,7 @@ The feature ships **disabled**. It is turned on per channel in Configuration →
 
 Two things make this easy to misdiagnose:
 
-- **The error does not mention the setting.** A filing attempt against a disabled channel fails with `404` and *"The order could not be found or is not eligible for withdrawal."* — the same message an unknown or mismatched order produces. A developer sees "order not found" and goes looking for a wrong order id or email, when the real cause is the configuration flag.
+- **The error does not mention the setting.** A filing attempt against a disabled channel fails with `404` and *"The order could not be found or is not eligible for withdrawal."* — the same message an unknown order, or a guest order whose email does not match, produces. A developer sees "order not found" and goes looking for a wrong order id or email, when the real cause is the configuration flag.
 - **The check follows the order's own channel.** Enabling withdrawal on one channel does not enable it for orders placed on another. The gate reads the channel the order belongs to, not the channel the request is made against.
 
 Only the two filing endpoints are gated. Listing and viewing declarations keep working even after the feature is switched off, so declarations filed while it was enabled remain readable.
@@ -54,8 +54,9 @@ A withdrawal declaration moves through these statuses:
 
 | Operation | Method & Path | Description |
 |-----------|---------------|-------------|
-| [Check status](/api/rest-api/shop/eu-withdrawal/eu-withdrawal-status) | `GET /api/shop/eu-withdrawal-status` | Whether EU withdrawal is enabled on the channel. |
-| [List own declarations](/api/rest-api/shop/eu-withdrawal/list-eu-withdrawals) | `GET /api/shop/eu-withdrawals` | Paginated list of the customer's own declarations. |
-| [View one declaration](/api/rest-api/shop/eu-withdrawal/view-eu-withdrawal) | `GET /api/shop/eu-withdrawals/{id}` | A single declaration the customer owns. |
-| [File (authenticated)](/api/rest-api/shop/eu-withdrawal/create-eu-withdrawal) | `POST /api/shop/eu-withdrawals` | File a declaration against one of the customer's own orders. |
-| [File (guest)](/api/rest-api/shop/eu-withdrawal/create-guest-eu-withdrawal) | `POST /api/shop/eu-withdrawals/guest` | File a declaration for a guest order using order id + email. |
+| [Check Whether EU Withdrawal Is Enabled](/api/rest-api/shop/eu-withdrawal/eu-withdrawal-status) | `GET /api/shop/eu-withdrawal-status` | Whether EU withdrawal is enabled on the channel. |
+| [List the Authenticated Customer's EU Right-of-Withdrawal Declarations](/api/rest-api/shop/eu-withdrawal/list-eu-withdrawals) | `GET /api/shop/eu-withdrawals` | Paginated list of the customer's own declarations. |
+| [Get One of the Customer's Withdrawal Declarations](/api/rest-api/shop/eu-withdrawal/view-eu-withdrawal) | `GET /api/shop/eu-withdrawals/{id}` | A single declaration the customer owns. |
+| [File a Withdrawal Declaration as a Customer](/api/rest-api/shop/eu-withdrawal/create-eu-withdrawal) | `POST /api/shop/eu-withdrawals` | File a declaration against one of the customer's own orders. |
+| [File a Withdrawal Declaration as a Guest](/api/rest-api/shop/eu-withdrawal/create-guest-eu-withdrawal) | `POST /api/shop/eu-withdrawals/guest` | File a declaration for a guest order using order id + email. |
+| [Read a Guest Withdrawal Confirmation](/api/rest-api/shop/eu-withdrawal/read-guest-confirmation) | `GET /api/shop/eu-withdrawals/guest/{uuid}` | Read a guest declaration back with its confirmation uuid + email. |

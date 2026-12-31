@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Create RMA custom field
+    title: Create an RMA Custom Field
     query: |
       curl -X POST "https://your-domain.com/api/admin/rma/custom-fields" \
         -H "Authorization: Bearer <token>" \
@@ -37,7 +37,7 @@ examples:
       }
 ---
 
-# Create RMA custom field
+# Create an RMA Custom Field
 
 Creates a new RMA custom field. Permission: `sales.rma.custom-fields.create`.
 

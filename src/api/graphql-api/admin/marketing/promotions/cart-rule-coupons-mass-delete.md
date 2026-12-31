@@ -5,11 +5,11 @@ examples:
     title: Mass Delete Cart Rule Coupons
     description: Delete several coupons of one cart rule in a single call. Ids not on the rule are skipped.
     query: |
-      mutation CreateAdminMarketingCartRuleCouponMassDelete(
-        $input: createAdminMarketingCartRuleCouponMassDeleteInput!
+      mutation MassDeleteAdminMarketingCartRuleCoupon(
+        $input: massDeleteAdminMarketingCartRuleCouponInput!
       ) {
-        createAdminMarketingCartRuleCouponMassDelete(input: $input) {
-          adminMarketingCartRuleCouponMassDelete {
+        massDeleteAdminMarketingCartRuleCoupon(input: $input) {
+          adminMarketingCartRuleCoupon {
             deleted
             skipped
             message
@@ -26,8 +26,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminMarketingCartRuleCouponMassDelete": {
-            "adminMarketingCartRuleCouponMassDelete": {
+          "massDeleteAdminMarketingCartRuleCoupon": {
+            "adminMarketingCartRuleCoupon": {
               "deleted": [22, 23],
               "skipped": [],
               "message": "Cart rule coupons deleted."
@@ -48,7 +48,7 @@ New here? Read the [Cart Rule Coupons overview](/api/graphql-api/admin/marketing
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminMarketingCartRuleCouponMassDelete` | Mutation | Delete multiple coupons of one cart rule |
+| `massDeleteAdminMarketingCartRuleCoupon` | Mutation | Delete multiple coupons of one cart rule |
 
 ## Details
 

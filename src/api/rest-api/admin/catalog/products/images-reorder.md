@@ -34,10 +34,10 @@ examples:
     commonErrors:
       - error: Validation (422)
         cause: An image ID does not belong to the product, or the order payload is malformed
-        solution: Send only image IDs that belong to `{productId}`
+        solution: Send only image IDs that belong to `{product_id}`
 ---
 
-# Product Images — Reorder
+# Reorder Product Images
 
 Reorders the existing images of a product.
 
@@ -45,13 +45,13 @@ Reorders the existing images of a product.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/catalog/products/{productId}/images/reorder` | PUT |
+| `/api/admin/catalog/products/{product_id}/images/reorder` | PUT |
 
 ## Request body
 
 | Field | Type | Required | Notes |
 |-------|------|----------|-------|
-| `order` | array of `{ id, position }` | yes | Each `id` must belong to `{productId}`. |
+| `order` | array of `{ id, position }` | yes | Each `id` must belong to `{product_id}`. |
 
 ## Response
 

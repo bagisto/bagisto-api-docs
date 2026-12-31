@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-address-create
-    title: Create Customer Address
+    title: Create Address for a Customer
     description: Create a new address under a customer. Setting `default_address=true` unsets the previous default for that customer.
     query: |
       curl -X POST "https://your-domain.com/api/admin/customers/14/addresses" \
@@ -40,13 +40,13 @@ examples:
       }
 ---
 
-# Create Customer Address
+# Create Address for a Customer
 
 Adds a new address to a customer's address book. The response is the created address detail.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/customers/{customerId}/addresses` | POST |
+| `/api/admin/customers/{customer_id}/addresses` | POST |
 
 ## Request Body
 

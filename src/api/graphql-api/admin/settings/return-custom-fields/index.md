@@ -15,8 +15,8 @@ The **Return Custom Fields** menu is part of the store's **RMA (Returns) setting
 | [Create]( ./mutations/create ) | `createAdminRmaCustomField` mutation |
 | [Update]( ./mutations/update ) | `updateAdminRmaCustomField` mutation |
 | [Delete]( ./mutations/delete ) | `deleteAdminRmaCustomField` mutation |
-| [Mass delete]( ./mutations/mass-delete ) | `createAdminRmaCustomFieldMassDelete` mutation |
-| [Mass update status]( ./mutations/mass-update-status ) | `createAdminRmaCustomFieldMassUpdateStatus` mutation |
+| [Mass delete]( ./mutations/mass-delete ) | `massDeleteAdminRmaCustomField` mutation |
+| [Mass update status]( ./mutations/mass-update-status ) | `massUpdateStatusAdminRmaCustomField` mutation |
 
 List queries are cursor-paginated Relay connections.
 

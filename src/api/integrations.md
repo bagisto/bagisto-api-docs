@@ -2,7 +2,7 @@
 
 Working client code for the Bagisto API in the language you are building in. Both transports are covered — pick one, wire up the client below, then follow the per-language guide for the rest.
 
-## Which transport
+## Which Transport
 
 Both surfaces expose the same data and the same capabilities. The choice is about how you fetch it, not what you can reach.
 
@@ -17,17 +17,17 @@ Both surfaces expose the same data and the same capabilities. The choice is abou
 
 Nothing stops you mixing them in one app — the credentials are identical.
 
-## What every request needs
+## What Every Request Needs
 
 | Surface | Required headers |
 |---|---|
 | Shop (public) | `X-STOREFRONT-KEY: <key>` |
-| Shop (customer or guest cart) | `X-STOREFRONT-KEY` **plus** `Authorization: Bearer <token>` |
-| Admin | `Authorization: Bearer <id>\|<token>` only — **no** storefront key |
+| Shop (customer or guest cart) | `X-STOREFRONT-KEY` **plus** `Authorization: Bearer <accessToken or cartToken>` |
+| Admin | `Authorization: Bearer <accessToken or API token>` only — **no** storefront key |
 
-Two things to get right on the shop side: the Bearer is the `token` from login, **not** the `apiToken` that comes back alongside it, and a guest can act without an account by sending a [cart token](/api/rest-api/shop/cart/create-cart) as the Bearer. Full model on the [Authentication](/api/authentication) page.
+Two things to get right on the shop side. The Bearer is the **`accessToken`** from login — it lasts 15 minutes, so your client needs the refresh token stored beside it and a path that exchanges it on `401 access_token_expired`. And a guest can act without an account by sending a [cart token](/api/rest-api/shop/cart/create-cart) as the Bearer instead. Full model on the [Authentication](/api/authentication) page.
 
-## The shape of a client
+## The Shape of a Client
 
 Every example on the two per-language pages is built the same way: one function that attaches the headers and unwraps the response, then thin calls on top of it. In JavaScript, that is:
 
@@ -93,7 +93,7 @@ const { products } = await gql(`
 
 The difference that catches people out is the error check. A failed GraphQL request still returns HTTP `200`, so a client that only inspects the status code will treat an error as success and hand `null` fields to the UI.
 
-## Your language
+## Your Language
 
 Each guide carries a client, a login call, and an authenticated call, ready to paste.
 
@@ -107,14 +107,14 @@ Each guide carries a client, a login call, and an authenticated call, ready to p
 | Java | [OkHttp](/api/rest-api/integrations#java) | [OkHttp](/api/graphql-api/integrations#java) |
 | cURL | [Shell examples](/api/rest-api/integrations#curl) | [Shell examples](/api/graphql-api/integrations#curl) |
 
-All examples target the **Shop** API. For a back-office integration the calls are the same shape with a different credential — see [Admin Authentication](/api/rest-api/admin/authentication).
+All examples target the **Shop** API. A back-office integration is the same shape with a different credential and no storefront key — see [Admin APIs](/api/authentication#_3-admin-apis).
 
-## Before you ship
+## Before You Ship
 
-- **Handle `401` by getting a new credential.** There is no refresh token anywhere in the API: re-login for a customer token, regenerate an admin token, rotate a storefront key.
+- **Build the refresh in from the start.** Access tokens last 15 minutes on both surfaces. Read the `error` code on a `401`: refresh on `access_token_expired`, sign in again on anything else. A refresh token is single-use, so serialise refreshes — two in flight at once end the session.
 - **Treat the storefront key as public.** It ships in browser and mobile bundles, and it permits the storefront's open writes (contact form, newsletter, registration, cart creation), so protect those forms on your side.
 - **Page properly.** REST caps `per_page` at 50 and reports totals in headers; GraphQL pages with cursors until `pageInfo.hasNextPage` is false. See [Pagination](/api/pagination).
-- **Back off on `429`.** The storefront key's limit is applied per hour, so a retry loop can wait a long time — see [Rate Limiting](/api/rate-limiting).
+- **Back off on `429`.** Honour `retry_after` from the body; the window is a clock minute, so the wait is short. Note a browser client cannot read the `X-RateLimit-*` headers cross-origin — see [Rate Limiting](/api/rate-limiting).
 - **Store `_id`, pass `id` back.** GraphQL nodes carry both; only the numeric one is stable for your database and for REST URLs. See [Identifiers](/api/graphql-api/identifiers).
 
 ## Related Documentation

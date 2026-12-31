@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-permissions-all
-    title: Full Access Token
+    title: Get Permissions — Full Access Token
     description: A token whose role grants full access returns the `all` permission type and a single wildcard.
     query: |
       curl -X GET "https://your-domain.com/api/admin/permissions" \
@@ -17,7 +17,7 @@ examples:
         }
       ]
   - id: admin-permissions-custom
-    title: Custom Access Token
+    title: Get Permissions — Custom Access Token
     description: A token with a restricted role returns the `custom` permission type and the explicit list of granted ACL keys.
     query: |
       curl -X GET "https://your-domain.com/api/admin/permissions" \
@@ -32,7 +32,7 @@ examples:
       ]
 ---
 
-# Get Admin Permissions
+# Get the Permissions of the Authenticated Admin
 
 | Endpoint | Method |
 |----------|--------|
@@ -47,14 +47,13 @@ The response is a one-element array describing the token's access.
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | String | Identifier of the payload, always the literal `permissions`. |
-| `permissionType` | String | One of `all`, `custom`, or `same_as_web`. |
+| `permissionType` | String | One of `all` or `custom`. |
 | `permissions` | Array | The granted ACL keys, or `["*"]` for full access. |
 
 ## Permission Modes
 
 - `all` — full access. `permissions` is the single-element `["*"]`, never an expanded list of keys.
-- `custom` — `permissions` lists the explicitly granted ACL keys, frozen onto the token when it was generated.
-- `same_as_web` — the token mirrors the owning admin's current role, so the returned keys change whenever that role changes.
+- `custom` — `permissions` lists the ACL keys the admin's role grants. A role change applies on the next request.
 
 In every case the effective `permissions` are capped by the owning admin's role — a token can never do more than its owner currently can.
 

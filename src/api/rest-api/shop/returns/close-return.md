@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: close-return
-    title: Close a Return
+    title: Close a Return Request
     description: Mark the authenticated customer's own return (RMA) request as solved.
     request: |
       POST /api/shop/returns/12/close
@@ -10,6 +10,8 @@ examples:
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
       Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
     response: |
+      HTTP/1.1 201 Created
+
       {
         "id": 12,
         "orderId": 45,
@@ -27,18 +29,21 @@ examples:
       - error: 400 Bad Request
         cause: The return is not in a state that can be closed
         solution: Only a return whose canClose flag is true can be closed
-      - error: 403 Forbidden
-        cause: Missing or invalid customer Bearer token
+      - error: 401 Unauthorized
+        cause: No customer Bearer token was sent, or it is unknown, expired or revoked
         solution: Log in and provide a valid customer authentication token
       - error: 401 Unauthorized
         cause: Storefront key is missing or invalid
         solution: Provide a valid X-STOREFRONT-KEY header
       - error: 404 Not Found
-        cause: The return does not exist or is not owned by the authenticated customer
+        cause: The return does not exist
         solution: Only return IDs belonging to the logged-in customer can be closed
+      - error: 403 Forbidden
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
-# Close a Return
+# Close a Return Request
 
 Mark the customer's own return (RMA) request as `Solved` and add a note to the conversation thread. The response carries the updated return. A return can only be closed when its `canClose` flag is `true`.
 
@@ -68,9 +73,9 @@ This endpoint requires an authenticated customer — send the storefront key and
 
 ## Request Body
 
-No body is required — send an empty body.
+No body is required — send an empty JSON body (`{}`).
 
-## Response Fields (200 OK)
+## Response Fields (201 Created)
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -90,14 +95,16 @@ No body is required — send an empty body.
 
 | Status | Meaning |
 |--------|---------|
-| `200 OK` | Return closed (solved). |
+| `201 Created` | Return closed (solved). |
 | `400 Bad Request` | The return cannot be closed in its current state. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
-| `403 Forbidden` | Missing or invalid customer Bearer token. |
-| `404 Not Found` | The return does not exist or is not the customer's. |
+| `401 Unauthorized` | No customer Bearer token was sent, or it is unknown, expired or revoked. |
+| `404 Not Found` | The return does not exist. |
+| `403 Forbidden` | The return belongs to another customer. |
+| `422 Unprocessable Entity` | Validation failed on the request. |
 
 ## Related Resources
 
-- [Reopen a Return](/api/rest-api/shop/returns/reopen-return) — reopen a cancelled or declined return
-- [View Return](/api/rest-api/shop/returns/view-return) — one return with its status flags
-- [Returns Overview](/api/rest-api/shop/returns/) — the returns menu overview, including the settings that gate it
+- [Reopen a Return Request](/api/rest-api/shop/returns/reopen-return) — reopen a cancelled or declined return
+- [Get One of the Customer's Return Requests](/api/rest-api/shop/returns/view-return) — one return with its status flags
+- [Returns (RMA)](/api/rest-api/shop/returns/) — the menu overview, including the settings that gate it

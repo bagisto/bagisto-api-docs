@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gql
-    title: Update RMA custom field
+    title: Update an RMA Custom Field
     query: |
       mutation UpdateAdminRmaCustomField($input: updateAdminRmaCustomFieldInput!) {
         updateAdminRmaCustomField(input: $input) {
@@ -16,11 +16,7 @@ examples:
             position
             inputValidation
             status
-            options {
-              id
-              name
-              value
-            }
+            options
             message
             createdAt
             updatedAt
@@ -82,7 +78,7 @@ examples:
       }
 ---
 
-# Update RMA custom field
+# Update an RMA Custom Field
 
 Partial update — send only the fields you want to change. Pass the resource IRI as `id`. Permission: `sales.rma.custom-fields.edit`.
 
@@ -104,3 +100,7 @@ Input fields are camelCase. `id` is the resource IRI.
 | `position` | integer | No | Sort order. |
 | `status` | integer | No | `1` active / `0` inactive. |
 | `options` | array | No | Sending `options` **replaces** the full option set. Each entry `{ name, value }`. |
+
+On the way back, `options` is typed **`Iterable`** — a JSON scalar. Select it as a **bare
+field**; `options { id name value }` is a schema error. The returned array carries `id`, `name`
+and `value` per entry, as [Get an RMA Custom Field](../queries/get) sets out.

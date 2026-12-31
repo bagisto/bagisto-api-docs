@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: list-attribute-options
-    title: List Attribute Options
+    title: List All Attribute Options
     description: Retrieve a paginated, flat list of every attribute option in the system.
     request: |
       curl -X GET "http://localhost/api/shop/attribute-options?per_page=2" \
@@ -42,7 +42,7 @@ examples:
         solution: Send a valid storefront API key.
 
   - id: get-attribute-option
-    title: Get Single Attribute Option
+    title: Get a Single Attribute Option by ID
     description: Retrieve a single attribute option by ID.
     request: |
       curl -X GET "http://localhost/api/shop/attribute-options/1" \
@@ -81,8 +81,8 @@ examples:
 
 Attribute options are the selectable values for a `select` / `multiselect` attribute (color values, sizes, brands, etc.).
 
-Prefer reading options inline through [`GET /api/shop/attributes/{id}`](/api/rest-api/shop/attributes/get-attributes), which scopes them to one attribute. Use the endpoints here when you want the whole option catalog, or need to resolve an option by ID without knowing its parent attribute.
->
+Prefer reading options inline through [List Attributes and Get One by ID](/api/rest-api/shop/attributes/get-attributes) — `GET /api/shop/attributes/{id}` scopes them to one attribute. Use the endpoints here when you want the whole option catalog, or need to resolve an option by ID without knowing its parent attribute.
+
 The URL is flat rather than nested under its attribute — `/attribute-options`, not `/attributes/{id}/options`.
 
 ## Endpoints
@@ -129,11 +129,11 @@ The parent attribute is not embedded in the response, so an option on its own do
 
 ## Best Practices
 
-- **Prefer the attribute's inline `options`** — [Get Attributes](/api/rest-api/shop/attributes/get-attributes) already embeds them, and this flat collection cannot be filtered to one attribute.
+- **Prefer the attribute's inline `options`** — [List Attributes and Get One by ID](/api/rest-api/shop/attributes/get-attributes) already embeds them, and this flat collection cannot be filtered to one attribute.
 - **Order by `sortOrder`** — it is the order the store configured for display, and it is not guaranteed to match ID order.
 - **Read the localised label from `translation`** — `adminName` is the back-office label, not what a shopper should see.
 
 ## Related Resources
 
-- [Attributes](/api/rest-api/shop/attributes/get-attributes) — preferred when you only need options for one attribute
+- [List Attributes and Get One by ID](/api/rest-api/shop/attributes/get-attributes) — preferred when you only need options for one attribute
 - [Attribute Translations](/api/rest-api/shop/attributes/get-attribute-translations) — localised attribute labels, keyed by locale

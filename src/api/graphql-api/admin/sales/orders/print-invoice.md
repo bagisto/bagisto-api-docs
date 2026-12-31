@@ -5,9 +5,6 @@ examples:
     title: Print Invoice (PDF)
     description: Downloading the invoice PDF is a binary stream, which GraphQL cannot return — use the REST endpoint shown here. The example is the equivalent curl.
     query: |
-      # Not available over GraphQL — GraphQL cannot return a binary PDF stream.
-      # Download the PDF with the REST endpoint instead:
-
       curl -X GET "https://your-domain.com/api/admin/invoices/585/print" \
         -H "Authorization: Bearer <admin-token>" \
         -H "Accept: application/pdf" \

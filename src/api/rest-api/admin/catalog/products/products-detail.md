@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-product-detail
-    title: Catalog Product Detail (type-aware, all fields inlined)
+    title: Get a Catalog Product
     description: Single catalog product record with all detail-level fields populated. Type-specific blocks (superAttributes/variants for configurable, bundleOptions for bundle, linkedProducts for grouped, downloadableLinks/downloadableSamples for downloadable) are populated only for the matching product type; all others are null. No IRI strings — every nested array is an inline JSON object.
     query: |
       curl -X GET "https://your-domain.com/api/admin/catalog/products/42" \
@@ -102,16 +102,18 @@ examples:
 
       - error: Unauthorized (401)
         cause: Missing, invalid, expired, or revoked admin Bearer token
-        solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
+        solution: Send a valid admin access token or API token in the Authorization header. See the Authentication page.
 
 ---
 
-# Catalog Product — Detail
+# Get a Catalog Product
 
 Returns a single catalog product by ID with **all detail-level fields populated**,
 including translations, images, categories, inventories, customer group prices, and
 type-specific blocks. This is the read endpoint for the admin
 **Catalog → Products** edit form.
+
+Reading one product needs `catalog.products.edit`, because core opens a product only on its edit screen.
 
 ## Endpoint
 

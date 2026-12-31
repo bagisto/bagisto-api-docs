@@ -20,7 +20,7 @@ The feature ships **disabled**. It is turned on per channel in Configuration →
 
 Two things make this easy to misdiagnose:
 
-- **The error does not mention the setting.** A filing attempt against a disabled channel fails with *"The order could not be found or is not eligible for withdrawal."* — the same message an unknown or mismatched order produces. A developer sees "order not found" and goes looking for a wrong order id or email, when the real cause is the configuration flag.
+- **The error does not mention the setting.** A filing attempt against a disabled channel fails with *"The order could not be found or is not eligible for withdrawal."* — the same message an unknown order, or a guest order whose email does not match, produces. A developer sees "order not found" and goes looking for a wrong order id or email, when the real cause is the configuration flag.
 - **The check follows the order's own channel.** Enabling withdrawal on one channel does not enable it for orders placed on another. The gate reads the channel the order belongs to, not the channel the request is made against.
 
 Only the two filing mutations are gated. Listing and viewing declarations keep working even after the feature is switched off, so declarations filed while it was enabled remain readable.
@@ -59,3 +59,4 @@ A withdrawal declaration moves through these statuses:
 | View one declaration | [`euWithdrawal`](/api/graphql-api/shop/eu-withdrawal/queries/view-eu-withdrawal) | A single declaration the customer owns. |
 | File (authenticated) | [`createEuWithdrawal`](/api/graphql-api/shop/eu-withdrawal/mutations/create-eu-withdrawal) | File a declaration against one of the customer's own orders. |
 | File (guest) | [`createGuestEuWithdrawal`](/api/graphql-api/shop/eu-withdrawal/mutations/create-guest-eu-withdrawal) | File a declaration for a guest order using order id + email. |
+| Read a guest confirmation | [`guestEuWithdrawalConfirmation`](/api/graphql-api/shop/eu-withdrawal/queries/view-guest-eu-withdrawal) | The confirmation of a guest declaration, read by its uuid. |

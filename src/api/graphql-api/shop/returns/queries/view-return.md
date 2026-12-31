@@ -59,8 +59,8 @@ examples:
             "images": [
               {
                 "id": 5,
-                "path": "rma/12/damage-front.png",
-                "url": "https://example.com/storage/rma/12/damage-front.png"
+                "path": "rmas/12/images/damage-front.png",
+                "url": "https://example.com/api/shop/return-images/5"
               }
             ],
             "customAttributes": [
@@ -83,15 +83,18 @@ examples:
         cause: Missing or invalid customer Bearer token
         solution: Log in and provide a valid customer authentication token
       - error: NOT_FOUND
-        cause: The return does not exist or is not owned by the authenticated customer
+        cause: The return does not exist
         solution: Only return IDs belonging to the logged-in customer can be viewed
+      - error: You are not authorized to access this resource.
+        cause: The record belongs to another customer
+        solution: Use an id from this customer's own list
 ---
 
 # View Return
 
 ## About
 
-The `customerReturn` query returns a single return (RMA) request **owned by the authenticated customer**, with the full detail — the returned item, attached images, the custom-field answers, status and the action flags (`canClose`, `canReopen`, `isExpired`). If the return does not exist or belongs to a different customer, the query returns a not-found error.
+The `customerReturn` query returns a single return (RMA) request **owned by the authenticated customer**, with the full detail — the returned item, attached images, the custom-field answers, status and the action flags (`canClose`, `canReopen`, `isExpired`). If the return belongs to a different customer, the query is refused with `You are not authorized to access this resource.`; if it does not exist, the query returns a not-found error.
 
 ## Authentication
 
@@ -131,7 +134,7 @@ This query requires an authenticated customer — send the storefront key and a 
 | `images` | `Array` | Attached images. Query bare (a JSON array). |
 | `images[].id` | `Int` | Image id. |
 | `images[].path` | `String` | Stored file path. |
-| `images[].url` | `String` | Public URL of the image. |
+| `images[].url` | `String` | URL of the image, `GET /api/shop/return-images/{id}`, which needs the customer access token and the storefront key. It answers only to the customer who owns the return. |
 | `customAttributes` | `Array` | Answers to the return's custom fields. Empty when the store has no custom fields. Query bare (a JSON array). |
 | `customAttributes[].field_id` | `Int` | Id of the custom field that was answered. |
 | `customAttributes[].code` | `String` | Machine name of the custom field. |

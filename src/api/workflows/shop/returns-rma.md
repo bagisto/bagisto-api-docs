@@ -9,14 +9,14 @@ A customer files a return against a delivered order, then tracks and messages on
 ## Prerequisites
 
 - A valid storefront key ([Setup](/api/setup), [Authentication](/api/authentication)).
-- A logged-in customer (Bearer `token`).
+- A signed-in customer, sending the `accessToken` from login as the Bearer.
 - An order with returnable items — returns are only offered for eligible, delivered items.
 
-## Dependency diagram
+## Dependency Diagram
 
 ```mermaid
 flowchart TD
-  login[Customer login<br/>Bearer token] --> items[GET returnable items<br/>for an order]
+  login[Customer login<br/>accessToken] --> items[GET returnable items<br/>for an order]
   login --> reasons[GET return reasons]
   login --> fields[GET return custom fields]
   items --> create[POST create return<br/>+ images multipart]
@@ -30,7 +30,7 @@ flowchart TD
   act --> close[Close return]
 ```
 
-## Ordered call table
+## Ordered Call Table
 
 | # | Step | Endpoint | Depends on | Note |
 |---|------|----------|-----------|------|
@@ -42,9 +42,9 @@ flowchart TD
 | 6 | Messages | [send](/api/rest-api/shop/returns/send-return-message) · [list](/api/rest-api/shop/returns/list-return-messages) · [GraphQL](/api/graphql-api/shop/returns/mutations/send-return-message) | a return | Back-and-forth with the store |
 | 7 | Cancel / Reopen / Close | [cancel](/api/rest-api/shop/returns/cancel-return) · [reopen](/api/rest-api/shop/returns/reopen-return) · [close](/api/rest-api/shop/returns/close-return) | a return in the right state | State transitions |
 
-> **GraphQL equivalents:** `customerReturns` / `customerReturn` (track), `returnableItems`, `returnReasons`, `returnCustomFields`, and the `createCustomerReturn` / `cancelCustomerReturn` / `reopenCustomerReturn` / `closeCustomerReturn` / `sendReturnMessage` mutations. Select **result fields** (not `id`) on the mutation payloads — see [Identifiers](/api/graphql-api/identifiers).
+> **GraphQL equivalents:** the queries `customerReturns` / `customerReturn` (track), `returnableOrders`, `returnableItems`, `returnReasons` and `returnCustomFields`; the mutations `createCustomerReturn`, `cancelCustomerReturn`, `reopenCustomerReturn`, `closeCustomerReturn` and `createCustomerReturnMessage`. The return mutations answer under the payload key `customerReturn`; the message mutation answers under `customerReturnMessage`.
 
-## End-to-end sequence
+## End-to-End Sequence
 
 returnable items + reasons + custom fields → create return → view return (track) → send message (if needed) → cancel / reopen / close.
 

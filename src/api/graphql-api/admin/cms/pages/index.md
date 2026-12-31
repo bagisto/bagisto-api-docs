@@ -42,7 +42,7 @@ There is **no GraphQL export operation** — and there cannot be one. An export 
 
 ```bash
 curl -X GET "https://your-domain.com/api/admin/cms/pages/export?format=csv" \
-  -H "Authorization: Bearer <id>|<token>" \
+  -H "Authorization: Bearer <access_token>" \
   -H "Accept: text/csv" \
   --output cms-pages.csv
 ```
@@ -58,7 +58,7 @@ It honours the same filters as the listing (`id`, `page_title`, `url_key`, `chan
 | [Create page](/api/graphql-api/admin/cms/pages/mutations/create) | `createAdminCmsPage` mutation |
 | [Update page](/api/graphql-api/admin/cms/pages/mutations/update) | `updateAdminCmsPage` mutation |
 | [Delete page](/api/graphql-api/admin/cms/pages/mutations/delete) | `deleteAdminCmsPage` mutation |
-| [Mass delete pages](/api/graphql-api/admin/cms/pages/mutations/mass-delete) | `createAdminCmsPageMassDelete` mutation |
+| [Mass delete pages](/api/graphql-api/admin/cms/pages/mutations/mass-delete) | `massDeleteAdminCmsPage` mutation |
 | Export pages (CSV) | **REST only** — see [Export CMS Pages](/api/rest-api/admin/cms/pages/export). |
 
 Writes require the matching `cms.create` / `cms.edit` / `cms.delete` permission.

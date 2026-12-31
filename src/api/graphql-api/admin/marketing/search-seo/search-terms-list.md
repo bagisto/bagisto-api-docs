@@ -79,7 +79,7 @@ examples:
         adminMarketingSearchTerms(
           first: $first
           term: $term
-          channelId: $channelId
+          channel_id: $channelId
           locale: $locale
           sort: $sort
           order: $order
@@ -172,6 +172,6 @@ datagrid filters):
 | Argument | Description |
 |----------|-------------|
 | `term` | Search phrase — partial match |
-| `channelId` | Channel id — exact match |
+| `channel_id` | Channel id — exact match |
 | `locale` | Locale code (e.g. `en`) — exact match |
 | `sort`, `order` | Sort field (`id`, `term`, `uses`, `results`) + `asc` / `desc` (default `id desc`). Sort by `uses desc` for the most-searched terms. |

@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-compare
-    title: Get Customer's Compare Items
+    title: Get a Customer's Compare List
     description: The customer's compare list for the Create-Order sidebar.
     query: |
       query adminCustomerCompareItems($customerId: Int!) {
@@ -60,14 +60,18 @@ examples:
       }
 ---
 
-# Customer Compare Items (GraphQL)
+# Get a Customer's Compare List (GraphQL)
 
 Lists the products the customer has added to their compare list. The admin Create-Order screen shows this in its sidebar so the admin can add compared products to the draft order.
+
+Permission: `customers.customers` (the customer menu).
 
 ## Arguments
 
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
 | `customerId` | Int! | yes | The customer whose compare list to read. |
+
+Each item also exposes `type`, `isSaleable`, `qtyAvailable` and `isOptionsRequired`.
 
 See the [Customers overview](/api/graphql-api/admin/customers/) for how the Create-Order sidebar panels work.
