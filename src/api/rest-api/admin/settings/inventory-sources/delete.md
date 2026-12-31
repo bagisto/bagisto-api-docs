@@ -3,14 +3,14 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Delete Inventory Source
+    title: Delete an Inventory Source
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/settings/inventory-sources/2" -H "Authorization: Bearer <token>"
     response: |
       { "message": "Inventory source deleted." }
 ---
 
-# Delete Inventory Source
+# Delete an Inventory Source
 
 ### Two guards (HTTP 400)
 

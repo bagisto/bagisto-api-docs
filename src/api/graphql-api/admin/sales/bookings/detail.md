@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-booking-detail-gql
-    title: Booking Detail
+    title: Get a Booking by ID
     description: Fetch a single booking with its sub-type, full booking window, and embedded order / order-item summaries.
     query: |
       query AdminBooking($id: ID!) {
@@ -111,7 +111,7 @@ examples:
       }
 ---
 
-# Booking Detail
+# Get a Booking by ID
 
 GraphQL counterpart of `GET /api/admin/bookings/{id}`. Returns a single booking with everything the listing leaves out — the booking sub-type, the linked event-ticket id, embedded summaries of the parent order and order line item, and the underlying order's billing/shipping address, payment & shipping info, and its invoices / shipments / refunds — so you can render the booking view (and the order it opens) without any follow-up fetch.
 

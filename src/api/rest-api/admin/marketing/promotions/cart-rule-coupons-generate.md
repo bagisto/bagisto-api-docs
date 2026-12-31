@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: generate
-    title: Bulk-Generate Cart Rule Coupons
+    title: Generate Coupons for a Cart Rule
     description: Generate several random coupon codes for a cart rule from a format, length, and optional prefix/suffix.
     query: |
       curl -X POST "https://your-domain.com/api/admin/marketing/cart-rules/47/coupons/generate" \
@@ -39,7 +39,7 @@ examples:
       }
 ---
 
-# Bulk-Generate Cart Rule Coupons
+# Generate Coupons for a Cart Rule
 
 Generates several random coupon codes for a cart rule in one call — the
 **Generate Coupons** action on the **Coupons** tab of the admin **Marketing →
@@ -51,7 +51,7 @@ New here? Read the [Cart Rule Coupons overview](/api/rest-api/admin/marketing/pr
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/marketing/cart-rules/{cartRuleId}/coupons/generate` | POST |
+| `/api/admin/marketing/cart-rules/{cart_rule_id}/coupons/generate` | POST |
 
 ## Details
 

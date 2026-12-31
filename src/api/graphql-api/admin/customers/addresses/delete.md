@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-address-delete-gql
-    title: Delete Customer Address
+    title: Delete Address
     query: |
       mutation DeleteAddress($input: deleteAdminCustomerAddressInput!) {
         deleteAdminCustomerAddress(input: $input) {
@@ -14,7 +14,6 @@ examples:
     variables: |
       {
         "input": {
-          "customerId": 14,
           "id": "/api/admin/customers/14/addresses/27"
         }
       }
@@ -28,9 +27,9 @@ examples:
       }
 ---
 
-# Delete Customer Address (GraphQL)
+# Delete Address (GraphQL)
 
-Removes an address from a customer's address book. `customerId` is **required** and must own the address — omitting it or passing a different customer returns `errors[]`. On success the deleted record is no longer addressable, so the `adminCustomerAddress` payload comes back `null`.
+Removes an address from a customer's address book. The input takes the address IRI as `id` and nothing else — the owning customer is part of that IRI, so there is no `customerId` to pass. On success the deleted record is no longer addressable, so the `adminCustomerAddress` payload comes back `null`.
 
 Permission: `customers.addresses.delete`.
 

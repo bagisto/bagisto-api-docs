@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: delete
-    title: Delete Email Template
+    title: Delete an Email Template
     description: Delete an email template by id.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/marketing/templates/21" \
@@ -16,7 +16,7 @@ examples:
       }
 ---
 
-# Delete Email Template
+# Delete an Email Template
 
 Deletes an email template — the **Delete** row action on the admin **Marketing →
 Communications → Email Templates** screen.

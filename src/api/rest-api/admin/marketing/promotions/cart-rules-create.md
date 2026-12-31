@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: create
-    title: Create Cart Rule
+    title: Create a New Cart Rule
     description: Create a coupon-gated cart rule that gives 10% off at checkout for a channel and customer group.
     query: |
       curl -X POST "https://your-domain.com/api/admin/marketing/cart-rules" \
@@ -52,14 +52,26 @@ examples:
         "usesAttributeConditions": 0,
         "sortOrder": 0,
         "couponCode": "QALIVE99",
-        "channels": [1],
-        "customerGroups": [2],
+        "channels": [
+          {
+            "id": 1,
+            "code": "default",
+            "name": "Default"
+          }
+        ],
+        "customerGroups": [
+          {
+            "id": 2,
+            "code": "general",
+            "name": "General"
+          }
+        ],
         "createdAt": "2026-06-09T13:48:29+05:30",
         "updatedAt": "2026-06-09T13:48:29+05:30"
       }
 ---
 
-# Create Cart Rule
+# Create a New Cart Rule
 
 Creates a cart rule — the **Create Rule** action on the admin **Marketing →
 Promotions → Cart Rules** screen. A cart rule discounts the shopper's cart at

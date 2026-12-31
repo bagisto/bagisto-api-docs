@@ -49,7 +49,7 @@ immediately, skipping any event-date gate. Only an active campaign
 | [Create](/api/graphql-api/admin/marketing/communications/campaigns-create) | `createAdminMarketingCampaign` mutation |
 | [Update](/api/graphql-api/admin/marketing/communications/campaigns-update) | `updateAdminMarketingCampaign` mutation |
 | [Delete](/api/graphql-api/admin/marketing/communications/campaigns-delete) | `deleteAdminMarketingCampaign` mutation |
-| [Send](/api/graphql-api/admin/marketing/communications/campaigns-send) | `createAdminMarketingCampaignSend` mutation |
+| [Send](/api/graphql-api/admin/marketing/communications/campaigns-send) | `sendAdminMarketingCampaign` mutation |
 
 The `channel`, `customerGroup`, and `marketingTemplate` objects resolve only on
 the **detail** query — they are `null` on list rows. The campaign's event is

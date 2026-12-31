@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Get Theme
+    title: Get a Theme
     query: |
       curl -X GET "https://your-domain.com/api/admin/appearance/themes/default" \
         -H "Authorization: Bearer <token>"
@@ -25,7 +25,7 @@ examples:
       }
 ---
 
-# Get Theme
+# Get a Theme
 
 One theme by its code. Same fields as the listing.
 

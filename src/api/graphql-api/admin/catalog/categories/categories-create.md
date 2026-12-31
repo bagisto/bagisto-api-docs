@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-category-create
-    title: Create Category
+    title: Create a New Category
     description: Create a new category. On create, the translatable fields (slug, name, description) are sent at the top level and broadcast to the configured locales. Logo/banner upload is not supported.
     query: |
       mutation CreateCategory($input: createAdminCategoryInput!) {
@@ -64,7 +64,7 @@ examples:
       }
 ---
 
-# Category — Create (GraphQL)
+# Create a New Category (GraphQL)
 
 Creates a new category and returns its detail. On **create**, the translatable values (`slug`, `name`, `description`, optional `metaTitle` / `metaDescription` / `metaKeywords`) are supplied at the **top level** and broadcast to the configured locales — this differs from update, which takes those values **nested under a locale key**. Required: `slug`, `name`, `position`, `attributes` (filterable attribute ids); `description` is required when `displayMode` is `description_only` or `products_and_description`. Logo/banner image upload is not available — set them in the admin panel.
 

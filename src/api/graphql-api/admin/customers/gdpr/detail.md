@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-gdpr-detail-gql
-    title: GDPR Request Detail
+    title: Get a GDPR Request
     query: |
       query AdminGdprRequest($id: ID!) {
         adminCustomerGdprRequest(id: $id) {
@@ -43,7 +43,7 @@ examples:
       }
 ---
 
-# GDPR Request Detail (GraphQL)
+# Get a GDPR Request (GraphQL)
 
 Returns a single GDPR request by IRI, with the requesting customer's name and email resolved inline.
 

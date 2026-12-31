@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-booking-detail
-    title: Booking Detail
+    title: Get a Booking by ID
     description: A single booking with its booking sub-type, time window, and the linked order / order-item summaries.
     query: |
       curl -X GET "https://your-domain.com/api/admin/bookings/1" \
@@ -75,7 +75,7 @@ examples:
       }
 ---
 
-# Booking Detail
+# Get a Booking by ID
 
 Returns a single booking with its booking sub-type, the booked time window, the linked order / order-item summaries, and the underlying order's billing/shipping address, payment & shipping info, and its invoices / shipments / refunds — everything the admin Booking view shows when it opens the order, with no follow-up calls required. Requires the `sales.bookings.view` permission.
 

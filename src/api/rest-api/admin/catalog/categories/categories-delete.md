@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-category-delete
-    title: Delete Category
+    title: Delete a Category
     description: Refused with HTTP 400 if the category is the root (id=1) or referenced as `channels.root_category_id`.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/catalog/categories/7" \
@@ -23,7 +23,7 @@ examples:
         solution: Verify the id with the listing endpoint
 ---
 
-# Category — Delete
+# Delete a Category
 
 Deletes a category.
 

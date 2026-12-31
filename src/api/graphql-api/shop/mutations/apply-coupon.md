@@ -5,13 +5,13 @@ examples:
     title: Apply Coupon Code to Cart
     description: Apply a valid coupon code to reduce cart total.
     query: |
-      mutation createApplyCoupon (
+      mutation applyCouponCart (
           $couponCode: String!
       ) {
-        createApplyCoupon(input: {
+        applyCouponCart(input: {
           couponCode: $couponCode
         }) {
-          applyCoupon {
+          cart {
             id            
             discountAmount
             grandTotal
@@ -25,8 +25,8 @@ examples:
     response: |
       {
         "data": {
-          "createApplyCoupon": {
-            "applyCoupon": {
+          "applyCouponCart": {
+            "cart": {
               "id": "5163",
               "discountAmount": 200,
               "grandTotal": 4800
@@ -46,11 +46,11 @@ examples:
         solution: Add more items to cart
 ---
 
-# Apply Coupon
+# Apply a Coupon to the Cart
 
 ## About
 
-The `applyCoupon` mutation applies a promotional coupon code to a shopping cart. Use this mutation to:
+The `applyCouponCart` mutation applies a promotional coupon code to a shopping cart. Use this mutation to:
 
 - Apply discount codes to reduce cart total
 - Enable promo/coupon code functionality
@@ -76,15 +76,17 @@ Authorization: Bearer <accessToken>
 
 | Argument | Type | Description |
 |----------|------|-------------|
-| `couponCode` | `String!` | Promotional coupon code to apply. |
+| `couponCode` | `String` | Promotional coupon code to apply. |
+| `clientMutationId` | `String` | Arbitrary string echoed back in the payload. |
 
 ## Possible Returns
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `applyCoupon` | `Coupon!` | Return coupon and cart related values. |
-| `applyCoupon.id` | `String` | id of the cart. |
-| `applyCoupon.discountAmount` | `Float` | Total discount from all applied coupons. |
-| `applyCoupon.grandTotal` | `Float!` | Recalculated cart total with discount. | 
+| `cart` | `applyCouponCartPayloadData` | The recalculated cart. |
+| `cart.id` | `ID!` | id of the cart. |
+| `cart.couponCode` | `String` | The coupon code now applied. |
+| `cart.discountAmount` | `Float` | Total discount from all applied coupons. |
+| `cart.grandTotal` | `Float` | Recalculated cart total with discount. | 
 | `errors` | `[ErrorMessage!]` | Validation errors if application failed. |
 

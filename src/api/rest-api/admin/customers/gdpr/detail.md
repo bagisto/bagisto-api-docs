@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-gdpr-detail
-    title: GDPR Request Detail
+    title: Get a GDPR Request
     query: |
       curl -X GET "https://your-domain.com/api/admin/customers/gdpr-requests/1" \
         -H "Authorization: Bearer <token>"
@@ -22,7 +22,7 @@ examples:
       }
 ---
 
-# GDPR Request Detail
+# Get a GDPR Request
 
 See the [GDPR Requests overview](/api/rest-api/admin/customers/gdpr/) for the full feature flow.
 

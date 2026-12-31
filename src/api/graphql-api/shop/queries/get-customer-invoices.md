@@ -84,7 +84,7 @@ examples:
                           "basePriceInclTax": "5000.0000",
                           "totalInclTax": "5000.0000",
                           "baseTotalInclTax": "5000.0000",
-                          "productId": "2493",
+                          "productId": 2493,
                           "productType": "Webkul\\Product\\Models\\Product",
                           "orderItemId": 871,
                           "invoiceId": 532,
@@ -369,7 +369,7 @@ examples:
         solution: Use a valid cursor from a previous response's pageInfo
 ---
 
-# Get Customer Invoices
+# List Invoices for the Authenticated Customer
 
 ## About
 
@@ -409,39 +409,39 @@ X-STOREFRONT-KEY: <storefrontKey>
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `edges` | `[CustomerInvoiceEdge!]` | Array of invoice edges with cursor and node. |
+| `edges` | `[CustomerInvoiceEdge]` | Array of invoice edges with cursor and node. |
 | `edges.cursor` | `String!` | Cursor for this edge, used in pagination. |
-| `edges.node` | `CustomerInvoice!` | The customer invoice object. |
+| `edges.node` | `CustomerInvoice` | The customer invoice object. |
 | `edges.node._id` | `Int!` | Numeric invoice ID. |
-| `edges.node.incrementId` | `String!` | Human-readable invoice number (e.g. `INV-001`). |
-| `edges.node.state` | `String!` | Invoice state: `pending`, `pending_payment`, `paid`, `overdue`, `refunded`. |
-| `edges.node.totalQty` | `Int!` | Total quantity of items in the invoice. |
-| `edges.node.emailSent` | `Boolean` | Whether the invoice email was sent. |
-| `edges.node.grandTotal` | `Float!` | Grand total. |
-| `edges.node.baseGrandTotal` | `Float!` | Base grand total. |
-| `edges.node.subTotal` | `Float!` | Sub total. |
-| `edges.node.baseSubTotal` | `Float!` | Base sub total. |
+| `edges.node.incrementId` | `String` | Human-readable invoice number (e.g. `INV-001`). |
+| `edges.node.state` | `String` | Invoice state: `pending`, `pending_payment`, `paid`, `overdue`, `refunded`. |
+| `edges.node.totalQty` | `Int` | Total quantity of items in the invoice. |
+| `edges.node.emailSent` | `Boolean!` | Whether the invoice email was sent. |
+| `edges.node.grandTotal` | `Float` | Grand total. |
+| `edges.node.baseGrandTotal` | `Float` | Base grand total. |
+| `edges.node.subTotal` | `Float` | Sub total. |
+| `edges.node.baseSubTotal` | `Float` | Base sub total. |
 | `edges.node.shippingAmount` | `Float` | Shipping amount. |
 | `edges.node.baseShippingAmount` | `Float` | Base shipping amount. |
 | `edges.node.taxAmount` | `Float` | Tax amount. |
 | `edges.node.baseTaxAmount` | `Float` | Base tax amount. |
 | `edges.node.discountAmount` | `Float` | Discount amount. |
 | `edges.node.baseDiscountAmount` | `Float` | Base discount amount. |
-| `edges.node.shippingTaxAmount` | `Float` | Shipping tax amount. |
-| `edges.node.baseShippingTaxAmount` | `Float` | Base shipping tax amount. |
-| `edges.node.subTotalInclTax` | `Float` | Sub total including tax. |
-| `edges.node.baseSubTotalInclTax` | `Float` | Base sub total including tax. |
-| `edges.node.shippingAmountInclTax` | `Float` | Shipping amount including tax. |
-| `edges.node.baseShippingAmountInclTax` | `Float` | Base shipping amount including tax. |
-| `edges.node.baseCurrencyCode` | `String!` | Base currency code (e.g. `USD`). |
+| `edges.node.shippingTaxAmount` | `Float!` | Shipping tax amount. |
+| `edges.node.baseShippingTaxAmount` | `Float!` | Base shipping tax amount. |
+| `edges.node.subTotalInclTax` | `Float!` | Sub total including tax. |
+| `edges.node.baseSubTotalInclTax` | `Float!` | Base sub total including tax. |
+| `edges.node.shippingAmountInclTax` | `Float!` | Shipping amount including tax. |
+| `edges.node.baseShippingAmountInclTax` | `Float!` | Base shipping amount including tax. |
+| `edges.node.baseCurrencyCode` | `String` | Base currency code (e.g. `USD`). |
 | `edges.node.channelCurrencyCode` | `String` | Channel currency code. |
-| `edges.node.orderCurrencyCode` | `String!` | Order currency code. |
+| `edges.node.orderCurrencyCode` | `String` | Order currency code. |
 | `edges.node.transactionId` | `String` | Payment transaction ID. |
-| `edges.node.reminders` | `Int` | Number of reminders sent. |
-| `edges.node.nextReminderAt` | `DateTime` | Next reminder scheduled date. |
-| `edges.node.createdAt` | `DateTime!` | Invoice creation timestamp. |
-| `edges.node.updatedAt` | `DateTime!` | Invoice last update timestamp. |
-| `pageInfo` | `PageInfo!` | Pagination metadata. |
+| `edges.node.reminders` | `Int!` | Number of reminders sent. |
+| `edges.node.nextReminderAt` | `String` | Next reminder scheduled date. |
+| `edges.node.createdAt` | `String` | Invoice creation timestamp. |
+| `edges.node.updatedAt` | `String` | Invoice last update timestamp. |
+| `pageInfo` | `CustomerInvoicePageInfo!` | Pagination metadata. |
 | `pageInfo.hasNextPage` | `Boolean!` | Whether more pages exist forward. |
 | `pageInfo.hasPreviousPage` | `Boolean!` | Whether more pages exist backward. |
 | `pageInfo.startCursor` | `String` | Cursor for first item in page. |

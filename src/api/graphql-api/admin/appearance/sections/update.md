@@ -3,7 +3,7 @@ outline: false
 apiType: graphql
 examples:
   - id: basic
-    title: Update Section
+    title: Update a Section
     query: |
       mutation updateSection($input: updateAdminAppearanceSectionInput!) {
         updateAdminAppearanceSection(input: $input) {
@@ -106,9 +106,15 @@ examples:
       }
 ---
 
-# updateAdminAppearanceSection
+# Update a Section (GraphQL)
 
-Writes a section's **published** values — what the storefront draws immediately. To hold a change back until publishing, use [createAdminAppearanceSectionDraft](/api/graphql-api/admin/appearance/sections/draft) instead.
+Writes a section's **published** values — what the storefront draws immediately. To hold a change back until publishing, use [saveDraftAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/draft) instead.
+
+## Operation
+
+| Operation | Type | Purpose |
+|-----------|------|---------|
+| `updateAdminAppearanceSection` | Mutation | Write a section’s published values |
 
 ## Input fields
 

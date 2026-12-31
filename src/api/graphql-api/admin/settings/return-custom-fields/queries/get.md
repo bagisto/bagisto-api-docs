@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gql
-    title: Get RMA custom field
+    title: Get an RMA Custom Field
     query: |
       query AdminRmaCustomField($id: ID!) {
         adminRmaCustomField(id: $id) {
@@ -15,11 +15,7 @@ examples:
           position
           inputValidation
           status
-          options {
-            id
-            name
-            value
-          }
+          options
           message
           createdAt
           updatedAt
@@ -62,7 +58,7 @@ examples:
       }
 ---
 
-# Get RMA custom field
+# Get an RMA Custom Field
 
 Returns a single RMA custom field by its IRI.
 
@@ -73,5 +69,20 @@ Returns a single RMA custom field by its IRI.
 | `adminRmaCustomField(id: ID!)` | Query | Fetch one RMA custom field |
 
 Pass the resource IRI (`/api/admin/rma/custom-fields/{id}`) as `id`. Select `_id` for the numeric id.
+
+## The options Field
+
+`options` is typed **`Iterable`** — a JSON scalar, not an object list. Select it as a **bare
+field**: `options { id name value }` is a schema error, because a scalar takes no sub-selection.
+The value comes back as a JSON array whose entries carry:
+
+| Key | Type | Meaning |
+|-----|------|---------|
+| `id` | Integer | Numeric id of the option row. |
+| `name` | String | Label shown to the customer, already translated. |
+| `value` | String | Stored value submitted with the return request. |
+
+It is populated only for `select`, `multiselect`, `checkbox` and `radio` fields, and is `null` for
+every other type.
 
 For field meanings, see the [menu overview](../).

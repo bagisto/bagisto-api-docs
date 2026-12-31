@@ -5,8 +5,8 @@ examples:
     title: Full Access Token
     description: A token whose permission mode is All returns the wildcard rather than an expanded key list.
     query: |
-      query {
-        getAdminPermissions {
+      query AdminPermissions {
+        adminPermissions {
           id
           _id
           permissionType
@@ -16,8 +16,8 @@ examples:
     response: |
       {
         "data": {
-          "getAdminPermissions": {
-            "id": "/api/admin/admin_permissions/permissions",
+          "adminPermissions": {
+            "id": "/api/admin/admin-permissions/permissions",
             "_id": "permissions",
             "permissionType": "all",
             "permissions": ["*"]
@@ -28,8 +28,8 @@ examples:
     title: Custom Access Token
     description: A restricted token returns the explicit ACL keys it was granted, already capped by the owning admin's role.
     query: |
-      query {
-        getAdminPermissions {
+      query AdminPermissions {
+        adminPermissions {
           id
           _id
           permissionType
@@ -39,8 +39,8 @@ examples:
     response: |
       {
         "data": {
-          "getAdminPermissions": {
-            "id": "/api/admin/admin_permissions/permissions",
+          "adminPermissions": {
+            "id": "/api/admin/admin-permissions/permissions",
             "_id": "permissions",
             "permissionType": "custom",
             "permissions": ["catalog", "catalog.products", "sales.orders"]
@@ -57,7 +57,7 @@ Returns the authenticated token's effective permissions so you can gate UI up fr
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | ID! | Resource identifier in IRI form, `/api/admin/admin_permissions/permissions`. |
+| `id` | ID! | Resource identifier in IRI form — the generated collection path for `AdminPermissions` plus the literal `permissions`. See the example response. |
 | `_id` | String | The bare identifier, always the literal `permissions`. |
 | `permissionType` | String | One of `all`, `custom`, or `same_as_web`. |
 | `permissions` | Iterable | The granted ACL keys, or `["*"]` for full access. |

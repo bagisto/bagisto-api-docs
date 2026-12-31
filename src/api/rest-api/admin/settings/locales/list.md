@@ -42,7 +42,7 @@ examples:
         }
       }
   - id: filtered
-    title: Filtered + Sorted
+    title: List Locales — Filtered and Sorted
     description: Narrow by code and direction, sorted by name ascending. Supplying multiple filters narrows the result (logical AND).
     query: |
       curl -X GET "https://your-domain.com/api/admin/settings/locales?code=en&direction=ltr&sort=name&order=asc&per_page=10" \

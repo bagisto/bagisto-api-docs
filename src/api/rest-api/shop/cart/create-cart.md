@@ -2,10 +2,10 @@
 outline: false
 examples:
   - id: create-cart-token
-    title: Create Cart
+    title: Create a Cart
     description: Start a cart and receive the cart token that identifies it on every later call.
     request: |
-      curl -X POST "http://localhost/api/shop/cart-tokens" \
+      curl -X POST "http://localhost/api/shop/cart" \
         -H "Content-Type: application/json" \
         -H "Accept: application/json" \
         -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
@@ -46,17 +46,17 @@ examples:
 
 ---
 
-# Create Cart
+# Create a Cart
 
 Start a shopping cart and obtain the **cart token** that identifies it. A guest client calls this once at the beginning of a session and reuses the returned token for every subsequent cart and checkout call.
 
 ## Endpoint
 
 ```
-POST /api/shop/cart-tokens
+POST /api/shop/cart
 ```
 
-The path is `/cart-tokens`, not `/cart` — `/api/shop/cart` is the read endpoint documented on [Get Cart](/api/rest-api/shop/cart/get-cart).
+Without an `Authorization` header the call creates a **guest cart** and returns its `cartToken`. With a customer token it returns that customer's active cart instead, creating one when the customer has none.
 
 ## Request Headers
 
@@ -69,7 +69,7 @@ The path is `/cart-tokens`, not `/cart` — `/api/shop/cart` is the read endpoin
 
 ## Request Body
 
-Send an empty object. The endpoint takes no fields — items are added afterwards with [Add to Cart](/api/rest-api/shop/cart/add-to-cart).
+Send an empty object. The endpoint takes no fields — items are added afterwards with [Add a Product to the Cart](/api/rest-api/shop/cart/add-to-cart).
 
 ```json
 {}
@@ -105,12 +105,12 @@ The response is the newly created cart, returned as a bare object with no wrappe
 ## Best Practices
 
 1. **Store the `cartToken`, not the cart `id`** — the token is what authenticates later calls; the numeric ID is informational
-2. **Create the cart once per session** — calling again issues a new empty cart and orphans the previous one
-3. **Merge after login** — a guest who signs in mid-session should call [Merge Cart](/api/rest-api/shop/cart/merge-cart) so their items survive
+2. **Create the cart once per guest session** — without a customer token every call issues a new empty cart and orphans the previous one; with a customer token the same active cart comes back
+3. **Merge after login** — a guest who signs in mid-session should call [Merge a Guest Cart into the Customer Cart](/api/rest-api/shop/cart/merge-cart) so their items survive
 4. **Expect an empty cart, not an error** — a newly created cart has `itemsCount: 0` and zeroed totals
 
 ## Related Resources
 
-- [Get Cart](/api/rest-api/shop/cart/get-cart) — read the current items and recalculated totals
-- [Add to Cart](/api/rest-api/shop/cart/add-to-cart) — add a product of any type to the cart
-- [Merge Cart](/api/rest-api/shop/cart/merge-cart) — fold a guest cart into the customer's cart after login
+- [Get the Cart](/api/rest-api/shop/cart/get-cart) — read the current items and recalculated totals
+- [Add a Product to the Cart](/api/rest-api/shop/cart/add-to-cart) — add a product of any type to the cart
+- [Merge a Guest Cart into the Customer Cart](/api/rest-api/shop/cart/merge-cart) — fold a guest cart into the customer's cart after login

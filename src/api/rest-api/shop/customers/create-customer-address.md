@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: create-customer-address
-    title: Create Customer Address
+    title: Create a Customer Address
     description: Add a new address to the customer's address book.
     request: |
       POST /api/shop/customer-addresses
@@ -55,7 +55,7 @@ examples:
 
 ---
 
-# Create Customer Address
+# Create a Customer Address
 
 Add a new address to the customer's address book.
 
@@ -99,19 +99,19 @@ POST /api/shop/customer-addresses
 |-----------|------|----------|-------------|
 | `firstName` | string | Yes | First name on the address. |
 | `lastName` | string | Yes | Last name on the address. |
+| `email` | string | Yes | Contact email stored with the address. |
+| `phone` | string | Yes | Contact phone stored with the address. |
 | `address1` | string | Yes | Street address. Note the read endpoints return this value under the key `address`. |
 | `city` | string | Yes | City. |
+| `state` | string | Yes | State or region code. |
+| `postcode` | string | Yes | Postal code. |
+| `country` | string | Yes | Two-letter country code. |
 | `address2` | string | No | Second street line. |
 | `companyName` | string | No | Company name. |
 | `vatId` | string | No | VAT identification number. |
-| `email` | string | No | Contact email stored with the address. |
-| `phone` | string | No | Contact phone stored with the address. |
-| `state` | string | No | State or region code. |
-| `country` | string | No | Two-letter country code. |
-| `postcode` | string | No | Postal code. |
 | `defaultAddress` | boolean | No | Marks this address as the customer's default and clears the flag on the previous one. Defaults to `false`. |
 
-The four required fields are the ones the address record cannot be stored without. Everything else — including `country`, `state`, and `postcode` — is accepted as sent and is not checked against the store's country list, so validate those on the client if the checkout depends on them.
+These are the only fields the endpoint accepts; anything else in the body is ignored. `country`, `state`, and `postcode` are required but are stored as sent and are not checked against the store's country list, so validate those on the client if the checkout depends on them.
 
 ## Response Fields (201 Created)
 
@@ -129,7 +129,7 @@ The response is the created address itself, flat — there is no wrapper object 
 
 ## Use Cases
 
-- **Save an address during checkout** — create it here, then send the same fields to [Set Shipping Address](/api/rest-api/shop/checkout/set-shipping-address); checkout takes address fields, not an address ID.
+- **Save an address during checkout** — create it here, then send the same fields to [Save the Billing and Shipping Addresses](/api/rest-api/shop/checkout/set-billing-address); checkout takes address fields, not an address ID.
 - **First address for a new customer** — pass `defaultAddress: true` so later screens have a default to pre-select.
 - **Switch the default** — creating with `defaultAddress: true` clears the flag on the previous default in the same call, so no second request is needed.
 
@@ -141,6 +141,6 @@ The response is the created address itself, flat — there is no wrapper object 
 
 ## Related Resources
 
-- [Get Customer Addresses](/api/rest-api/shop/customers/get-customer-addresses) — the customer's saved address book
-- [Update Customer Address](/api/rest-api/shop/customers/update-customer-address) — patch one saved address
-- [Delete Customer Address](/api/rest-api/shop/customers/delete-customer-address) — remove one saved address
+- [Get All Customer Addresses](/api/rest-api/shop/customers/get-customer-addresses) — the customer's saved address book
+- [Update a Customer Address](/api/rest-api/shop/customers/update-customer-address) — patch one saved address
+- [Delete a Customer Address](/api/rest-api/shop/customers/delete-customer-address) — remove one saved address

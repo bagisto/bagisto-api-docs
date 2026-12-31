@@ -10,7 +10,8 @@
     "docs:build": "vitepress build",
     "docs:preview": "vitepress preview",
     "llms:generate": "node scripts/generate-llms.mjs",
-    "llms:test": "node --test scripts/generate-llms.test.mjs"
+    "llms:test": "node --test scripts/generate-llms.test.mjs",
+    "docs:check": "node scripts/check-api-docs.mjs"
   },
   "dependencies": {
     "file": "^0.2.2",

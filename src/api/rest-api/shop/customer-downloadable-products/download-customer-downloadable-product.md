@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: download-purchased-product
-    title: Download a Purchased File
+    title: Download Purchased Downloadable Product
     description: Stream the file behind a downloadable purchase. The response is binary, and each successful call consumes one of the customer's remaining downloads.
     request: |
       GET /api/shop/customer-downloadable-products/403/download
@@ -36,7 +36,7 @@ examples:
 
 ---
 
-# Download a Purchased Downloadable Product
+# Download Purchased Downloadable Product
 
 Stream the file a customer bought as a downloadable product.
 
@@ -46,7 +46,7 @@ Stream the file a customer bought as a downloadable product.
 GET /api/shop/customer-downloadable-products/{id}/download
 ```
 
-The `{id}` is the purchase id from [Get Downloadable Products](/api/rest-api/shop/customer-downloadable-products/get-customer-downloadable-products) — not a product or order id.
+The `{id}` is the purchase id from [List the Customer's Downloadable Products](/api/rest-api/shop/customer-downloadable-products/get-customer-downloadable-products) — not a product or order id.
 
 ## Request Headers
 
@@ -58,6 +58,8 @@ The `{id}` is the purchase id from [Get Downloadable Products](/api/rest-api/sho
 ## Response
 
 `200 OK` with the raw file as the body. The content type follows the stored file, and `Content-Disposition` carries its original filename. Nothing about the response is JSON.
+
+Every failure, by contrast, is JSON with a `message` and a code in `error` — `unauthenticated`, `not_found`, `download_pending`, `download_limit_exceeded`, `no_downloads_remaining` or `file_not_found`.
 
 Both link types are served the same way: a `file` purchase streams from the store's private storage, and a `url` purchase is fetched by the store and passed through, so a client never receives the external address.
 
@@ -75,7 +77,7 @@ A purchase whose order has not been invoiced at all is `pending` and refuses wit
 ## Use Cases
 
 - **"Download" button in the account area** — call with the purchase id, then hand the returned blob to the user.
-- **Show the remaining count after a download** — the counter changes server-side, so re-read [Get Downloadable Products](/api/rest-api/shop/customer-downloadable-products/get-customer-downloadable-products) rather than decrementing locally.
+- **Show the remaining count after a download** — the counter changes server-side, so re-read [List the Customer's Downloadable Products](/api/rest-api/shop/customer-downloadable-products/get-customer-downloadable-products) rather than decrementing locally.
 
 ## Best Practices
 
@@ -86,6 +88,6 @@ A purchase whose order has not been invoiced at all is `pending` and refuses wit
 
 ## Related Resources
 
-- [Get Downloadable Products](/api/rest-api/shop/customer-downloadable-products/get-customer-downloadable-products) — the customer's purchased downloads
-- [Get Downloadable Product](/api/rest-api/shop/customer-downloadable-products/get-customer-downloadable-product) — one purchase with its remaining download count
-- [Get Customer Orders](/api/rest-api/shop/customer-orders/get-customer-orders) — the customer's order history
+- [List the Customer's Downloadable Products](/api/rest-api/shop/customer-downloadable-products/get-customer-downloadable-products) — the customer's purchased downloads
+- [Get a Downloadable-Product Purchase](/api/rest-api/shop/customer-downloadable-products/get-customer-downloadable-product) — one purchase with its remaining download count
+- [List the Customer's Orders](/api/rest-api/shop/customer-orders/get-customer-orders) — the customer's order history

@@ -5,9 +5,9 @@ examples:
     title: Mass Delete Catalog Products
     description: Deletes a batch of products in one call. Ids that do not exist are skipped without an error, and `deleted` lists only the ones actually removed.
     query: |
-      mutation MassDeleteProducts($input: createAdminCatalogProductMassDeleteInput!) {
-        createAdminCatalogProductMassDelete(input: $input) {
-          adminCatalogProductMassDelete {
+      mutation MassDeleteProducts($input: massDeleteAdminCatalogProductInput!) {
+        massDeleteAdminCatalogProduct(input: $input) {
+          adminCatalogProduct {
             _id
             deleted
             message
@@ -21,8 +21,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminCatalogProductMassDelete": {
-            "adminCatalogProductMassDelete": {
+          "massDeleteAdminCatalogProduct": {
+            "adminCatalogProduct": {
               "_id": 1,
               "deleted": [12, 18],
               "message": "Products deleted successfully."
@@ -32,7 +32,7 @@ examples:
       }
 ---
 
-# Catalog Products — Mass Delete
+# Mass Delete Catalog Products (GraphQL)
 
 Equivalent to [`POST /api/admin/catalog/products/mass-delete`](/api/rest-api/admin/catalog/products/mass-delete).
 
@@ -40,13 +40,13 @@ Equivalent to [`POST /api/admin/catalog/products/mass-delete`](/api/rest-api/adm
 
 | Operation | Type |
 |-----------|------|
-| `createAdminCatalogProductMassDelete` | Mutation |
+| `massDeleteAdminCatalogProduct` | Mutation |
 
 ## Input
 
 | Field | Type | Required | Notes |
 |-------|------|----------|-------|
-| `indices` | Iterable | Yes | Non-empty list of product ids. |
+| `indices` | Iterable | Yes | Non-empty list of product ids. Declared nullable in the schema; the API rejects a missing or empty list. |
 
 ## Payload Fields
 

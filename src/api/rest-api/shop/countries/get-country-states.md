@@ -23,10 +23,10 @@ examples:
           "code": "AB",
           "defaultName": "Alberta",
           "translations": [
-            "/api/shop/country_state_translations/66",
-            "/api/shop/country_state_translations/634",
-            "/api/shop/country_state_translations/1220",
-            "/api/shop/country_state_translations/1788"
+            "/api/shop/country-state-translations/66",
+            "/api/shop/country-state-translations/634",
+            "/api/shop/country-state-translations/1220",
+            "/api/shop/country-state-translations/1788"
           ]
         },
         {
@@ -36,10 +36,10 @@ examples:
           "code": "BC",
           "defaultName": "British Columbia",
           "translations": [
-            "/api/shop/country_state_translations/67",
-            "/api/shop/country_state_translations/635",
-            "/api/shop/country_state_translations/1221",
-            "/api/shop/country_state_translations/1789"
+            "/api/shop/country-state-translations/67",
+            "/api/shop/country-state-translations/635",
+            "/api/shop/country-state-translations/1221",
+            "/api/shop/country-state-translations/1789"
           ]
         }
       ]
@@ -52,7 +52,7 @@ examples:
         solution: Send a valid storefront API key.
 
   - id: get-country-state-nested
-    title: Get Single State (nested)
+    title: Get a State of a Country by ID (nested)
     description: Retrieve a single state scoped to a parent country.
     request: |
       curl -X GET "http://localhost/api/shop/countries/40/states/66" \
@@ -68,10 +68,10 @@ examples:
         "code": "AB",
         "defaultName": "Alberta",
         "translations": [
-          "/api/shop/country_state_translations/66",
-          "/api/shop/country_state_translations/634",
-          "/api/shop/country_state_translations/1220",
-          "/api/shop/country_state_translations/1788"
+          "/api/shop/country-state-translations/66",
+          "/api/shop/country-state-translations/634",
+          "/api/shop/country-state-translations/1220",
+          "/api/shop/country-state-translations/1788"
         ]
       }
     commonErrors:
@@ -83,7 +83,7 @@ examples:
         solution: Send a valid storefront API key.
 
   - id: list-country-states-flat
-    title: List All States (flat)
+    title: List All Country States (flat)
     description: Retrieve every state across every country in one paginated stream.
     request: |
       curl -X GET "http://localhost/api/shop/country-states?per_page=2" \
@@ -104,10 +104,10 @@ examples:
           "code": "AL",
           "defaultName": "Alabama",
           "translations": [
-            "/api/shop/country_state_translations/1",
-            "/api/shop/country_state_translations/569",
-            "/api/shop/country_state_translations/1155",
-            "/api/shop/country_state_translations/1723"
+            "/api/shop/country-state-translations/1",
+            "/api/shop/country-state-translations/569",
+            "/api/shop/country-state-translations/1155",
+            "/api/shop/country-state-translations/1723"
           ]
         },
         {
@@ -117,7 +117,7 @@ examples:
           "code": "AK",
           "defaultName": "Alaska",
           "translations": [
-            "/api/shop/country_state_translations/2"
+            "/api/shop/country-state-translations/2"
           ]
         }
       ]
@@ -127,7 +127,7 @@ examples:
         solution: Send a valid storefront API key.
 
   - id: get-country-state-flat
-    title: Get Single State (flat)
+    title: Get a Country State by ID (flat)
     description: Retrieve a single state by its global ID without specifying a parent country.
     request: |
       curl -X GET "http://localhost/api/shop/country-states/66" \
@@ -143,10 +143,10 @@ examples:
         "code": "AB",
         "defaultName": "Alberta",
         "translations": [
-          "/api/shop/country_state_translations/66",
-          "/api/shop/country_state_translations/634",
-          "/api/shop/country_state_translations/1220",
-          "/api/shop/country_state_translations/1788"
+          "/api/shop/country-state-translations/66",
+          "/api/shop/country-state-translations/634",
+          "/api/shop/country-state-translations/1220",
+          "/api/shop/country-state-translations/1788"
         ]
       }
     commonErrors:
@@ -213,22 +213,21 @@ Pagination headers (`X-Total-Count`, `X-Page`, `X-Per-Page`, `X-Total-Pages`) ar
 | `countryCode`  | string                | ISO country code of the parent (`CA`, `US`, …)                                           |
 | `code`         | string                | State/province code within the country (`AB`, `CA`, `MH`, …)                             |
 | `defaultName`  | string                | Default English name                                                                     |
-| `translations` | array of path references | One reference per locale. Fetch `GET /api/shop/country_state_translations/{id}` to read one. Countries inline their translations, but states do not — keeping the flat 586-row collection lean. See [IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas). |
+| `translations` | array of IRI strings | One IRI per locale. The API declares no operation behind them, so unlike a country's inline translations a state's localised names are not readable over REST — the IRIs identify the rows and keep the flat 586-row collection lean. See [IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas). |
 
 ## Use Cases
 
 - Render a state/province dropdown that depends on the chosen country (use the **nested** collection).
 - Validate a `state_id` saved on an order against its `country_id` (use the **nested single** — 404 means mismatched).
-- Resolve a localized state name for a given customer locale by following one of the `translations[]` IRIs.
 - Bulk-export every state for a CSV / SPA cache (use the **flat** collection with `?per_page=50`).
 
 ## Best Practices
 
-- **Prefer the nested route for a picker** — `/api/shop/countries/{countryId}/states` returns just that country's states, while this flat collection pages through every state in the world.
+- **Prefer the nested route for a picker** — `/api/shop/countries/{country_id}/states` returns just that country's states, while this flat collection pages through every state in the world.
 - **Match on `code`, not on the display name** — checkout stores the state code, and names change with the request locale.
 - **Cache alongside the country list** — the data is static reference data.
 
 ## Related Resources
 
-- [Countries](/api/rest-api/shop/countries/get-countries) — the parent resource; emits the same state objects inline under `Country.states[]`
+- [List Countries and Get One by ID](/api/rest-api/shop/countries/get-countries) — the parent resource; emits the same state objects inline under `Country.states[]`
 - [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) — how to dereference the path references in these payloads

@@ -23,16 +23,16 @@ A cart only exists once something has been added to it. Reading before the first
 
 | Operation | GraphQL field | Description |
 |-----------|---------------|-------------|
-| Create a cart | [`createCartToken`](/api/graphql-api/shop/mutations/create-cart) | Start a guest cart and return the token that identifies it. |
-| Read the cart | [`createReadCart`](/api/graphql-api/shop/queries/get-cart) | The current cart with its items and totals. A mutation despite being a read. |
-| Add an item | [`createAddProductInCart`](/api/graphql-api/shop/mutations/add-to-cart) | Add a product, including configurable, bundle, grouped, downloadable, and booking types. |
-| Update quantity | [`createUpdateCartItem`](/api/graphql-api/shop/mutations/update-cart-item) | Change the quantity of one cart item. |
-| Remove an item | [`createRemoveCartItem`](/api/graphql-api/shop/mutations/remove-cart-item) | Drop one item from the cart. |
-| Merge carts | [`createMergeCart`](/api/graphql-api/shop/mutations/merge-cart) | Fold a guest cart into the customer's cart after login. |
-| Upload a customizable file | [`createAddProductInCart`](/api/graphql-api/shop/mutations/upload-customizable-file) | Attach a file to a product's customizable option while adding it. |
-| Apply a coupon | [`createApplyCoupon`](/api/graphql-api/shop/mutations/apply-coupon) | Apply a coupon code to the cart. |
-| Remove a coupon | [`createRemoveCoupon`](/api/graphql-api/shop/mutations/remove-coupon) | Remove the applied coupon. |
+| Create a cart | [`createCart`](/api/graphql-api/shop/mutations/create-cart) | Start a guest cart and return the token that identifies it. |
+| Read the cart | [`cart`](/api/graphql-api/shop/queries/get-cart) | The current cart with its items and totals. |
+| Add an item | [`addItemCart`](/api/graphql-api/shop/mutations/add-to-cart) | Add a product, including configurable, bundle, grouped, downloadable, and booking types. |
+| Update quantity | [`updateItemCart`](/api/graphql-api/shop/mutations/update-cart-item) | Change the quantity of one cart item. |
+| Remove an item | [`removeItemCart`](/api/graphql-api/shop/mutations/remove-cart-item) | Drop one item from the cart. |
+| Merge carts | [`mergeCart`](/api/graphql-api/shop/mutations/merge-cart) | Fold a guest cart into the customer's cart after login. |
+| Upload a customizable file | [`createCustomizableOptionFile`](/api/graphql-api/shop/mutations/upload-customizable-file) | Upload a file for a product's customizable option and get a token to pass to `addItemCart`. |
+| Apply a coupon | [`applyCouponCart`](/api/graphql-api/shop/mutations/apply-coupon) | Apply a coupon code to the cart. |
+| Remove a coupon | [`removeCouponCart`](/api/graphql-api/shop/mutations/remove-coupon) | Remove the applied coupon. |
 
-Reading the cart is `createReadCart`, a mutation rather than a query — GraphQL clients that route reads and writes differently need to treat it as a write.
+Reading the cart is the `cart` query, and it takes no arguments — the active cart is resolved from the cart token or the signed-in customer. Every cart mutation answers under the payload key `cart`.
 
 Cart operations are keyed by the cart token; a guest needs only the storefront key, while a signed-in customer also sends their Bearer token. See [Authentication](/api/graphql-api/authentication).

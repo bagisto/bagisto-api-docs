@@ -13,7 +13,7 @@ The Products menu is the catalog surface a shopper browses and searches. It retu
 - The **single product** endpoint returns one product's full detail, with its categories, images, variants and type-specific blocks embedded — no follow-up calls needed for the common fields.
 - **Booking slots** return the available time slots for a bookable product.
 
-Pass `locale` and `channel` to receive catalog data for a specific language and store. Filters beyond the basics (price, category, type, new/featured) cover any filterable attribute the catalog exposes.
+Send `X-Locale` and `X-Channel` to receive catalog data for a specific language and store; the listing also accepts them as `locale` and `channel` query parameters. Filters beyond the basics (price, category, type, new/featured) cover any filterable attribute the catalog exposes.
 
 ## Sub-resources
 
@@ -62,11 +62,13 @@ Check `isSaleable` before enabling add-to-cart: a product can be published and s
 
 | Operation | Method & Path | Description |
 |-----------|---------------|-------------|
-| [Products](/api/rest-api/shop/products/get-products) | `GET /api/shop/products` | Paginated, filterable, sortable product listing. |
+| [List Products with Search, Filters, Sorting and Pagination](/api/rest-api/shop/products/get-products) | `GET /api/shop/products` | Paginated, filterable, sortable product listing. |
 | [Search Products](/api/rest-api/shop/products/search-product) | `GET /api/shop/products?query=` | The same listing endpoint with a search term and filters applied. |
-| [Single Product](/api/rest-api/shop/products/get-product) | `GET /api/shop/products/{id}` | Full detail for one product. |
-| [Booking Slots](/api/rest-api/shop/products/get-booking-slots) | `GET /api/shop/booking-slots?id=&date=` | Bookable slots for one booking product on a given date. |
-| [Product Sub-Resources](/api/rest-api/shop/products/product-subresources) | `GET /api/shop/products/{id}/…` | Images, prices and attribute values per product. |
-| [Product Type Sub-Resources](/api/rest-api/shop/products/product-type-subresources) | `GET /api/shop/products/{id}/variants`, `…/bundle-options`, `…/downloadable-links`, `…/booking-products` | Type-specific structure for configurable, bundle, grouped, downloadable and booking products. |
+| [Get a Single Product by ID](/api/rest-api/shop/products/get-product) | `GET /api/shop/products/{id}` | Full detail for one product. |
+| [Get Available Booking Slots for a Product on a Specific Date](/api/rest-api/shop/products/get-booking-slots) | `GET /api/shop/booking-slots?id=&date=` | Bookable slots for one booking product on a given date. |
+| [List the Sub-Resources of a Product](/api/rest-api/shop/products/product-subresources) | `GET /api/shop/products/{id}/…` | Images, prices and attribute values per product. |
+| [List the Type-Specific Sub-Resources of a Product](/api/rest-api/shop/products/product-type-subresources) | `GET /api/shop/products/{product_id}/variants`, `…/bundle-options`, `…/downloadable-links`, `…/booking-products` | Type-specific structure for configurable, bundle, grouped, downloadable and booking products. |
+| [Download a Product File or Image Attribute](/api/rest-api/shop/products/get-product-attribute-file) | `GET /api/shop/products/{product_id}/attribute-files/{attribute_id}` | Stream the file held by a file or image attribute of a product. |
+| [Get the Redirect of a Search Term](/api/rest-api/shop/products/search-redirect) | `GET /api/shop/search-redirect` | The redirect a merchandised search term points at, if any. |
 
 All Product endpoints are public reads that require only the storefront key — see [Authentication](/api/rest-api/authentication).

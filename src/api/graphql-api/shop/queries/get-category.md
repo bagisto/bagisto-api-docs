@@ -30,7 +30,7 @@ examples:
             "id": "/api/shop/categories/23",
             "_id": 23,
             "position": 3,
-            "status": "1",
+            "status": true,
             "translation": {
               "name": "Furniture",
               "slug": "furniture",
@@ -79,7 +79,7 @@ examples:
             "id": "/api/shop/categories/23",
             "_id": 23,
             "position": 3,
-            "status": "1",
+            "status": true,
             "translation": {
               "name": "Furniture",
               "slug": "furniture",
@@ -208,17 +208,17 @@ examples:
             "position": 3,
             "logoPath": "category/23/GuIZOJY3oW09ku4zqxIfKvtXho9gOnq4eCl0HmOW.webp",
             "logoUrl": "https://api-demo.bagisto.com/storage/category/23/GuIZOJY3oW09ku4zqxIfKvtXho9gOnq4eCl0HmOW.webp",
-            "status": "1",
+            "status": true,
             "displayMode": "products_and_description",
-            "_lft": "18",
-            "_rgt": "25",
+            "_lft": 18,
+            "_rgt": 25,
             "additional": null,
             "bannerPath": null,
             "bannerUrl": null,
             "translation": {
-              "id": "/api/shop/category_translations/195",
+              "id": "/api/shop/category-translations/195",
               "_id": 195,
-              "categoryId": "23",
+              "categoryId": 23,
               "name": "Furniture",
               "slug": "furniture",
               "urlPath": "",
@@ -226,16 +226,16 @@ examples:
               "metaTitle": "",
               "metaDescription": "",
               "metaKeywords": "",
-              "localeId": "1",
+              "localeId": 1,
               "locale": "en"
             },
             "translations": {
               "edges": [
                 {
                   "node": {
-                    "id": "/api/shop/category_translations/195",
+                    "id": "/api/shop/category-translations/195",
                     "_id": 195,
-                    "categoryId": "23",
+                    "categoryId": 23,
                     "name": "Furniture",
                     "slug": "furniture",
                     "urlPath": "",
@@ -243,16 +243,16 @@ examples:
                     "metaTitle": "",
                     "metaDescription": "",
                     "metaKeywords": "",
-                    "localeId": "1",
+                    "localeId": 1,
                     "locale": "en"
                   },
                   "cursor": "MA=="
                 },
                 {
                   "node": {
-                    "id": "/api/shop/category_translations/204",
+                    "id": "/api/shop/category-translations/204",
                     "_id": 204,
-                    "categoryId": "23",
+                    "categoryId": 23,
                     "name": "الأثاث",
                     "slug": "الأثاث",
                     "urlPath": "",
@@ -489,9 +489,9 @@ examples:
             "bannerPath": null,
             "bannerUrl": null,
             "displayMode": "products_and_description",
-            "status": "1",
-            "_lft": "18",
-            "_rgt": "25",
+            "status": true,
+            "_lft": 18,
+            "_rgt": 25,
             "translation": {
               "name": "Furniture",
               "slug": "furniture",
@@ -628,7 +628,7 @@ examples:
 
 ---
 
-# Get Category
+# Get a Single Active Category
 
 ## About
 
@@ -653,21 +653,23 @@ This query returns comprehensive category data including logos, banners, all tra
 
 ## Possible Returns
 
+`status` is declared `Boolean` in the schema but arrives as the string `"1"` or `"0"`, so compare it as a string.
+
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | `ID!` | Unique category API identifier. |
 | `_id` | `Int!` | Numeric category ID. |
-| `position` | `Int` | Display position among siblings. |
+| `position` | `Int!` | Display position among siblings. |
 | `logoPath` | `String` | File path to category logo. |
 | `logoUrl` | `String` | Full URL to category logo image. |
 | `bannerPath` | `String` | File path to category banner. |
 | `bannerUrl` | `String` | Full URL to category banner image. |
-| `status` | `Int` | Category status (0 = inactive, 1 = active). |
+| `status` | `String` | Category status (0 = inactive, 1 = active). |
 | `displayMode` | `String` | Display mode: `products_only`, `category_and_products`, `products_and_description`. |
-| `_lft` | `Int` | Left value for nested set tree structure. |
-| `_rgt` | `Int` | Right value for nested set tree structure. |
+| `_lft` | `Int!` | Left value for nested set tree structure. |
+| `_rgt` | `Int!` | Right value for nested set tree structure. |
 | `additional` | `String` | Additional metadata (JSON format). |
-| `translation` | `CategoryTranslation!` | Default locale translation. |
+| `translation` | `CategoryTranslation` | Default locale translation. |
 | `translation.id` | `ID!` | Translation identifier. |
 | `translation._id` | `Int!` | Numeric translation ID. |
 | `translation.categoryId` | `Int!` | Associated category ID. |
@@ -680,30 +682,30 @@ This query returns comprehensive category data including logos, banners, all tra
 | `translation.metaKeywords` | `String` | SEO keywords. |
 | `translation.localeId` | `Int` | Locale identifier. |
 | `translation.locale` | `String!` | Language locale code (e.g., 'en', 'ar', 'fr'). |
-| `translations` | `CategoryTranslationCollection!` | All available translations. |
-| `translations.edges` | `[Edge!]!` | Translation edges with cursors. |
+| `translations` | `CategoryTranslationCursorConnection` | All available translations. |
+| `translations.edges` | `[CategoryTranslationEdge]` | Translation edges with cursors. |
 | `translations.edges.node` | `CategoryTranslation!` | Individual translation. |
 | `translations.edges.cursor` | `String!` | Pagination cursor for this translation. |
-| `translations.pageInfo` | `PageInfo!` | Pagination info for translations. |
+| `translations.pageInfo` | `CategoryTranslationPageInfo!` | Pagination info for translations. |
 | `translations.pageInfo.hasNextPage` | `Boolean!` | More translations available. |
 | `translations.pageInfo.hasPreviousPage` | `Boolean!` | Previous translations available. |
 | `translations.pageInfo.startCursor` | `String` | First translation cursor. |
 | `translations.pageInfo.endCursor` | `String` | Last translation cursor. |
 | `translations.totalCount` | `Int!` | Total translations for this category. |
-| `createdAt` | `DateTime!` | Category creation timestamp. |
-| `updatedAt` | `DateTime!` | Last update timestamp. |
+| `createdAt` | `String` | Category creation timestamp. |
+| `updatedAt` | `String` | Last update timestamp. |
 | `url` | `String` | Full category URL. |
-| `filterableAttributes` | `AttributeCollection!` | Attributes configured for filtering in this category. |
-| `filterableAttributes.edges` | `[Edge!]!` | Attribute edges. |
+| `filterableAttributes` | `AttributeCursorConnection` | Attributes configured for filtering in this category. |
+| `filterableAttributes.edges` | `[AttributeEdge]` | Attribute edges. |
 | `filterableAttributes.edges.node.id` | `ID!` | Attribute API identifier. |
 | `filterableAttributes.edges.node._id` | `Int!` | Numeric attribute ID. |
 | `filterableAttributes.edges.node.code` | `String!` | Attribute code (e.g., `color`, `size`). |
 | `filterableAttributes.edges.node.adminName` | `String!` | Attribute label shown in admin panel. |
 | `filterableAttributes.edges.node.type` | `String!` | Attribute input type (e.g., `select`, `multiselect`, `boolean`). |
-| `children` | `CategoryCollection!` | Child categories. |
-| `children.edges` | `[Edge!]!` | Child category edges. |
+| `children` | `CategoryCursorConnection` | Child categories. |
+| `children.edges` | `[CategoryEdge]` | Child category edges. |
 | `children.edges.node` | `Category!` | Individual child category. |
-| `children.pageInfo` | `PageInfo!` | Pagination info for children. |
+| `children.pageInfo` | `CategoryPageInfo!` | Pagination info for children. |
 | `children.totalCount` | `Int!` | Total child categories. |
 
 ## Display Modes

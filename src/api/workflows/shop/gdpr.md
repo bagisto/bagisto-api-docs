@@ -9,14 +9,14 @@ A customer raises a data request (delete or update their data), lists and views 
 ## Prerequisites
 
 - A valid storefront key ([Setup](/api/setup), [Authentication](/api/authentication)).
-- A logged-in customer (Bearer `token`) — requests are owner-scoped.
+- A signed-in customer, sending the `accessToken` from login as the Bearer — requests are owner-scoped.
 - GDPR enabled in the admin configuration. If it is off, every endpoint returns `400` with a "GDPR is disabled" message.
 
-## Dependency diagram
+## Dependency Diagram
 
 ```mermaid
 flowchart TD
-  login[Customer login<br/>Bearer token] --> raise[POST raise request<br/>type: delete or update]
+  login[Customer login<br/>accessToken] --> raise[POST raise request<br/>type: delete or update]
   raise --> list[GET list requests]
   list --> view[GET view request]
   view --> act{While pending}
@@ -24,7 +24,7 @@ flowchart TD
   act --> del[DELETE request]
 ```
 
-## Ordered call table
+## Ordered Call Table
 
 | # | Step | Endpoint | Depends on | Note |
 |---|------|----------|-----------|------|
@@ -34,9 +34,9 @@ flowchart TD
 | 4 | Revoke | [POST revoke](/api/rest-api/shop/gdpr-requests/revoke-gdpr-request) · [GraphQL](/api/graphql-api/shop/gdpr-requests/mutations/revoke-gdpr-request) | a pending / processing request | `422` if already resolved |
 | 5 | Delete record | [DELETE request](/api/rest-api/shop/gdpr-requests/delete-gdpr-request) · [GraphQL](/api/graphql-api/shop/gdpr-requests/mutations/delete-gdpr-request) | one of your requests | Removes the request record |
 
-> **GraphQL equivalents:** `gdprRequests` / `gdprRequest` (read) and the `createGdprRequest` / `revokeGdprRequest` / `deleteGdprRequest` mutations. Select **result fields** on the mutation payloads, not `id` — see [Identifiers](/api/graphql-api/identifiers).
+> **GraphQL equivalents:** the queries `gdprRequests` / `gdprRequest` (read), `gdprStatus`, `gdprData` and `gdprDataPdf`; the mutations `createGdprRequest`, `revokeGdprRequest` and `deleteGdprRequest`, each answering under the payload key `gdprRequest`.
 
-## End-to-end sequence
+## End-to-End Sequence
 
 raise (delete or update) → list → view → revoke while still pending, or delete the record.
 

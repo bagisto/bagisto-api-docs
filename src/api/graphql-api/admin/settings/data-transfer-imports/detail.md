@@ -70,7 +70,7 @@ examples:
       }
 ---
 
-# Import Detail (GraphQL)
+# Get an Import (GraphQL)
 
 Returns a single import job with the full set of fields — including the heavy `errors[]` list and `summary` object that the listing leaves null.
 

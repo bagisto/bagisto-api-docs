@@ -21,7 +21,7 @@ examples:
         "data": {
           "deleteAdminCatalogProductImage": {
             "adminCatalogProductImage": {
-              "id": "/api/admin/catalog_product_images/47",
+              "id": "/api/admin/catalog/products/12/images/47",
               "success": true,
               "message": "Product image deleted successfully."
             }
@@ -30,9 +30,9 @@ examples:
       }
 ---
 
-# Product Images — Delete
+# Delete a Product Image (GraphQL)
 
-Equivalent to [`DELETE /api/admin/catalog/products/{productId}/images/{id}`](/api/rest-api/admin/catalog/products/images-delete).
+Equivalent to [`DELETE /api/admin/catalog/products/{product_id}/images/{id}`](/api/rest-api/admin/catalog/products/images-delete).
 
 ## Operation
 

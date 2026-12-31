@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-cms-pages-detail
-    title: CMS Page Detail
+    title: Get a CMS Page
     description: Returns a single CMS page with the full html_content body, all per-locale translations, and assigned channels inlined.
     query: |
       curl -X GET "https://your-domain.com/api/admin/cms/pages/1" \
@@ -52,7 +52,7 @@ examples:
       }
 ---
 
-# CMS Page — Detail
+# Get a CMS Page
 
 Single CMS page with the full `htmlContent` body, every locale's `translations`, and the assigned `channels` inlined.
 

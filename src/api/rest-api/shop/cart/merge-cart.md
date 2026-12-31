@@ -2,18 +2,20 @@
 outline: false
 examples:
   - id: merge-cart
-    title: Merge Guest Cart into Customer Cart
-    description: After a guest logs in, merge the guest cart's items into the authenticated customer's cart. Send the customer's Bearer token and the guest cart's id.
+    title: Merge a Guest Cart into the Customer Cart
+    description: After a guest logs in, merge the guest cart's items into the authenticated customer's cart. Send the customer's Bearer token and the guest cart's token.
     request: |
-      POST /api/shop/merge-carts
+      POST /api/shop/cart/merge
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
       Authorization: Bearer 867|DlQxl04kMnUjSpduZpd2gaVWX8oi3vvGY3RZn4pE
 
       {
-        "cartId": 6884
+        "guest_cart_token": "62f2b3f5-a455-4c78-93ba-eabca63d32ec"
       }
     response: |
+      HTTP/1.1 201 Created
+
       {
         "id": 6885,
         "cartToken": "6885",
@@ -51,19 +53,19 @@ examples:
         cause: No customer Bearer token — merge requires an authenticated customer
         solution: Log the customer in first and send the customer token in the Authorization header
       - error: 404 Not Found
-        cause: The guest cart id does not exist
-        solution: Pass the id of a valid, active guest cart
+        cause: The guest cart token is missing or invalid, or names no cart
+        solution: Pass the cartToken of a valid, active guest cart
 
 ---
 
-# Merge Cart
+# Merge a Guest Cart into the Customer Cart
 
 Merge a **guest cart** into the **authenticated customer's cart**. This is used when a shopper adds items to a cart as a guest and then logs in — the guest cart's items are moved into the customer's own cart so nothing is lost.
 
 ## Endpoint
 
 ```
-POST /api/shop/merge-carts
+POST /api/shop/cart/merge
 ```
 
 ## Request Headers
@@ -78,18 +80,19 @@ POST /api/shop/merge-carts
 
 ```json
 {
-  "cartId": 6884
+  "guest_cart_token": "62f2b3f5-a455-4c78-93ba-eabca63d32ec"
 }
 ```
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `cartId` | integer | Yes | The id of the guest cart to merge into the customer cart |
+| `guest_cart_token` | string | Yes | The guest cart's `cartToken`, as [Create a Cart](/api/rest-api/shop/cart/create-cart) returned it |
+| `cart_id` | integer | No | The id of the same guest cart. When sent, it must match the token |
 
 ## How the merge works
 
 1. **Auth is required** — the request must carry a customer Bearer token. A guest (no token) is rejected with `401`.
-2. **The guest cart is looked up by `cartId`** — an unknown id returns `404`.
+2. **The guest cart is looked up by `guest_cart_token`** — a missing, invalid or unknown token returns `404`.
 3. The items are merged into the customer's **active** cart (one is created if the customer has none):
    - An item already in the customer cart with the **same product and type** has its **quantities added together**.
    - Any other item is **copied** into the customer cart (a configurable product's selected-variant child is copied too).
@@ -120,11 +123,12 @@ POST /api/shop/merge-carts
 
 ## Notes
 
-- Send the **customer** token, not the guest cart token — the guest cart is identified by the `cartId` in the body.
+- Send the **customer** token in the `Authorization` header — the guest cart is identified by the `guest_cart_token` in the body, not by the header.
+- Logging in can merge instead: send the same cart token as `guest_cart_token` when you call [Log In with Email and Password](/api/rest-api/shop/customers/customer-login), and this call is not needed.
 - After a successful merge the guest cart is inactive; continue with the returned customer cart through checkout.
 
 ## Related Resources
 
-- [Create Cart](/api/rest-api/shop/cart/create-cart) — obtain the cart token every other cart call needs
-- [Get Cart](/api/rest-api/shop/cart/get-cart) — read the current items and recalculated totals
-- [Cart workflow](/api/workflows/shop/cart) — the guest-to-customer cart flow end to end
+- [Create a Cart](/api/rest-api/shop/cart/create-cart) — obtain the cart token every other cart call needs
+- [Get the Cart](/api/rest-api/shop/cart/get-cart) — read the current items and recalculated totals
+- [Cart Workflow (Shop)](/api/workflows/shop/cart) — the guest-to-customer cart flow end to end

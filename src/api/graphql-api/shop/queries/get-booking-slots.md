@@ -6,7 +6,7 @@ examples:
     description: |
       Retrieve available slots for a booking product that uses the flat shape. Appointment and table products return one entry per bookable slot with `from`, `to`, `timestamp`, and `qty`; default products return a single entry spanning the day's whole window. The `id` argument is the `bookingProductId` taken from the product query's `bookingProducts` relationship.
     query: |
-      query {
+      query bookingSlots {
         bookingSlots(id: 3, date: "2026-08-13") {
           slotId
           from
@@ -72,7 +72,7 @@ examples:
     description: |
       Retrieve available slots for a rental booking product. Rental returns a **grouped structure** — each entry is a time-range group carrying a `time` label and a `slots` array of the individual hourly slots inside it. The top-level `from`, `to`, `timestamp`, and `qty` are `null` on these entries.
     query: |
-      query {
+      query bookingSlots {
         bookingSlots(id: 4, date: "2026-08-13") {
           slotId
           time
@@ -140,7 +140,7 @@ examples:
 
 ---
 
-# Get Booking Slots
+# Get Available Booking Slots for a Product on a Specific Date
 
 ## About
 

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Mass Delete RMA statuses
+    title: Mass Delete RMA Statuses
     query: |
       curl -X POST "https://your-domain.com/api/admin/rma/statuses/mass-delete" \
         -H "Authorization: Bearer <token>" \
@@ -19,7 +19,7 @@ examples:
       }
 ---
 
-# Mass Delete RMA statuses
+# Mass Delete RMA Statuses
 
 Deletes several RMA statuses in one call. Permission: `sales.rma.statuses.delete`.
 

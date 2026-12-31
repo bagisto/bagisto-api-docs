@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-cms-pages-create
-    title: Create a CMS Page
+    title: Create a New CMS Page
     description: Top-level fields are broadcast to every locale at creation.
     query: |
       mutation CreateCmsPage($input: createAdminCmsPageInput!) {
@@ -100,7 +100,7 @@ examples:
       }
 ---
 
-# CMS Page — Create
+# Create a New CMS Page (GraphQL)
 
 Creates a new CMS page. Equivalent to [`POST /api/admin/cms/pages`](/api/rest-api/admin/cms/pages-create).
 

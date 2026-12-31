@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Preview
+    title: Preview a Theme with Staged Edits Applied
     query: |
       curl -X GET "https://your-domain.com/api/admin/appearance/themes/default/sections/preview?channel=1&locale=en" \
         -H "Authorization: Bearer <token>"
@@ -35,7 +35,7 @@ examples:
       }
 ---
 
-# Preview
+# Preview a Theme with Staged Edits Applied
 
 The sections a channel would draw if its staged edits were published: draft content replaces published content, staged status and order are applied, sections that are off are left out, and `footer_links` stays last.
 

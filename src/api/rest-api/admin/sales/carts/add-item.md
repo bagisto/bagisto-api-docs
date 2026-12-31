@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-cart-add-item
-    title: Add Item to Cart
+    title: Add a Product to the Draft Cart
     description: Add a product (any type) to the admin draft cart. Body keys mirror the storefront add-to-cart payload so configurable, bundle, grouped, and downloadable products work without code changes.
     query: |
       curl -X POST "https://your-domain.com/api/admin/carts/314/items" \
@@ -65,7 +65,7 @@ examples:
         solution: Use a draft cart (is_active = 0)
 ---
 
-# Add Item to Cart
+# Add a Product to the Draft Cart
 
 Adds a product to the draft cart. Each product type needs its own selection
 fields in addition to `productId` and `quantity`. The fields below are typed and

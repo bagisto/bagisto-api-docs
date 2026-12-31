@@ -40,7 +40,7 @@ examples:
             "product": {
               "id": "/api/shop/products/122",
               "name": "Classic Cowboy Hat",
-              "price": "149.99",
+              "price": 149.99,
               "baseImageUrl": "https://api-demo.bagisto.com/storage/product/122/P9n1dbmgM4UOBT3zUAEGCn4wpKi0GjPGhgS1jZe7.webp"
             },
             "customer": {
@@ -65,7 +65,7 @@ examples:
         solution: Login and provide a valid customer authentication token
 ---
 
-# Get Wishlist Item
+# Get a Wishlist Item by ID
 
 ## About
 
@@ -97,8 +97,8 @@ Authorization: Bearer <accessToken>
 |-------|------|-------------|
 | `id` | `ID!` | IRI identifier (e.g. `/api/shop/wishlists/69`). |
 | `_id` | `Int!` | Numeric identifier. |
-| `product` | `Product!` | Associated product with id, name, price, etc. |
-| `customer` | `Customer!` | Associated customer with id, email. |
-| `channel` | `Channel!` | Associated channel with id, code. |
+| `product` | `Product` | Associated product with id, name, price, etc. |
+| `customer` | `Customer` | Associated customer with id, email. |
+| `channel` | `Channel` | Associated channel with id, code. |
 | `createdAt` | `String` | Timestamp when the item was added. |
 | `updatedAt` | `String` | Timestamp when the item was last updated. |

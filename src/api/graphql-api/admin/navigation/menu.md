@@ -5,8 +5,8 @@ examples:
     title: Get Admin Menu
     description: Returns the admin sidebar as a permission-filtered nested tree. The response below is trimmed to three top-level menus; a full-access token returns the whole sidebar.
     query: |
-      query {
-        getAdminMenu {
+      query AdminMenu {
+        adminMenu {
           id
           _id
           tree
@@ -15,8 +15,8 @@ examples:
     response: |
       {
         "data": {
-          "getAdminMenu": {
-            "id": "/api/admin/admin_menus/menu",
+          "adminMenu": {
+            "id": "/api/admin/admin-menus/menu",
             "_id": "menu",
             "tree": [
               {
@@ -99,7 +99,7 @@ Returns the admin sidebar as a nested tree, filtered to what the authenticated t
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | ID! | Resource identifier in IRI form, `/api/admin/admin_menus/menu`. |
+| `id` | ID! | Resource identifier in IRI form — the generated collection path for `AdminMenu` plus the literal `menu`. See the example response. |
 | `_id` | String | The bare identifier, always the literal `menu`. |
 | `tree` | Iterable | The nested menu structure. |
 

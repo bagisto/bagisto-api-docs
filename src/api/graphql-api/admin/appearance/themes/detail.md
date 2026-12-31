@@ -3,7 +3,7 @@ outline: false
 apiType: graphql
 examples:
   - id: basic
-    title: Get Theme
+    title: Get a Theme
     query: |
       query getTheme($code: String!) {
         adminAppearanceTheme(code: $code) {
@@ -48,9 +48,15 @@ examples:
       }
 ---
 
-# adminAppearanceTheme
+# Get a Theme (GraphQL)
 
 One theme by its code.
+
+## Operation
+
+| Operation | Type | Purpose |
+|-----------|------|---------|
+| `adminAppearanceTheme` | Query | Fetch one theme by code |
 
 ## Arguments
 

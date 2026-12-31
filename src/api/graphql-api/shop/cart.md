@@ -2,28 +2,20 @@
 
 Manage shopping cart operations for both guest and authenticated customers.
 
-## Create Guest Cart
+Every operation below acts on **the cart the request is authenticated as**: a signed-in customer's cart for a customer Bearer token, or the guest cart for a guest cart token. None of them takes a cart id — the token in the `Authorization` header picks the cart.
 
-Create a new cart for guest users.
+## Create a Cart
 
-```graphql
-mutation CreateGuestCart {
-  createCartToken(input: {}) {
-    cartToken
-  }
-}
-```
-
-## Create Authenticated Cart
-
-Create a cart for logged-in customers.
+Create a new cart session. The payload answers under `cart` and carries the `cartToken` a guest sends on every later cart call; an authenticated customer already has a cart tied to their account.
 
 ```graphql
-mutation CreateAuthCart {
+mutation createCart {
   createCart(input: {}) {
     cart {
       id
+      cartToken
       itemsCount
+      isGuest
     }
   }
 }
@@ -31,13 +23,13 @@ mutation CreateAuthCart {
 
 ## Add Product to Cart
 
-Add one or more products to a cart.
+Add a product to the cart.
 
 ```graphql
-mutation AddToCart($cartId: String!, $items: [CartItemInput!]!) {
-  addProductsToCart(input: {
-    cartId: $cartId
-    items: $items
+mutation addItemCart($productId: Int!, $quantity: Int!) {
+  addItemCart(input: {
+    productId: $productId
+    quantity: $quantity
   }) {
     cart {
       id
@@ -46,12 +38,11 @@ mutation AddToCart($cartId: String!, $items: [CartItemInput!]!) {
         edges {
           node {
             id
+            _id
             productId
+            name
             quantity
-            product {
-              name
-              price
-            }
+            price
           }
         }
       }
@@ -63,34 +54,27 @@ mutation AddToCart($cartId: String!, $items: [CartItemInput!]!) {
 **Variables:**
 ```json
 {
-  "cartId": "your-cart-id",
-  "items": [
-    {
-      "productId": "1",
-      "quantity": 2
-    }
-  ]
+  "productId": 1,
+  "quantity": 2
 }
 ```
+
+Configurable, downloadable, grouped, bundle and booking products need type-specific fields alongside `productId` — see [Add to Cart](/api/graphql-api/shop/mutations/add-to-cart) for the full input.
 
 ## Update Cart Item
 
 Modify the quantity of a cart item.
 
 ```graphql
-mutation UpdateCartItem($cartId: String!, $cartItemId: String!, $quantity: Int!) {
-  updateCart(input: {
-    cartId: $cartId
-    items: [
-      {
-        cartItemId: $cartItemId
-        quantity: $quantity
-      }
-    ]
+mutation updateItemCart($cartItemId: Int!, $quantity: Int!) {
+  updateItemCart(input: {
+    cartItemId: $cartItemId
+    quantity: $quantity
   }) {
     cart {
       id
       itemsCount
+      grandTotal
     }
   }
 }
@@ -98,45 +82,48 @@ mutation UpdateCartItem($cartId: String!, $cartItemId: String!, $quantity: Int!)
 
 ## Remove Cart Item
 
-Remove an item from the cart.
+Remove an item from the cart. `removeItemsCart` takes an `itemIds` list to drop several in one call.
 
 ```graphql
-mutation RemoveCartItem($cartId: String!, $cartItemId: String!) {
-  removeCartItem(input: {
-    cartId: $cartId
+mutation removeItemCart($cartItemId: Int!) {
+  removeItemCart(input: {
     cartItemId: $cartItemId
   }) {
     cart {
       id
       itemsCount
+      grandTotal
     }
   }
 }
 ```
+
+Both mutations expect the numeric `_id` of the cart item, not the IRI-style `id`.
 
 ## Get Cart
 
 Retrieve full cart details.
 
 ```graphql
-query GetCart($cartId: String!) {
-  cart(id: $cartId) {
+query cart {
+  cart {
     id
     itemsCount
+    itemsQty
     grandTotal
     subtotal
     taxTotal
-    shippingTotal
+    shippingAmount
     discountAmount
     items {
       edges {
         node {
           id
+          _id
+          name
           quantity
           price
-          product {
-            name
-          }
+          total
         }
       }
     }
@@ -149,10 +136,9 @@ query GetCart($cartId: String!) {
 Apply a coupon code to the cart.
 
 ```graphql
-mutation ApplyCoupon($cartId: String!, $code: String!) {
-  applyCoupon(input: {
-    cartId: $cartId
-    couponCode: $code
+mutation applyCouponCart($couponCode: String!) {
+  applyCouponCart(input: {
+    couponCode: $couponCode
   }) {
     cart {
       couponCode
@@ -165,14 +151,14 @@ mutation ApplyCoupon($cartId: String!, $code: String!) {
 
 ## Remove Coupon
 
-Remove an applied coupon.
+Remove the applied coupon.
 
 ```graphql
-mutation RemoveCoupon($cartId: String!) {
-  removeCoupon(input: {
-    cartId: $cartId
-  }) {
+mutation removeCouponCart {
+  removeCouponCart(input: {}) {
     cart {
+      couponCode
+      discountAmount
       grandTotal
     }
   }

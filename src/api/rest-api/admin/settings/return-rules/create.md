@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Create RMA rule
+    title: Create an RMA Rule
     query: |
       curl -X POST "https://your-domain.com/api/admin/rma/rules" \
         -H "Authorization: Bearer <token>" \
@@ -23,7 +23,7 @@ examples:
       }
 ---
 
-# Create RMA rule
+# Create an RMA Rule
 
 Creates a new RMA rule. Permission: `sales.rma.rules.create`.
 

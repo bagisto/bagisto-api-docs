@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: list-returnable-items
-    title: List Returnable Items
+    title: List the Return-Eligible Items of One of the Customer's Orders
     description: List the return-eligible items of one of the authenticated customer's orders, with the quantity caps the store enforces.
     request: |
       GET /api/shop/returnable-items?order_id=45
@@ -40,7 +40,7 @@ examples:
         solution: Only order IDs belonging to the logged-in customer can be queried
 ---
 
-# List Returnable Items
+# List the Return-Eligible Items of One of the Customer's Orders
 
 List the items of one of the customer's orders that are **still eligible for return** — within their return window and not already fully returned or canceled. Each row carries the trusted quantity caps the store enforces when a return is raised (`forReturnQuantity`, `forCancelQuantity`, `currentQuantity`), so a client can present the correct maximum. Use these rows to pick the `orderItemId` and quantity for [`POST /api/shop/returns`](/api/rest-api/shop/returns/create-return).
 
@@ -106,7 +106,7 @@ Units held by a canceled or declined return are released back into `currentQuant
 
 ## Related Resources
 
-- [List Return Reasons](/api/rest-api/shop/returns/list-return-reasons) — the reason ids to choose from
-- [List Return Custom Fields](/api/rest-api/shop/returns/list-return-custom-fields) — the extra questions to answer in `custom_attributes`
-- [Raise a Return](/api/rest-api/shop/returns/create-return) — raise a return against one order item
-- [Returns Overview](/api/rest-api/shop/returns/) — the returns menu overview, including the settings that gate it
+- [List Active Return Reasons for a Resolution Type](/api/rest-api/shop/returns/list-return-reasons) — the reason ids to choose from
+- [List the Active Custom Fields of the Return Form](/api/rest-api/shop/returns/list-return-custom-fields) — the extra questions to answer in `custom_attributes`
+- [Raise a Return Request](/api/rest-api/shop/returns/create-return) — raise a return against one order item
+- [Returns (RMA)](/api/rest-api/shop/returns/) — the menu overview, including the settings that gate it

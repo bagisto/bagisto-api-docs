@@ -58,7 +58,7 @@ examples:
         }
       }
   - id: admin-customer-groups-list-filtered
-    title: Filtered + Sorted
+    title: List Customer Groups (Filtered and Sorted)
     description: User-defined groups whose name matches a term, sorted by code ascending. Filter args, sorting and pagination all combine in one query (multiple filters narrow the result — logical AND).
     query: |
       query AdminCustomerGroups(

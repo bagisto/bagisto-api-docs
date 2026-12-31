@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: detail
-    title: Search Term Detail
+    title: Get a Search Term
     description: Full payload for a single search term.
     query: |
       query AdminMarketingSearchTerm($id: ID!) {
@@ -52,7 +52,7 @@ examples:
       }
 ---
 
-# Search Term Detail
+# Get a Search Term
 
 Returns a single search term with its full field set — the data behind the admin
 **Marketing → Search & SEO → Search Terms** view screen.

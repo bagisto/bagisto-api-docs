@@ -1,10 +1,12 @@
 # Introduction
 
-Bagisto provides comprehensive API solutions to help developers integrate and extend the platform's functionality. Whether you're building mobile apps, third-party integrations, or headless commerce solutions, our APIs offer the flexibility and power you need.
+Bagisto exposes its whole commerce platform over REST and GraphQL, so you can build a mobile app, a headless storefront, a back-office tool or a server integration against the same store the admin panel and the default storefront run on.
 
-Both transports expose the **same** data and behaviour — pick the one that fits how you build. Full CRUD, pagination, and token authentication are available on both; the differences below are what actually set them apart.
+These docs describe **API v3.0.0**, which targets **Bagisto v2.5.0**. Every endpoint page reflects what that release actually does — the same validation, the same rules and the same events the admin panel and storefront run — so what you read here is what the store does.
 
-These docs describe the latest Bagisto core and how each of its features is exposed through the API. Every endpoint page reflects what the current release of the platform does — the same validation, the same rules and the same events the admin panel and storefront run — so what you read here is what the store itself does.
+Both transports expose the **same** data and behaviour; pick the one that fits how you build. Full CRUD, pagination and token authentication are on both, and the credentials are identical, so nothing stops you mixing them in one application. The differences below are what genuinely set them apart.
+
+New here? [Setup](/api/setup) installs the package, then [Authentication](/api/authentication) explains which credential each surface needs — read that before any endpoint page.
 
 ## GraphQL API
 
@@ -48,7 +50,7 @@ These docs are built for AI coding agents (Claude Code, Codex, Antigravity) as m
 
 ### Agent Skills
 
-Installable build-rules that teach an agent the storefront flows, the auth model, and the transport gotchas (`token` vs `apiToken`, `id` vs `_id`, filter and sort shapes) up front — so it writes correct calls instead of rediscovering them each session. Install once with `npx skills add bagisto/agent-skills`. See [Agent Skills](/api/build-with-ai/agent-skills).
+Installable build-rules that teach an agent the storefront flows, the credential model, and the transport gotchas (the access-token and refresh-token pair, `id` vs `_id`, filter and sort shapes) up front — so it writes correct calls instead of rediscovering them each session. Install once with `npx skills add bagisto/agent-skills`. See [Agent Skills](/api/build-with-ai/agent-skills).
 
 ### MCP Server
 

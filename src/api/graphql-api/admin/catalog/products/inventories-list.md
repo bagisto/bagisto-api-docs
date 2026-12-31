@@ -2,16 +2,28 @@
 outline: false
 examples:
   - id: admin-catalog-product-inventories-list
-    title: List Per-Source Inventory Rows
+    title: List the Inventory of a Product per Source
     description: Cursor connection of per-source inventory rows for a product.
     query: |
       query Inventories($productId: Int!) {
         adminCatalogProductInventories(productId: $productId) {
-          id
-          sourceId
-          sourceCode
-          sourceName
-          qty
+          edges {
+            cursor
+            node {
+              _id
+              sourceId
+              sourceCode
+              sourceName
+              qty
+            }
+          }
+          pageInfo {
+            hasNextPage
+            hasPreviousPage
+            startCursor
+            endCursor
+          }
+          totalCount
         }
       }
     variables: |
@@ -19,13 +31,37 @@ examples:
         "productId": 12
       }
     response: |
-      { "data": { "adminCatalogProductInventories": [ { "id": 14, "sourceId": 1, "sourceCode": "default", "sourceName": "Default", "qty": 25 } ] } }
+      {
+        "data": {
+          "adminCatalogProductInventories": {
+            "edges": [
+              {
+                "cursor": "MA==",
+                "node": {
+                  "_id": 14,
+                  "sourceId": 1,
+                  "sourceCode": "default",
+                  "sourceName": "Default",
+                  "qty": 25
+                }
+              }
+            ],
+            "pageInfo": {
+              "hasNextPage": false,
+              "hasPreviousPage": false,
+              "startCursor": "MA==",
+              "endCursor": "MA=="
+            },
+            "totalCount": 1
+          }
+        }
+      }
 
 ---
 
-# Product Inventories — List
+# List the Inventory of a Product per Source (GraphQL)
 
-Equivalent to [`GET /api/admin/catalog/products/{productId}/inventories`](/api/rest-api/admin/catalog/products/inventories-list).
+Equivalent to [`GET /api/admin/catalog/products/{product_id}/inventories`](/api/rest-api/admin/catalog/products/inventories-list).
 
 ## Operation
 
@@ -37,5 +73,4 @@ Equivalent to [`GET /api/admin/catalog/products/{productId}/inventories`](/api/r
 
 | Arg | Type | Notes |
 |-----|------|-------|
-| `productId` | `Int!` | Required. |
-| `first`, `after` | cursor pagination | |
+| `productId` | `Int!` | Required, and the only argument the field takes. |

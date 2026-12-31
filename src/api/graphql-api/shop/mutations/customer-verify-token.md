@@ -2,13 +2,20 @@
 outline: false
 examples:
   - id: customer-verify-token
-    title: Verify Email Token
-    description: Verify a customer's email using a verification token.
+    title: Verify a Customer Session
+    description: Check whether the authenticated customer's session is still valid.
     query: |
-      mutation createVerifyToken {
-        createVerifyToken(input: {}) {
-          verifyToken {
+      mutation verifyCustomerSession {
+        verifyCustomerSession(input: {}) {
+          customerSession {
+            id
+            _id
             isValid
+            sessionId
+            sessionExpiresAt
+            email
+            firstName
+            lastName
             message
           }
         }
@@ -16,9 +23,16 @@ examples:
     response: |
       {
         "data": {
-          "createVerifyToken": {
-            "verifyToken": {
+          "verifyCustomerSession": {
+            "customerSession": {
+              "id": "1",
+              "_id": 1,
               "isValid": true,
+              "sessionId": "1",
+              "sessionExpiresAt": "2026-01-15 10:30:00",
+              "email": "john.doe@example.com",
+              "firstName": "John",
+              "lastName": "Doe",
               "message": "Token is valid"
             }
           }
@@ -26,9 +40,9 @@ examples:
       }
 ---
 
-# Verify Customer Token
+# Verify Customer Bearer Token
 
-Verify a customer's token is valid or not.
+Check whether the session behind the supplied customer token is still valid, and read the customer it belongs to.
 
 ## Request Headers
 
@@ -41,8 +55,14 @@ Verify a customer's token is valid or not.
 
 | Field | Type | Description |
 |-------|------|-------------|
+| `customerSession` | verifyCustomerSessionPayloadData | The verified session |
+| `isValid` | Boolean | Whether the session is still valid |
+| `sessionId` | String | Identifier of the session the token belongs to |
+| `sessionExpiresAt` | String | When the session expires |
+| `email` | String | Email of the customer the session belongs to |
+| `firstName` | String | First name of that customer |
+| `lastName` | String | Last name of that customer |
 | `message` | String | Success or error message |
-| `isValid` | Boolean | Verification success status |
 
 ## Use Cases
 

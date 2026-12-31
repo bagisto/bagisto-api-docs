@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: update-product-review
-    title: Update Product Review
+    title: Update an Existing Product Review
     description: Edit a review the authenticated customer wrote. The method is PATCH and the body must be sent as merge-patch JSON.
     request: |
       PATCH /api/shop/reviews/40
@@ -46,14 +46,14 @@ examples:
 
 ---
 
-# Update Product Review
+# Update an Existing Product Review
 
 Edit a review the authenticated customer wrote.
 
 ## Endpoint
 
 ```
-PATCH /api/shop/reviews/{reviewId}
+PATCH /api/shop/reviews/{id}
 ```
 
 The verb is `PATCH`, and the body must carry `Content-Type: application/merge-patch+json`. `PUT` is not routed, and a plain `application/json` body is rejected with `415`.
@@ -70,7 +70,7 @@ The verb is `PATCH`, and the body must carry `Content-Type: application/merge-pa
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `reviewId` | integer | Yes | The review to edit. No product ID is part of the path. |
+| `id` | integer | Yes | The review to edit. No product ID is part of the path. |
 
 ## Request Body
 
@@ -92,7 +92,7 @@ Every field is optional — the update is a partial patch, and anything omitted 
 
 ## Response Fields (200 OK)
 
-The updated review, flat — the same shape [Create](/api/rest-api/shop/product-reviews/create-product-review) returns.
+The updated review, flat — the same shape [Create a Product Review](/api/rest-api/shop/product-reviews/create-product-review) returns.
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -124,6 +124,6 @@ A review may only be edited by the customer who wrote it. The check is on the st
 
 ## Related Resources
 
-- [Create Product Review](/api/rest-api/shop/product-reviews/create-product-review) — submit a review; it starts as pending
-- [Delete Product Review](/api/rest-api/shop/product-reviews/delete-product-review) — remove the customer's own review
-- [Get Product Review](/api/rest-api/shop/product-reviews/get-product-review) — one review by id, whatever its status
+- [Create a Product Review](/api/rest-api/shop/product-reviews/create-product-review) — submit a review; it starts as pending
+- [Delete a Product Review](/api/rest-api/shop/product-reviews/delete-product-review) — remove the customer's own review
+- [Get a Single Product Review by ID](/api/rest-api/shop/product-reviews/get-product-review) — approved reviews only

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-send-duplicate-invoice
-    title: Send Duplicate Invoice
+    title: Send a Duplicate Invoice Email
     description: Emails a copy of the invoice. The recipient is the `email` you pass, or the order's customer email when omitted.
     query: |
       curl -X POST "https://your-domain.com/api/admin/invoices/585/send-duplicate" \
@@ -34,7 +34,7 @@ examples:
         solution: Send a valid admin Bearer token in the Authorization header. See the Authentication page.
 ---
 
-# Send Duplicate Invoice
+# Send a Duplicate Invoice Email
 
 Emails a copy of the invoice. Requires the `sales.invoices.view` permission.
 

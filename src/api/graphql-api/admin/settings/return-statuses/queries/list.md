@@ -144,7 +144,7 @@ examples:
       }
 ---
 
-# List RMA statuses
+# List RMA Statuses
 
 Returns the store's return statuses. Default statuses cannot be deleted. Nodes come back as a cursor-paginated connection.
 

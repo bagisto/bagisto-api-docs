@@ -48,6 +48,6 @@ A refused delete returns an error (equivalent to HTTP 422 on REST). Re-assign or
 | [Create a source](/api/graphql-api/admin/settings/inventory-sources/create) | `createAdminSettingsInventorySource` mutation |
 | [Update a source](/api/graphql-api/admin/settings/inventory-sources/update) | `updateAdminSettingsInventorySource` mutation |
 | [Delete a source](/api/graphql-api/admin/settings/inventory-sources/delete) | `deleteAdminSettingsInventorySource` mutation |
-| [Mass delete sources](/api/graphql-api/admin/settings/inventory-sources/mass-delete) | `createAdminSettingsInventorySourceMassDelete` mutation |
+| [Mass delete sources](/api/graphql-api/admin/settings/inventory-sources/mass-delete) | `massDeleteAdminSettingsInventorySource` mutation |
 
 Permissions: `settings.inventory_sources.create` / `.edit` / `.delete`.

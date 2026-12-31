@@ -66,7 +66,7 @@ examples:
         }
       }
   - id: admin-customer-gdpr-list-filtered
-    title: Filtered + Sorted
+    title: List GDPR Requests (Filtered and Sorted)
     description: Delete requests for a given email created in a date range, sorted by creation date descending. Filter args, sorting and pagination all combine in one query (multiple filters narrow the result — logical AND).
     query: |
       query AdminGdpr(

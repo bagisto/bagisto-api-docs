@@ -41,7 +41,7 @@ Only `select`, `multiselect`, and `checkbox` attributes have options (e.g. a `co
 | [Update attribute](/api/rest-api/admin/catalog/attributes/attributes-update) | `PUT /api/admin/catalog/attributes/{id}` |
 | [Delete attribute](/api/rest-api/admin/catalog/attributes/attributes-delete) | `DELETE /api/admin/catalog/attributes/{id}` |
 | [Mass delete](/api/rest-api/admin/catalog/attributes/attributes-mass-delete) | `POST /api/admin/catalog/attributes/mass-delete` |
-| [Attribute options (CRUD)](/api/rest-api/admin/catalog/attributes/attribute-options) | `POST` / `PUT` / `DELETE /api/admin/catalog/attributes/{id}/options[/{optionId}]` |
+| [Attribute options (CRUD)](/api/rest-api/admin/catalog/attributes/attribute-options) | `POST /api/admin/catalog/attributes/{attribute_id}/options`<br>`PUT` / `DELETE /api/admin/catalog/attributes/{attribute_id}/options/{option_id}` |
 
 The single-attribute endpoint embeds the full `translations` and `options` (with their translations) inline; the listing leaves those two heavy blocks out (fetch them by id).
 

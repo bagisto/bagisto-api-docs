@@ -14,7 +14,7 @@ List the pages to discover every published page (with its `urlKey` so you can bu
 
 | Operation | GraphQL field |
 |-----------|---------------|
-| [Pages](/api/graphql-api/shop/queries/get-pages) | `cmsPages` query |
-| [Single Page](/api/graphql-api/shop/queries/get-page) | `cmsPage(id:)` query |
+| [Pages](/api/graphql-api/shop/queries/get-pages) | `pages` query |
+| [Single Page](/api/graphql-api/shop/queries/get-page) | `page(id:)` query |
 
 These are public read endpoints — they require the storefront key header but no customer Bearer token. See [Authentication](/api/graphql-api/authentication).

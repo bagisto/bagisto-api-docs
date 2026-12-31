@@ -18,11 +18,7 @@ examples:
               position
               inputValidation
               status
-              options {
-                id
-                name
-                value
-              }
+              options
               message
               createdAt
               updatedAt
@@ -120,11 +116,7 @@ examples:
               position
               inputValidation
               status
-              options {
-                id
-                name
-                value
-              }
+              options
               message
               createdAt
               updatedAt
@@ -196,9 +188,13 @@ examples:
       }
 ---
 
-# List RMA custom fields
+# List RMA Custom Fields
 
 Returns the store's return custom fields. `options` is populated only for `select` / `multiselect` / `checkbox` / `radio` types. Nodes come back as a cursor-paginated connection.
+
+`options` is typed **`Iterable`** — a JSON scalar, so select it as a **bare field** inside
+`node`; `options { id name value }` is a schema error. Each entry of the returned array carries
+`id`, `name` and `value`, as [Get an RMA Custom Field](../queries/get) sets out.
 
 ## Operation
 

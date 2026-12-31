@@ -4,18 +4,18 @@ outline: false
 
 # Customer Account (Shop)
 
-Everything behind a customer login: profile, addresses, order history and invoices, downloadable products, reviews, wishlist, and compare. Every call here needs both the storefront key **and** the customer Bearer token from login.
+Everything behind a customer login: profile, addresses, order history and invoices, downloadable products, reviews, wishlist, and compare. Every call here needs both the storefront key **and** the customer access token from login.
 
 ## Prerequisites
 
 - A valid storefront key ([Setup](/api/setup), [Authentication](/api/authentication)).
-- A logged-in customer — the Bearer is the `token` field from [login](/api/rest-api/shop/customers/customer-login) (not `apiToken`).
+- A signed-in customer — the Bearer is the `accessToken` from [login](/api/rest-api/shop/customers/customer-login). It lasts 15 minutes by default, so keep the `refreshToken` too and exchange it when a call reports an expired access token.
 
-## Dependency diagram
+## Dependency Diagram
 
 ```mermaid
 flowchart TD
-  key[Storefront key] --> login[POST customer login<br/>Bearer token]
+  key[Storefront key] --> login[POST customer login<br/>accessToken + refreshToken]
   login --> profile[Profile<br/>get / update]
   login --> addr[Addresses<br/>list / create / update / delete]
   login --> orders[Orders<br/>list / detail / invoices]
@@ -25,11 +25,11 @@ flowchart TD
   login --> cmp[Compare]
 ```
 
-## Ordered call table
+## Ordered Call Table
 
 | # | Step | Endpoint | Note |
 |---|------|----------|------|
-| 1 | Login | [POST login](/api/rest-api/shop/customers/customer-login) · [GraphQL](/api/graphql-api/shop/customer/) | Returns the customer Bearer `token` |
+| 1 | Login | [POST login](/api/rest-api/shop/customers/customer-login) · [GraphQL](/api/graphql-api/shop/customer/) | Returns `accessToken` (the Bearer) and `refreshToken` |
 | 2 | Get / update profile | [GET profile](/api/rest-api/shop/customers/get-customer-profile) · [update](/api/rest-api/shop/customers/update-customer-profile) · [GraphQL](/api/graphql-api/shop/customer/) | Change password via [change-password](/api/rest-api/shop/customers/change-password) |
 | 3 | Manage addresses | [list](/api/rest-api/shop/customers/get-customer-addresses) · [create](/api/rest-api/shop/customers/create-customer-address) · [update](/api/rest-api/shop/customers/update-customer-address) · [delete](/api/rest-api/shop/customers/delete-customer-address) | Reused at checkout |
 | 4 | Order history | [list orders](/api/rest-api/shop/customer-orders/get-customer-orders) · [order detail](/api/rest-api/shop/customer-orders/get-customer-order) | `?status=` filters the list |
@@ -39,7 +39,7 @@ flowchart TD
 | 8 | Wishlist | [list](/api/rest-api/shop/wishlist/list) · [toggle](/api/rest-api/shop/wishlist/toggle) · [move to cart](/api/rest-api/shop/wishlist/move-to-cart) · [GraphQL](/api/graphql-api/shop/wishlist/) | Channel-scoped |
 | 9 | Compare | [list](/api/rest-api/shop/compare/list) · [create](/api/rest-api/shop/compare/create) · [delete](/api/rest-api/shop/compare/delete) · [GraphQL](/api/graphql-api/shop/compare/) | Not channel-scoped |
 
-> **GraphQL equivalents:** `readCustomerProfile`, `customerOrders`, `wishlists` / `toggleWishlist`, `compareItems`, `productReviews`, plus the address mutations.
+> **GraphQL equivalents:** the queries `customerProfile`, `customerAddresses`, `customerOrders`, `customerInvoices`, `customerDownloadableProducts`, `customerReviews`, `wishlists` and `compareItems`; the mutations `updateCustomerProfile`, `createCustomerAddress` / `updateCustomerAddress` / `deleteCustomerAddress`, and `toggleWishlist`.
 
 ## Notes
 

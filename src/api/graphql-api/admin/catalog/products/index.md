@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-products-list
-    title: List Products (datagrid)
+    title: List Catalog Products
     description: The full Catalog → Products datagrid. Cursor pagination via first / after. All scalar fields (including special-price) resolve over GraphQL; relation blocks are detail-only (query them on the single-product query).
     query: |
       query AdminCatalogProducts($first: Int, $after: String, $status: Int, $sort: String, $order: String) {
@@ -71,7 +71,7 @@ examples:
         }
       }
   - id: admin-catalog-products-list-filtered
-    title: List Products (AND-combined filters)
+    title: List Catalog Products (AND-Combined Filters)
     description: Filters are AND-combined — more arguments narrow the result. Here only active simple products of attribute family 1 within a price band are returned. GraphQL can also pull the relation blocks in the same single round trip on the detail query.
     query: |
       query AdminCatalogProducts($first: Int, $status: Int, $type: String, $attribute_family: Int, $price_from: Float, $price_to: Float, $sort: String, $order: String) {
@@ -159,12 +159,16 @@ Over GraphQL both arrive as **strings**, `"1"` for on and the empty string `""` 
 On the single-product query every nested block — `translations`, `images`, `videos`, `categories`, `inventories`, `customerGroupPrices`, `channels`, `attributeValues`, and the type-specific blocks such as `variants`, `bundleOptions`, and `downloadableLinks` — is a **Relay connection**. Sub-select it with `edges { node { … } }` and take only the fields you need:
 
 ```graphql
-images {
-  edges {
-    node {
-      _id
-      url
-      position
+query ProductImages {
+  adminCatalogProduct(id: "/api/admin/catalog/products/12") {
+    images {
+      edges {
+        node {
+          _id
+          url
+          position
+        }
+      }
     }
   }
 }
@@ -253,9 +257,9 @@ Each `node` carries these scalar columns. **Heavy fields are `null` on the listi
 | [Create product](/api/graphql-api/admin/catalog/products/create) | `createAdminCatalogProduct` mutation |
 | [Update product](/api/graphql-api/admin/catalog/products/update) | `updateAdminCatalogProduct` mutation |
 | [Delete product](/api/graphql-api/admin/catalog/products/delete) | `deleteAdminCatalogProduct` mutation |
-| [Copy product](/api/graphql-api/admin/catalog/products/copy) | `createAdminCatalogProductCopy` mutation |
-| [Mass delete](/api/graphql-api/admin/catalog/products/mass-delete) | `createAdminCatalogProductMassDelete` mutation |
-| [Mass update status](/api/graphql-api/admin/catalog/products/mass-update-status) | `createAdminCatalogProductMassUpdateStatus` mutation |
+| [Copy product](/api/graphql-api/admin/catalog/products/copy) | `copyAdminCatalogProduct` mutation |
+| [Mass delete](/api/graphql-api/admin/catalog/products/mass-delete) | `massDeleteAdminCatalogProduct` mutation |
+| [Mass update status](/api/graphql-api/admin/catalog/products/mass-update-status) | `massUpdateStatusAdminCatalogProduct` mutation |
 | [Upload images](/api/graphql-api/admin/catalog/products/images-upload) | REST only (binary) |
 | [Reorder images](/api/graphql-api/admin/catalog/products/images-reorder) | `reorderAdminCatalogProductImage` mutation |
 | [Delete image](/api/graphql-api/admin/catalog/products/images-delete) | `deleteAdminCatalogProductImage` mutation |

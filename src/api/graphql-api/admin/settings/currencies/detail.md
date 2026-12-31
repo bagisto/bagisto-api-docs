@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: gql
-    title: Currency Detail
+    title: Get a Currency
     query: |
       query AdminCurrency($id: ID!) {
         adminSettingsCurrency(id: $id) {
@@ -43,7 +43,7 @@ examples:
       }
 ---
 
-# Currency Detail
+# Get a Currency
 
 Returns a single currency by its IRI id, including its full formatting configuration.
 

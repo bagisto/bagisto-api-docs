@@ -5,21 +5,21 @@ examples:
     title: Social Login with Google
     description: Sign in (or sign up) with a Google ID token from Google Identity Services (web) or the Google SDK (mobile).
     query: |
-      mutation createSocialLogin(
+      mutation createSocialCustomerSession(
         $provider: String!
         $idToken: String
       ) {
-        createSocialLogin(
+        createSocialCustomerSession(
           input: {
             provider: $provider
             idToken: $idToken
           }
         ) {
-          socialLogin {
+          customerSession {
             id
             _id
             token
-            apiToken
+            accessToken
             firstName
             lastName
             email
@@ -39,12 +39,12 @@ examples:
     response: |
       {
         "data": {
-          "createSocialLogin": {
-            "socialLogin": {
+          "createSocialCustomerSession": {
+            "customerSession": {
               "id": "1782",
               "_id": 1782,
               "token": "1550|1LMsQ6hVh0mZ8b0c2Jit4uVWAShoK8TfeOxnjEmG",
-              "apiToken": "rjTLsuOsX5qehio2q1cMeMd6TCaIKofwQ4mb7y2zcy0",
+              "accessToken": "rjTLsuOsX5qehio2q1cMeMd6TCaIKofwQ4mb7y2zcy0",
               "firstName": "Nadia",
               "lastName": "Rahman",
               "email": "nadia@example.com",
@@ -61,21 +61,21 @@ examples:
     title: Social Login with Facebook
     description: Sign in with a Facebook access token from the Facebook Login SDK.
     query: |
-      mutation createSocialLogin(
+      mutation createSocialCustomerSession(
         $provider: String!
         $accessToken: String
       ) {
-        createSocialLogin(
+        createSocialCustomerSession(
           input: {
             provider: $provider
             accessToken: $accessToken
           }
         ) {
-          socialLogin {
+          customerSession {
             id
             _id
             token
-            apiToken
+            accessToken
             firstName
             lastName
             email
@@ -95,12 +95,12 @@ examples:
     response: |
       {
         "data": {
-          "createSocialLogin": {
-            "socialLogin": {
+          "createSocialCustomerSession": {
+            "customerSession": {
               "id": "1783",
               "_id": 1783,
               "token": "1551|8b0c2Jit4uVWAShoK8TfeOxnjEmG1LMsQ6hVh0mZ",
-              "apiToken": "q1cMeMd6TCaIKofwQ4mb7y2zcy0rjTLsuOsX5qehio2",
+              "accessToken": "q1cMeMd6TCaIKofwQ4mb7y2zcy0rjTLsuOsX5qehio2",
               "firstName": "Omar",
               "lastName": "Ali",
               "email": "omar@example.com",
@@ -117,21 +117,21 @@ examples:
     title: Social Login with LinkedIn
     description: Sign in with a LinkedIn access token.
     query: |
-      mutation createSocialLogin(
+      mutation createSocialCustomerSession(
         $provider: String!
         $accessToken: String
       ) {
-        createSocialLogin(
+        createSocialCustomerSession(
           input: {
             provider: $provider
             accessToken: $accessToken
           }
         ) {
-          socialLogin {
+          customerSession {
             id
             _id
             token
-            apiToken
+            accessToken
             firstName
             lastName
             email
@@ -151,12 +151,12 @@ examples:
     response: |
       {
         "data": {
-          "createSocialLogin": {
-            "socialLogin": {
+          "createSocialCustomerSession": {
+            "customerSession": {
               "id": "1784",
               "_id": 1784,
               "token": "1552|4uVWAShoK8TfeOxnjEmG1LMsQ6hVh0mZ8b0c2Jit",
-              "apiToken": "TCaIKofwQ4mb7y2zcy0rjTLsuOsX5qehio2q1cMeMd6",
+              "accessToken": "TCaIKofwQ4mb7y2zcy0rjTLsuOsX5qehio2q1cMeMd6",
               "firstName": "Chen",
               "lastName": "Wei",
               "email": "chen@example.com",
@@ -173,17 +173,17 @@ examples:
     title: Invalid Token
     description: The provider rejected the token. Obtain a fresh one and retry.
     query: |
-      mutation createSocialLogin(
+      mutation createSocialCustomerSession(
         $provider: String!
         $idToken: String
       ) {
-        createSocialLogin(
+        createSocialCustomerSession(
           input: {
             provider: $provider
             idToken: $idToken
           }
         ) {
-          socialLogin {
+          customerSession {
             success
             message
             code
@@ -198,8 +198,8 @@ examples:
     response: |
       {
         "data": {
-          "createSocialLogin": {
-            "socialLogin": {
+          "createSocialCustomerSession": {
+            "customerSession": {
               "success": false,
               "message": "The social login token is invalid or expired. Please try again.",
               "code": "SOCIAL_TOKEN_INVALID"
@@ -209,7 +209,7 @@ examples:
       }
 ---
 
-# Social Login
+# Log In with a Social Account
 
 Sign a customer in — or sign them up on first sight — with a token their app or browser already holds. The client obtains the token from the provider itself (Google Identity Services or the Google SDK, the Facebook Login SDK, or LinkedIn), so there is no browser redirect; the token is verified server-side and a Bearer `token` is returned, the same credential [Customer Login](/api/graphql-api/shop/mutations/customer-login) answers with.
 
@@ -248,7 +248,13 @@ Send `idToken` for Google, or `accessToken` for Facebook and LinkedIn — one to
 |-------|------|-------------|
 | `id` / `_id` | ID / Int | Customer ID. |
 | `token` | String | **The authentication credential** (format `<id>\|<secret>`). Send as `Authorization: Bearer <token>`. |
-| `apiToken` | String | Legacy field, kept for backward compatibility. **Not** an auth Bearer. |
+| `accessToken` | String | Access token issued for the session. |
+| `accessTokenExpiresAt` | String | When the access token stops being accepted. |
+| `refreshToken` | String | Token used to obtain a new access token. |
+| `refreshTokenExpiresAt` | String | When the refresh token stops being accepted. |
+| `expiresIn` | Int | Lifetime of the access token in seconds. |
+| `tokenType` | String | Token scheme to use in the `Authorization` header. |
+| `customer` | Customer | The signed-in customer. |
 | `firstName` | String | Customer first name. |
 | `lastName` | String | Customer last name. |
 | `email` | String | Customer email. |
@@ -257,6 +263,10 @@ Send `idToken` for Google, or `accessToken` for Facebook and LinkedIn — one to
 | `success` | Boolean | Whether sign-in succeeded. |
 | `message` | String | Human-readable result. |
 | `code` | String | A stable machine-readable error code on failure, `null` on success. |
+
+::: warning Removed in v3.0.0
+`apiToken` is gone from this payload and from the `Customer` type. Selecting it now fails validation — use `accessToken` or `token` instead.
+:::
 
 ## Error Codes
 

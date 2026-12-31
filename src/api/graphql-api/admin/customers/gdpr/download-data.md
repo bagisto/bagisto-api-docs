@@ -2,12 +2,12 @@
 outline: false
 examples:
   - id: admin-customer-gdpr-download-data-gql
-    title: Download GDPR Data Export
+    title: Download a GDPR Data Export for a Customer
     description: Ad-hoc JSON dump of every table referencing the customer. `data` is a JSON value — query it bare.
     query: |
-      mutation DownloadGdpr($input: createAdminCustomerGdprDownloadDataInput!) {
-        createAdminCustomerGdprDownloadData(input: $input) {
-          adminCustomerGdprDownloadData {
+      mutation DownloadGdpr($input: downloadGdprDataAdminCustomerInput!) {
+        downloadGdprDataAdminCustomer(input: $input) {
+          adminCustomer {
             id
             _id
             customerId
@@ -26,9 +26,9 @@ examples:
     response: |
       {
         "data": {
-          "createAdminCustomerGdprDownloadData": {
-            "adminCustomerGdprDownloadData": {
-              "id": "/api/admin/customers/14/gdpr-download-data",
+          "downloadGdprDataAdminCustomer": {
+            "adminCustomer": {
+              "id": "/api/admin/customers/14",
               "_id": 14,
               "customerId": 14,
               "customerEmail": "jane@example.com",
@@ -83,7 +83,7 @@ examples:
       }
 ---
 
-# Download GDPR Data Export (GraphQL)
+# Download a GDPR Data Export for a Customer (GraphQL)
 
 Returns an ad-hoc JSON export of every table that references the customer — profile, addresses, orders, reviews, wishlist and notes. Not bound to a GDPR request; can be run on any customer. The `password` and `remember_token` fields are stripped from the `customer` block.
 

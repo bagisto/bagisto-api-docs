@@ -4,9 +4,9 @@ examples:
   - id: gql
     title: Mass Delete Currencies
     query: |
-      mutation MassDelete($input: createAdminSettingsCurrencyMassDeleteInput!) {
-        createAdminSettingsCurrencyMassDelete(input: $input) {
-          adminSettingsCurrencyMassDelete {
+      mutation MassDelete($input: massDeleteAdminSettingsCurrencyInput!) {
+        massDeleteAdminSettingsCurrency(input: $input) {
+          adminSettingsCurrency {
             deleted
             message
           }
@@ -21,8 +21,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminSettingsCurrencyMassDelete": {
-            "adminSettingsCurrencyMassDelete": {
+          "massDeleteAdminSettingsCurrency": {
+            "adminSettingsCurrency": {
               "deleted": [111, 112],
               "message": "Currencies deleted successfully."
             }
@@ -39,7 +39,7 @@ Deletes several currencies in one call by their numeric ids.
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminSettingsCurrencyMassDelete(input:)` | Mutation | Bulk-delete currencies |
+| `massDeleteAdminSettingsCurrency(input:)` | Mutation | Bulk-delete currencies |
 
 ## Notes
 

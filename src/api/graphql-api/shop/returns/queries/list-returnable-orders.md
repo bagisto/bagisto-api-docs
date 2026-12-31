@@ -5,7 +5,7 @@ examples:
     title: List Returnable Orders
     description: The customer's orders a return can still be raised against — the list the New Request flow opens with.
     query: |
-      query {
+      query returnableOrders {
         returnableOrders {
           id
           _id
@@ -27,7 +27,7 @@ examples:
         "data": {
           "returnableOrders": [
             {
-              "id": "/api/shop/returnable_orders/41",
+              "id": "/api/shop/returnable-orders/41",
               "_id": 41,
               "incrementId": "41",
               "status": "completed",
@@ -55,7 +55,7 @@ examples:
     title: Filter by Order Number
     description: Narrow the list to one order number, or to a status, and choose the sort.
     query: |
-      query ($incrementId: String, $sort: String, $order: String) {
+      query returnableOrders($incrementId: String, $sort: String, $order: String) {
         returnableOrders(incrementId: $incrementId, sort: $sort, order: $order) {
           _id
           incrementId

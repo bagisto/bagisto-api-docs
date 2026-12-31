@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-product-detail
-    title: Catalog Product Detail (type-aware, all fields inlined)
+    title: Get a Catalog Product
     description: Single catalog product record with all detail-level fields populated. Type-specific blocks (superAttributes/variants for configurable, bundleOptions for bundle, linkedProducts for grouped, downloadableLinks/downloadableSamples for downloadable) are populated only for the matching product type; all others are null. No IRI strings — every nested array is an inline JSON object.
     query: |
       curl -X GET "https://your-domain.com/api/admin/catalog/products/42" \
@@ -106,7 +106,7 @@ examples:
 
 ---
 
-# Catalog Product — Detail
+# Get a Catalog Product
 
 Returns a single catalog product by ID with **all detail-level fields populated**,
 including translations, images, categories, inventories, customer group prices, and

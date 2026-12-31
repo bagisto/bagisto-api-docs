@@ -260,15 +260,15 @@ Every row carries these scalar columns. **Heavy fields are `null` on the listing
 | [Mass delete](/api/rest-api/admin/catalog/products/mass-delete) | `POST /api/admin/catalog/products/mass-delete` |
 | [Mass update status](/api/rest-api/admin/catalog/products/mass-update-status) | `POST /api/admin/catalog/products/mass-update-status` |
 | [Export products (CSV)](/api/rest-api/admin/catalog/products/export) | `GET /api/admin/catalog/products/export` |
-| [Upload images](/api/rest-api/admin/catalog/products/images-upload) | `POST /api/admin/catalog/products/{id}/images` |
-| [Reorder images](/api/rest-api/admin/catalog/products/images-reorder) | `PUT /api/admin/catalog/products/{id}/images/reorder` |
-| [Delete image](/api/rest-api/admin/catalog/products/images-delete) | `DELETE /api/admin/catalog/products/{id}/images/{imageId}` |
-| [List inventories](/api/rest-api/admin/catalog/products/inventories-list) | `GET /api/admin/catalog/products/{id}/inventories` |
-| [Update inventories](/api/rest-api/admin/catalog/products/inventories-update) | `PUT /api/admin/catalog/products/{id}/inventories` |
-| [List customer-group prices](/api/rest-api/admin/catalog/products/customer-group-prices-list) | `GET /api/admin/catalog/products/{id}/customer-group-prices` |
-| [Add customer-group price](/api/rest-api/admin/catalog/products/customer-group-prices-create) | `POST /api/admin/catalog/products/{id}/customer-group-prices` |
-| [Update customer-group price](/api/rest-api/admin/catalog/products/customer-group-prices-update) | `PUT /api/admin/catalog/products/{id}/customer-group-prices/{priceId}` |
-| [Delete customer-group price](/api/rest-api/admin/catalog/products/customer-group-prices-delete) | `DELETE /api/admin/catalog/products/{id}/customer-group-prices/{priceId}` |
+| [Upload images](/api/rest-api/admin/catalog/products/images-upload) | `POST /api/admin/catalog/products/{product_id}/images` |
+| [Reorder images](/api/rest-api/admin/catalog/products/images-reorder) | `PUT /api/admin/catalog/products/{product_id}/images/reorder` |
+| [Delete image](/api/rest-api/admin/catalog/products/images-delete) | `DELETE /api/admin/catalog/products/{product_id}/images/{id}` |
+| [List inventories](/api/rest-api/admin/catalog/products/inventories-list) | `GET /api/admin/catalog/products/{product_id}/inventories` |
+| [Update inventories](/api/rest-api/admin/catalog/products/inventories-update) | `PUT /api/admin/catalog/products/{product_id}/inventories` |
+| [List customer-group prices](/api/rest-api/admin/catalog/products/customer-group-prices-list) | `GET /api/admin/catalog/products/{product_id}/customer-group-prices` |
+| [Add customer-group price](/api/rest-api/admin/catalog/products/customer-group-prices-create) | `POST /api/admin/catalog/products/{product_id}/customer-group-prices` |
+| [Update customer-group price](/api/rest-api/admin/catalog/products/customer-group-prices-update) | `PUT /api/admin/catalog/products/{product_id}/customer-group-prices/{id}` |
+| [Delete customer-group price](/api/rest-api/admin/catalog/products/customer-group-prices-delete) | `DELETE /api/admin/catalog/products/{product_id}/customer-group-prices/{id}` |
 
 The canonical product listing is [List products](/api/rest-api/admin/catalog/products) (`GET /api/admin/catalog/products`) above. There is also a separate slim [Add-Product Search](/api/rest-api/admin/catalog/products/list) (`GET /api/admin/products`) used only by the Create-Order "Add Product" modal — not the product listing.
 

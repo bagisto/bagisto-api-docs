@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-create-draft-cart
-    title: Create Draft Cart
+    title: Create an Empty Draft Cart for a Customer
     description: Bootstrap an empty admin draft cart (`is_active = false`) for the given customer. Returns the `cartId` the admin uses for the rest of the Create-Order flow.
     query: |
       curl -X POST "https://your-domain.com/api/admin/customers/7/draft-carts" \
@@ -20,7 +20,7 @@ examples:
       }
     commonErrors:
       - error: Not Found (404)
-        cause: customerId in the URL does not match any customer
+        cause: customer_id in the URL does not match any customer
         solution: Verify the customer exists before calling this endpoint
       - error: Unprocessable Entity (422)
         cause: The underlying Cart::createCart facade refused (e.g. inactive channel)
@@ -30,7 +30,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# Create Draft Cart
+# Create an Empty Draft Cart for a Customer
 
 Starts a fresh Create-Order session by spawning an empty draft cart
 (`is_active = false`) bound to the given customer. This is the customer-nested
@@ -43,7 +43,7 @@ cart and end up at the cart-keyed write endpoints
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/customers/{customerId}/draft-carts` | POST |
+| `/api/admin/customers/{customer_id}/draft-carts` | POST |
 
 The customer is taken from the URL — the request body is empty.
 

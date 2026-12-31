@@ -8,7 +8,7 @@ The **complete storefront blueprint** — every screen a shopper sees and the Sh
 
 Every request carries the `X-STOREFRONT-KEY` header; customer-scoped steps also carry `Authorization: Bearer <token>`. Open each linked page for the exact request/response shape.
 
-## 0. Context (locale / currency / channel)
+## 0. Context (Locale, Currency, Channel)
 
 Optional per-request headers `X-LOCALE`, `X-CURRENCY`, `X-CHANNEL` control what content the API returns. Discover valid values:
 
@@ -33,17 +33,17 @@ The landing screen is built from admin-managed content, not just products:
 - **Product detail page** — [Get Product](/api/rest-api/shop/products/get-product) for a single product: price, images, description, and type-specific data. Configurable / bundle / grouped / downloadable products expose their extra structure via [product sub-resources](/api/rest-api/shop/products/product-subresources) and [type sub-resources](/api/rest-api/shop/products/product-type-subresources); bookable products via [booking slots](/api/rest-api/shop/products/get-booking-slots).
 - **Product reviews** — show and collect ratings: [Get Product Reviews](/api/rest-api/shop/product-reviews/get-product-reviews) · [Create Product Review](/api/rest-api/shop/product-reviews/create-product-review) (logged-in customer).
 
-## 3. Shopper engagement
+## 3. Shopper Engagement
 
 - **Wishlist** (logged-in) — [List](/api/rest-api/shop/wishlist/list) · [Add / Toggle](/api/rest-api/shop/wishlist/toggle) · [Move to Cart](/api/rest-api/shop/wishlist/move-to-cart).
 - **Compare** — [List](/api/rest-api/shop/compare/list) · [Add](/api/rest-api/shop/compare/create) · [Remove](/api/rest-api/shop/compare/delete).
 - **Newsletter** — [Subscribe](/api/rest-api/shop/newsletter/subscribe).
 
-## 4. Authenticate the customer
+## 4. Authenticate the Customer
 
-For cart-to-order and the account area, log the customer in and keep the token:
+For cart-to-order and the account area, sign the customer in and keep **both** tokens:
 
-- [Customer Login](/api/rest-api/shop/customers/customer-login) → `data.token` → send as `Authorization: Bearer <token>`.
+- [Customer Login](/api/rest-api/shop/customers/customer-login) returns `accessToken` and `refreshToken` at the top level of the body. Send `accessToken` as `Authorization: Bearer <accessToken>`, and keep `refreshToken` to renew it — the access token lasts 15 minutes by default.
 - New customers: [Customer Registration](/api/rest-api/shop/customers/customer-registration).
 - Guests can still order without an account — see the Cart workflow's guest path.
 
@@ -55,7 +55,7 @@ The full cart sequence (guest / customer, add / update, coupons, **merge on logi
 
 The enforced checkout sequence (addresses → shipping → payment methods → place order, with saved-address reuse) is its own page: **[Checkout workflow →](/api/workflows/shop/checkout)**.
 
-## 7. Customer account (post-login)
+## 7. Customer Account (Post-Login)
 
 - **Profile & addresses** — the [Customers](/api/rest-api/shop/customers/) endpoints: [addresses](/api/rest-api/shop/customers/get-customer-addresses), [change password](/api/rest-api/shop/customers/change-password).
 - **Orders** — [Get Customer Orders](/api/rest-api/shop/customer-orders/get-customer-orders) · [single order](/api/rest-api/shop/customer-orders/get-customer-order) for the confirmation + history screens.
@@ -63,11 +63,11 @@ The enforced checkout sequence (addresses → shipping → payment methods → p
 - **Downloadable products** — [Get Downloadable Products](/api/rest-api/shop/customer-downloadable-products/get-customer-downloadable-products).
 - **GDPR** — [raise](/api/rest-api/shop/gdpr-requests/create-gdpr-request) / [list](/api/rest-api/shop/gdpr-requests/list-gdpr-requests) / [revoke](/api/rest-api/shop/gdpr-requests/revoke-gdpr-request) data requests (config-gated).
 
-## GraphQL variant
+## GraphQL Variant
 
-Every step has a GraphQL equivalent at `POST /api/graphql` (see the Shop GraphQL section). On cart / checkout **mutations** select the result fields (cart contents, order id, `success`, `message`) — they're actions, so don't select an `id` on them.
+Every step has a GraphQL equivalent at `POST /api/graphql` (see the Shop GraphQL section). A mutation answers under the payload key of the **resource it acts on**, not under its own name: every cart and checkout mutation answers under `cart`, whatever the step. Take the key from the `…Payload` type in the schema rather than inferring it — `moveItemsToWishlistCart` answers under `cart` while `moveToCartWishlist` answers under `wishlist`.
 
-## Status codes to handle
+## Status Codes to Handle
 
 Every call below links to its **REST** endpoint page for concreteness. The sequence is transport-agnostic — the same flow works over GraphQL with the equivalent query or mutation, and each REST page cross-links to its GraphQL twin. Pick whichever transport your client uses; only the request shape changes, never the order of steps.
 

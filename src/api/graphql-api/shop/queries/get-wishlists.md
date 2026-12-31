@@ -63,7 +63,7 @@ examples:
                   "product": {
                     "id": "/api/shop/products/2500",
                     "name": "Mint Axis Unisex Tailored Blazer",
-                    "price": "0",
+                    "price": 0,
                     "sku": "MINT-BLAZER-001",
                     "type": "configurable",
                     "description": "The Mint Axis Unisex Tailored Blazer is built for those who lead with style, not trends. Featuring a structured yet comfortable silhouette, this blazer balances precision tailoring with a contemporary mint tone.",
@@ -92,7 +92,7 @@ examples:
                   "product": {
                     "id": "/api/shop/products/2495",
                     "name": "Ivory Frost Classic Overcoat",
-                    "price": "0",
+                    "price": 0,
                     "sku": "IVORY-OVERCOAT-001",
                     "type": "configurable",
                     "description": "The Ivory Frost Classic Overcoat blends modern simplicity with timeless winter design. Crafted in a smooth, insulating fabric, it offers dependable warmth while maintaining a lightweight, structured feel.",
@@ -121,7 +121,7 @@ examples:
                   "product": {
                     "id": "/api/shop/products/2359",
                     "name": "Horizon Arc 49\" OLED Curved Gaming Monitor",
-                    "price": "4000",
+                    "price": 4000,
                     "sku": "HORIZON-MONITOR-49",
                     "type": "simple",
                     "description": "Lightning-fast 240Hz refresh and 0.03ms GtG response eliminate motion blur, supported by NVIDIA G-Sync and AMD FreeSync Premium Pro for smooth gameplay without stuttering.",
@@ -150,7 +150,7 @@ examples:
                   "product": {
                     "id": "/api/shop/products/122",
                     "name": "Classic Cowboy Hat",
-                    "price": "149.99",
+                    "price": 149.99,
                     "sku": "COWBOY-HAT-001",
                     "type": "simple",
                     "description": "A timeless cowboy hat crafted from premium materials, perfect for outdoor adventures and western-style fashion.",
@@ -303,7 +303,7 @@ examples:
         solution: Use a valid cursor from a previous response's pageInfo
 ---
 
-# Get Wishlists
+# List the Customer's Wishlist Items
 
 ## About
 
@@ -333,6 +333,8 @@ Authorization: Bearer <accessToken>
 |----------|------|-------------|
 | `first` | `Int` | Number of items to return per page. |
 | `after` | `String` | Cursor for pagination. Use `endCursor` from previous response. |
+| `last` | `Int` | Number of items to return from the end. |
+| `before` | `String` | Cursor for backward pagination. Use `startCursor` from previous response. |
 | `sort` | `String` | Column to sort by — `id` (default) or `created_at`. The compound form `created_at-desc` (`<column>-<direction>`) is also accepted. |
 | `order` | `String` | Sort direction — `asc` (default) or `desc`. Use `desc` to return the most recently added items first. |
 
@@ -342,15 +344,15 @@ By default the wishlist is returned oldest-first (the order items were added). P
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `edges` | `[WishlistEdge!]` | Array of wishlist edges with cursor and node. |
+| `edges` | `[WishlistEdge]` | Array of wishlist edges with cursor and node. |
 | `edges.cursor` | `String!` | Cursor for this edge, used in pagination. |
-| `edges.node` | `Wishlist!` | The wishlist item object. |
+| `edges.node` | `Wishlist` | The wishlist item object. |
 | `edges.node.id` | `ID!` | IRI identifier (e.g. `/api/shop/wishlists/69`). |
 | `edges.node._id` | `Int!` | Numeric identifier. |
-| `edges.node.product` | `Product!` | Associated product with id, name, sku, price, type, description, baseImageUrl. |
-| `edges.node.customer` | `Customer!` | Associated customer with id, email. |
-| `edges.node.channel` | `Channel!` | Associated channel with id, code, translation. |
+| `edges.node.product` | `Product` | Associated product with id, name, sku, price, type, description, baseImageUrl. |
+| `edges.node.customer` | `Customer` | Associated customer with id, email. |
+| `edges.node.channel` | `Channel` | Associated channel with id, code, translation. |
 | `edges.node.createdAt` | `String` | Timestamp when the item was added. |
 | `edges.node.updatedAt` | `String` | Timestamp when the item was last updated. |
-| `pageInfo` | `PageInfo!` | Pagination metadata. |
+| `pageInfo` | `WishlistPageInfo!` | Pagination metadata. |
 | `totalCount` | `Int!` | Total number of wishlist items. |

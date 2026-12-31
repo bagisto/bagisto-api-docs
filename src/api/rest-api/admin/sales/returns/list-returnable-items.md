@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-returnable-items
-    title: List Returnable Items
+    title: List the Returnable Items of an Order
     description: The items of an order that can be put on a return, each with the trusted server-enforced quantity caps. Returned as a plain JSON array (no envelope). No customer scope — admin can open a return for any order.
     query: |
       curl -X GET "https://your-domain.com/api/admin/rma/requests/order-items?order_id=45" \
@@ -28,7 +28,7 @@ examples:
       ]
 ---
 
-# List Returnable Items
+# List the Returnable Items of an Order
 
 Returns the items of an order that can be put on a return, each with the trusted quantity caps. Use this to build the create-return form: the caps tell you the maximum quantity you may send as `rma_qty` when [creating a return](./create-return). Returned as a **plain JSON array** (no `{ data, meta }` envelope). There is no customer scope — the admin can open a return for any order.
 

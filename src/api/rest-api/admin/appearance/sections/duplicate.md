@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Copy Section
+    title: Copy a Section
     query: |
       curl -X POST "https://your-domain.com/api/admin/appearance/sections/3/duplicate" \
         -H "Authorization: Bearer <token>" \
@@ -19,7 +19,7 @@ examples:
       }
 ---
 
-# Copy Section
+# Copy a Section
 
 Copies a section, including its content in every locale, into the same theme and channel.
 

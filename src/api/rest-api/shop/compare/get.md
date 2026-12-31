@@ -2,10 +2,10 @@
 outline: false
 examples:
   - id: get-compare-item
-    title: Get Single Compare Item
+    title: Get a Compare Item
     description: Retrieve a specific compare item by its ID.
     request: |
-      GET /api/shop/compare_items/37
+      GET /api/shop/compare-items/37
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
       Authorization: Bearer <accessToken>
@@ -22,21 +22,21 @@ examples:
     commonErrors:
       - error: 404 Not Found — Compare item not found
         cause: No such row, or it belongs to another customer
-        solution: Use an ID returned by Get Compare Items for this customer
+        solution: Use an ID returned by List Compare Items for this customer
       - error: 403 Forbidden
         cause: No customer Bearer token was sent
         solution: Log the customer in; guests hold no comparison list
 
 ---
 
-# Get Compare Item
+# Get a Compare Item
 
 Retrieve a single compare item by ID.
 
 ## Endpoint
 
 ```
-GET /api/shop/compare_items/{id}
+GET /api/shop/compare-items/{id}
 ```
 
 ## Request Headers
@@ -77,6 +77,6 @@ A row belonging to another customer answers `404`, the same as an ID that does n
 
 ## Related Resources
 
-- [Get Compare Items](/api/rest-api/shop/compare/list) — the customer's comparison rows
-- [Create Compare Item](/api/rest-api/shop/compare/create) — add a product to the comparison list
-- [Delete Compare Item](/api/rest-api/shop/compare/delete) — remove one comparison row
+- [List Compare Items](/api/rest-api/shop/compare/list) — the customer's comparison rows
+- [Add a Product to Compare List](/api/rest-api/shop/compare/create) — add a product to the comparison list
+- [Remove a Compare Item](/api/rest-api/shop/compare/delete) — remove one comparison row

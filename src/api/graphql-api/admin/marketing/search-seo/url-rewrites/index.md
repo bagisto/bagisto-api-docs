@@ -33,4 +33,4 @@ Each rewrite maps a **source path** to a **destination path** for a given entity
 | [Create](/api/graphql-api/admin/marketing/search-seo/url-rewrites-create) | `createAdminMarketingUrlRewrite` mutation |
 | [Update](/api/graphql-api/admin/marketing/search-seo/url-rewrites-update) | `updateAdminMarketingUrlRewrite` mutation |
 | [Delete](/api/graphql-api/admin/marketing/search-seo/url-rewrites-delete) | `deleteAdminMarketingUrlRewrite` mutation |
-| [Mass Delete](/api/graphql-api/admin/marketing/search-seo/url-rewrites-mass-delete) | `createAdminMarketingUrlRewriteMassDelete` mutation |
+| [Mass Delete](/api/graphql-api/admin/marketing/search-seo/url-rewrites-mass-delete) | `massDeleteAdminMarketingUrlRewrite` mutation |

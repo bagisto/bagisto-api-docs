@@ -342,7 +342,7 @@ examples:
       ]
 
   - id: rest-sales-view
-    title: View Details (table form)
+    title: Get the Sales Report Details
     description: The expanded, row-by-row table behind a panel's "View Details" link. `statistics` carries ordered `columns` plus the full `records` list — the same shape for every `type`.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/sales/view?type=total-sales&start=2026-05-10&end=2026-06-09&channel=default" \
@@ -369,7 +369,7 @@ examples:
       ]
 
   - id: rest-sales-export
-    title: Export (CSV)
+    title: Export the Sales Report as CSV
     description: The detailed table streamed as a text/csv attachment (the "Export" button). The header row is built from the column labels, followed by one line per record.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/sales/export?type=total-sales&format=csv&start=2026-05-10&end=2026-06-09&channel=default" \
@@ -382,7 +382,7 @@ examples:
       11 May,4,"$1,197.53"
 
   - id: rest-sales-export-xlsx
-    title: Export (XLSX)
+    title: Export the Sales Report as XLSX
     description: The detailed table streamed as an XLSX workbook (the "Export" button). The header row is built from the column labels, followed by one line per record.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/sales/export?type=total-sales&format=xlsx&start=2026-05-10&end=2026-06-09&channel=default" \
@@ -533,7 +533,7 @@ Each stage carries a single running `total` plus `progress` — there is no `pre
 
 `statistics` is an **array** (one row per coupon code used, ranked by discount given). Each row: `coupon_code`, `cart_rule_id`, `total` (orders using the coupon), `base_total`, `base_discount_total`, `formatted_total`, `formatted_discount_total`, `link` (admin cart-rule edit URL, `null` if the rule was deleted), `progress`, `datetime`.
 
-## View Details
+## Get the Sales Report Details
 
 `GET /api/admin/reporting/sales/view` returns the same statistics as the summary stats endpoint, but in a detailed table form — the full list that sits behind a panel's **View Details** link. The `statistics` object carries:
 
@@ -542,7 +542,7 @@ Each stage carries a single running `total` plus `progress` — there is no `pre
 
 The table shape is **uniform across every `type`** (`columns` + `records`); only the column set and row keys change. It honors the same `type`, `start`, `end` and `channel` parameters as the stats endpoint. (The `purchase-funnel` type is chart-only and has no table form.)
 
-## Export (CSV)
+## Export the Sales Report
 
 `GET /api/admin/reporting/sales/export` streams the same detailed table as a csv, xls or xlsx attachment (the **Export** button). The header row is built from the column labels, followed by one line per record. Send the `Accept` header matching the requested format and save the response to a file. It honors the same `type`, `start`, `end` and `channel` parameters.
 

@@ -5,8 +5,8 @@ examples:
     title: Get Customer Addresses
     description: Retrieve all saved addresses for the authenticated customer with cursor-based pagination.
     query: |
-      query getCustomerAddresses($first: Int, $after: String) {
-        getCustomerAddresses(first: $first, after: $after) {
+      query customerAddresses($first: Int, $after: String) {
+        customerAddresses(first: $first, after: $after) {
           edges {
             cursor
             node {
@@ -48,7 +48,7 @@ examples:
     response: |
       {
         "data": {
-          "getCustomerAddresses": {
+          "customerAddresses": {
             "edges": [
               {
                 "cursor": "MQ==",
@@ -123,8 +123,8 @@ examples:
     title: Get Customer Addresses - Newest First
     description: Sort the address book so the most recently added address appears first by passing sort and order.
     query: |
-      query getCustomerAddresses($first: Int, $sort: String, $order: String) {
-        getCustomerAddresses(first: $first, sort: $sort, order: $order) {
+      query customerAddresses($first: Int, $sort: String, $order: String) {
+        customerAddresses(first: $first, sort: $sort, order: $order) {
           edges {
             node {
               id
@@ -146,7 +146,7 @@ examples:
     response: |
       {
         "data": {
-          "getCustomerAddresses": {
+          "customerAddresses": {
             "edges": [
               {
                 "node": {
@@ -180,8 +180,8 @@ examples:
     title: Paginated Addresses (Forward)
     description: Retrieve customer addresses one page at a time using cursor-based pagination.
     query: |
-      query getCustomerAddresses {
-        getCustomerAddresses(first: 2) {
+      query customerAddresses {
+        customerAddresses(first: 2) {
           edges {
             cursor
             node {
@@ -208,7 +208,7 @@ examples:
     response: |
       {
         "data": {
-          "getCustomerAddresses": {
+          "customerAddresses": {
             "edges": [
               {
                 "cursor": "MQ==",
@@ -252,8 +252,8 @@ examples:
     title: Paginated Addresses — Next Page
     description: Fetch the next page of addresses using the `after` cursor from a previous response.
     query: |
-      query getCustomerAddresses {
-        getCustomerAddresses(first: 2, after: "Mg==") {
+      query customerAddresses {
+        customerAddresses(first: 2, after: "Mg==") {
           edges {
             cursor
             node {
@@ -280,7 +280,7 @@ examples:
     response: |
       {
         "data": {
-          "getCustomerAddresses": {
+          "customerAddresses": {
             "edges": [
               {
                 "cursor": "Mw==",
@@ -324,8 +324,8 @@ examples:
     title: Minimal Address Fields
     description: Fetch only essential address fields for a lightweight dropdown or address selector.
     query: |
-      query getCustomerAddresses {
-        getCustomerAddresses(first: 50) {
+      query customerAddresses {
+        customerAddresses(first: 50) {
           edges {
             node {
               _id
@@ -346,7 +346,7 @@ examples:
     response: |
       {
         "data": {
-          "getCustomerAddresses": {
+          "customerAddresses": {
             "edges": [
               {
                 "node": {
@@ -449,8 +449,8 @@ examples:
     title: Addresses with Company & VAT Details
     description: Retrieve addresses including business-specific fields like company name and VAT ID.
     query: |
-      query getCustomerAddresses {
-        getCustomerAddresses(first: 10) {
+      query customerAddresses {
+        customerAddresses(first: 10) {
           edges {
             node {
               _id
@@ -477,7 +477,7 @@ examples:
     response: |
       {
         "data": {
-          "getCustomerAddresses": {
+          "customerAddresses": {
             "edges": [
               {
                 "node": {
@@ -522,15 +522,15 @@ examples:
       }
 ---
 
-# Get Customer Addresses
+# Get All Customer Addresses
 
 Retrieve all saved addresses for the authenticated customer. Addresses are used for billing and shipping during checkout, and can be managed from the customer's account dashboard.
 
 ## Query
 
 ```graphql
-query getCustomerAddresses($first: Int, $after: String) {
-  getCustomerAddresses(first: $first, after: $after) {
+query customerAddresses($first: Int, $after: String) {
+  customerAddresses(first: $first, after: $after) {
     edges {
       cursor
       node {
@@ -592,6 +592,8 @@ This query requires a valid customer authentication token in the `Authorization`
 
 ## Response Fields
 
+`customerAddresses` returns a `CustomerAddressCursorConnection` — `edges` (a `CustomerAddressEdge` per address, carrying `cursor` and a `CustomerAddress` `node`), `pageInfo` (a `CustomerAddressPageInfo`) and `totalCount`. The fields below are those of the `CustomerAddress` node.
+
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | String | IRI identifier (e.g., `/api/shop/customer-addresses/2829`) |
@@ -623,7 +625,7 @@ curl -X POST "https://api-demo.bagisto.com/api/graphql" \
   -H "Authorization: Bearer YOUR_CUSTOMER_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "query": "query { getCustomerAddresses(first: 10) { edges { cursor node { _id firstName lastName address city state country postcode phone defaultAddress } } pageInfo { hasNextPage endCursor } totalCount } }"
+    "query": "query { customerAddresses(first: 10) { edges { cursor node { _id firstName lastName address city state country postcode phone defaultAddress } } pageInfo { hasNextPage endCursor } totalCount } }"
   }'
 ```
 
@@ -641,7 +643,7 @@ When the customer has no saved addresses:
 ```json
 {
   "data": {
-    "getCustomerAddresses": {
+    "customerAddresses": {
       "edges": [],
       "pageInfo": {
         "hasNextPage": false,
@@ -675,7 +677,7 @@ When the customer has no saved addresses:
     {
       "message": "Unauthenticated. Please login to perform this action",
       "locations": [{ "line": 2, "column": 3 }],
-      "path": ["getCustomerAddresses"]
+      "path": ["customerAddresses"]
     }
   ]
 }
@@ -683,7 +685,7 @@ When the customer has no saved addresses:
 
 ## Get a Single Customer Address
 
-To fetch one specific address by its ID, use the `customerAddress` query. This is the single-item counterpart to `getCustomerAddresses` and is useful for edit screens, address detail pages, or pre-filling a form.
+To fetch one specific address by its ID, use the `customerAddress` query. This is the single-item counterpart to `customerAddresses` and is useful for edit screens, address detail pages, or pre-filling a form.
 
 ### Query
 
@@ -730,7 +732,7 @@ The `id` accepts either a numeric address ID (`"777"`) or the full IRI (`"/api/s
 
 ### Response
 
-The response shape matches a single `node` from `getCustomerAddresses` (same fields, no `edges` / `pageInfo` / `totalCount` wrapper).
+The response shape matches a single `node` from `customerAddresses` (same fields, no `edges` / `pageInfo` / `totalCount` wrapper).
 
 ### Error Responses
 

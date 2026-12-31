@@ -115,7 +115,7 @@ examples:
         solution: Use a valid locale ID from the get-locales query
 ---
 
-# Get Single Locale
+# Get a Locale by ID
 
 ## About
 

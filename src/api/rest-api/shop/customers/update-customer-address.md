@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: update-customer-address
-    title: Update Customer Address
+    title: Update a Customer Address
     description: Update an existing customer address.
     request: |
       PUT /api/shop/customer-addresses/1
@@ -57,21 +57,21 @@ examples:
 
 ---
 
-# Update Customer Address
+# Update a Customer Address
 
 Update an existing address in the customer's address book.
 
 ## Endpoint
 
 ```
-PUT /api/shop/customer-addresses/{addressId}
+PUT /api/shop/customer-addresses/{id}
 ```
 
 ## URL Parameters
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `addressId` | integer | Yes | Address ID to update |
+| `id` | integer | Yes | Address ID to update |
 
 ## Request Headers
 
@@ -118,6 +118,8 @@ PUT /api/shop/customer-addresses/{addressId}
 | `postcode` | string | No | Postal code |
 | `defaultAddress` | boolean | No | Set as default address |
 
+These are the only fields the endpoint accepts; anything else in the body is ignored. The address ID travels in the path, not in the body.
+
 ## Response Fields (200 OK)
 
 The response is the updated address itself, flat — there is no wrapper object and no message.
@@ -153,6 +155,6 @@ The response is the updated address itself, flat — there is no wrapper object 
 
 ## Related Resources
 
-- [Get Customer Addresses](/api/rest-api/shop/customers/get-customer-addresses) — the customer's saved address book
-- [Create Customer Address](/api/rest-api/shop/customers/create-customer-address) — add an address to the book
-- [Delete Customer Address](/api/rest-api/shop/customers/delete-customer-address) — remove one saved address
+- [Get All Customer Addresses](/api/rest-api/shop/customers/get-customer-addresses) — the customer's saved address book
+- [Create a Customer Address](/api/rest-api/shop/customers/create-customer-address) — add an address to the book
+- [Delete a Customer Address](/api/rest-api/shop/customers/delete-customer-address) — remove one saved address

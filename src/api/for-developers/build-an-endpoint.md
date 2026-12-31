@@ -16,7 +16,7 @@ packages/Webkul/ProductQuestion/src/Api/
 └── Support/QuestionContext.php               # shared lookups and guards
 ```
 
-## The resource
+## The Resource
 
 A resource is a plain class. The attribute declares the endpoints; the properties declare the fields.
 
@@ -105,16 +105,16 @@ class ProductQuestion
 
 That single class produces `GET /api/shop/product-questions/{id}` **and** the GraphQL field `productQuestion(id: Int!)`.
 
-### The parts that matter
+### The Parts that Matter
 
 - **`routePrefix`** picks the surface: `/api/shop` for storefront endpoints, `/api/admin` for back-office ones. It decides which credential the host enforces before your code runs.
 - **`shortName`** is the GraphQL type name and the base of the field name. Set it explicitly rather than letting it be derived from the class name.
 - **`uriTemplate`** is your REST path. Always declare it — the auto-generated path comes from the class name and is not what you want.
 - **Properties are snake_case; clients see camelCase.** `$product_id` is serialised as `productId`. This is not cosmetic: GraphQL resolves a field by converting its name back to snake_case and reading that property, so a camelCase property is never found and the field returns null while REST still works. [Why](/api/for-developers/conventions#property-names).
-- **`#[Groups(['query'])]`** marks a field readable. Without it the field is absent from the response.
+- **`#[Groups(['query'])]`** scopes a field to the read operations, which is useful when a resource serves both reads and writes. It is not the only way to expose a field: core's plain admin resources use `#[ApiProperty(writable: false)]` with no groups at all, and set `normalizationContext: ['skip_null_values' => false]` on the resource so a null still appears. Pick one approach per resource and keep to it.
 - **The `openapi` block is your Swagger documentation.** Realistic examples here are what an integrator sees at `/api/shop`.
 
-## The provider
+## The Provider
 
 The provider is the read path. It receives the operation and returns the resource.
 
@@ -159,16 +159,16 @@ class ProductQuestionProvider implements ProviderInterface
 
 Constructor injection works normally: repositories, your own services, anything bound in the container.
 
-## The support class
+## The Support Class
 
 Lookups and guards that more than one provider needs belong in one place, not copied per endpoint:
 
 ```php
 namespace Webkul\ProductQuestion\Api\Support;
 
-use Illuminate\Support\Facades\Auth;
 use Webkul\BagistoApi\Exception\AuthorizationException;
 use Webkul\BagistoApi\Exception\ResourceNotFoundException;
+use Webkul\BagistoApi\Support\CurrentCustomer;
 use Webkul\ProductQuestion\Repositories\ProductQuestionRepository;
 
 class QuestionContext
@@ -180,7 +180,7 @@ class QuestionContext
     /** The authenticated customer, or throw. */
     public function customer(): object
     {
-        $customer = Auth::guard('sanctum')->user();
+        $customer = CurrentCustomer::user();
 
         if (! $customer) {
             throw new AuthorizationException(__('productquestion::app.api.errors.unauthenticated'));
@@ -209,7 +209,7 @@ class QuestionContext
 
 Note what the pending-moderation case returns: **not found**, not forbidden. A distinct 403 would confirm the record exists.
 
-## The resolver
+## The Resolver
 
 A GraphQL **item** query with custom arguments needs a resolver. It is a two-line adapter onto the provider you already wrote:
 
@@ -235,7 +235,7 @@ class ProductQuestionResolver implements QueryItemResolverInterface
 
 A **collection** query needs no resolver — point `QueryCollection` straight at your provider and declare the arguments with `args:`.
 
-## Exposing an existing model
+## Exposing an Existing Model
 
 The resource above is a plain class the provider fills in by hand, which suits a computed or assembled payload. When the endpoint is really "this table, over the API", there is a shorter route: **extend the model and decorate the subclass**. That is what the API package does for the core entities, and it is available to your module for anything — a core model, or a model your own module already ships.
 
@@ -334,7 +334,7 @@ Custom GraphQL arguments must be declared in `args:`. An undeclared argument is 
 
 Set `paginationEnabled: false` when the provider pages itself; otherwise return an `ApiPlatform\Laravel\Eloquent\Paginator` and the host handles paging and the response headers.
 
-## The admin side
+## The Admin Side
 
 Admin endpoints are the same three pieces — resource, provider, optional resolver — with three differences: they live under `Api/Admin/`, the resource declares `routePrefix: '/api/admin'`, and the listing extends a base class instead of implementing `ProviderInterface` directly.
 
@@ -360,17 +360,23 @@ namespace Webkul\ProductQuestion\Api\Admin\Resources;
 class AdminProductQuestion { /* … */ }
 ```
 
-An admin listing should not reimplement auth, paging, sorting and the `{ data, meta }` envelope. Extend `AbstractAdminCollectionProvider` and implement five methods:
+An admin listing should not reimplement auth, paging, sorting and the `{ data, meta }` envelope. Extend `AbstractAdminCollectionProvider` and implement its methods:
+
+::: warning Declare your ACL key, or every call is a 403
+`AbstractAdminCollectionProvider::provide()` authorizes **before** it calls your `buildQuery()`, by looking the resource class up in the host's permission map. That map is a closed list of core's own resources, so a third-party resource is not in it and the lookup throws. **Override `readPermission()`** to name your key. Do not try to authorize inside `buildQuery()` — it never runs.
+:::
 
 ```php
 namespace Webkul\ProductQuestion\Api\Admin\State;
 
 use Webkul\BagistoApi\Admin\State\Concerns\AbstractAdminCollectionProvider;
-use Webkul\BagistoApi\Admin\State\Concerns\ChecksAdminPermission;
 
 class AdminProductQuestionCollectionProvider extends AbstractAdminCollectionProvider
 {
-    use ChecksAdminPermission;
+    protected function readPermission(): ?string
+    {
+        return 'catalog.product_questions.view';
+    }
 
     protected function getSortable(): array
     {
@@ -379,8 +385,6 @@ class AdminProductQuestionCollectionProvider extends AbstractAdminCollectionProv
 
     protected function buildQuery(array $args)
     {
-        $this->authorizedAdmin('catalog.product_questions.view');
-
         return DB::table('product_questions')->select('product_questions.*');
     }
 
@@ -407,7 +411,7 @@ class AdminProductQuestionCollectionProvider extends AbstractAdminCollectionProv
 
 `AbstractAdminItemProvider` is the detail equivalent — implement `getNotFoundLangKey()`, `findEntity()` and `mapToDto()`.
 
-## Try it
+## Try It
 
 ```bash
 curl "https://your-domain.com/api/shop/product-questions/41" \

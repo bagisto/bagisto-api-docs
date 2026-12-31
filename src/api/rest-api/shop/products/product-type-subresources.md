@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: list-variants
-    title: Variants — for a configurable product
+    title: List Variants of a Configurable Product
     description: |
       List the child variant products of a configurable parent. Each variant is a `simple` product with the same card-level fields as the listing endpoint.
     request: |
@@ -25,13 +25,13 @@ examples:
       ]
     commonErrors:
       - error: 404 Not Found
-        cause: Parent product `{productId}` doesn't exist or isn't configurable
+        cause: Parent product `{product_id}` doesn't exist or isn't configurable
         solution: Use `GET /api/shop/products?type=configurable` to find configurable products.
 
   - id: list-booking-products
-    title: Booking Products — config for a product
+    title: List Booking-Product Configurations for a Product
     description: |
-      Booking-specific configuration row(s) for a `booking`-type product. The `type` field on each row tells you which slot helper drives availability — pair it with [Booking Slots](/api/rest-api/shop/products/get-booking-slots) for a date.
+      Booking-specific configuration row(s) for a `booking`-type product. The `type` field on each row tells you which slot helper drives availability — pair it with [Get Available Booking Slots for a Product on a Specific Date](/api/rest-api/shop/products/get-booking-slots) for a date.
     request: |
       curl -X GET "http://localhost/api/shop/products/2507/booking-products" \
         -H "Accept: application/json" \
@@ -62,7 +62,7 @@ examples:
       ]
 
   - id: get-booking-product
-    title: Booking Products — single by ID
+    title: Get Booking-Type Product Configuration
     description: |
       Fetch a single booking config row by its global ID (the value found in `bookingProducts[].id` on the parent product). Includes IRI references to the type-specific slot config.
     request: |
@@ -82,7 +82,7 @@ examples:
         "availableFrom": "2026-04-06T12:00:00+05:30",
         "availableTo": "2026-12-31T12:00:00+05:30",
         "slots": { "bookingType": "one", "slots": [ "..." ] },
-        "defaultSlot": "/api/shop/booking_product_default_slots/1",
+        "defaultSlot": "/api/shop/booking-product-default-slots/1",
         "appointmentSlot": null,
         "rentalSlot": null,
         "tableSlot": null,
@@ -90,11 +90,11 @@ examples:
       }
 
   - id: get-booking-default-slot
-    title: Booking Slot Config — `default` type
+    title: Get a Default-Type Booking Slot Config by ID
     description: |
-      Static slot configuration for a `default`-type booking product. The `slots` field is a **JSON string** — parse it client-side. For runtime availability on a specific date, use [Booking Slots](/api/rest-api/shop/products/get-booking-slots).
+      Static slot configuration for a `default`-type booking product. The `slots` field is a **JSON string** — parse it client-side. For runtime availability on a specific date, use [Get Available Booking Slots for a Product on a Specific Date](/api/rest-api/shop/products/get-booking-slots).
     request: |
-      curl -X GET "http://localhost/api/shop/booking_product_default_slots/1" \
+      curl -X GET "http://localhost/api/shop/booking-product-default-slots/1" \
         -H "Accept: application/json" \
         -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
     response: |
@@ -109,11 +109,11 @@ examples:
       }
 
   - id: get-booking-event-ticket
-    title: Booking Slot Config — `event` ticket
+    title: Get an Event-Type Booking Ticket by ID
     description: |
       Single ticket row for an `event`-type booking product. Each ticket is its own purchasable line with its own price, qty, and locale-specific `name` / `description`.
     request: |
-      curl -X GET "http://localhost/api/shop/booking_product_event_tickets/7" \
+      curl -X GET "http://localhost/api/shop/booking-product-event-tickets/7" \
         -H "Accept: application/json" \
         -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
     response: |
@@ -129,12 +129,12 @@ examples:
         "specialPriceTo": "2026-04-30 12:00:00",
         "formattedPrice": "$120.00",
         "formattedSpecialPrice": "$115.00",
-        "translations": ["/api/booking_product_event_ticket_translations/7"],
-        "translation": "/api/booking_product_event_ticket_translations/7"
+        "translations": ["/api/shop/booking-product-event-ticket-translations/7"],
+        "translation": "/api/shop/booking-product-event-ticket-translations/7"
       }
 
   - id: list-bundle-options
-    title: Bundle Options — for a bundle product
+    title: List Bundle Options for a Bundle-Type Product
     description: |
       Decision groups for a `bundle`-type product. Each option has its member products as IRIs (under `bundleOptionProducts[]`) — dereference for full member details.
     request: |
@@ -152,16 +152,16 @@ examples:
           "sortOrder": 0,
           "product": "/api/shop/products/2517",
           "bundleOptionProducts": ["/api/shop/product-bundle-option-products/1"],
-          "translation": "/api/shop/product_bundle_option_translations/1",
+          "translation": "/api/shop/product-bundle-option-translations/1",
           "translations": [
-            "/api/shop/product_bundle_option_translations/5",
-            "/api/shop/product_bundle_option_translations/1"
+            "/api/shop/product-bundle-option-translations/5",
+            "/api/shop/product-bundle-option-translations/1"
           ]
         }
       ]
 
   - id: list-bundle-option-products
-    title: Bundle Option Products
+    title: List Bundle Option Products
     description: |
       Member products inside a bundle option (the actual SKUs the customer can pick). Each row links back to its parent `bundleOption` and its `product`.
     request: |
@@ -182,13 +182,13 @@ examples:
           "isUserDefined": 1,
           "isDefault": 1,
           "sortOrder": 0,
-          "bundleOption": "/api/shop/product_bundle_options/1",
+          "bundleOption": "/api/shop/product-bundle-options/1",
           "product": "/api/shop/products/2512"
         }
       ]
 
   - id: list-grouped-products
-    title: Grouped Products — members of a grouped product
+    title: List Member Products of a Grouped-Type Product
     description: |
       Associated products inside a `grouped`-type product. The customer can add any subset to the cart with their own quantities.
     request: |
@@ -204,7 +204,7 @@ examples:
       ]
 
   - id: list-downloadable-links
-    title: Downloadable Links — for a downloadable product
+    title: List Downloadable Links for a Product
     description: |
       Purchasable downloadable links attached to a `downloadable`-type product. Each link carries its own price, sample file, and download limit.
     request: |
@@ -231,16 +231,16 @@ examples:
           "fileUrl": "http://localhost/storage/",
           "sampleFileUrl": "http://localhost/api/downloadable/download-sample/link/2",
           "product": "/api/shop/products/2506",
-          "translation": "/api/shop/product_downloadable_link_translations/2",
+          "translation": "/api/shop/product-downloadable-link-translations/2",
           "translations": [
-            "/api/shop/product_downloadable_link_translations/2",
-            "/api/shop/product_downloadable_link_translations/3"
+            "/api/shop/product-downloadable-link-translations/2",
+            "/api/shop/product-downloadable-link-translations/3"
           ]
         }
       ]
 
   - id: list-downloadable-samples
-    title: Downloadable Samples — for a downloadable product
+    title: List Downloadable Samples for a Product
     description: |
       Free preview files attached to a downloadable product. Listed separately from the paid links so the customer can preview before buying.
     request: |
@@ -261,29 +261,22 @@ examples:
           "updatedAt": "2026-04-03T00:14:55+05:30",
           "fileUrl": "http://localhost/api/downloadable/download-sample/sample/1",
           "product": "/api/shop/products/2506",
-          "translation": "/api/shop/product_downloadable_sample_translations/1",
-          "translations": ["/api/shop/product_downloadable_sample_translations/1"]
+          "translation": "/api/shop/product-downloadable-sample-translations/1",
+          "translations": ["/api/shop/product-downloadable-sample-translations/1"]
         }
       ]
 
 ---
 
-# Product Type Sub-Resources (`Product Types` tag)
+# List the Type-Specific Sub-Resources of a Product
 
-The endpoints in this group expose the type-specific configuration of products that aren't just `simple`: configurable variants, booking slots, bundle option groups, grouped associations, downloadable links and samples. Most of this data is also inlined on [Single Product](/api/rest-api/shop/products/get-product) — these dedicated endpoints exist for clients that need just one slice.
+The endpoints in this group, tagged **`Product Types`**, expose the type-specific configuration of products that aren't just `simple`: configurable variants, booking slots, bundle option groups, grouped associations, downloadable links and samples. Most of this data is also inlined on [Get a Single Product by ID](/api/rest-api/shop/products/get-product) — these dedicated endpoints exist for clients that need just one slice.
 
-## URL naming is not uniform
+## URL naming
 
-Root URLs in this group use two different separators, so a path cannot be guessed from the resource name:
+Every root URL in this group is kebab-case — `product-bundle-options`, `product-grouped-products`, `booking-product-default-slots`, `booking-product-event-tickets`, and every `*-translations` endpoint. Copy the URL from the parent resource's IRI rather than assembling it by hand — the IRIs in a response are authoritative.
 
-| Separator | Endpoints |
-|-----------|-----------|
-| Dashed | `*-bundle-option-products`, `*-downloadable-links`, `*-downloadable-samples`, `booking-products`, `booking-slots` |
-| Underscored | `product_bundle_options`, `product_grouped_products`, `booking_product_default_slots`, `booking_product_appointment_slots`, `booking_product_rental_slots`, `booking_product_event_tickets`, `booking_product_table_slots`, and every `*_translations` endpoint |
-
-Copy the URL from the parent resource's IRI rather than assembling it by hand — the IRIs in a response are authoritative.
-
-For runtime slot availability (a date-specific list of bookable times) see the dedicated [Booking Slots](/api/rest-api/shop/products/get-booking-slots) page — it's separate from the static **slot config** endpoints documented here.
+For runtime slot availability (a date-specific list of bookable times) see the dedicated [Get Available Booking Slots for a Product on a Specific Date](/api/rest-api/shop/products/get-booking-slots) page — it's separate from the static **slot config** endpoints documented here.
 
 ## Endpoints in this group
 
@@ -291,13 +284,13 @@ For runtime slot availability (a date-specific list of bookable times) see the d
 
 | Method | Path                                              | Purpose                                |
 |--------|---------------------------------------------------|----------------------------------------|
-| GET    | `/api/shop/products/{productId}/variants`         | Child variants of a configurable parent |
+| GET    | `/api/shop/products/{product_id}/variants`         | Child variants of a configurable parent |
 
 ### Booking Products (booking type — slot config)
 
 | Method | Path                                                | Purpose                                  |
 |--------|-----------------------------------------------------|------------------------------------------|
-| GET    | `/api/shop/products/{productId}/booking-products`   | Booking config rows for a product         |
+| GET    | `/api/shop/products/{product_id}/booking-products`   | Booking config rows for a product         |
 | GET    | `/api/shop/booking-products/{id}`                   | Single booking config (with slot IRIs)   |
 
 ### Booking Slot Configs (one model per type)
@@ -306,55 +299,55 @@ These are the **static configuration rows** referenced by the `defaultSlot` / `a
 
 | Method | Path                                                         | For booking type |
 |--------|--------------------------------------------------------------|------------------|
-| GET    | `/api/shop/booking_product_default_slots`                    | `default`        |
-| GET    | `/api/shop/booking_product_default_slots/{id}`               | `default`        |
-| GET    | `/api/shop/booking_product_appointment_slots`                | `appointment`    |
-| GET    | `/api/shop/booking_product_appointment_slots/{id}`           | `appointment`    |
-| GET    | `/api/shop/booking_product_rental_slots`                     | `rental`         |
-| GET    | `/api/shop/booking_product_rental_slots/{id}`                | `rental`         |
-| GET    | `/api/shop/booking_product_table_slots`                      | `table`          |
-| GET    | `/api/shop/booking_product_table_slots/{id}`                 | `table`          |
-| GET    | `/api/shop/booking_product_event_tickets`                    | `event` (tickets) |
-| GET    | `/api/shop/booking_product_event_tickets/{id}`               | `event` (tickets) |
+| GET    | `/api/shop/booking-product-default-slots`                    | `default`        |
+| GET    | `/api/shop/booking-product-default-slots/{id}`               | `default`        |
+| GET    | `/api/shop/booking-product-appointment-slots`                | `appointment`    |
+| GET    | `/api/shop/booking-product-appointment-slots/{id}`           | `appointment`    |
+| GET    | `/api/shop/booking-product-rental-slots`                     | `rental`         |
+| GET    | `/api/shop/booking-product-rental-slots/{id}`                | `rental`         |
+| GET    | `/api/shop/booking-product-table-slots`                      | `table`          |
+| GET    | `/api/shop/booking-product-table-slots/{id}`                 | `table`          |
+| GET    | `/api/shop/booking-product-event-tickets`                    | `event` (tickets) |
+| GET    | `/api/shop/booking-product-event-tickets/{id}`               | `event` (tickets) |
 
 ### Bundle Options + Member Products + Translations (bundle type)
 
 | Method | Path                                                  | Purpose                                |
 |--------|-------------------------------------------------------|----------------------------------------|
-| GET    | `/api/shop/products/{productId}/bundle-options`       | Decision groups for a bundle (nested)  |
-| GET    | `/api/shop/product_bundle_options/{id}`               | Single bundle option                   |
+| GET    | `/api/shop/products/{product_id}/bundle-options`       | Decision groups for a bundle (nested)  |
+| GET    | `/api/shop/product-bundle-options/{id}`               | Single bundle option                   |
 | GET    | `/api/shop/product-bundle-option-products`            | Paginated list of every member-row     |
 | GET    | `/api/shop/product-bundle-option-products/{id}`       | Single member-row by global ID         |
-| GET    | `/api/shop/product_bundle_option_translations`        | Paginated locale labels                |
-| GET    | `/api/shop/product_bundle_option_translations/{id}`   | Single label                           |
+| GET    | `/api/shop/product-bundle-option-translations`        | Paginated locale labels                |
+| GET    | `/api/shop/product-bundle-option-translations/{id}`   | Single label                           |
 
 ### Grouped Products (grouped type)
 
 | Method | Path                                                  | Purpose                                |
 |--------|-------------------------------------------------------|----------------------------------------|
-| GET    | `/api/shop/products/{productId}/grouped-products`     | Members of a grouped product (nested)  |
-| GET    | `/api/shop/product_grouped_products/{id}`             | Single grouped-product association     |
+| GET    | `/api/shop/products/{product_id}/grouped-products`     | Members of a grouped product (nested)  |
+| GET    | `/api/shop/product-grouped-products/{id}`             | Single grouped-product association     |
 
 ### Downloadable Links + Samples + Translations (downloadable type)
 
 | Method | Path                                                          | Purpose                                |
 |--------|---------------------------------------------------------------|----------------------------------------|
-| GET    | `/api/shop/products/{productId}/downloadable-links`           | Purchasable links for a product        |
+| GET    | `/api/shop/products/{product_id}/downloadable-links`           | Purchasable links for a product        |
 | GET    | `/api/shop/product-downloadable-links`                        | Paginated root collection              |
 | GET    | `/api/shop/product-downloadable-links/{id}`                   | Single link                            |
-| GET    | `/api/shop/product_downloadable_link_translations`            | Paginated locale labels                |
-| GET    | `/api/shop/product_downloadable_link_translations/{id}`       | Single label                           |
-| GET    | `/api/shop/products/{productId}/downloadable-samples`         | Preview samples for a product          |
+| GET    | `/api/shop/product-downloadable-link-translations`            | Paginated locale labels                |
+| GET    | `/api/shop/product-downloadable-link-translations/{id}`       | Single label                           |
+| GET    | `/api/shop/products/{product_id}/downloadable-samples`         | Preview samples for a product          |
 | GET    | `/api/shop/product-downloadable-samples`                      | Paginated root collection              |
 | GET    | `/api/shop/product-downloadable-samples/{id}`                 | Single sample                          |
-| GET    | `/api/shop/product_downloadable_sample_translations`          | Paginated locale labels                |
-| GET    | `/api/shop/product_downloadable_sample_translations/{id}`     | Single label                           |
+| GET    | `/api/shop/product-downloadable-sample-translations`          | Paginated locale labels                |
+| GET    | `/api/shop/product-downloadable-sample-translations/{id}`     | Single label                           |
 
 ## Response field reference (key shapes)
 
 ### Variant
 
-Same shape as a card-level [Product](/api/rest-api/shop/products/get-products#card-level-fields) — variants are themselves `simple` products.
+Same shape as the card-level product in [List Products with Search, Filters, Sorting and Pagination](/api/rest-api/shop/products/get-products#card-level-fields) — variants are themselves `simple` products.
 
 ### Booking Product
 
@@ -463,16 +456,16 @@ Same shape as a card-level [Product](/api/rest-api/shop/products/get-products#ca
 
 ## Use Cases
 
-- **Variant picker on a configurable PDP** — the parent's `superAttributes[]` describes the dimensions; `GET /products/{id}/variants` returns the inventory of combinations.
-- **Booking flow** — fetch `/products/{id}/booking-products` for the schedule template, then `/booking-slots?id=…&date=…` for the actual selectable times on a date.
+- **Variant picker on a configurable PDP** — the parent's `superAttributes[]` describes the dimensions; `GET /products/{product_id}/variants` returns the inventory of combinations.
+- **Booking flow** — fetch `/products/{product_id}/booking-products` for the schedule template, then `/booking-slots?id=…&date=…` for the actual selectable times on a date.
 - **Event ticket purchase** — read `eventTickets[]` from the booking-product response; each row is its own purchasable line with its own qty and price.
 - **Bundle builder** — walk `bundleOptions[]` for the groups, dereference each `bundleOptionProducts[]` IRI for member details.
-- **Grouped product cart row** — list members from `/products/{id}/grouped-products`, render a qty input per `associatedProduct`.
+- **Grouped product cart row** — list members from `/products/{product_id}/grouped-products`, render a qty input per `associatedProduct`.
 - **Downloadable PDP** — paid `downloadableLinks` and free `downloadableSamples` are separate lists; show the sample download button next to the paid link.
 
 ## Related Resources
 
-- [Single Product](/api/rest-api/shop/products/get-product) — embeds `variants`, `bookingProducts`, `bundleOptions`, `groupedProducts`, `downloadableLinks`, `downloadableSamples` inline
-- [Booking Slots](/api/rest-api/shop/products/get-booking-slots) — date-specific runtime availability
-- [Product Sub-Resources](/api/rest-api/shop/products/product-subresources) — the `Product` tag (images, videos, customer-group prices, customizable options, attribute values)
+- [Get a Single Product by ID](/api/rest-api/shop/products/get-product) — embeds `variants`, `bookingProducts`, `bundleOptions`, `groupedProducts`, `downloadableLinks`, `downloadableSamples` inline
+- [Get Available Booking Slots for a Product on a Specific Date](/api/rest-api/shop/products/get-booking-slots) — date-specific runtime availability
+- [List the Sub-Resources of a Product](/api/rest-api/shop/products/product-subresources) — the `Products` tag (images, videos, customer-group prices, customizable options, attribute values)
 - [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) — how to dereference the path references in these payloads

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Stage Order
+    title: Stage a New Section Order
     query: |
       curl -X POST "https://your-domain.com/api/admin/appearance/sections/reorder" \
         -H "Authorization: Bearer <token>" \
@@ -17,7 +17,7 @@ examples:
       }
 ---
 
-# Stage Order
+# Stage a New Section Order
 
 Stages the order sections are drawn in. `footer_links` is moved back to the end of whatever order is sent, and the response returns the order that was actually stored.
 

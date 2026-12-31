@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-attributes-list
-    title: List Catalog Attributes (Datagrid)
+    title: List Attributes
     description: Paginated, filterable, sortable attribute list mirroring the Bagisto admin Catalog → Attributes datagrid. Returns the standard `{ data, meta }` envelope.
     query: |
       curl -X GET "https://your-domain.com/api/admin/catalog/attributes?per_page=10&page=1&type=select&sort=id&order=desc" \
@@ -54,7 +54,7 @@ examples:
 
 ---
 
-# Catalog Attributes — Datagrid Listing
+# List Attributes
 
 Paginated, filterable, and sortable attribute list that mirrors the Bagisto admin
 **Catalog → Attributes** datagrid 1:1. This is the authoritative attribute-management

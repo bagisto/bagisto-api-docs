@@ -20,7 +20,7 @@ curl -X GET "https://your-domain.com/api/shop/products" \
 - **Public by design** — the key ships inside browser bundles and mobile apps, so treat it as identification rather than a secret. It is not a password.
 - **Not read-only** — besides the catalog, the key alone permits the storefront's open writes: contact-us, newsletter subscribe, customer registration, and cart creation. See [Authentication](./authentication#the-key-is-not-read-only).
 - **Customer operations** — use Bearer tokens (from customer login) for anything tied to an account.
-- **Rate limited** — each key carries its own limit, enforced hourly. See [Understanding Rate Limits](#understanding-rate-limits).
+- **Rate limited** — each key carries its own per-minute limit, counted per key **and** per client IP. See [Understanding Rate Limits](#understanding-rate-limits).
 - **Never expires by default** — a generated key stays valid until you rotate or deactivate it. Rotating issues a fresh key valid 12 months and leaves the old one working for a 7-day transition window.
 
 ---
@@ -65,7 +65,7 @@ Do not share this key publicly or commit it to version control.
 
 Copy the key now — no command prints it again. `status` reports whether a key is active and when it was last used, but never its value.
 
-The `Rate Limit` line is printed as "requests/minute", but the limit is applied per **hour** at request time. The number is right; the unit in that message is not. See [Understanding Rate Limits](#understanding-rate-limits).
+The `Rate Limit` line is per minute, and that is how it is enforced: a fixed 60-second window. See [Understanding Rate Limits](#understanding-rate-limits).
 
 ### Step 2: Store the Key Safely
 
@@ -127,7 +127,7 @@ php artisan bagisto-api:generate-key {--name=} {--rate-limit=100} {--no-activati
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `--name` | string | prompted | Descriptive name for your key (e.g., "Mobile App", "Third Party"). Omit it and the command asks. Names must be unique — reusing one fails. |
-| `--rate-limit` | integer | 100 | Requests per hour. Leave empty for unlimited; anything above 5,000 is capped at 5,000 with a warning. |
+| `--rate-limit` | integer | 100 | Requests per minute. Leave empty for unlimited; anything above 5,000 is capped at 5,000 with a warning. |
 | `--no-activation` | flag | false | Create key in inactive state |
 
 **Examples:**
@@ -153,7 +153,7 @@ Pass `--rate-limit=` with nothing after it for unlimited. Writing `--rate-limit=
 
 **Tips:**
 - **Name your keys clearly** — "Mobile App", "Website Frontend", "Partner Integration"
-- **Match rate limits to your needs** — start with 100/hour and raise it as traffic grows
+- **Match rate limits to your needs** — start with 100 a minute and raise it as traffic grows
 - **Rotate quarterly** — change keys every 3 months for security
 - **Never commit to Git** — use `.env` files with `.gitignore`
 - **Use one key per application** — a shared key cannot be revoked for one consumer without breaking the rest
@@ -436,12 +436,12 @@ php artisan bagisto-api:key:manage status --key="Your Key Name"
 
 ### "Rate Limit Exceeded" Error
 
-**Problem:** The key has used its hourly allowance.
+**Problem:** The key has used this minute's allowance.
 
 **Symptoms:**
 - HTTP `429`
-- Body `{"message": "Rate limit exceeded", "error": "rate_limit_exceeded", "retry_after": 1421}`
-- `retry_after` is **seconds until the next hour boundary**, so it can be far longer than a minute
+- Body `{"message": "Rate limit exceeded", "error": "rate_limit_exceeded", "retry_after": 37}`
+- `retry_after` is **seconds until the current window ends**, so it is never more than 60
 
 The `429` response carries no `X-RateLimit-*` headers — those appear only on successful responses, so read the remaining count from those rather than expecting them on the rejection.
 
@@ -486,19 +486,21 @@ Check these in order:
 2. **Environment variables?** — verify `.env` is loaded and the value is not null.
 3. **Header name?** — `X-STOREFRONT-KEY`, not `X-STOREFRONT-API`. A wrong name gives `401 missing_key`.
 4. **Inactive, expired, or deactivated key?** — `status --key="Production Key Name"`, and read the `Usable` line.
-5. **Hourly limit hit?** — a `429` with a large `retry_after` means the hour's allowance is gone, not that you are calling too fast right now.
+5. **Limit hit?** — a `429` means this minute's allowance is gone. Remember the count is per key *and* per client IP, so a misconfigured proxy can pool every visitor into one bucket.
 6. **Rotated recently?** — the new key carries a `(rotated …)` suffix in its name, so a script looking the key up by the old name is inspecting the wrong row.
 
 ---
 
 ## Understanding Rate Limits
 
-Each key carries a limit that is applied **per clock hour**, despite the CLI describing it in minutes. A key created with `--rate-limit=100` allows 100 requests within the current hour; the counter resets at the top of the next hour, not 60 seconds after your first call.
+Each key carries a limit applied over a **fixed 60-second window**, and the count is kept **per key and per client IP**. A key created with `--rate-limit=100` allows 100 requests a minute from each client address; the window is the clock minute, so a key exhausted at 10:00:40 recovers at 10:01:00, not 60 seconds after the first call.
+
+That per-IP split matters in both directions: it stops one abusive visitor from exhausting a public key for everyone, and it collapses into a single shared bucket if the application's trusted proxies are not configured, because then every request appears to come from the load balancer.
 
 ### Rate Limit Fundamentals
 
-- **Window** — the fixed clock hour. A key exhausted at 10:05 recovers at 11:00, and `retry_after` counts the seconds until then.
-- **Default** — 100 requests per hour for a generated key.
+- **Window** — the fixed clock minute. `retry_after` counts the seconds to the end of it, so it is never above 60.
+- **Default** — 100 requests a minute for a generated key, from `STOREFRONT_DEFAULT_RATE_LIMIT`.
 - **Unlimited** — an empty or zero limit disables counting entirely.
 - **Ceiling** — a requested limit above 5,000 is capped at 5,000 with a warning.
 - **Exceeded** — HTTP `429` with `retry_after` in the body.
@@ -506,7 +508,7 @@ Each key carries a limit that is applied **per clock hour**, despite the CLI des
 ### Setting Rate Limits
 
 ```bash
-# Default: 100 requests/hour
+# Default: 100 requests a minute
 php artisan bagisto-api:generate-key --name="My App"
 
 # Custom limit
@@ -531,11 +533,11 @@ curl -X GET 'https://your-domain.com/api/shop/products' \
 
 | Header | What it actually reports |
 |---|---|
-| `X-RateLimit-Remaining` | Calls left in the current hour for this key — the one to trust |
+| `X-RateLimit-Remaining` | Calls left in the current window for this key and client address |
 | `X-RateLimit-Reset` | **Seconds remaining** until the window resets, not a Unix timestamp |
-| `X-RateLimit-Limit` | The store-wide configured default, **not** this key's limit |
+| `X-RateLimit-Limit` | This key's own limit |
 
-`X-RateLimit-Limit` is the trap: a key limited to 3 still reports `X-RateLimit-Limit: 100`. Budget from `X-RateLimit-Remaining`, and treat the limit header as decoration.
+Two things to watch. `X-RateLimit-Reset` is a countdown, not a timestamp — adding it to the current time gives a date in the far future. And a browser client cannot read any of the three cross-origin: only the pagination headers are exposed, so an app in a browser has to budget from its own request count or proxy through its own origin.
 
 ### Handling Rate Limit Errors
 
@@ -557,7 +559,7 @@ if (response.status === 429) {
 }
 ```
 
-Since the window is hourly, a naive retry loop can burn a long wait. Cache catalog responses, raise the key's limit, or split traffic across per-application keys instead of retrying into the same exhausted bucket.
+The window is only a minute, so honouring `retry_after` costs little — but a retry loop that ignores it will simply keep hitting the same exhausted bucket. Cache catalog responses, raise the key's limit, or split traffic across per-application keys.
 
 ### Rate Limiting Best Practices
 
@@ -569,8 +571,8 @@ Since the window is hourly, a naive retry loop can burn a long wait. Cache catal
 - Use unlimited keys only for internal, server-side services
 
 **Don't Do This:**
-- Retry immediately on a `429` — the window is an hour, not a minute
-- Assume the reset header is a timestamp
+- Retry immediately on a `429` — honour `retry_after` instead
+- Assume `X-RateLimit-Reset` is a timestamp — it counts seconds remaining
 - Set unlimited limits for external integrations
 - Use one high-limit key for every application
 

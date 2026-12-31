@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: get-customer-orders
-    title: Get Customer Orders
+    title: List the Customer's Orders
     description: Retrieve the authenticated customer's orders, newest first.
     request: |
       GET /api/shop/customer-orders
@@ -35,22 +35,26 @@ examples:
           "baseCurrencyCode": "USD",
           "orderCurrencyCode": "USD",
           "createdAt": "2026-07-21T18:01:34+05:30",
-          "updatedAt": "2026-07-21T18:01:34+05:30"
+          "updatedAt": "2026-07-21T18:01:34+05:30",
+          "hasNonCancelableBooking": false
         }
       ]
     commonErrors:
       - error: 401 Unauthorized
-        cause: The request carried no customer Bearer token, or the token has been revoked
-        solution: Log in and send the returned token as Authorization Bearer
+        cause: The X-STOREFRONT-KEY header is missing (missing_key), or the customer token is missing or invalid
+        solution: Send a valid storefront key, then log in and send the returned accessToken as Authorization Bearer
+      - error: 403 Forbidden
+        cause: The storefront key is invalid or inactive (invalid_key), or no customer token was sent
+        solution: Check the storefront key is active, and log in to obtain a customer accessToken
       - error: Empty array
         cause: The customer has placed no orders, or the status filter matched nothing
         solution: Drop the status filter, or check the value against the status list on this page
 
   - id: get-customer-orders-status
     title: Filter by Status
-    description: Return only the orders in one status. Status is the single filter this endpoint accepts.
+    description: Return only the orders in one status, five to a page.
     request: |
-      GET /api/shop/customer-orders?status=processing
+      GET /api/shop/customer-orders?status=processing&per_page=5&page=1
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
       Authorization: Bearer 12|Iy8NExampleCustomerAccessToken
     response: |
@@ -80,7 +84,8 @@ examples:
           "baseCurrencyCode": "USD",
           "orderCurrencyCode": "USD",
           "createdAt": "2026-07-14T11:22:07+05:30",
-          "updatedAt": "2026-07-16T09:05:41+05:30"
+          "updatedAt": "2026-07-16T09:05:41+05:30",
+          "hasNonCancelableBooking": false
         }
       ]
     commonErrors:
@@ -90,7 +95,7 @@ examples:
 
 ---
 
-# Get Customer Orders
+# List the Customer's Orders
 
 Return the order history of the authenticated customer.
 
@@ -111,17 +116,19 @@ GET /api/shop/customer-orders
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
+| `page` | integer | Page of the history to return. Defaults to `1`. |
+| `per_page` | integer | Rows per page. Defaults to `10` and is clamped to `50`. |
 | `status` | string | Return only orders in this status. Matched exactly against the stored value. |
 
-Orders come back newest first, ten per response, and that page size is fixed — `page`, `per_page`, `limit`, and `sort` are accepted by the URL but have no effect on the result. Walk a longer history over GraphQL, where the same data is a cursor connection driven by `first` and `after`.
+Orders come back newest first. `page` and `per_page` select the window, and `status` narrows it to one exact stored status. No other parameter is read — `limit` and `sort` are ignored.
 
 ## Response
 
-The response is a bare JSON array of orders. There is no wrapper object, no `data` key, and no pagination metadata block.
+The response is a bare JSON array of orders — one page of them. There is no wrapper object, no `data` key, and no pagination metadata block, so the client tracks the page number itself and stops when a page comes back short.
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | integer | Order ID. Use it on [Get Order Details](/api/rest-api/shop/customer-orders/get-customer-order). |
+| `id` | integer | Order ID. Use it on [Get an Order of the Customer](/api/rest-api/shop/customer-orders/get-customer-order). |
 | `incrementId` | string | Human-facing order number shown to the customer. |
 | `status` | string | Current order status — see the list below. |
 | `channelName` | string | Sales channel the order was placed on. |
@@ -139,6 +146,7 @@ The response is a bare JSON array of orders. There is no wrapper object, no `dat
 | `discountAmount` | decimal | Discount applied. |
 | `orderCurrencyCode` / `baseCurrencyCode` | string | Currency the order was placed in, and the store's base currency. |
 | `createdAt` / `updatedAt` | string | ISO 8601 timestamps. |
+| `hasNonCancelableBooking` | boolean | `true` when the order holds a booking that can no longer be canceled, which is what blocks `POST /api/shop/customer-orders/{id}/cancel`. |
 
 Amounts are raw numbers, not formatted strings — apply the currency symbol from `orderCurrencyCode` on the client.
 
@@ -156,19 +164,20 @@ Amounts are raw numbers, not formatted strings — apply the currency symbol fro
 
 ## Use Cases
 
-- **Account order history** — call the endpoint with no parameters and render the array; the newest order is already first, so no client-side sort is needed.
+- **Account order history** — call the endpoint with no parameters and render the first page; the newest order is already first, so no client-side sort is needed. Raise `per_page` or walk `page` for a longer history.
 - **"Open orders" tab** — a status filter is one value only, so an open-orders view needs one call per status (`?status=pending`, `?status=processing`) merged on the client.
-- **Reorder shortcut** — `id` from a row addresses [Get Order Details](/api/rest-api/shop/customer-orders/get-customer-order), which carries the line items needed to rebuild a cart.
+- **Reorder shortcut** — `id` from a row addresses `POST /api/shop/customer-orders/{id}/reorder`, which adds the order's items to the cart in one call; [Get an Order of the Customer](/api/rest-api/shop/customer-orders/get-customer-order) is only needed when the cart is rebuilt line by line.
+- **Cancel from the list** — the same `id` addresses `POST /api/shop/customer-orders/{id}/cancel`; check `hasNonCancelableBooking` before offering the button.
 
 ## Best Practices
 
 - **Read `incrementId`, not `id`, in the UI** — `id` is the internal row identifier and does not match the number on the customer's confirmation email.
-- **Expect exactly ten rows** — the endpoint neither paginates nor reports a total, so an account page needing the full history should use the GraphQL `customerOrders` connection.
+- **Page with `page` and `per_page`, and expect ten rows by default** — the endpoint reports no total, so treat a page shorter than `per_page` as the last one. `per_page` above `50` is clamped, not honoured.
 - **Compare `grandTotal` against `baseGrandTotal` before displaying** — they diverge whenever the order was placed in a non-base currency, and only `grandTotal` matches what the customer paid.
 - **Treat an empty array as "no orders", not an error** — a customer with no purchases and an unmatched status filter both return `200` with `[]`.
 
 ## Related Resources
 
-- [Get Order Details](/api/rest-api/shop/customer-orders/get-customer-order) — one order with its lines, addresses, and payment
-- [Place Order](/api/rest-api/shop/checkout/place-order) — turn the prepared cart into an order
-- [Get Customer Profile](/api/rest-api/shop/customers/get-customer-profile) — read the authenticated customer's account details
+- [Get an Order of the Customer](/api/rest-api/shop/customer-orders/get-customer-order) — one order with its lines, addresses, and payment
+- [Place the Order](/api/rest-api/shop/checkout/place-order) — turn the prepared cart into an order
+- [Get the Customer Profile](/api/rest-api/shop/customers/get-customer-profile) — read the authenticated customer's account details

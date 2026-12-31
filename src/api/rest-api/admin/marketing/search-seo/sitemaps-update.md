@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: update
-    title: Update Sitemap
+    title: Update a Sitemap
     description: Update a sitemap's file name. Update is a partial merge — send only the fields you change.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/marketing/sitemaps/1" \
@@ -32,7 +32,7 @@ examples:
       }
 ---
 
-# Update Sitemap
+# Update a Sitemap
 
 Updates an existing sitemap — the **Edit Sitemap** action on the admin
 **Marketing → Search & SEO → Sitemaps** screen.

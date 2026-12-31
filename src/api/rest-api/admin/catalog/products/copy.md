@@ -23,7 +23,7 @@ examples:
     commonErrors:
       - error: Not Found (404)
         cause: Source product not found
-        solution: Verify the `{sourceId}` exists in `products`
+        solution: Verify the `{id}` exists in `products`
       - error: Unprocessable Entity (422)
         cause: Source product is a configurable variant (parent_id is set)
         solution: Copy the parent configurable, not the variant
@@ -32,7 +32,7 @@ examples:
         solution: Grant the permission to the admin role
 ---
 
-# Catalog Product — Copy
+# Copy a Catalog Product
 
 Duplicates an existing catalog product. Fires
 `catalog.product.create.before` / `catalog.product.create.after` so listeners
@@ -42,13 +42,13 @@ Duplicates an existing catalog product. Fires
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/catalog/products/{sourceId}/copy` | POST |
+| `/api/admin/catalog/products/{id}/copy` | POST |
 
 ## Path parameters
 
 | Field | Type | Required | Notes |
 |-------|------|----------|-------|
-| `sourceId` | integer | yes | ID of the product to duplicate. |
+| `id` | integer | yes | ID of the product to duplicate. |
 
 ## Request body
 

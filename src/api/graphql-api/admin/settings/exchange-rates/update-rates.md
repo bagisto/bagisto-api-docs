@@ -2,12 +2,12 @@
 outline: false
 examples:
   - id: update-rates-auto-sync
-    title: Update Rates (auto-sync)
+    title: Update Exchange Rates from the Rate Provider
     description: Refresh every target currency's rate from the store's configured external rate provider. Takes an empty input.
     query: |
-      mutation UpdateRates($input: createAdminSettingsExchangeRateUpdateRatesInput!) {
-        createAdminSettingsExchangeRateUpdateRates(input: $input) {
-          adminSettingsExchangeRateUpdateRates {
+      mutation UpdateRates($input: updateRatesAdminSettingsExchangeRateInput!) {
+        updateRatesAdminSettingsExchangeRate(input: $input) {
+          adminSettingsExchangeRate {
             success
             updated
             message
@@ -30,17 +30,17 @@ examples:
               }
             ],
             "path": [
-              "createAdminSettingsExchangeRateUpdateRates"
+              "updateRatesAdminSettingsExchangeRate"
             ]
           }
         ],
         "data": {
-          "createAdminSettingsExchangeRateUpdateRates": null
+          "updateRatesAdminSettingsExchangeRate": null
         }
       }
 ---
 
-# Update Rates (auto-sync)
+# Update Exchange Rates from the Rate Provider
 
 Refreshes every target currency's exchange rate in one call from the store's **configured external rate provider** — the **Update Rates** action on the Exchange Rates screen.
 
@@ -48,7 +48,7 @@ Refreshes every target currency's exchange rate in one call from the store's **c
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminSettingsExchangeRateUpdateRates(input:)` | Mutation | Sync all rates from the external provider |
+| `updateRatesAdminSettingsExchangeRate(input:)` | Mutation | Sync all rates from the external provider |
 
 ## Input
 
@@ -67,8 +67,8 @@ A successful sync returns, for example:
 ```json
 {
   "data": {
-    "createAdminSettingsExchangeRateUpdateRates": {
-      "adminSettingsExchangeRateUpdateRates": {
+    "updateRatesAdminSettingsExchangeRate": {
+      "adminSettingsExchangeRate": {
         "success": true,
         "updated": 3,
         "message": "Exchange rates updated successfully."

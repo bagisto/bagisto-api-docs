@@ -148,7 +148,7 @@ examples:
       }
 ---
 
-# List RMA rules
+# List RMA Rules
 
 Returns the store's return rules. Nodes come back as a cursor-paginated connection.
 

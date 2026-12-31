@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-gdpr-process
-    title: Process (Approve + Execute) GDPR Request
+    title: Process a GDPR Request
     description: Approves a pending request AND, for `type=delete`, cascades the customer deletion.
     query: |
       curl -X POST "https://your-domain.com/api/admin/customers/gdpr-requests/9/process" \
@@ -23,7 +23,7 @@ examples:
       }
 ---
 
-# Process GDPR Request
+# Process a GDPR Request
 
 Approves a pending request and runs it.
 

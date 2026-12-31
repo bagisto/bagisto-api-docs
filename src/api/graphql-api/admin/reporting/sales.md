@@ -522,7 +522,7 @@ examples:
       }
 ---
 
-# Reporting — Sales (GraphQL)
+# Get the Sales Report (GraphQL)
 
 Returns the aggregate statistics that power the Bagisto admin **Reporting → Sales** screen — total sales, average order value, order counts, the purchase funnel, abandoned carts, refunds, tax and shipping collected, and the top payment methods.
 

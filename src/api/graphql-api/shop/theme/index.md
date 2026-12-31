@@ -5,7 +5,7 @@ examples:
   - id: basic
     title: Get Theme
     query: |
-      query {
+      query theme {
         theme {
           code
           name
@@ -31,7 +31,7 @@ examples:
       }
 ---
 
-# theme
+# Get the Active Theme of the Current Channel
 
 The theme the current channel's storefront is drawn with, and the section types it can hold.
 

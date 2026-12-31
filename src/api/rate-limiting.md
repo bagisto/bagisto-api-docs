@@ -1,15 +1,30 @@
 # Rate Limiting
 
-Bagisto APIs implement rate limiting to ensure fair usage and protect infrastructure from abuse. This guide explains how rate limiting works and how to handle rate limit responses.
+How the API caps request volume, which headers report it, and how a client should back off. Limits are **per credential**, not one global value, so the first question when a `429` arrives is which credential the request carried.
 
 ## Overview
 
-Rate limiting protects the API from excessive requests by restricting the number of API calls a client can make in a given time window. Each Storefront API Key has its own rate limit quota.
+Rate limiting restricts how many calls a client may make in a time window. Every window is a minute long.
 
-**Default Limits:**
-- **Public APIs (Shop)**: 100 requests per minute per API key
-- **Customer APIs**: 100 requests per minute per API key
-- **Admin APIs**: Configurable (higher limits for admin operations)
+**Default limits:**
+
+| What is limited | Default | Bucket | Where it is set |
+|---|---|---|---|
+| **Storefront requests** | 100 a minute | Per key **and** per client IP | The key's own `--rate-limit` (up to 5000, or unlimited); `STOREFRONT_DEFAULT_RATE_LIMIT` for new keys |
+| **Signed-in customer requests** | 120 a minute | Per customer | *Configuration → API → Customer Authentication* |
+| **Customer token refresh** | 10 a minute | Per session | *→ Customer Authentication* |
+| **Customer and admin login** | 5 failed attempts, then a 60-second lockout | Per email **and** address | *→ Login Protection* |
+| **Admin requests, signed in** | 60 a minute | Per admin, shared across all their sessions | *Configuration → API → Admin Authentication* |
+| **Admin requests, API token** | 60 a minute | Per token | *→ Admin Authentication* |
+| **Admin requests, unauthenticated** | 60 a minute | Per address | *→ Admin Authentication* |
+
+Two consequences worth planning for. A storefront key's limit is counted per client IP as well as per key, so configure the application's trusted proxies — otherwise every request appears to come from the load balancer and shares one bucket. And every admin session of the same admin shares one bucket, so a second device does not double the allowance.
+
+`STOREFRONT_DEFAULT_RATE_LIMIT` is the only rate-limit environment variable. The admin and customer limits live in the admin panel's configuration, not in `.env`.
+
+::: tip Removed in v3.0.0
+The `rate_limit` block of `config/api-platform.php` and the `RATE_LIMIT_*` environment variables are gone. They were read only by a middleware no route used, so removing them changed no limit. If you set them, delete them from `.env`; a published `config/api-platform.php` may still carry the block, which is now ignored.
+:::
 
 ## Rate Limit Headers
 
@@ -18,41 +33,38 @@ Every API response includes rate limit information in the response headers:
 ```
 X-RateLimit-Limit: 100
 X-RateLimit-Remaining: 95
-X-RateLimit-Reset: 1767967200
+X-RateLimit-Reset: 37
 ```
 
 | Header | Description | Type | Example |
 |--------|-------------|------|---------|
-| `X-RateLimit-Limit` | Maximum requests allowed in the current window | integer | `100` |
-| `X-RateLimit-Remaining` | Number of requests remaining in current window | integer | `95` |
-| `X-RateLimit-Reset` | Unix timestamp when the rate limit window resets | integer | `1767967200` |
+| `X-RateLimit-Limit` | Requests allowed in the window, for this credential | integer | `100` |
+| `X-RateLimit-Remaining` | Requests left in the current window | integer | `95` |
+| `X-RateLimit-Reset` | **Seconds remaining** until the window resets — a countdown, not a timestamp | integer | `37` |
+
+::: warning Browser clients cannot read these headers
+Only the pagination headers (`X-Total-Count`, `X-Page`, `X-Per-Page`, `X-Total-Pages`) are exposed to cross-origin callers. A browser app therefore cannot read `X-RateLimit-*` or `Retry-After` from a cross-origin response — budget from your own request count instead, or proxy the API through your own origin.
+:::
 
 ## Rate Limit Window
 
-Rate limits are calculated on a **per-minute basis**:
+Rate limits are calculated over a **fixed 60-second window**:
 
-- The window resets every 60 seconds
-- `X-RateLimit-Reset` shows when the current window expires (Unix timestamp)
-- After the reset time, your request quota is refreshed
+- The window is the clock minute, not 60 seconds from your first call
+- `X-RateLimit-Reset` counts the seconds left in it, so it is never above 60
+- When the window rolls over, the quota is full again
+- A `429` carries `Retry-After` and a `retry_after` in the body, but **no** `X-RateLimit-*` headers — read the remaining count from a successful response instead
 
 **Example Timeline:**
 
 ```
-Time: 13:00:00 UTC
-Requests made: 5
-Remaining: 95
-Reset at: 13:01:00 UTC (Unix: 1767967200)
-
-Time: 13:00:30 UTC (30 seconds later)
-Requests made: 15 (total: 20)
-Remaining: 80
-Reset at: 13:01:00 UTC (Unix: 1767967200)
-
-Time: 13:01:00 UTC (reset)
-Requests made: 0
-Remaining: 100 (quota refreshed!)
-Reset at: 13:02:00 UTC (Unix: 1767967200 + 60)
+Time: 13:00:00   Requests made: 5    Remaining: 95    X-RateLimit-Reset: 60
+Time: 13:00:30   Requests made: 20   Remaining: 80    X-RateLimit-Reset: 30
+Time: 13:00:59   Requests made: 100  Remaining: 0     X-RateLimit-Reset: 1
+Time: 13:01:00   Window rolls over   Remaining: 100   X-RateLimit-Reset: 60
 ```
+
+Because the window is the clock minute rather than a rolling hour, a client that exhausts its quota at 13:00:59 is unblocked one second later. Honour `retry_after` and the wait is always short.
 
 ## Handling Rate Limit Exceeded
 
@@ -61,11 +73,10 @@ When you exceed the rate limit, you'll receive a **429 Too Many Requests** respo
 ```http
 HTTP/1.1 429 Too Many Requests
 Content-Type: application/json
-X-RateLimit-Limit: 100
-X-RateLimit-Remaining: 0
-X-RateLimit-Reset: 1767967200
-Retry-After: 52
+Retry-After: 37
 ```
+
+A `429` from the storefront key carries `Retry-After` only; the `X-RateLimit-*` trio appears on successful responses.
 
 **Response Body:**
 
@@ -443,7 +454,7 @@ Response:
 HTTP/1.1 200 OK
 X-RateLimit-Limit: 100
 X-RateLimit-Remaining: 95
-X-RateLimit-Reset: 1767967200
+X-RateLimit-Reset: 37
 ```
 
 ### Python
@@ -488,7 +499,7 @@ async function makeRequest(url, apiKey) {
     const reset = response.headers['x-ratelimit-reset'];
 
     console.log(`Rate Limit: ${remaining}/${limit}`);
-    console.log(`Resets at: ${new Date(reset * 1000)}`);
+    console.log(`Window resets in ${reset}s`);
 
     return response.data;
   } catch (error) {
@@ -517,15 +528,15 @@ async function makeRequest(url, apiKey) {
 
 ### Rate Limit Not Resetting
 
-- Verify your server time is synchronized (use NTP)
-- Check if you're sending requests with different API keys
-- Verify the `X-RateLimit-Reset` timestamp (Unix format)
+- `X-RateLimit-Reset` is a **countdown in seconds**, not a timestamp — treating it as one makes the reset look far away
+- Check whether several applications share one key; they share one bucket
+- Confirm the application's trusted proxies are configured, or every client collapses into one per-IP bucket
 
 ### Getting 429 Errors Immediately
 
-- Check if your API key has a very low rate limit
-- Verify you're sending the correct `X-STOREFRONT-KEY` header
-- Wait until the reset time before retrying
+- Check whether the key carries a very low limit (`bagisto-api:key:manage status --key="…"`)
+- Confirm the `X-STOREFRONT-KEY` header is the one you think it is
+- Honour `retry_after` from the body rather than retrying straight away
 
 ## What's Next?
 

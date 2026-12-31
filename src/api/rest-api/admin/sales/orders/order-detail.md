@@ -57,7 +57,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# Order Detail
+# Get Order Detail
 
 Returns the complete order-view payload for a single order — the data behind
 the admin **Sales → Orders → View** screen.
@@ -85,7 +85,7 @@ returns the whole screen:
 - `invoices`, `shipments`, `refunds` — the order's documents.
 - `comments` — the order's comment thread, **newest first**, each with
   `comment`, `customerNotified`, `createdAt`. (Add a comment with
-  `POST /api/admin/orders/{id}/comments`.)
+  `POST /api/admin/orders/{order_id}/comments`.)
 
 Eager-loading everything for one order is bounded (~constant query count,
 measured ~20 ms), so no sub-resource round trips are needed.

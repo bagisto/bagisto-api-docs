@@ -5,9 +5,9 @@ examples:
     title: Mass Update Catalog Product Status
     description: GraphQL counterpart of POST /api/admin/catalog/products/mass-update-status. Fires catalog.product.update.{before,after} per ID.
     query: |
-      mutation MassUpdateStatus($input: createAdminCatalogProductMassUpdateStatusInput!) {
-        createAdminCatalogProductMassUpdateStatus(input: $input) {
-          adminCatalogProductMassUpdateStatus {
+      mutation MassUpdateStatus($input: massUpdateStatusAdminCatalogProductInput!) {
+        massUpdateStatusAdminCatalogProduct(input: $input) {
+          adminCatalogProduct {
             _id
             updated
             message
@@ -21,8 +21,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminCatalogProductMassUpdateStatus": {
-            "adminCatalogProductMassUpdateStatus": {
+          "massUpdateStatusAdminCatalogProduct": {
+            "adminCatalogProduct": {
               "_id": 1,
               "updated": [12, 18],
               "message": "Products status updated successfully."
@@ -32,7 +32,7 @@ examples:
       }
 ---
 
-# Catalog Products — Mass Update Status
+# Mass Update Catalog Product Status (GraphQL)
 
 Equivalent to [`POST /api/admin/catalog/products/mass-update-status`](/api/rest-api/admin/catalog/products/mass-update-status).
 
@@ -40,14 +40,14 @@ Equivalent to [`POST /api/admin/catalog/products/mass-update-status`](/api/rest-
 
 | Operation | Type |
 |-----------|------|
-| `createAdminCatalogProductMassUpdateStatus` | Mutation |
+| `massUpdateStatusAdminCatalogProduct` | Mutation |
 
 ## Input
 
 | Field | Type | Required | Notes |
 |-------|------|----------|-------|
-| `indices` | Iterable | Yes | Non-empty list of product ids. |
-| `value` | Int | Yes | `0` disabled, `1` enabled. No other value is accepted. |
+| `indices` | Iterable | Yes | Non-empty list of product ids. Declared nullable in the schema; the API rejects a missing or empty list. |
+| `value` | Int | Yes | `0` disabled, `1` enabled. No other value is accepted. Declared nullable in the schema. |
 
 ## Payload Fields
 

@@ -44,7 +44,7 @@ examples:
                   "createdAt": "2024-04-16T16:14:17+05:30",
                   "updatedAt": "2024-04-16T16:14:17+05:30",
                   "translation": {
-                    "id": "/api/shop/page_translations/1",
+                    "id": "/api/shop/page-translations/1",
                     "_id": 1,
                     "pageTitle": "About Us",
                     "urlKey": "about-us",
@@ -64,7 +64,7 @@ examples:
                   "createdAt": "2024-04-16T16:14:17+05:30",
                   "updatedAt": "2024-04-16T16:14:17+05:30",
                   "translation": {
-                    "id": "/api/shop/page_translations/2",
+                    "id": "/api/shop/page-translations/2",
                     "_id": 2,
                     "pageTitle": "Return Policy",
                     "urlKey": "return-policy",
@@ -84,7 +84,7 @@ examples:
                   "createdAt": "2024-04-16T16:14:17+05:30",
                   "updatedAt": "2024-04-16T16:14:17+05:30",
                   "translation": {
-                    "id": "/api/shop/page_translations/3",
+                    "id": "/api/shop/page-translations/3",
                     "_id": 3,
                     "pageTitle": "Refund Policy",
                     "urlKey": "refund-policy",
@@ -104,7 +104,7 @@ examples:
                   "createdAt": "2024-04-16T16:14:17+05:30",
                   "updatedAt": "2024-04-16T16:14:17+05:30",
                   "translation": {
-                    "id": "/api/shop/page_translations/4",
+                    "id": "/api/shop/page-translations/4",
                     "_id": 4,
                     "pageTitle": "Terms & Conditions",
                     "urlKey": "terms-conditions",
@@ -124,7 +124,7 @@ examples:
                   "createdAt": "2024-04-16T16:14:17+05:30",
                   "updatedAt": "2024-04-16T16:14:17+05:30",
                   "translation": {
-                    "id": "/api/shop/page_translations/5",
+                    "id": "/api/shop/page-translations/5",
                     "_id": 5,
                     "pageTitle": "Terms of use",
                     "urlKey": "terms-of-use",
@@ -144,7 +144,7 @@ examples:
                   "createdAt": "2024-04-16T16:14:17+05:30",
                   "updatedAt": "2024-04-16T16:14:17+05:30",
                   "translation": {
-                    "id": "/api/shop/page_translations/7",
+                    "id": "/api/shop/page-translations/7",
                     "_id": 7,
                     "pageTitle": "Customer Service",
                     "urlKey": "cutomer-service",
@@ -164,7 +164,7 @@ examples:
                   "createdAt": "2024-04-16T16:14:17+05:30",
                   "updatedAt": "2024-04-16T16:14:17+05:30",
                   "translation": {
-                    "id": "/api/shop/page_translations/9",
+                    "id": "/api/shop/page-translations/9",
                     "_id": 9,
                     "pageTitle": "Payment Policy",
                     "urlKey": "payment-policy",
@@ -184,7 +184,7 @@ examples:
                   "createdAt": "2024-04-16T16:14:17+05:30",
                   "updatedAt": "2024-04-16T16:14:17+05:30",
                   "translation": {
-                    "id": "/api/shop/page_translations/10",
+                    "id": "/api/shop/page-translations/10",
                     "_id": 10,
                     "pageTitle": "Shipping Policy",
                     "urlKey": "shipping-policy",
@@ -210,7 +210,7 @@ examples:
 
 ---
 
-# CMS Pages
+# List CMS Pages
 
 ## About
 
@@ -223,7 +223,7 @@ The `pages` query retrieves a collection of all CMS (Content Management System) 
 - Retrieve SEO metadata (meta title, description, keywords) for each page
 - Support multi-language storefronts with locale-aware translation data
 
-This query returns all pages with their active locale translation. Use the `page(id:)` query to fetch a single page by ID.
+This query returns all pages with their active locale translation. Use the `page` query to fetch a single page by its `id` or its `urlKey`.
 
 > **Note:** The `translation` field returns content for the locale specified in the request header. If a translation does not exist for the selected locale, the content will automatically fall back to the store's default language.
 
@@ -237,6 +237,8 @@ This query returns all pages with their active locale translation. Use the `page
 | `before` | `String` | ❌ No | Cursor for backward pagination. Use with `last`. |
 
 ## Possible Returns
+
+`pages` returns a `PageCursorConnection` — `edges` (a `PageEdge` per page, carrying `cursor` and a `Page` `node`), `pageInfo` (a `PagePageInfo`) and `totalCount`.
 
 ### Page Fields
 
@@ -290,7 +292,7 @@ List all CMS pages in an admin dashboard for quick access and management.
 
 ## Related Resources
 
-- [Get Single CMS Page](/api/graphql-api/shop/queries/get-page) - Query a single page by ID
+- [Get Single CMS Page](/api/graphql-api/shop/queries/get-page) - Query a single page by ID or URL key
 - [Sections](/api/graphql-api/shop/sections/list) - Query the storefront sections a channel draws
 - [Pagination Guide](/api/graphql-api/pagination) - Cursor pagination documentation
 - [Shop API Overview](/api/graphql-api/shop-api) - Overview of Shop API resources

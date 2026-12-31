@@ -6,7 +6,7 @@ outline: false
 
 The host discovers your endpoints from two things: a **directory** it scans for `#[ApiResource]` classes, and **tagged bindings** for the classes that serve them. Both go in your package's service provider.
 
-## Installing the module
+## Installing the Module
 
 A module that adds endpoints installs exactly like any other Bagisto package — **composer, with no manual step**. There is nothing extra to wire because the API package is already installed and running; your module only registers classes into it.
 
@@ -51,7 +51,7 @@ composer require webkul/product-question:@dev
 
 Listing the provider in `bootstrap/providers.php` is optional. Bagisto lists its first-party packages there, but auto-discovery is enough for a module.
 
-## Where the API code lives
+## Where the API Code Lives
 
 Your module sits beside the core packages, with the same layout every Bagisto package uses. Keep the API layer in its own `Api/` folder, split by surface — `Shop/` for storefront endpoints, `Admin/` for back-office ones:
 
@@ -80,7 +80,7 @@ packages/Webkul/ProductQuestion/
 
 This mirrors the API package itself, which keeps storefront resources in `src/Models/` and admin resources in `src/Admin/Models/`. A module with only storefront endpoints can drop the `Admin/` half and flatten `Shop/` away; the two-folder split earns its place as soon as both surfaces exist.
 
-### The `Admin` segment is not just tidiness
+### The `Admin` Segment is Not Just Tidiness
 
 The host compiles **two separate GraphQL schemas** — one for `/api/graphql`, one for `/api/admin/graphql` — and it decides which one a resource belongs to by looking for an **`\Admin\` segment in the resource's namespace**. Nothing else is consulted: not `routePrefix`, not the class name.
 
@@ -91,7 +91,7 @@ namespace Webkul\ProductQuestion\Api\Shop\Resources;    // → shop schema
 
 Put an admin resource in a namespace without that segment and its REST route still works, because REST routing follows `routePrefix` — but the GraphQL field is compiled into the **storefront** schema, where it is missing from `/api/admin/graphql` and exposed to anyone holding a storefront key. Keeping admin classes under an `Api\Admin\` namespace is what keeps the two schemas apart.
 
-### Both resource folders must be registered
+### Both Resource Folders Must Be Registered
 
 Only directories you list are scanned, so a module with both surfaces registers both:
 
@@ -109,9 +109,9 @@ config([
 
 Everything outside those folders is ordinary code the host resolves through the container.
 
-### Admin endpoints need an ACL key
+### Admin Endpoints Need an ACL Key
 
-An admin endpoint gated with `$this->authorizedAdmin('catalog.product_questions.view')` is checking a permission key against the token's scope and the owner's role. That key has to exist in the admin ACL config, or **no role can ever be granted it** — every `permission_type=custom` token is refused with a 403 that looks like a bug in your endpoint.
+An admin endpoint gated with `$this->authorizedAdmin('catalog.product_questions.view')` — or an `AbstractAdminCollectionProvider` returning that key from `readPermission()` — is checking it against the **role** of the admin the token belongs to. That key has to exist in the admin ACL config, or **no role can ever be granted it**, and every caller on a custom role is refused with a `403` that looks like a bug in your endpoint.
 
 Declare the keys in `src/Config/acl.php`:
 
@@ -137,9 +137,9 @@ and merge them in your service provider's `boot()`:
 config(['acl' => array_merge((array) config('acl', []), require __DIR__.'/../Config/acl.php')]);
 ```
 
-The keys then appear in **Settings → Roles**, where an admin can grant them. Use the key exactly as written when you call `authorizedAdmin()` — a typo is indistinguishable from a missing permission at runtime.
+The keys then appear in **Settings → Roles**, where an admin can grant them. Use the key exactly as written wherever you declare it — a typo is indistinguishable from a missing permission at runtime.
 
-## The registration method
+## The Registration Method
 
 Call this from your service provider's `register()`:
 
@@ -192,7 +192,7 @@ use ApiPlatform\State\ProcessorInterface;
 use ApiPlatform\State\ProviderInterface;
 ```
 
-## Three things that decide whether it works
+## Three Things that Decide Whether it Works
 
 **The `interface_exists` guard is not optional.** Your module may be installed on a store without the API package. Without the guard, `register()` fatals on a missing interface and takes the whole store down. With it, the module simply ships no endpoints.
 
@@ -200,7 +200,7 @@ use ApiPlatform\State\ProviderInterface;
 
 **Config, not a published file.** Merging into `api-platform.resources` at runtime means the host's own config files stay untouched, so a host upgrade never overwrites your registration and an integrator never has to edit a vendor file.
 
-## Rebuild the caches
+## Rebuild the Caches
 
 Resource discovery is cached. A newly added resource does not appear until you clear it:
 
@@ -210,7 +210,7 @@ php artisan bagisto-api-platform:optimize
 
 While iterating, clear instead of rebuild — `php artisan optimize:clear` — so each edit is picked up immediately, then run `optimize` once when you are done. Responses are slower with the caches cleared; that is expected and is not something to debug.
 
-## Verify the host sees you
+## Verify the Host Sees You
 
 ```bash
 # Both resource directories are registered
@@ -228,4 +228,4 @@ curl -s -X POST https://your-domain.com/api/graphql \
   -d '{"query":"{ __schema { queryType { fields { name } } } }"}' | grep -i productQuestion
 ```
 
-If a directory is listed but no routes appear, the resource class is the problem — check that `#[ApiResource]` is present and that the class sits directly in the scanned folder, not in a subfolder of it. If an admin field shows up in the shop schema above, its namespace is missing the `Admin` segment.
+If a directory is listed but no routes appear, the resource class is the problem — check that `#[ApiResource]` is present and that the class is reachable under a registered directory. Scanning **recurses**, so a subfolder is fine: core serves `src/Models/Filter/Attribute.php` from the registered `src/Models/`. If an admin field shows up in the shop schema above, its namespace is missing the `Admin` segment.

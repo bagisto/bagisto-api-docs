@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-product-cgp-update
-    title: Update a Customer-Group Price
+    title: Update a Customer-Group Price Row
     description: Partially updates a tier-price row. Pass only the fields you change.
     query: |
       mutation UpdateCGP($input: updateAdminCatalogProductCustomerGroupPriceInput!, $productId: Int!) {
@@ -47,7 +47,7 @@ examples:
       }
 ---
 
-# Product Customer-Group Prices — Update (GraphQL)
+# Update a Customer-Group Price Row (GraphQL)
 
 Updates an existing customer-group (tier) price row. This is a parent-scoped mutation — pass the product as the `productId` argument and the row IRI as `input.id`. Send only the fields you want to change. The new `qty` / `customerGroupId` combination must remain unique for the product. A `null` `customerGroupId` makes the price apply to every customer group.
 

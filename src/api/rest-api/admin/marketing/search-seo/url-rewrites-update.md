@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: update
-    title: Update URL Rewrite
+    title: Update a URL Rewrite
     description: Change the target path and redirect type. Update is a partial merge — send only the fields you change.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/marketing/url-rewrites/118" \
@@ -28,7 +28,7 @@ examples:
       }
 ---
 
-# Update URL Rewrite
+# Update a URL Rewrite
 
 Updates an existing URL rewrite — the **Edit** action on the admin **Marketing →
 Search & SEO → URL Rewrites** screen.

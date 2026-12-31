@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: detail
-    title: Campaign Detail
+    title: Get a Campaign
     description: Full payload for a single campaign, including the resolved template, event, channel, and customer-group names.
     query: |
       curl -X GET "https://your-domain.com/api/admin/marketing/campaigns/5" \
@@ -41,7 +41,7 @@ examples:
       }
 ---
 
-# Campaign Detail
+# Get a Campaign
 
 Returns a single campaign with its full field set — the data behind the admin
 **Marketing → Communications → Campaigns** view screen.

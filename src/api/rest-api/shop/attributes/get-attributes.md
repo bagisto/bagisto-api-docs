@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: list-attributes
-    title: List Attributes
+    title: List All Attributes
     description: Retrieve a paginated list of product attributes.
     request: |
       curl -X GET "http://localhost/api/shop/attributes?page=1&per_page=2" \
@@ -38,7 +38,7 @@ examples:
           "validations": "{ required: true }",
           "options": [],
           "translation": { "id": 1, "attributeId": 1, "locale": "en", "name": "SKU" },
-          "translations": [ "/api/shop/attribute_translations/1" ]
+          "translations": [ "/api/shop/attribute-translations/1" ]
         },
         {
           "id": 23,
@@ -70,7 +70,7 @@ examples:
             }
           ],
           "translation": { "id": 23, "attributeId": 23, "locale": "en", "name": "Color" },
-          "translations": [ "/api/shop/attribute_translations/23" ]
+          "translations": [ "/api/shop/attribute-translations/23" ]
         }
       ]
     commonErrors:
@@ -82,7 +82,7 @@ examples:
         solution: Activate the key or wait for the rate limit window to reset.
 
   - id: get-attribute
-    title: Get Single Attribute
+    title: Get a Single Attribute by ID
     description: Retrieve a single attribute by ID with its inline options array.
     request: |
       curl -X GET "http://localhost/api/shop/attributes/23" \
@@ -132,7 +132,7 @@ examples:
           }
         ],
         "translation": { "id": 23, "attributeId": 23, "locale": "en", "name": "Color" },
-        "translations": [ "/api/shop/attribute_translations/23" ]
+        "translations": [ "/api/shop/attribute-translations/23" ]
       }
     commonErrors:
       - error: 404 Not Found
@@ -144,7 +144,7 @@ examples:
 
 ---
 
-# Attributes
+# List Attributes and Get One by ID
 
 Attributes describe customer-facing or internal properties of a product (SKU, name, color, size, etc.). For `select` / `multiselect` types, every selectable value is inlined under `options[]` — fetch a single attribute and you have its full option set in one request.
 
@@ -235,5 +235,5 @@ For non-select types (`text`, `textarea`, `boolean`, `price`, `date`, …), `opt
 
 - [Attribute Options](/api/rest-api/shop/attributes/get-attribute-options) — the flat collection of every option row
 - [Attribute Translations](/api/rest-api/shop/attributes/get-attribute-translations) — localised attribute labels, keyed by locale
-- [Get Products](/api/rest-api/shop/products/get-products) — pass `?<attribute_code>=<option_id>` to filter
+- [List Products with Search, Filters, Sorting and Pagination](/api/rest-api/shop/products/get-products) — pass `?<attribute_code>=<option_id>` to filter
 - [Introduction → IRIs & HATEOAS](/api/rest-api/introduction#iris-hateoas) — how to dereference the path references in these payloads

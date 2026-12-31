@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Get Section
+    title: Get a Storefront Section by ID
     query: |
       curl -X GET "https://your-domain.com/api/shop/sections/3" \
         -H "X-STOREFRONT-KEY: <storefront-key>"
@@ -41,7 +41,7 @@ examples:
       }
 ---
 
-# Get Section
+# Get a Storefront Section by ID
 
 One published section of the current channel's active theme.
 
@@ -59,7 +59,7 @@ One published section of the current channel's active theme.
 
 ## Response fields
 
-Identical to [List sections](/api/rest-api/shop/sections/list).
+Identical to [List Storefront Sections](/api/rest-api/shop/sections/list).
 
 ## Best practices
 

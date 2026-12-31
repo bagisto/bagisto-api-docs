@@ -2,12 +2,12 @@
 outline: false
 examples:
   - id: admin-reorder
-    title: Reorder
+    title: Reorder an Order
     description: Build a fresh admin draft cart from a previous order's items. Returns the new cart ID.
     query: |
-      mutation createAdminReorder($input: createAdminReorderInput!) {
-        createAdminReorder(input: $input) {
-          adminReorder {
+      mutation reorderAdminOrder($input: reorderAdminOrderInput!) {
+        reorderAdminOrder(input: $input) {
+          adminOrder {
             _id
             success
             message
@@ -24,8 +24,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminReorder": {
-            "adminReorder": {
+          "reorderAdminOrder": {
+            "adminOrder": {
               "_id": 2392,
               "success": true,
               "message": "Reorder successful. A new draft cart has been created.",
@@ -36,7 +36,7 @@ examples:
       }
 ---
 
-# Reorder
+# Reorder an Order
 
 Build a fresh admin draft cart from a previous order's items — the same flow as
 the **Reorder** button on the admin order-view screen.
@@ -45,7 +45,7 @@ the **Reorder** button on the admin order-view screen.
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminReorder` | Mutation | Create a draft cart from a past order |
+| `reorderAdminOrder` | Mutation | Create a draft cart from a past order |
 
 ## Input
 
@@ -70,18 +70,18 @@ This is the same action as the admin Reorder button:
 ### Use `cartId` to continue the order flow
 
 The new draft cart's id is the **`cartId`** field (e.g. `314`) — use it for the
-follow-up Create-Order calls (`/api/admin/carts/{cartId}/items`, addresses,
+follow-up Create-Order calls (`/api/admin/carts/{id}/items`, addresses,
 shipping/payment, place-order). `_id` returns the source order's id.
 
 Do **not** select the `id` field on this payload: like other admin action
-results, `adminReorder` is a synthetic result with no resource route, so the
+results, `adminOrder` is a synthetic result with no resource route, so the
 `id` IRI cannot be generated and selecting it errors. Query
 `cartId` / `_id` / `success` / `message` instead.
 
 ## Errors
 
 The mutation enforces the same 3-check guard as the admin panel. Each failure
-returns the `errors[]` array (the `data.createAdminReorder` payload is `null`)
+returns the `errors[]` array (the `data.reorderAdminOrder` payload is `null`)
 with a distinct message per failure mode:
 
 | Condition | `errors[0].message` |
@@ -101,6 +101,6 @@ with a distinct message per failure mode:
       "extensions": { "category": "invalid_input" }
     }
   ],
-  "data": { "createAdminReorder": null }
+  "data": { "reorderAdminOrder": null }
 }
 ```

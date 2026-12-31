@@ -59,3 +59,5 @@ Only the store moves a request into `processing`, `declined`, or `approved`; tho
 | Raise a request | [`createGdprRequest`](/api/graphql-api/shop/gdpr-requests/mutations/create-gdpr-request) | Raise a new `delete` or `update` request. |
 | Revoke a request | [`revokeGdprRequest`](/api/graphql-api/shop/gdpr-requests/mutations/revoke-gdpr-request) | Withdraw a `pending` / `processing` request. |
 | Delete a request | [`deleteGdprRequest`](/api/graphql-api/shop/gdpr-requests/mutations/delete-gdpr-request) | Remove a request record. |
+| Export own data | [`gdprData`](/api/graphql-api/shop/gdpr-requests/queries/export-customer-data) | The customer's own personal data, as structured JSON. |
+| Download own data as PDF | [`gdprDataPdf`](/api/graphql-api/shop/gdpr-requests/queries/download-customer-data-pdf) | The same export rendered as a PDF the shopper can keep. |

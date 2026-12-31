@@ -200,7 +200,7 @@ examples:
 
 ---
 
-# Get Customer Orders
+# List the Customer's Orders
 
 ## About
 
@@ -239,41 +239,41 @@ X-STOREFRONT-KEY: <storefrontKey>
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `edges` | `[CustomerOrderEdge!]` | Array of order edges with cursor and node. |
+| `edges` | `[CustomerOrderEdge]` | Array of order edges with cursor and node. |
 | `edges.cursor` | `String!` | Cursor for this edge, used in pagination. |
-| `edges.node` | `CustomerOrder!` | The customer order object. |
+| `edges.node` | `CustomerOrder` | The customer order object. |
 | `edges.node._id` | `Int!` | Numeric order ID. |
 | `edges.node.incrementId` | `String!` | Human-readable order number. |
-| `edges.node.status` | `String!` | Order status: `pending`, `processing`, `completed`, `canceled`, `closed`, `fraud`. |
-| `edges.node.channelName` | `String!` | Channel the order was placed on. |
-| `edges.node.isGuest` | `Int` | Whether the order was placed as guest. |
-| `edges.node.customerEmail` | `String!` | Customer email address. |
-| `edges.node.customerFirstName` | `String!` | Customer first name. |
-| `edges.node.customerLastName` | `String!` | Customer last name. |
+| `edges.node.status` | `String` | Order status: `pending`, `processing`, `completed`, `canceled`, `closed`, `fraud`. |
+| `edges.node.channelName` | `String` | Channel the order was placed on. |
+| `edges.node.isGuest` | `Boolean` | Whether the order was placed as guest. |
+| `edges.node.customerEmail` | `String` | Customer email address. |
+| `edges.node.customerFirstName` | `String` | Customer first name. |
+| `edges.node.customerLastName` | `String` | Customer last name. |
 | `edges.node.shippingMethod` | `String` | Shipping method code. |
 | `edges.node.shippingTitle` | `String` | Shipping method display name. |
 | `edges.node.couponCode` | `String` | Applied coupon code. |
-| `edges.node.isGift` | `Int` | Whether the order is a gift. |
-| `edges.node.totalItemCount` | `Int!` | Number of distinct items. |
-| `edges.node.totalQtyOrdered` | `Int!` | Total quantity ordered. |
-| `edges.node.grandTotal` | `Float!` | Grand total. |
-| `edges.node.baseGrandTotal` | `Float!` | Base grand total. |
+| `edges.node.isGift` | `Boolean!` | Whether the order is a gift. |
+| `edges.node.totalItemCount` | `Int` | Number of distinct items. |
+| `edges.node.totalQtyOrdered` | `Int` | Total quantity ordered. |
+| `edges.node.grandTotal` | `Float` | Grand total. |
+| `edges.node.baseGrandTotal` | `Float` | Base grand total. |
 | `edges.node.grandTotalInvoiced` | `Float` | Grand total invoiced. |
 | `edges.node.grandTotalRefunded` | `Float` | Grand total refunded. |
-| `edges.node.subTotal` | `Float!` | Sub total. |
-| `edges.node.baseSubTotal` | `Float!` | Base sub total. |
+| `edges.node.subTotal` | `Float` | Sub total. |
+| `edges.node.baseSubTotal` | `Float` | Base sub total. |
 | `edges.node.taxAmount` | `Float` | Tax amount. |
 | `edges.node.baseTaxAmount` | `Float` | Base tax amount. |
 | `edges.node.discountAmount` | `Float` | Discount amount. |
 | `edges.node.baseDiscountAmount` | `Float` | Base discount amount. |
 | `edges.node.shippingAmount` | `Float` | Shipping amount. |
 | `edges.node.baseShippingAmount` | `Float` | Base shipping amount. |
-| `edges.node.baseCurrencyCode` | `String!` | Base currency code. |
+| `edges.node.baseCurrencyCode` | `String` | Base currency code. |
 | `edges.node.channelCurrencyCode` | `String` | Channel currency code. |
-| `edges.node.orderCurrencyCode` | `String!` | Order currency code. |
-| `edges.node.createdAt` | `DateTime!` | Order creation timestamp. |
-| `edges.node.updatedAt` | `DateTime!` | Order last update timestamp. |
-| `pageInfo` | `PageInfo!` | Pagination metadata. |
+| `edges.node.orderCurrencyCode` | `String` | Order currency code. |
+| `edges.node.createdAt` | `String` | Order creation timestamp. |
+| `edges.node.updatedAt` | `String` | Order last update timestamp. |
+| `pageInfo` | `CustomerOrderPageInfo!` | Pagination metadata. |
 | `pageInfo.hasNextPage` | `Boolean!` | Whether more pages exist forward. |
 | `pageInfo.hasPreviousPage` | `Boolean!` | Whether more pages exist backward. |
 | `pageInfo.startCursor` | `String` | Cursor for first item in page. |

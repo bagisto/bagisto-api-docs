@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 ---
 
-# Product Review
+# Product Reviews
 
 The Product Review menu covers the ratings and reviews shoppers leave on products. Anyone can read the reviews on a product; a logged-in customer can write a new review and edit or delete their own.
 
@@ -13,15 +13,15 @@ Reading is public — a storefront key is enough for both the per-product listin
 
 Two store settings gate submission: customer reviews can be switched off entirely, and guest reviews separately. Both are enforced on the API, so a form should not be shown when the store has reviews disabled.
 
-New reviews are stored as `pending` and are excluded from the default product listing until an admin approves them. A single review fetched by ID is returned whatever its status.
+New reviews are stored as `pending` and are excluded from the default product listing until an admin approves them. Reading a single review by ID serves approved reviews only, so a fresh submission answers `404` there until it is approved.
 
 ## Review Lifecycle
 
 | Status | Meaning | Where it shows |
 |--------|---------|----------------|
-| `pending` | Just submitted, awaiting moderation | Absent from the default product listing; readable by id, or with `?status=pending` |
-| `approved` | Published by an admin | The default listing |
-| `disapproved` | Reviewed and rejected | Only with `?status=disapproved` |
+| `pending` | Just submitted, awaiting moderation | Absent from the default product listing; fetch it with `?status=pending`, or from [Customer Reviews](/api/rest-api/shop/customer-reviews/get-customer-reviews) |
+| `approved` | Published by an admin | The default listing, and the only status a single review by ID is served under |
+| `disapproved` | Reviewed and rejected | Nowhere on the storefront — `status` takes `approved` or `pending` only |
 
 The status is `disapproved`, not "rejected". Editing an approved review does **not** send it back for moderation — the text changes and the review stays live.
 
@@ -33,9 +33,9 @@ There is no aggregate endpoint — no average rating, no per-star counts. A rati
 
 ## Writing a Review
 
-The write routes do not sit under the product: creating is `POST /api/shop/reviews` with `productId` **in the body**, and editing and deleting address `/api/shop/reviews/{id}`. Updating is `PATCH` with `Content-Type: application/merge-patch+json` — plain `application/json` is refused with `415`, and `PUT` is not routed at all.
+The write routes do not sit under the product: creating is `POST /api/shop/reviews` with `product_id` **in the body**, and editing and deleting address `/api/shop/reviews/{id}`. Updating is `PATCH` with `Content-Type: application/merge-patch+json` — plain `application/json` is refused with `415`, and `PUT` is not routed at all.
 
-`title`, `comment`, `rating` (1–5) and `productId` are required on create; `name` is optional but is **not** filled in from the customer's profile, so a review submitted without it displays with an empty author.
+`product_id`, `title`, `comment`, `rating` (1–5) and `name` are all required on create. `name` is **not** filled in from the customer's profile, so the form has to ask the shopper for it.
 
 Nothing prevents the same customer reviewing the same product twice — enforce a one-review rule client-side if the store wants one.
 
@@ -51,12 +51,13 @@ A shopper's review history is a separate menu — [Customer Reviews](/api/rest-a
 
 | Operation | Method & Path | Description |
 |-----------|---------------|-------------|
-| [Get Product Reviews](/api/rest-api/shop/product-reviews/get-product-reviews) | `GET /api/shop/products/{id}/reviews` | List a product's reviews. Approved only unless `?status=` says otherwise. |
-| [Get Product Review](/api/rest-api/shop/product-reviews/get-product-review) | `GET /api/shop/reviews/{id}` | A single review by ID, any status. |
-| [Create Product Review](/api/rest-api/shop/product-reviews/create-product-review) | `POST /api/shop/reviews` | Submit a review. The product goes in the body, not the path. |
-| [Update Product Review](/api/rest-api/shop/product-reviews/update-product-review) | `PATCH /api/shop/reviews/{id}` | Edit the customer's own review. Requires `application/merge-patch+json`. |
-| [Delete Product Review](/api/rest-api/shop/product-reviews/delete-product-review) | `DELETE /api/shop/reviews/{id}` | Remove the customer's own review. |
+| [List Reviews for a Product](/api/rest-api/shop/product-reviews/get-product-reviews) | `GET /api/shop/products/{product_id}/reviews` | List a product's reviews. Approved only unless `?status=` says otherwise. |
+| [Get a Single Product Review by ID](/api/rest-api/shop/product-reviews/get-product-review) | `GET /api/shop/reviews/{id}` | A single approved review by ID. |
+| [Create a Product Review](/api/rest-api/shop/product-reviews/create-product-review) | `POST /api/shop/reviews` | Submit a review. The product goes in the body, not the path. |
+| [Update an Existing Product Review](/api/rest-api/shop/product-reviews/update-product-review) | `PATCH /api/shop/reviews/{id}` | Edit the customer's own review. Requires `application/merge-patch+json`. |
+| [Delete a Product Review](/api/rest-api/shop/product-reviews/delete-product-review) | `DELETE /api/shop/reviews/{id}` | Remove the customer's own review. |
+| [Translate an Approved Product Review](/api/rest-api/shop/product-reviews/translate-product-review) | `GET /api/shop/products/{product_id}/reviews/{review_id}/translation` | An approved review's comment in the current store locale. Needs Magic AI. |
 
-There is also `GET /api/shop/reviews`, a flat listing across all products, subject to the same approved-only default.
+There is also `GET /api/shop/reviews`, a flat listing across all products, subject to the same approved-only default and taking `product_id` as a filter. `GET /api/shop/products/{product_id}/reviews/{review_id}/translation` returns an approved review's comment in the current store locale, and needs Magic AI and storefront review translation switched on.
 
 Read endpoints need only the storefront key; create, update and delete require a customer Bearer token — see [Authentication](/api/rest-api/authentication).

@@ -46,11 +46,11 @@ examples:
           ],
           "defaultLocale": "/api/shop/locales/1",
           "baseCurrency": "/api/shop/currencies/1",
-          "translation": "/api/shop/channel_translations/1",
+          "translation": "/api/shop/channel-translations/1",
           "translations": [
-            "/api/shop/channel_translations/1",
-            "/api/shop/channel_translations/5",
-            "/api/shop/channel_translations/2"
+            "/api/shop/channel-translations/1",
+            "/api/shop/channel-translations/5",
+            "/api/shop/channel-translations/2"
           ]
         }
       ]
@@ -63,7 +63,7 @@ examples:
         solution: Activate the key or wait for the rate limit window to reset.
 
   - id: get-channel
-    title: Get Single Channel
+    title: Get a Channel by ID
     description: Retrieve a single channel by ID.
     request: |
       curl -X GET "http://localhost/api/shop/channels/1" \
@@ -102,13 +102,13 @@ examples:
         ],
         "defaultLocale": "/api/shop/locales/1",
         "baseCurrency": "/api/shop/currencies/1",
-        "translation": "/api/shop/channel_translations/1",
+        "translation": "/api/shop/channel-translations/1",
         "translations": [
-          "/api/shop/channel_translations/1",
-          "/api/shop/channel_translations/5",
-          "/api/shop/channel_translations/2",
-          "/api/shop/channel_translations/3",
-          "/api/shop/channel_translations/4"
+          "/api/shop/channel-translations/1",
+          "/api/shop/channel-translations/5",
+          "/api/shop/channel-translations/2",
+          "/api/shop/channel-translations/3",
+          "/api/shop/channel-translations/4"
         ]
       }
     commonErrors:
@@ -121,7 +121,7 @@ examples:
 
 ---
 
-# Channels
+# List Channels and Get One by ID
 
 A **channel** represents an individual storefront — its hostname, theme, allowed locales and currencies, default locale, base currency, and SEO defaults. Most stores have one channel; multi-channel installations expose every channel through the same endpoints.
 

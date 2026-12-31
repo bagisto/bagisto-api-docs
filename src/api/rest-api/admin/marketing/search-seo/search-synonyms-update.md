@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: update
-    title: Update Search Synonym
+    title: Update a Search Synonym
     description: Update a synonym group's terms. Update is a partial merge — send only the fields you change.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/marketing/search-synonyms/19" \
@@ -24,7 +24,7 @@ examples:
       }
 ---
 
-# Update Search Synonym
+# Update a Search Synonym
 
 Updates an existing search-synonym group — the **Edit Synonym** action on the
 admin **Marketing → Search & SEO → Search Synonyms** screen.

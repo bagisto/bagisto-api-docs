@@ -10,7 +10,7 @@ examples:
         $channel: String
         $locale: String
       ) {
-        valuesAdminConfigurationValues(
+        adminConfigurationValues(
           slug: $slug
           channel: $channel
           locale: $locale
@@ -30,7 +30,7 @@ examples:
     response: |
       {
         "data": {
-          "valuesAdminConfigurationValues": {
+          "adminConfigurationValues": {
             "slug": "sales.order_settings",
             "channel": "default",
             "locale": "en",
@@ -59,7 +59,7 @@ examples:
         $channel: String
         $locale: String
       ) {
-        valuesAdminConfigurationValues(
+        adminConfigurationValues(
           slug: $slug
           channel: $channel
           locale: $locale
@@ -79,7 +79,7 @@ examples:
     response: |
       {
         "data": {
-          "valuesAdminConfigurationValues": {
+          "adminConfigurationValues": {
             "slug": "sales.order_settings.reorder",
             "channel": "default",
             "locale": "en",
@@ -92,9 +92,9 @@ examples:
       }
 ---
 
-# Configuration Values (GraphQL)
+# Get the Configuration Values of a Slug (GraphQL)
 
-Query field: **`valuesAdminConfigurationValues`**.
+Query field: **`adminConfigurationValues`**.
 
 Returns the flat `code → value` map of effective values for every field under
 the given `slug`. A field with no saved value falls back to the schema `default`

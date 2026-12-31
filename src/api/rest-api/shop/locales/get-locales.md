@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: get-locales
-    title: Get All Locales
+    title: List Store Locales
     description: Retrieve all available language locales in the store.
     request: |
       GET /api/shop/locales?page=1
@@ -29,7 +29,7 @@ examples:
 
 ---
 
-# Get All Locales
+# List Store Locales
 
 Retrieve all available language locales supported by your store.
 
@@ -44,7 +44,7 @@ GET /api/shop/locales
 | Parameter | Type | Required | Description | Example |
 |-----------|------|----------|-------------|---------|
 | `page` | integer | No | Pagination page number | `1` |
-| `per_page` | integer | No | Items per page (max: 100) | `10` |
+| `per_page` | integer | No | Items per page (default 10, max 50) | `10` |
 
 ## Request Headers
 
@@ -95,7 +95,7 @@ fetch('https://your-domain.com/api/shop/locales?page=1', {
 | `Content-Type` | `application/json; charset=utf-8` |
 | `X-RateLimit-Limit` | Maximum requests allowed per minute (e.g., `100`) |
 | `X-RateLimit-Remaining` | Remaining requests in current window (e.g., `95`) |
-| `X-RateLimit-Reset` | Unix timestamp when limit resets |
+| `X-RateLimit-Reset` | Seconds remaining until the window resets |
 | `X-Built-With` | `Bagisto` |
 | `X-Total-Count` | Total locales available |
 | `X-Page` | Current page |
@@ -166,4 +166,4 @@ Common ISO 639-1 codes:
 
 ## Related Resources
 
-- [Get Single Locale](/api/rest-api/shop/locales/get-single-locale) — one locale's full detail by id
+- [Get a Locale by ID](/api/rest-api/shop/locales/get-single-locale) — one locale's full detail by id

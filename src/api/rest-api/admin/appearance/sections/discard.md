@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Discard
+    title: Discard Staged Section Edits
     query: |
       curl -X POST "https://your-domain.com/api/admin/appearance/themes/default/sections/discard?channel=1" \
         -H "Authorization: Bearer <token>" \
@@ -18,7 +18,7 @@ examples:
       }
 ---
 
-# Discard
+# Discard Staged Section Edits
 
 Throws away every staged edit of a theme and channel. The published content, statuses and order are left exactly as they are, so the storefront does not change.
 

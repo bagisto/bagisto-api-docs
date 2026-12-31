@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: detail
-    title: Cart Rule Detail
+    title: Get a Cart Rule
     description: Full payload for a single cart rule, including conditions, channels, and customer groups.
     query: |
       query AdminMarketingCartRule($id: ID!) {
@@ -78,7 +78,7 @@ examples:
       }
 ---
 
-# Cart Rule Detail
+# Get a Cart Rule
 
 Returns a single cart rule with its full field set — the data behind the admin
 **Marketing → Promotions → Cart Rules** view screen.

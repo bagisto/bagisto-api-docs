@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Get RMA custom field
+    title: Get an RMA Custom Field
     query: |
       curl -X GET "https://your-domain.com/api/admin/rma/custom-fields/4" -H "Authorization: Bearer <token>"
     response: |
@@ -34,7 +34,7 @@ examples:
       }
 ---
 
-# Get RMA custom field
+# Get an RMA Custom Field
 
 Returns a single RMA custom field by its numeric id.
 

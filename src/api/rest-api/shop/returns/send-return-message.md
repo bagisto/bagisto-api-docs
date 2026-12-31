@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: send-return-message
-    title: Send a Return Message
+    title: Send a Message on a Return Request
     description: Add a customer message to the conversation thread of a return (RMA) request.
     request: |
       POST /api/shop/return-messages
@@ -57,13 +57,13 @@ examples:
         "message": "Photo of the damaged zipper attached.",
         "isAdmin": false,
         "attachment": "zipper.png",
-        "attachmentUrl": "https://example.com/storage/rma-conversation/90/uWMoDLnDasmYZHnefiimBsBlydHKhP28zPHZxZbl.png",
+        "attachmentUrl": "https://example.com/api/shop/return-messages/90/attachment",
         "createdAt": "2026-07-20T11:18:00.000000Z"
       }
     commonErrors:
-      - error: 415 Unsupported Media Type
-        cause: The body was sent as multipart/form-data against a deployment that predates attachment support
-        solution: Upgrade to a package version that accepts multipart on this endpoint, or send the message as JSON without a file
+      - error: 400 Bad Request
+        cause: return_id or message is missing from the multipart body
+        solution: Send return_id and message as ordinary form fields alongside the file
       - error: 403 Forbidden
         cause: Missing or invalid customer Bearer token
         solution: Log in and provide a valid customer authentication token
@@ -72,7 +72,7 @@ examples:
         solution: Only return IDs belonging to the logged-in customer can be messaged
 ---
 
-# Send a Return Message
+# Send a Message on a Return Request
 
 Add a customer message to the conversation thread of a return (RMA) request. The return must belong to the authenticated customer. The created message comes back flagged `isAdmin: false`.
 
@@ -124,8 +124,8 @@ curl -X POST https://your-store.com/api/shop/return-messages \
 ```
 
 - **One file per message.** To send several, post several messages; each keeps its own attachment.
-- **The stored file is renamed.** The server stores it under `rma-conversation/{messageId}/` with a generated name, and the extension is derived from the file's detected type. `attachment` in the response keeps the name the customer uploaded, so show that in the conversation and link to `attachmentUrl`.
-- **Any file type the store accepts is allowed here.** Unlike the evidence images on [Create Return](/api/rest-api/shop/returns/create-return), a conversation attachment is not restricted to the configured image types.
+- **The file is stored privately.** It is kept on the private disk and reached only through `attachmentUrl`, which is `GET /api/shop/return-messages/{id}/attachment` and needs the customer token. `attachment` in the response keeps the name the customer uploaded, so show that in the conversation and link to `attachmentUrl`.
+- **Any file type the store accepts is allowed here.** Unlike the evidence images on [Raise a Return Request](/api/rest-api/shop/returns/create-return), a conversation attachment is not restricted to the configured image types.
 - **JSON stays valid.** Omit the file and send `application/json` exactly as in the first example; `attachment` and `attachmentUrl` then come back `null`.
 
 ## Response Fields (201 Created)
@@ -137,7 +137,7 @@ curl -X POST https://your-store.com/api/shop/return-messages \
 | `message` | string | The message text. |
 | `isAdmin` | boolean | `false` — the message was sent by the customer. |
 | `attachment` | string | File name as the customer uploaded it, or `null` when the message has no attachment. |
-| `attachmentUrl` | string | Public URL of the stored file, or `null`. |
+| `attachmentUrl` | string | URL of the stored file — `GET /api/shop/return-messages/{id}/attachment`, which needs the customer token — or `null`. |
 | `createdAt` | string | ISO 8601 message timestamp. |
 
 ## Status Codes
@@ -149,9 +149,10 @@ curl -X POST https://your-store.com/api/shop/return-messages \
 | `401 Unauthorized` | Missing or invalid storefront key. |
 | `403 Forbidden` | Missing or invalid customer Bearer token. |
 | `404 Not Found` | The return does not exist or is not the customer's. |
+| `422 Unprocessable Entity` | Validation failed on `return_id` or `message`. |
 
 ## Related Resources
 
-- [List Return Messages](/api/rest-api/shop/returns/list-return-messages) — the conversation thread on a return
-- [View Return](/api/rest-api/shop/returns/view-return) — one return with its status flags
-- [Returns Overview](/api/rest-api/shop/returns/) — the returns menu overview, including the settings that gate it
+- [List the Conversation Messages of a Return Request](/api/rest-api/shop/returns/list-return-messages)
+- [Get One of the Customer's Return Requests](/api/rest-api/shop/returns/view-return) — one return with its status flags
+- [Returns (RMA)](/api/rest-api/shop/returns/) — the menu overview, including the settings that gate it

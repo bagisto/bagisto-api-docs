@@ -281,7 +281,7 @@ examples:
       ]
 
   - id: rest-products-view
-    title: View Details (table form)
+    title: Get the Products Report Details
     description: The expanded, row-by-row table behind a panel's "View Details" link. `statistics` is `{ columns, records }` and honors the same `type` values (except `top-search-terms`, which has no table form).
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/products/view?type=top-selling-products-by-revenue&start=2026-05-10&end=2026-06-09&channel=default" \
@@ -325,7 +325,7 @@ examples:
       ]
 
   - id: rest-products-export
-    title: Export (CSV)
+    title: Export the Products Report as CSV
     description: Streams the View Details table as a text/csv attachment (the "Export" button). Send Accept text/csv. Only format=csv is accepted; any other value returns 422.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/products/export?type=top-selling-products-by-revenue&format=csv&start=2026-05-10&end=2026-06-09&channel=default" \
@@ -338,7 +338,7 @@ examples:
       1184,"Wireless Noise-Cancelling Headphones","$199.00","$12,840.00"
 
   - id: rest-products-export-xlsx
-    title: Export (XLSX)
+    title: Export the Products Report as XLSX
     description: Streams the View Details table as a text/csv attachment (the "Export" button). Send Accept text/csv. Only format=xlsx is accepted; any other value returns 422.
     query: |
       curl -X GET "https://your-domain.com/api/admin/reporting/products/export?type=top-selling-products-by-revenue&format=xlsx&start=2026-05-10&end=2026-06-09&channel=default" \
@@ -445,7 +445,7 @@ Figures with a `previous` / `current` / `progress` shape are period comparisons:
 
 `statistics` is an **array** of the most-used storefront searches — same row shape as `last-search-terms` (`id`, `term`, `results`, `uses`, `channel_id`, `locale`), ranked by `uses`. **This report has no View Details (table) form** — it is stats-only.
 
-## View Details (table form)
+## Get the Products Report Details
 
 `GET /api/admin/reporting/products/view` returns the same reports in a detailed table form — the full list behind a panel's **View Details** link. It honors the **same `type` values** as the stats endpoint (with the exception of `top-search-terms`, which has no table form). Here `statistics` is always an object with two keys:
 
@@ -454,7 +454,7 @@ Figures with a `previous` / `current` / `progress` shape are period comparisons:
 
 This is the expanded, row-by-row view; the summary stats endpoint returns the rolled-up headline figures instead.
 
-## Export (CSV)
+## Export the Products Report
 
 `GET /api/admin/reporting/products/export` streams the same detailed table as a csv, xls or xlsx attachment (the **Export** button). The header row is built from the column labels, followed by one line per record. Send the `Accept` header matching the requested format and save the response to a file.
 
@@ -473,4 +473,4 @@ Both **View Details** and **Export** require only authentication; reporting has 
 ## See also
 
 - [Reporting — Products (GraphQL)](/api/graphql-api/admin/reporting/products) — same data over the `statsAdminReportingProducts` query.
-- [Dashboard Statistics](/api/rest-api/admin/dashboard/stats) — the at-a-glance dashboard figures.
+- [Get the Dashboard Statistics](/api/rest-api/admin/dashboard/stats) — the at-a-glance dashboard figures.

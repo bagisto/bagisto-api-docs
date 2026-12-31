@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-settings-currency-create
-    title: Create Currency
+    title: Create a New Currency
     query: |
       curl -X POST "https://your-domain.com/api/admin/settings/currencies" \
         -H "Authorization: Bearer <token>" \
@@ -13,7 +13,7 @@ examples:
       { "id": 2, "code": "EUR", "name": "Euro", "symbol": "€" }
 ---
 
-# Create Currency
+# Create a New Currency
 
 | Endpoint | Method |
 |----------|--------|

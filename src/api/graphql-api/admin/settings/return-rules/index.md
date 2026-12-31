@@ -15,8 +15,8 @@ The **Return Rules** menu is part of the store's **RMA (Returns) settings**. Ret
 | [Create]( ./mutations/create ) | `createAdminRmaRule` mutation |
 | [Update]( ./mutations/update ) | `updateAdminRmaRule` mutation |
 | [Delete]( ./mutations/delete ) | `deleteAdminRmaRule` mutation |
-| [Mass delete]( ./mutations/mass-delete ) | `createAdminRmaRuleMassDelete` mutation |
-| [Mass update status]( ./mutations/mass-update-status ) | `createAdminRmaRuleMassUpdateStatus` mutation |
+| [Mass delete]( ./mutations/mass-delete ) | `massDeleteAdminRmaRule` mutation |
+| [Mass update status]( ./mutations/mass-update-status ) | `massUpdateStatusAdminRmaRule` mutation |
 
 List queries are cursor-paginated Relay connections.
 

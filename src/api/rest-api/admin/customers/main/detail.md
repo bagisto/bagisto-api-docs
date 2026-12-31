@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-detail
-    title: Customer Detail
+    title: Get a Customer
     description: Returns the full customer record with the group as a nested object plus the detail-only counters (`totalAddresses`, `totalOrders`, `totalAmountSpent`).
     query: |
       curl -X GET "https://your-domain.com/api/admin/customers/14" \
@@ -36,7 +36,7 @@ examples:
       }
 ---
 
-# Customer Detail
+# Get a Customer
 
 Returns one customer with the group as a nested `group` object and the detail-only counters (`totalAddresses`, `totalOrders`, `totalAmountSpent`).
 

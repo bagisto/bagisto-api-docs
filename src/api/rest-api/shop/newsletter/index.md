@@ -5,7 +5,7 @@ apiType: rest
 
 # Newsletter
 
-The Newsletter menu lets a shopper opt in to the store's marketing emails. It is a single endpoint, and it is **public** — a footer signup form works for visitors who are not logged in.
+The Newsletter menu lets a shopper opt in to the store's marketing emails. Subscribing is **public** — a footer signup form works for visitors who are not logged in — and opting out needs only the token from the store's own emails.
 
 ## Who Can Subscribe
 
@@ -13,7 +13,7 @@ A customer Bearer token is optional. Sent, the subscription row is linked to tha
 
 ## One Address, One Subscription
 
-The email must be unique across the whole subscribers list — not per channel. An address already subscribed is rejected with `400` and the message `The customer email has already been taken.`, which in practice means "already subscribed" rather than a fault. There is no re-subscribe call and no unsubscribe endpoint on the storefront API; a shopper who opts out does so through the link in the emails themselves.
+The email must be unique across the whole subscribers list — not per channel. An address already subscribed is rejected with `400` and the message `The customer email has already been taken.`, which in practice means "already subscribed" rather than a fault. There is no re-subscribe call. Opting out goes through `POST /api/shop/newsletters/unsubscribe`, which takes the opaque `token` from the link in the store's emails and answers the same way whether or not a subscription matched.
 
 ## What Success Means
 
@@ -27,6 +27,7 @@ Because the endpoint takes only the storefront key, an unprotected public form i
 
 | Operation | Method & Path | Description |
 |-----------|---------------|-------------|
-| [Subscribe to Newsletter](/api/rest-api/shop/newsletter/subscribe) | `POST /api/shop/newsletters` | Subscribe the customer to the newsletter. |
+| [Subscribe the Authenticated Customer to the Newsletter](/api/rest-api/shop/newsletter/subscribe) | `POST /api/shop/newsletters` | Subscribe the customer to the newsletter. |
+| [Unsubscribe Using a Newsletter Token](/api/rest-api/shop/newsletter/unsubscribe) | `POST /api/shop/newsletters/unsubscribe` | Opt out with the token from the link in the store's emails. |
 
 The Newsletter endpoint is public — it needs the storefront key only. A customer Bearer token is optional and simply links the subscription to that account. See [Authentication](/api/rest-api/authentication).

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-cms-pages-create
-    title: Create a CMS Page
+    title: Create a New CMS Page
     description: Mirrors Bagisto admin CMS → Pages → Create. Top-level translated fields (page_title, html_content, etc.) are broadcast to every locale by the PageRepository.
     query: |
       curl -X POST "https://your-domain.com/api/admin/cms/pages" \
@@ -51,7 +51,7 @@ examples:
         solution: Send url_key + page_title + html_content + non-empty channels
 ---
 
-# CMS Page — Create
+# Create a New CMS Page
 
 Creates a new CMS page.
 

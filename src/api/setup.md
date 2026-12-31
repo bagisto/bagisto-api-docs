@@ -1,194 +1,195 @@
-# Setup & Configuration
+# Setup and Configuration
 
-Get the Bagisto API up and running in just a few minutes. Choose the installation method that works best for your setup.
+Install the Bagisto API package on an existing Bagisto store and confirm it answers. This page covers the install, what the installer changes in your application, and the handful of things to set afterwards. If the API is already running and you want to make your first call, go to [Authentication](./authentication).
 
-## Prerequisites
+This is **API v3.0.0**, which targets **Bagisto v2.5.0**. It supports that core version only — an older store has to be upgraded first.
 
-Before installing, ensure you have:
+## Requirements
 
-- **Bagisto v2.4.x** ([Bagisto Installation Guide](https://devdocs.bagisto.com/getting-started/installation))
-- **PHP 8.3+**
-- **Composer 2.0+**
+| | |
+|---|---|
+| **Bagisto** | **v2.5.0** ([Bagisto installation guide](https://devdocs.bagisto.com/getting-started/installation)) |
+| **PHP** | **8.4** or newer |
+| **Composer** | 2.0 or newer |
 
-## Installation Methods
+Everything else the API needs — API Platform and the Symfony components it runs on — is declared by the package, so Composer resolves it for you. There is no separate API Platform install step.
 
-### Method 1: Quick Start (Composer Installation – Recommended)
+## Install
 
-The fastest way to get started:
+Two commands, from the root of the store:
 
 ```bash
-# 1. Install the Bagisto API package
 composer require bagisto/bagisto-api
 
-# 2. Run the installer
-php artisan bagisto-api-platform:install
-
-```
-Your APIs are now ready! Access them at:
-
-- **API Documentation**: 
-`https://your-domain.com/api`
-<br>
- (e.g., [https://api-demo.bagisto.com/api](https://api-demo.bagisto.com/api))
- 
-### Method 2: Manual Installation
-
-Use this method if you need more control over the setup.
-
-#### Step 1: Download and Extract
-
-1. Download the BagistoApi package from [GitHub](https://github.com/bagisto/bagisto-api)
-2. Extract it to: `packages/Webkul/BagistoApi/`
-
-#### Step 2: Register Service Provider
-
-Edit `bootstrap/providers.php`:
-
-```php
-<?php
-
-// ...existing imports...
-use Webkul\BagistoApi\Providers\BagistoApiServiceProvider;
-// ...rest of imports...
-
-return [
-    // ...existing providers...
-    BagistoApiServiceProvider::class,
-    // ...rest of providers...
-];
-```
-
-#### Step 3: Update Autoloading
-
-Edit `composer.json` and update the `autoload` section:
-
-```json
-{
-  "autoload": {
-    "psr-4": {
-      "Webkul\\BagistoApi\\": "packages/Webkul/BagistoApi/src"
-    }
-  }
-}
-```
-
-#### Step 4: Install Dependencies
-
-Install the API Platform packages.
-
-On **Bagisto 2.4.x**, the Laravel bridge and the GraphQL package bring in every other API Platform component at a matching version, so only these two are needed, together with the Symfony components they run on:
-
-```bash
-composer require -W \
-  api-platform/laravel:~4.3.8 \
-  api-platform/graphql:~4.3.8 \
-  "symfony/property-access:^7.0" \
-  "symfony/property-info:^7.1" \
-  "symfony/serializer:^7.4.9" \
-  "symfony/type-info:^7.3" \
-  "symfony/validator:^7.0" \
-  "symfony/web-link:^7.4"
-```
-
-#### Step 5: Run the installation
-```bash
-composer dump-autoload
 php artisan bagisto-api-platform:install
 ```
 
-#### Step 6: Environment Setup (Update in the .env)
-```
+The API answers as soon as the installer finishes. No cache command is needed afterwards — the installer clears and re-warms the caches itself.
+
+Upgrading from the 2.4 line rather than installing fresh? Read [`UPGRADE.md`](https://github.com/bagisto/bagisto-api/blob/main/UPGRADE.md) in the package first. The admin credential model and most endpoint paths changed, and 2.4 clients stop working at the upgrade.
+
+### What the Installer Does
+
+Worth knowing, because the installer writes to your application as well as to its own package:
+
+- **Publishes** the configuration (`config/api-platform.php`, `config/graphql-auth.php`, `config/storefront.php`), the admin assets and the GraphQL playground assets. An existing `config/api-platform.php` is **overwritten** — keep a copy if you have customised it.
+- **Registers the API Platform providers** in `bootstrap/app.php`, and adds the package's own service provider to `bootstrap/providers.php` only when Composer package discovery has not already registered it.
+- **Makes core's `packages/Webkul/Core/src/Eloquent/TranslatableModel.php` abstract**, which the API's resource metadata requires.
+- **Runs the migrations** (`php artisan migrate --force`), creating the storefront key, cart token, admin session, admin API token and customer session tables.
+- **Creates a storefront key** and writes the `STOREFRONT_*` settings to `.env` (see below).
+- **Creates the ES256 key pair** that signs admin and customer tokens, under `storage/app/private/bagisto-api/jwt/`.
+- **Clears and re-caches** the configuration and routes (`optimize:clear`, then `optimize`).
+
+It is safe to re-run on a store that already has the API; it skips what is already in place.
+
+::: warning More than one application server
+The JWT key pair is created per server. Every node has to sign with the *same* pair, or a token issued by one node fails on another. Supply the keys through the environment instead — see [Authentication → Signing Keys](./authentication#signing-keys).
+:::
+
+### Environment Values the Installer Writes
+
+```dotenv
 STOREFRONT_DEFAULT_RATE_LIMIT=100
 STOREFRONT_CACHE_TTL=60
 STOREFRONT_KEY_PREFIX=storefront_key_
-STOREFRONT_PLAYGROUND_KEY=pk_storefront_vxLIYv5PIp7jkujPNGLFQoDvIdsh2RMF 
-API_PLAYGROUND_AUTO_INJECT_STOREFRONT_KEY=true
+STOREFRONT_PLAYGROUND_KEY=pk_storefront_xxxxxxxxxxxxx
+API_PLAYGROUND_AUTO_INJECT_STOREFRONT_KEY=false
 ```
 
-### Access Points
+`STOREFRONT_PLAYGROUND_KEY` holds the key the installer generated — the one to paste into Postman or a first `curl`. Leave `API_PLAYGROUND_AUTO_INJECT_STOREFRONT_KEY` off on anything publicly reachable: switching it on makes the playground send that key for every visitor, which publishes it.
 
-Once verified, access the APIs at:
+After changing any of these, run `php artisan optimize` again so the cached configuration picks them up.
 
-- **API Documentation**: [https://your-domain.com/api](https://api-demo.bagisto.com/api)
-- **REST API (Shop)**:  [https://your-domain.com/api/shop](https://api-demo.bagisto.com/api/shop)
-- **REST API (Admin)**: [https://your-domain.com/api/admin](https://api-demo.bagisto.com/api/admin)
-- **GraphQL Endpoint**: `https://your-domain.com/api/graphql`
-- **GraphQL Playground**: [https://your-domain.com/api/graphiql](https://api-demo.bagisto.com/api/graphiql)
+## After Installing
 
+### Run the Scheduler
+
+The package registers its own maintenance commands — pruning expired refresh tokens, ended sessions, audit history and abandoned uploads — but Laravel's scheduler has to be running for any of them to fire. If the store does not already have the cron entry:
+
+```
+* * * * * cd /path/to/bagisto && php artisan schedule:run >> /dev/null 2>&1
+```
+
+### Run a Queue Worker for Request Logs
+
+API request logging is on and **asynchronous** by default, dispatching to the `api-logs` queue. Without a worker consuming that queue, no request log is written. Either run one, or turn the async hand-off off:
+
+```dotenv
+API_LOG_ASYNC=false
+```
+
+### Create Your Credentials
+
+| Credential | How to get one |
+|---|---|
+| **Storefront key** — every storefront request | `php artisan bagisto-api:generate-key --name="Web Storefront"`, or use the one the installer wrote to `.env`. See [Storefront Key Management](./storefront-api-key-management-guide). |
+| **Admin access token** — an app someone signs in to | Sign in with the admin login endpoint; see [Authentication](./authentication#_3-admin-apis). |
+| **Admin API token** — a server integration | *Settings → API Tokens* in the admin panel, or `php artisan bagisto-api:api-token:create --admin=<id\|email> --name=ERP --domain=erp.example.com`. |
+
+Full detail on all of them: [Authentication](./authentication).
+
+## Access Points
+
+| What | URL |
+|---|---|
+| API landing page | `https://your-domain.com/api` |
+| REST reference, storefront (Swagger UI) | `https://your-domain.com/api/shop` |
+| REST reference, admin (Swagger UI) | `https://your-domain.com/api/admin` |
+| OpenAPI document, storefront | `https://your-domain.com/api/shop/docs` |
+| OpenAPI document, admin | `https://your-domain.com/api/admin/docs` |
+| GraphQL endpoint, storefront | `POST https://your-domain.com/api/graphql` |
+| GraphQL endpoint, admin | `POST https://your-domain.com/api/admin/graphql` |
+| GraphQL playground, storefront | `https://your-domain.com/api/graphiql` |
+| GraphQL playground, admin | `https://your-domain.com/api/admin/graphiql` |
+
+Two asymmetries catch people out. The **storefront** playground sits at `/api/graphiql`, not under `/api/shop`. And the `…/docs` URLs return the raw OpenAPI document for tooling; the browsable reference is `/api/shop` and `/api/admin` themselves.
+
+A live copy of all of these runs at [api-demo.bagisto.com](https://api-demo.bagisto.com/api).
+
+## Verify the Install
+
+```bash
+curl -X GET "https://your-domain.com/api/shop/products?per_page=1" \
+  -H "X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxx"
+```
+
+A `200` with a product array means the routes, the storefront key and the database are all wired. A `401` with `missing_key` means the route is live but the header did not arrive. A `404` means the routes are not registered — see below.
+
+## Exporting the Schema
+
+To hand the API to Postman, a code generator or a mock server without calling a live store:
+
+```bash
+php artisan bagisto-api-platform:export-schema
+```
+
+It writes `openapi-shop.json`, `openapi-admin.json`, `shop.graphql`, `admin.graphql` and the two GraphQL operation indexes into the package's `schema/generated/`. Add `--path=<dir>` to write elsewhere, or `--transport=rest|graphql` to limit it to one transport.
+
+Ready-made Postman collections ship with the package under `collections/`, and are published to the [Bagisto workspace](https://www.postman.com/bagisto-apis/bagistoapi).
 
 ## Troubleshooting
 
-### Provider Not Found
+### 404 on Every Endpoint
 
-**Error**: `Class 'Webkul\BagistoApi\Providers\BagistoApiServiceProvider' not found`
+The routes are not registered. In order:
 
-**Solution**:
 ```bash
 composer dump-autoload
-php artisan cache:clear
-php artisan config:clear
-```
-
-### 404 Errors on API Endpoints
-
-**Error**: API endpoints return 404 Not Found
-
-**Solutions**:
-1. Ensure routes are published: `php artisan vendor:publish --tag=routes`
-2. Clear route cache: `php artisan route:clear`
-3. Check `.htaccess` file is present in your web root
-4. Verify `APP_URL` in `.env` matches your domain
-
-### Database Connection Errors
-
-**Error**: `SQLSTATE[HY000]: General error: 1030 Got error`
-
-**Solutions**:
-1. Verify database credentials in `.env`
-2. Run migrations: `php artisan migrate`
-3. Check database encoding: `utf8mb4`
-4. Ensure sufficient disk space
-
-### Rate Limiting Issues
-
-**Error**: `429 Too Many Requests`
-
-Rate limits are **per credential**, not a global `.env` value:
-
-- **Storefront (Shop API)** — each Storefront Key carries its own limit. Raise it when generating the key with `--rate-limit` (default 100/min, up to 5000, or `null` for unlimited), or rotate to a higher-limit key:
-  ```bash
-  php artisan bagisto-api:generate-key --name="High-Traffic App" --rate-limit=1000
-  ```
-  See [API Key Management](./storefront-api-key-management-guide) and the [Rate Limiting Guide](./rate-limiting).
-- **Admin API** — each Integration token has a per-minute and per-day limit set in the **Integration** menu of the admin panel. Edit the token there (or issue a new one) to change its limits.
-
-### CORS Errors in Browser
-
-**Error**: `Access to XMLHttpRequest blocked by CORS policy`
-
-**Solutions**:
-1. Verify CORS is configured in `config/cors.php`
-2. Check `FRONTEND_URL` environment variable
-3. Ensure `supports_credentials` is set properly
-4. Clear browser cache
-
-## Performance Optimization
-
-Ensure the application is running in a production environment and that `APP_DEBUG` is set to `false`.
-
-```bash
-# Clear the API Platform metadata cache (run after adding or changing an endpoint)
-php artisan bagisto-api-platform:clear-cache
-
-# Rebuild + warm all caches for fast responses (run after every deploy or endpoint change)
+php artisan optimize:clear
 php artisan bagisto-api-platform:optimize
 ```
 
+Then confirm the API Platform providers are present in `bootstrap/app.php` — the installer adds a `->withProviders([...])` call listing `ApiPlatformProvider`, `ApiPlatformDeferredProvider` and `ApiPlatformEventProvider` — and that `APP_URL` in `.env` matches the domain you are calling.
+
+### Provider Not Found
+
+**Error:** `Class 'Webkul\BagistoApi\Providers\BagistoApiServiceProvider' not found`
+
+```bash
+composer dump-autoload
+php artisan optimize:clear
+```
+
+If the package sits in `packages/Webkul/BagistoApi/` rather than in `vendor/`, the PSR-4 root `Webkul\BagistoApi\` has to point at that directory in the application's own `composer.json`.
+
+### 429 Too Many Requests
+
+Limits are **per credential**, not one global setting:
+
+- **Storefront key** — each key carries its own per-minute limit, counted per key *and* per client IP. Set it when generating the key (default 100/min, maximum 5000):
+  ```bash
+  php artisan bagisto-api:generate-key --name="High-Traffic App" --rate-limit=1000
+  ```
+  See [Storefront Key Management](./storefront-api-key-management-guide) and [Rate Limiting](./rate-limiting).
+- **Admin API** — per admin for sign-in sessions, per token for API tokens, under *Configuration → API → Admin Authentication*.
+- **Customer API** — under *Configuration → API → Customer Authentication*.
+
+Because a storefront key's limit is also counted per client IP, configure the application's trusted proxies; otherwise every request appears to come from the load balancer and shares one bucket.
+
+### CORS Errors in the Browser
+
+1. Check the allowed origins in `config/cors.php`.
+2. Confirm `supports_credentials` matches how your client sends the token.
+3. Remember a CORS failure is a *browser* verdict — the same request succeeding from `curl` tells you nothing about it.
+
+### Slow Whole-Spec Pages
+
+If the REST reference pages or GraphQL introspection crawl, check `APP_DEBUG`. With debug on, resource metadata is rebuilt per request and those pages rebuild every resource on each load. Set `APP_DEBUG=false` and run `php artisan bagisto-api-platform:optimize`.
+
+## Keeping It Fast
+
+Run this after every deploy, package update, or change to an endpoint. It clears the stale caches, rebuilds the config and route caches, and pre-warms the API Platform metadata cache:
+
+```bash
+php artisan bagisto-api-platform:optimize
+```
+
+It fails loudly when the route cache could not be written, so a broken deploy does not quietly fall back to rebuilding routes on every request. To clear the metadata cache alone, use `php artisan bagisto-api-platform:clear-cache`.
+
 ## What's Next?
 
-Ready to start using the APIs?
-
-- 🔐 [Authentication Guide](./authentication) - Learn about authentication methods
-- 🔗 [REST API Guide](./rest-api/introduction.html) - Explore REST API endpoints
-- ⚡ [GraphQL API Guide](./graphql-api/introduction.html) - Discover GraphQL capabilities
-- 🔑 [API Key Management](./storefront-api-key-management-guide) - Generate and manage API keys
+- 🔐 [Authentication](./authentication) — the credentials each surface needs
+- 🔗 [REST API Guide](./rest-api/introduction) — the REST surface
+- ⚡ [GraphQL API Guide](./graphql-api/introduction) — the GraphQL surface
+- 🔑 [Storefront Key Management](./storefront-api-key-management-guide) — generate, rotate and revoke keys
+- 🧭 [Workflows](./workflows/) — ordered call sequences for real tasks

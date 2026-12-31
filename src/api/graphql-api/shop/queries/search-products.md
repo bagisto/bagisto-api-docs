@@ -673,7 +673,7 @@ examples:
       }
 ---
 
-# Search Products
+# Search Products with Filters and Sorting
 
 ## About
 
@@ -699,9 +699,9 @@ The sections below cover what matters on a search screen. [List Products](/api/g
 | Argument | Type | Description |
 |----------|------|-------------|
 | `query` | `String` | Search term. Matched as a partial string against the product name and SKU. Descriptions and attribute values are not searched. |
-| `first` | `Int` | Number of results per page. Default: `30` |
+| `first` | `Int` | Number of results per page. Default: `30`, capped at `50` |
 | `after` | `String` | Cursor for pagination. Returns results after this cursor. |
-| `last` | `Int` | Number of results for backward pagination. Default: `30` |
+| `last` | `Int` | Number of results for backward pagination. Default: `30`, capped at `50` |
 | `before` | `String` | Cursor for backward pagination. |
 | `sortKey` | `String` | Sort results by: `ID`, `TITLE` (alias `NAME`), `PRICE`, `CREATED_AT`, `UPDATED_AT`. Case-insensitive. Default: `ID` |
 | `reverse` | `Boolean` | Reverse sort order. Default: `false` |

@@ -3,10 +3,10 @@ outline: false
 apiType: rest
 examples:
   - id: admin-place-order
-    title: Place Order
+    title: Place an Order from a Draft Cart
     description: Finalise a fully prepared draft cart into a real order.
     query: |
-      curl -X POST "https://your-domain.com/api/admin/orders/place/314" \
+      curl -X POST "https://your-domain.com/api/admin/carts/314/place-order" \
         -H "Authorization: Bearer <token>"
     variables: |
       {}
@@ -49,7 +49,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# Place Order
+# Place an Order from a Draft Cart
 
 Finalises a fully prepared draft cart into a real order. This is the same flow
 as the admin Create-Order screen's place-order step:
@@ -66,9 +66,9 @@ as the admin Create-Order screen's place-order step:
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/orders/place/{cartId}` | POST |
+| `/api/admin/carts/{id}/place-order` | POST |
 
-`{cartId}` is the draft cart id. The request body is empty — all payment,
+`{id}` is the draft cart id. The request body is empty — all payment,
 shipping, and address selections must already be saved on the cart.
 
 ## Sequence enforcement

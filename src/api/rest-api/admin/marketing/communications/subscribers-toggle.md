@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: toggle
-    title: Toggle Newsletter Subscription
+    title: Toggle a Newsletter Subscription
     description: Set the subscription state for a subscriber. Mirrors the flag onto the linked customer when one exists.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/marketing/subscribers/26" \
@@ -31,7 +31,7 @@ examples:
       }
 ---
 
-# Toggle Newsletter Subscription
+# Toggle a Newsletter Subscription
 
 Sets the subscription state for a subscriber — the **subscribe / unsubscribe**
 toggle on the admin **Marketing → Communications → Newsletter Subscribers** screen.

@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Delete Section
+    title: Delete a Section
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/appearance/sections/12" \
         -H "Authorization: Bearer <token>"
@@ -11,7 +11,7 @@ examples:
       HTTP/1.1 204 No Content
 ---
 
-# Delete Section
+# Delete a Section
 
 Removes a section and its content for every locale. Media the section uploaded is cleaned up with it.
 

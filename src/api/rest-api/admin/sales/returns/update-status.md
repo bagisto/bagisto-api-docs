@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-return-update-status
-    title: Update Status
+    title: Update the Status of an RMA Request
     description: Set the RMA status. "Received package" creates a refund for the returned item (send shipping to include shipping); "Item canceled" cancels the order item and restores inventory; any other status just updates the status. A status note is added and the customer is notified.
     query: |
       curl -X POST "https://your-domain.com/api/admin/rma/requests/12/update-status" \
@@ -23,39 +23,20 @@ examples:
         "id": 12,
         "orderId": 45,
         "orderIncrementId": "000000045",
-        "orderStatus": "processing",
-        "customerName": "Jane Doe",
-        "customerEmail": "jane@example.com",
-        "isGuest": 0,
         "statusId": 2,
         "statusTitle": "Accept",
         "statusColor": "#12B76A",
-        "packageCondition": "opened",
-        "information": "Customer reported a defect.",
         "canReopen": false,
-        "item": {
-          "id": 30,
-          "order_item_id": 78,
-          "sku": "COASTALBREEZEMENSHOODIE",
-          "name": "Coastal Breeze Men's Blue Zipper Hoodie",
-          "quantity": 1,
-          "resolution": "return",
-          "reason_id": 2,
-          "reason": "Damaged product",
-          "variant_id": null
-        },
-        "images": [],
         "availableStatuses": [
           { "id": 5, "title": "Received package" },
           { "id": 4, "title": "Dispatched package" }
         ],
         "messagesCount": 3,
-        "createdAt": "2026-07-20T10:15:30+00:00",
         "updatedAt": "2026-07-20T11:00:00+00:00"
       }
 ---
 
-# Update Status
+# Update the Status of an RMA Request
 
 Moves an RMA request to a new status. Pass a status id taken from the request's `availableStatuses` (see [Get Return](./get-return)).
 

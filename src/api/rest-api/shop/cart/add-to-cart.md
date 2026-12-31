@@ -5,7 +5,7 @@ examples:
     title: Simple / Virtual
     description: Add a simple or virtual product. Only productId and quantity are needed.
     request: |
-      POST /api/shop/add-product-in-cart
+      POST /api/shop/cart/items
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxx
       Authorization: Bearer <cartToken>
@@ -15,6 +15,8 @@ examples:
         "quantity": 2
       }
     response: |
+      HTTP/1.1 201 Created
+
       {
         "id": 6698,
         "cartToken": "6698",
@@ -52,7 +54,7 @@ examples:
     title: Configurable
     description: Add a configurable product. Pass the chosen variant's product ID in selectedConfigurableOption (this field is required).
     request: |
-      POST /api/shop/add-product-in-cart
+      POST /api/shop/cart/items
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxx
       Authorization: Bearer <cartToken>
@@ -63,6 +65,8 @@ examples:
         "selectedConfigurableOption": 124
       }
     response: |
+      HTTP/1.1 201 Created
+
       {
         "id": 6699,
         "itemsCount": 1,
@@ -89,7 +93,7 @@ examples:
     title: Bundle
     description: Add a bundle product. bundleOptions maps each bundle option ID to the chosen bundle-option-product IDs; bundleOptionQty maps each option ID to its quantity.
     request: |
-      POST /api/shop/add-product-in-cart
+      POST /api/shop/cart/items
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxx
       Authorization: Bearer <cartToken>
@@ -111,6 +115,8 @@ examples:
         }
       }
     response: |
+      HTTP/1.1 201 Created
+
       {
         "id": 6700,
         "itemsCount": 1,
@@ -130,9 +136,9 @@ examples:
       }
   - id: add-grouped
     title: Grouped
-    description: Add a grouped product. groupedQty maps each associated product ID to its quantity (include every associated product).
+    description: Add a grouped product. qty maps each associated product ID to its quantity (include every associated product).
     request: |
-      POST /api/shop/add-product-in-cart
+      POST /api/shop/cart/items
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxx
       Authorization: Bearer <cartToken>
@@ -140,13 +146,15 @@ examples:
       {
         "productId": 2516,
         "quantity": 1,
-        "groupedQty": {
+        "qty": {
           "2512": 1,
           "2514": 2,
           "2515": 1
         }
       }
     response: |
+      HTTP/1.1 201 Created
+
       {
         "id": 6701,
         "itemsCount": 3,
@@ -162,7 +170,7 @@ examples:
     title: Downloadable
     description: Add a downloadable product. links is the array of selected download-link IDs.
     request: |
-      POST /api/shop/add-product-in-cart
+      POST /api/shop/cart/items
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxx
       Authorization: Bearer <cartToken>
@@ -173,6 +181,8 @@ examples:
         "links": [2]
       }
     response: |
+      HTTP/1.1 201 Created
+
       {
         "id": 6702,
         "itemsCount": 1,
@@ -200,7 +210,7 @@ examples:
     commonErrors:
       - error: 401 Unauthorized
         cause: Missing cart/customer token
-        solution: Create a guest cart with POST /api/shop/cart-tokens and send its cartToken as a Bearer token (or log a customer in and send their token).
+        solution: Create a guest cart with POST /api/shop/cart and send its cartToken as a Bearer token (or log a customer in and send their token).
       - error: 400 Bad Request
         cause: An inactive or out-of-stock item was requested (e.g. a grouped/bundle child)
         solution: Choose products that are active and in stock.
@@ -211,7 +221,7 @@ examples:
     title: Simple Product - Customizable Options
     description: Add a product with customizable options. Options 9 and 10 are selects (value ids). Option 11 is a file type — its value is a token from the upload endpoint (upload the file first, then pass the token). See the Customizable options section below.
     request: |
-      POST /api/shop/add-product-in-cart
+      POST /api/shop/cart/items
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxx
       Authorization: Bearer <token>
@@ -226,6 +236,8 @@ examples:
         }
       }
     response: |
+      HTTP/1.1 201 Created
+
       {
         "id": 6895,
         "cartToken": "6895",
@@ -275,14 +287,14 @@ examples:
 
 ---
 
-# Add to Cart
+# Add a Product to the Cart
 
 Add a product to the shopping cart. The request body depends on the **product type** — simple and virtual need only `productId` + `quantity`, while configurable, bundle, grouped, and downloadable products require their option selections.
 
 ## Endpoint
 
 ```
-POST /api/shop/add-product-in-cart
+POST /api/shop/cart/items
 ```
 
 ## Authentication
@@ -295,29 +307,32 @@ This endpoint operates on a specific cart, so every request needs a **cart token
 | `Authorization` | Yes | `Bearer <token>` — a guest **cart token** or a logged-in **customer token** |
 | `Content-Type` | Yes | `application/json` |
 
-Get a guest cart token first with [Create Cart](/api/rest-api/shop/cart/create-cart) (`POST /api/shop/cart-tokens`) — its `cartToken` is the Bearer value. For a logged-in customer, use the token from [Customer Login](/api/rest-api/shop/customers/customer-login).
+Get a guest cart token first with [Create a Cart](/api/rest-api/shop/cart/create-cart) (`POST /api/shop/cart`) — its `cartToken` is the Bearer value. For a logged-in customer, use the token from [Log In with Email and Password](/api/rest-api/shop/customers/customer-login).
 
 ## Request body by product type
 
-All types take `productId` and `quantity`. Add the fields for the product's type:
+`productId` is the only required field; `quantity` defaults to `1` when omitted. Add the fields for the product's type:
 
 | Field | Type | Applies to | Description |
 |-------|------|-----------|-------------|
-| `productId` | integer | all | The product ID being added |
-| `quantity` | integer | all | Quantity (minimum 1) |
+| `productId` | integer | all | **Required.** The product ID being added |
+| `quantity` | integer | all | Quantity (minimum 1). `1` when omitted |
 | `selectedConfigurableOption` | integer | configurable | **Required.** The chosen **variant** product ID. |
 | `superAttribute` | object | configurable | `{ "<attributeId>": <optionId> }`. Accepted but **not used by add-to-cart** — the cart resolves the variant from `selectedConfigurableOption`, so always send that. |
 | `bundleOptions` | object | bundle | `{ "<optionId>": [<bundleOptionProductId>, …] }` — the **bundle-option-product IDs** (from the product detail), not raw product IDs. |
 | `bundleOptionQty` | object | bundle | `{ "<optionId>": <qty> }` — quantity per bundle option |
-| `groupedQty` | object | grouped | `{ "<associatedProductId>": <qty> }` — include every associated product |
+| `qty` | object | grouped | `{ "<associatedProductId>": <quantity> }` — include every associated product |
 | `links` | array | downloadable | `[<linkId>, …]` — selected download-link IDs |
 | `customizableOptions` | object | simple / virtual / downloadable | `{ "<optionId>": [<valueId>, …] }` — chosen customizable-option values. See below. |
+| `booking` | object | booking | The booking data for the product's booking type — appointment, default, table, rental, or event. |
+| `specialNote` | string | booking | A note on a table booking. |
+| `isBuyNow` | integer | all | `1` to buy the product straight away instead of leaving it in the cart; `0` (the default) adds it to the cart. |
 
 The option IDs (variant product IDs, bundle-option-product IDs, associated product IDs, link IDs) come from the **product detail** response — fetch the product first to discover them. The product, variant, and bundle-option products must be **active and in stock**, or the item is rejected.
 
 ### Customizable options
 
-Customizable options are extra inputs an admin attaches to a product (a weight dropdown, a flavour picker, an engraving text field). They are **not** limited to configurable products — a **simple or virtual** product can carry them. Read them from the product's `customizableOptions` ([Get Product](/api/rest-api/shop/products/get-product)): each option has an `id` and a `prices` array whose entries each have an `id` (the value id), and `isRequired` marks the mandatory ones.
+Customizable options are extra inputs an admin attaches to a product (a weight dropdown, a flavour picker, an engraving text field). They are **not** limited to configurable products — a **simple or virtual** product can carry them. Read them from the product's `customizableOptions` ([Get a Single Product by ID](/api/rest-api/shop/products/get-product)): each option has an `id` and a `prices` array whose entries each have an `id` (the value id), and `isRequired` marks the mandatory ones.
 
 Send the selections as `customizableOptions` — a map of option `id` → an **array** of chosen value `id`s:
 
@@ -329,19 +344,19 @@ Option `9` (Weight) → value `9` (1kg); option `10` (Flavour) → value `12` (P
 
 #### File-type customizable options
 
-A `file`-type option needs a file upload, which cannot travel in a JSON body. Upload the file first at **[Upload Customizable File](/api/rest-api/shop/cart/upload-customizable-file)** (a separate REST call that returns a token), then send the token here as that option's value:
+A `file`-type option needs a file upload, which cannot travel in a JSON body. Upload the file first at **[Upload a File for a Customizable Option](/api/rest-api/shop/cart/upload-customizable-file)** (a separate REST call that returns a token), then send the token here as that option's value:
 
 ```json
 "customizableOptions": { "9": [9], "10": [12], "11": ["<upload-token>"] }
 ```
 
-The full flow, endpoint, and rules are on the [Upload Customizable File](/api/rest-api/shop/cart/upload-customizable-file) page.
+The full flow, endpoint, and rules are on the [Upload a File for a Customizable Option](/api/rest-api/shop/cart/upload-customizable-file) page.
 
 The example dropdown carries a ready-made body for each product type.
 
 ## Response
 
-On success the endpoint returns the **full updated cart** (HTTP 200), not just the added line. Key fields:
+On success the endpoint returns the **full updated cart** (`201 Created`), not just the added line. Key fields:
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -358,13 +373,13 @@ On success the endpoint returns the **full updated cart** (HTTP 200), not just t
 
 - If the same product (same options) is already in the cart, its quantity is increased.
 - Stock and saleability are validated; an inactive/out-of-stock item is rejected.
-- Booking products are added through the booking-specific flow, not this endpoint.
+- A booking product is added here too, with its `booking` object — the shape depends on the booking type.
 
 ## Related Resources
 
-- [Create Cart](/api/rest-api/shop/cart/create-cart) — get a guest cart token first
-- [Get Cart](/api/rest-api/shop/cart/get-cart) — read the current items and recalculated totals
-- [Update Cart Item](/api/rest-api/shop/cart/update-cart-item) — change a line's quantity
+- [Create a Cart](/api/rest-api/shop/cart/create-cart) — get a guest cart token first
+- [Get the Cart](/api/rest-api/shop/cart/get-cart) — read the current items and recalculated totals
+- [Change the Quantity of a Cart Item](/api/rest-api/shop/cart/update-cart-item) — change a line's quantity
 - [Remove Cart Item](/api/rest-api/shop/cart/remove-cart-item) — remove one line, or several in one call
-- [Upload Customizable File](/api/rest-api/shop/cart/upload-customizable-file) — stage a file-option file, then reference the token here
-- [Get Product](/api/rest-api/shop/products/get-product) — read a product's customizable options and supported file extensions
+- [Upload a File for a Customizable Option](/api/rest-api/shop/cart/upload-customizable-file) — stage a file-option file, then reference the token here
+- [Get a Single Product by ID](/api/rest-api/shop/products/get-product) — read a product's customizable options and supported file extensions

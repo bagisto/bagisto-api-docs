@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: list-return-messages
-    title: List Return Messages
+    title: List the Conversation Messages of a Return Request
     description: List the conversation messages of a return (RMA) request owned by the authenticated customer, newest first.
     request: |
       GET /api/shop/return-messages?return_id=12
@@ -25,8 +25,8 @@ examples:
           "rmaId": 12,
           "message": "The hoodie zipper is broken.",
           "isAdmin": false,
-          "attachment": "rma/12/messages/zipper.jpg",
-          "attachmentUrl": "https://example.com/storage/rma/12/messages/zipper.jpg",
+          "attachment": "zipper.jpg",
+          "attachmentUrl": "https://example.com/api/shop/return-messages/87/attachment",
           "createdAt": "2026-07-20T10:20:00.000000Z"
         }
       ]
@@ -45,9 +45,9 @@ examples:
         solution: Only return IDs belonging to the logged-in customer can be queried
 ---
 
-# List Return Messages
+# List the Conversation Messages of a Return Request
 
-List the conversation thread of a return (RMA) request, newest first. The return must belong to the authenticated customer. Each message is flagged with `isAdmin` so a client can tell who sent it, and carries an optional attachment.
+List the conversation thread of a return (RMA) request, newest first. The return must belong to the authenticated customer. Each message is flagged with `isAdmin` so a client can tell who sent it, and carries an optional attachment downloaded through its own authenticated URL.
 
 ## Endpoint
 
@@ -83,8 +83,8 @@ The response is a plain JSON array. Each item is a message object.
 | `rmaId` | integer | Id of the return the message belongs to. |
 | `message` | string | The message text. |
 | `isAdmin` | boolean | `true` if sent by the store, `false` if sent by the customer. |
-| `attachment` | string | Stored attachment path, or `null`. |
-| `attachmentUrl` | string | Public URL of the attachment, or `null`. |
+| `attachment` | string | File name as the sender uploaded it, or `null`. |
+| `attachmentUrl` | string | URL of the attachment — `GET /api/shop/return-messages/{id}/attachment`, which needs the customer token — or `null`. It is not a public storage URL. |
 | `createdAt` | string | ISO 8601 message timestamp. |
 
 ## Status Codes
@@ -99,6 +99,6 @@ The response is a plain JSON array. Each item is a message object.
 
 ## Related Resources
 
-- [Send a Return Message](/api/rest-api/shop/returns/send-return-message) — add a message to that thread
-- [View Return](/api/rest-api/shop/returns/view-return) — one return with its status flags
-- [Returns Overview](/api/rest-api/shop/returns/) — the returns menu overview, including the settings that gate it
+- [Send a Message on a Return Request](/api/rest-api/shop/returns/send-return-message) — add a message to that thread
+- [Get One of the Customer's Return Requests](/api/rest-api/shop/returns/view-return) — one return with its status flags
+- [Returns (RMA)](/api/rest-api/shop/returns/) — the menu overview, including the settings that gate it

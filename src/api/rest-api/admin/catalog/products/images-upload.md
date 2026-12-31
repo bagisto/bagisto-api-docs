@@ -31,10 +31,10 @@ examples:
         solution: Send a valid image under the configured size limit
       - error: Not Found (404)
         cause: Parent product not found
-        solution: Verify `{productId}` exists
+        solution: Verify `{product_id}` exists
 ---
 
-# Product Images — Upload
+# Upload a Product Image
 
 Uploads a new image for the given product.
 
@@ -44,7 +44,7 @@ Image upload is REST-only. A binary file part cannot be carried in a JSON GraphQ
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/catalog/products/{productId}/images` | POST |
+| `/api/admin/catalog/products/{product_id}/images` | POST |
 
 ## Content type
 

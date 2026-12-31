@@ -43,7 +43,7 @@ The single-review query embeds the related records so you don't need follow-up c
 | [Review Detail](./detail.md) | `adminCustomerReview(id:)` query |
 | [Update Status](./update.md) | `updateAdminCustomerReview` mutation |
 | [Delete Review](./delete.md) | `deleteAdminCustomerReview` mutation |
-| [Mass Delete](./mass-delete.md) | `createAdminCustomerReviewMassDelete` mutation |
-| [Mass Update Status](./mass-update-status.md) | `createAdminCustomerReviewMassUpdateStatus` mutation |
+| [Mass Delete](./mass-delete.md) | `massDeleteAdminCustomerReview` mutation |
+| [Mass Update Status](./mass-update-status.md) | `massUpdateStatusAdminCustomerReview` mutation |
 
 Permissions: `customers.reviews.edit` / `.delete`.

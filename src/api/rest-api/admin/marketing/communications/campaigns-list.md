@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: list
-    title: List Campaigns
+    title: List Marketing Campaigns
     description: Paginated list of every campaign, returned in the { data, meta } envelope.
     query: |
       curl -X GET "https://your-domain.com/api/admin/marketing/campaigns?per_page=10&page=1" \
@@ -56,7 +56,7 @@ examples:
       }
 ---
 
-# List Campaigns
+# List Marketing Campaigns
 
 Lists every campaign in the store — the data behind the admin **Marketing →
 Communications → Campaigns** datagrid.

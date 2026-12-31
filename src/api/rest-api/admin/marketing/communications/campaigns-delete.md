@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: delete
-    title: Delete Campaign
+    title: Delete a Marketing Campaign
     description: Delete a campaign by id.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/marketing/campaigns/5" \
@@ -16,7 +16,7 @@ examples:
       }
 ---
 
-# Delete Campaign
+# Delete a Marketing Campaign
 
 Deletes a campaign — the **Delete** row action on the admin **Marketing →
 Communications → Campaigns** screen.

@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: get-product-reviews
-    title: Get Product Reviews
+    title: List Reviews for a Product
     description: Approved reviews for a product (default).
     request: |
       GET /api/shop/products/1/reviews
@@ -101,7 +101,7 @@ examples:
 
 ---
 
-# Get Product Reviews
+# List Reviews for a Product
 
 Retrieve reviews and ratings for a specific product. By default only **approved**
 reviews are returned; pass the `status` parameter to fetch a different status.
@@ -109,7 +109,7 @@ reviews are returned; pass the `status` parameter to fetch a different status.
 ## Endpoint
 
 ```
-GET /api/shop/products/{productId}/reviews
+GET /api/shop/products/{product_id}/reviews
 ```
 
 ## Request Headers
@@ -123,7 +123,7 @@ GET /api/shop/products/{productId}/reviews
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `productId` | integer | Yes | Product ID |
+| `product_id` | integer | Yes | Product ID |
 
 ## Query Parameters
 
@@ -179,6 +179,6 @@ Pagination metadata is returned in **response headers** (not the body):
 
 ## Related Resources
 
-- [Get Product Review](/api/rest-api/shop/product-reviews/get-product-review) — one review by id, whatever its status
-- [Create Product Review](/api/rest-api/shop/product-reviews/create-product-review) — submit a review; it starts as pending
-- [Get Product](/api/rest-api/shop/products/get-product) — one product's full detail with its relations inlined
+- [Get a Single Product Review by ID](/api/rest-api/shop/product-reviews/get-product-review) — approved reviews only
+- [Create a Product Review](/api/rest-api/shop/product-reviews/create-product-review) — submit a review; it starts as pending
+- [Get a Single Product by ID](/api/rest-api/shop/products/get-product) — one product's full detail with its relations inlined

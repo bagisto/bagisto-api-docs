@@ -3,11 +3,11 @@ outline: false
 apiType: graphql
 examples:
   - id: basic
-    title: Discard
+    title: Discard Staged Section Edits
     query: |
-      mutation discard($input: createAdminAppearanceSectionDiscardInput!) {
-        createAdminAppearanceSectionDiscard(input: $input) {
-          adminAppearanceSectionDiscard {
+      mutation discard($input: discardSectionsAdminAppearanceThemeInput!) {
+        discardSectionsAdminAppearanceTheme(input: $input) {
+          adminAppearanceTheme {
             themeCode
             channelId
             sectionIds
@@ -25,8 +25,8 @@ examples:
     response: |
       {
         "data": {
-          "createAdminAppearanceSectionDiscard": {
-            "adminAppearanceSectionDiscard": {
+          "discardSectionsAdminAppearanceTheme": {
+            "adminAppearanceTheme": {
               "themeCode": "default",
               "channelId": 1,
               "sectionIds": [3, 15],
@@ -37,9 +37,15 @@ examples:
       }
 ---
 
-# createAdminAppearanceSectionDiscard
+# Discard Staged Section Edits (GraphQL)
 
 Throws away every staged edit of a theme and channel. The published content, statuses and order are left exactly as they are, so the storefront does not change.
+
+## Operation
+
+| Operation | Type | Purpose |
+|-----------|------|---------|
+| `discardSectionsAdminAppearanceTheme` | Mutation | Throw away every staged edit of a theme and channel |
 
 ## Input fields
 

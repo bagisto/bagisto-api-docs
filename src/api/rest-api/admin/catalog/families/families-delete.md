@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-family-delete
-    title: Delete Attribute Family
+    title: Delete an Attribute Family
     description: Refuses with HTTP 400 if the family is the last one in the store, or if any product is still using it.
     query: |
       curl -X DELETE "https://your-domain.com/api/admin/catalog/families/4" \
@@ -26,7 +26,7 @@ examples:
         solution: Verify the id with the listing endpoint
 ---
 
-# Attribute Family — Delete
+# Delete an Attribute Family
 
 Deletes an attribute family.
 

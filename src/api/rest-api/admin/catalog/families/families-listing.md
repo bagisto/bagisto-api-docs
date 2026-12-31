@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-families-list
-    title: List Attribute Families (Datagrid)
+    title: List Attribute Families
     description: Paginated, filterable, sortable attribute family list mirroring the Bagisto admin Catalog → Attribute Families datagrid. Returns the standard `{ data, meta }` envelope. Only 3 columns are returned — id, code, name — because the underlying table carries no timestamps.
     query: |
       curl -X GET "https://your-domain.com/api/admin/catalog/families?per_page=10&page=1&sort=id&order=desc" \
@@ -41,7 +41,7 @@ examples:
 
 ---
 
-# Catalog Attribute Families — Datagrid Listing
+# List Attribute Families
 
 Paginated, filterable, and sortable attribute family list that mirrors the Bagisto
 admin **Catalog → Attribute Families** datagrid 1:1. This is the authoritative

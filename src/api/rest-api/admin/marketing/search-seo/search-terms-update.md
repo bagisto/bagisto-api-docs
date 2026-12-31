@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: update
-    title: Update Search Term
+    title: Update a Search Term
     description: Update the term text and optional redirect URL. Counts are storefront-recorded and not editable.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/marketing/search-terms/106" \
@@ -33,7 +33,7 @@ examples:
       }
 ---
 
-# Update Search Term
+# Update a Search Term
 
 Updates an existing search term — the **Edit** action on the admin **Marketing →
 Search & SEO → Search Terms** screen. Only the term text and redirect URL are

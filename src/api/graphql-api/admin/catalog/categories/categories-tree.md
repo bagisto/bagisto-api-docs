@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-categories-tree
-    title: Category Tree (Nested)
+    title: Get the Category Tree
     description: Cursor-paginated GraphQL query that returns root category nodes, each carrying its full nested subtree under `children`. Supports locale, status, and rootId filters.
     query: |
       query AdminCatalogCategoryTrees(
@@ -22,7 +22,6 @@ examples:
           edges {
             cursor
             node {
-              id
               _id
               name
               slug
@@ -56,7 +55,6 @@ examples:
               {
                 "cursor": "MA==",
                 "node": {
-                  "id": "/api/admin/admin_category_trees/1",
                   "_id": 1,
                   "name": "Root Category",
                   "slug": "root",
@@ -101,7 +99,7 @@ examples:
       }
 ---
 
-# Catalog Categories — Tree (Nested) (GraphQL)
+# Get the Category Tree (GraphQL)
 
 Cursor-paginated GraphQL query that returns the full nested category hierarchy.
 Each edge node represents a root-level category and carries its complete subtree
@@ -133,7 +131,7 @@ Each `edges[].node` object represents a root-level category and contains:
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | `ID` | API Platform IRI (e.g. `/api/admin/admin_category_trees/1`) |
+| `id` | `ID` | API Platform IRI. The tree resource has no item route, so this IRI resolves to nothing — read `_id` instead. |
 | `_id` | `Int` | Raw category ID |
 | `name` | `String` | Category name resolved via `locale` |
 | `slug` | `String` | URL slug |
@@ -149,7 +147,7 @@ Each `edges[].node` object represents a root-level category and contains:
 
 Each element repeats the same shape recursively — `id`, `name`, `slug`, `status`, `position`, `parentId`, `displayMode`, `children` — down to leaves, which carry `children: []`.
 
-One difference will catch you: **a nested child identifies itself with `id` holding the numeric id**, while the top-level connection node uses `id` for the IRI and `_id` for the number. So `node.id` is `/api/admin/admin_category_trees/1` but `node.children[0].id` is `2`. Read `_id` at the top level and `id` inside `children`.
+One difference will catch you: **a nested child identifies itself with `id` holding the numeric id**, while the top-level connection node uses `id` for the IRI and `_id` for the number. So `node.children[0].id` is `2`, while `node.id` is an IRI and `node._id` is `1`. Read `_id` at the top level and `id` inside `children`.
 
 ## Filtering by Root
 
@@ -170,6 +168,6 @@ If the `rootId` does not exist in the database, `totalCount` will be `0` and
 
 - **Pagination counts root nodes, not categories.** `first` and `after` page through top-level nodes only, and each one always arrives with its complete subtree. A store with a single root therefore reports `totalCount: 1` no matter how many categories exist beneath it — do not read it as a category count.
 - **`status` filtering keeps ancestors.** With `status: 1`, a disabled parent still appears when any descendant is enabled, so the branch stays reachable.
-- **The node IRI is routeless.** `id` resolves to `/api/admin/admin_category_trees/<id>`, which is not a queryable path. Use `_id`, and fetch a category with [`adminCategory(id:)`](/api/graphql-api/admin/catalog/categories/categories-detail) using `/api/admin/catalog/categories/<_id>`.
+- **The node IRI is routeless.** The tree resource declares only the collection endpoint, so a node's `id` is not a queryable path. Use `_id`, and fetch a category with [`adminCategory(id:)`](/api/graphql-api/admin/catalog/categories/categories-detail) using `/api/admin/catalog/categories/<_id>`.
 - **Tree nodes carry no `locale`, `translations`, or `filterableAttributeIds`.** Names and slugs are already resolved for the requested locale; for per-locale metadata use the item query.
 - **REST returns the same tree** through `GET /api/admin/catalog/categories/tree`, with identical filter semantics.

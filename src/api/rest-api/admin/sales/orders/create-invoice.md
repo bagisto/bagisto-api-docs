@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-create-invoice
-    title: Create Invoice
+    title: Create an Invoice for an Order
     description: Create an invoice for one or more order items. Quantity is validated against `qty_to_invoice`, and a per-SKU error is returned when the requested quantity exceeds what remains.
     query: |
       curl -X POST "https://your-domain.com/api/admin/orders/2392/invoices" \
@@ -91,7 +91,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# Create Invoice
+# Create an Invoice for an Order
 
 Creates an invoice for one or more order items. The same eligibility checks as
 the admin Invoice screen apply (the order must not be closed, marked fraud, or
@@ -104,7 +104,7 @@ created.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/orders/{orderId}/invoices` | POST |
+| `/api/admin/orders/{order_id}/invoices` | POST |
 
 ## Request body
 

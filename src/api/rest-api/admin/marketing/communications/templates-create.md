@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: create
-    title: Create Email Template
+    title: Create an Email Template
     description: Create a reusable HTML email template that a campaign can send to a customer group.
     query: |
       curl -X POST "https://your-domain.com/api/admin/marketing/templates" \
@@ -27,7 +27,7 @@ examples:
       }
 ---
 
-# Create Email Template
+# Create an Email Template
 
 Creates an email template — the **Create Template** action on the admin **Marketing →
 Communications → Email Templates** screen.

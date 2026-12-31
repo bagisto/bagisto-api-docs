@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-recent-items
-    title: Get Customer's Recent Order Items
+    title: Get a Customer's Recent Order Items
     description: Up to 5 most-recent distinct items the customer has ordered.
     query: |
       query adminCustomerRecentOrderItems($customerId: Int!) {
@@ -64,7 +64,7 @@ examples:
       }
 ---
 
-# Customer Recent Order Items (GraphQL)
+# Get a Customer's Recent Order Items (GraphQL)
 
 Lists up to **5 most-recent distinct products** the customer has ordered. The admin Create-Order screen shows this in its sidebar so the admin can re-add previously ordered products. Each row carries `type` so the client can render type-specific UI.
 

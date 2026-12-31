@@ -45,7 +45,7 @@ examples:
             "downloadCanceled": 0,
             "status": "available",
             "downloadUrl": "https://api-demo.bagisto.com/api/shop/customer-downloadable-products/4/download",
-            "remainingDownloads": "9",
+            "remainingDownloads": 9,
             "order": {
               "_id": 531,
               "incrementId": "531",
@@ -66,7 +66,7 @@ examples:
         solution: Verify the purchase ID and ensure you are authenticated as the correct customer
 ---
 
-# Get Customer Downloadable Product
+# Get a Downloadable-Product Purchase
 
 Retrieve details of a specific downloadable product purchase by its IRI identifier. This is a **read-only** API — customers can view a single purchased downloadable link, check its download status, and see remaining downloads.
 

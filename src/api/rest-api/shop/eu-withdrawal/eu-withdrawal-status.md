@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: eu-withdrawal-status
-    title: EU Withdrawal Status
+    title: Check Whether EU Withdrawal Is Enabled
     description: Whether customers can file an EU withdrawal on the current channel.
     request: |
       GET /api/shop/eu-withdrawal-status
@@ -21,7 +21,7 @@ examples:
         solution: Provide a valid X-STOREFRONT-KEY header
 ---
 
-# EU Withdrawal Status
+# Check Whether EU Withdrawal Is Enabled
 
 Tells you whether the store offers the EU right-of-withdrawal form on the current channel. Check it before showing the withdrawal option on orders.
 
@@ -48,9 +48,10 @@ Public — send the storefront key. No customer token is needed. See the [Authen
 | Status | Meaning |
 |--------|---------|
 | `200 OK` | The EU withdrawal setting of the current channel. |
-| `401 Unauthorized` | Missing or invalid storefront key. |
+| `401 Unauthorized` | The `X-STOREFRONT-KEY` header is missing. |
+| `403 Forbidden` | The storefront key is invalid or inactive, or not allowed from this IP address. |
 
 ## Related Resources
 
-- [File EU Withdrawal](/api/rest-api/shop/eu-withdrawal/create-eu-withdrawal)
-- [File EU Withdrawal (Guest)](/api/rest-api/shop/eu-withdrawal/create-guest-eu-withdrawal)
+- [File a Withdrawal Declaration as a Customer](/api/rest-api/shop/eu-withdrawal/create-eu-withdrawal)
+- [File a Withdrawal Declaration as a Guest](/api/rest-api/shop/eu-withdrawal/create-guest-eu-withdrawal)

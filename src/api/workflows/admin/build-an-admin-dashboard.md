@@ -6,24 +6,24 @@ outline: false
 
 The **complete admin blueprint** — every admin-panel menu mapped to its Admin API. The API mirrors the admin panel menu-for-menu, so any back-office screen can be rebuilt from it. Use this as the map; for the two flows with real sequencing/structure gotchas, see [Create-Order](/api/workflows/admin/create-order-flow) and [Product Management](/api/workflows/admin/product-management).
 
-Every request carries the admin Integration token:
+Every request carries an admin bearer token:
 
 ```
-Authorization: Bearer <id>|<token>
+Authorization: Bearer <accessToken or API token>
 ```
 
-## Agent-ask inputs
+## Agent-Ask Inputs
 
-- **Integration token** — ask the user; generated in the admin panel's Integration menu. No admin login; never mint it.
+- **Admin credential** — ask the user for the admin's email and password (sign in with the admin login endpoint and send the returned `accessToken`) or an API token from *Settings → API Tokens*. Never mint an API token; only the admin panel or the console creates one.
 - **Server URL** — ask the user for their Bagisto server's base URL (e.g. `https://store.example.com`) and prefix every endpoint path with it. Never assume localhost or a demo domain.
 
-## The pattern behind every screen
+## The Pattern Behind Every Screen
 
-**list → detail → action** — a `{ data, meta }` listing (`?page` + `?per_page` + filters), a detail GET with relations embedded, then create/update/delete + per-record actions (each permission-gated → `403` if the token's role lacks it). See the [Admin Workflows overview](/api/workflows/admin/) for the envelope, pagination headers, and GraphQL rules.
+**list → detail → action** — a `{ data, meta }` listing (`?page` + `?per_page` + filters), a detail GET with relations embedded, then create/update/delete plus per-record actions. Every one of them, reads included, is gated by the ACL key of the matching admin screen: a role without it answers `403`. See the [Admin Workflows overview](/api/workflows/admin/) for the envelope, pagination headers, and the GraphQL rules.
 
 ## 1. Dashboard & Reporting
 
-- **[Dashboard](/api/rest-api/admin/dashboard/)** — the headline stats behind the admin home (`?type=` picks a stat group; `?start`/`?end`/`?channel` bound the window).
+- **[Dashboard](/api/rest-api/admin/dashboard/)** — the headline stats behind the admin home (`?type=` picks a stat group; `?start`/`?end`/`?channel` bound the window). Three `?type=` values were removed in v3.0.0 — the dashboard's `total-visitors`, the customer report's `customers-traffic` and the product report's `products-with-most-visits`. Core had no method behind them, so they always failed; they now answer with the invalid-type error instead of a `500`.
 - **[Reporting](/api/rest-api/admin/reporting/)** — sales / customers / products report groups, a table "view details" mode, and CSV export.
 
 ## 2. Sales
@@ -47,7 +47,7 @@ The order lifecycle and its documents:
 
 ## 4. Customers
 
-- **[Customers](/api/rest-api/admin/customers/)** — list/detail/CRUD, addresses, notes, **impersonate** ("login as customer" → a short-lived customer token), mass-actions; groups; reviews moderation; GDPR requests. Delete is guarded when the customer has active orders.
+- **[Customers](/api/rest-api/admin/customers/)** — list/detail/CRUD, addresses, notes, mass-actions; groups; reviews moderation; GDPR requests; and the customer's live storefront API sessions, which an admin can list and revoke. Delete is guarded when the customer has active orders. There is no impersonation call — see [Customers (Sessions & GDPR)](/api/workflows/admin/customers).
 
 ## 5. Marketing
 
@@ -70,11 +70,11 @@ Reference data and access control — mostly straight CRUD (+ mass-delete where 
 
 - **[Configuration](/api/rest-api/admin/configuration/)** — the whole `core_config` key/value store via three generic endpoints (menu schema, read values by slug, update by slug). Writes are scoped to the slug — a key outside it is rejected.
 
-## GraphQL variant
+## GraphQL Variant
 
 Every menu is available at `POST /api/admin/graphql` (admin token, no storefront key). Remember the **result-field / `id` rule** on action + mass-action mutations (select `success` / `message` / `orderId` / … — not a generic `id`). Details in the [Admin Workflows overview](/api/workflows/admin/#graphql-the-must-know-rules).
 
-## Status codes to handle
+## Status Codes to Handle
 
 Every call below links to its **REST** endpoint page for concreteness. The sequence is transport-agnostic — the same flow works over GraphQL with the equivalent query or mutation, and each REST page cross-links to its GraphQL twin. Pick whichever transport your client uses; only the request shape changes, never the order of steps.
 

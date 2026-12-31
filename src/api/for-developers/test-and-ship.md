@@ -6,7 +6,7 @@ outline: false
 
 An endpoint is not done when it returns data in Postman. It is done when both transports are covered by tests and integrators can discover it.
 
-## Test both transports
+## Test Both Transports
 
 Your provider is shared, so a REST test passing tells you nothing about GraphQL — the failure modes that bite live in the transport layer: an untagged resolver, an undeclared argument, a camelCase property that resolves null. Write one test per transport per operation.
 
@@ -38,7 +38,7 @@ Cover, for every endpoint: the happy path, a missing credential, and another cus
 
 Select the **multi-word** fields explicitly in at least one test. `id` and other single-word fields resolve whether or not the properties are named correctly, so a test that selects only those passes on a class where every camelCase field returns null.
 
-## Verify against the real schema
+## Verify Against the Real Schema
 
 Before shipping, confirm the schema agrees with your documentation:
 
@@ -54,7 +54,7 @@ curl -s -X POST http://your-domain.com/api/graphql \
 
 Introspection needs no credential, so this works before you have a key.
 
-## Ship the schema
+## Ship the Schema
 
 Export the machine-readable schema so integrators can import it without a running store:
 
@@ -66,7 +66,7 @@ That writes the REST OpenAPI JSON and the GraphQL SDL for both surfaces, your en
 
 Your endpoints also appear automatically in the interactive playgrounds — Swagger UI at `/api/shop` and `/api/admin`, GraphiQL at `/api/graphiql` and `/api/admin/graphiql`. If they are missing there, the resource is not registered; see [Register Your Package](/api/for-developers/register-your-package).
 
-## Document what you built
+## Document What You Built
 
 Whatever the host generates from your `openapi` blocks covers the wire shape. What it cannot express is the behaviour a consumer has to know: which endpoints need a token, what makes a record appear, and what each error means. A short reference shipped with the module — one REST page, one GraphQL page — closes that gap.
 
@@ -75,7 +75,7 @@ Two conventions worth borrowing from this documentation:
 - **Describe behaviour, never internals.** No class, file, or method names — an integrator cannot act on them.
 - **Verify every example against the live endpoint.** Copy the real request and the real response rather than writing what you expect them to be. Invented examples are the most common defect in API documentation, and the most damaging, because they fail only after someone has trusted them.
 
-## Release checklist
+## Release Checklist
 
 - Endpoints reachable on both transports, with the tags and examples filled in
 - Ownership enforced on every id a client supplies

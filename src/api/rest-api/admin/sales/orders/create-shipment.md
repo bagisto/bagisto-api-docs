@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-create-shipment
-    title: Create Shipment
+    title: Create a Shipment for an Order
     description: Ship one or more order items from a chosen inventory source. Quantity is validated against `qty_to_ship` and against the available inventory at the chosen source.
     query: |
       curl -X POST "https://your-domain.com/api/admin/orders/2392/shipments" \
@@ -86,7 +86,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# Create Shipment
+# Create a Shipment for an Order
 
 Ships one or more order items from a chosen inventory source. The same
 eligibility checks as the admin Shipment screen apply (the order must not be
@@ -103,7 +103,7 @@ can't be created for more component stock than is physically available.
 
 | Endpoint | Method |
 |----------|--------|
-| `/api/admin/orders/{orderId}/shipments` | POST |
+| `/api/admin/orders/{order_id}/shipments` | POST |
 
 ## Request body
 

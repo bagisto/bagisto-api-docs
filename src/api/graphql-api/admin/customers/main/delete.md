@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-customer-delete-gql
-    title: Delete Customer
+    title: Delete a Customer
     description: The delete response returns a snapshot of the removed customer.
     query: |
       mutation DeleteAdminCustomer($input: deleteAdminCustomerInput!) {
@@ -38,7 +38,7 @@ examples:
       }
 ---
 
-# Delete Customer (GraphQL)
+# Delete a Customer (GraphQL)
 
 Deletes a customer. The mutation returns a snapshot of the record that was removed.
 

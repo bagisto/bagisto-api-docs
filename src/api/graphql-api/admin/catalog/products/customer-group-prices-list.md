@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: admin-catalog-product-cgp-list
-    title: List Customer-Group (Tier) Prices
+    title: List the Customer Group Prices of a Product
     description: Plain list of the tier-price rows attached to a product.
     query: |
       query CGP($productId: Int!) {
@@ -47,7 +47,7 @@ examples:
       }
 ---
 
-# Product Customer-Group Prices — List (GraphQL)
+# List the Customer Group Prices of a Product (GraphQL)
 
 Returns every customer-group (tier) price attached to a product as a plain list — select the fields you need directly on each row (no `edges { node { … } }` wrapping). Each row carries the quantity threshold, the discount kind (`valueType`), the discount value, and the customer group it targets. A row with a `null` `customerGroupId` (and `null` `customerGroupName`) applies to every group.
 

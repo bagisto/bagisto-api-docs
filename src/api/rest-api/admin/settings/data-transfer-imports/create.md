@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: Create Import
+    title: Create an Import
     query: |
       curl -X POST "https://your-domain.com/api/admin/settings/data-transfer/imports" \
         -H "Authorization: Bearer <token>" \
@@ -20,7 +20,7 @@ examples:
       { "id": 12, "type": "products", "action": "append", "state": "pending", "validationStrategy": "stop-on-errors", "allowedErrors": 0, "fieldSeparator": ",", "processedRowsCount": 0, "invalidRowsCount": 0, "errorsCount": 0, "filePath": "imports/12/products.csv", "imageSource": "upload", "imagesArchiveName": "images.zip", "imagesDirectoryPath": null, "createdAt": "2026-06-08 09:00:00" }
 ---
 
-# Create Import
+# Create an Import
 
 | Endpoint | Method |
 |----------|--------|

@@ -29,7 +29,7 @@ examples:
         "data": {
           "createAdminOrderComment": {
             "adminOrderComment": {
-              "id": "/api/admin/admin_order_comments/17",
+              "id": "/api/admin/admin-order-comments/17",
               "orderId": 2392,
               "comment": "Customer called to confirm shipping address.",
               "customerNotified": true,

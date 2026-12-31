@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 ---
 
-# Mark EU Withdrawal Refunded
+# Mark a Withdrawal as Refunded
 
 Records that a withdrawal declaration has been honoured and the customer refunded out-of-band. Sets `status` to `refunded` and records who marked it, when, and an optional note.
 

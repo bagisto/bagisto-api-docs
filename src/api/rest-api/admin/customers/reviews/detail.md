@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-customer-review-detail
-    title: Customer Review Detail
+    title: Get a Product Review
     description: Returns one review with the reviewed product and the customer as nested objects, plus the attached images as a flat array (each `id` / `path` / `url`).
     query: |
       curl -X GET "https://your-domain.com/api/admin/customers/reviews/9" \
@@ -38,7 +38,7 @@ examples:
       }
 ---
 
-# Customer Review Detail
+# Get a Product Review
 
 Returns one review with the reviewed `product` (`id` / `name` / `sku`) and the `customer` (`id` / `name` / `email`) as nested objects, plus the attached `images` as a flat array (each `id` / `path` / `url`).
 

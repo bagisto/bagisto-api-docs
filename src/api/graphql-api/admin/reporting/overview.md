@@ -214,7 +214,7 @@ examples:
       }
 ---
 
-# Reporting — Overview (GraphQL)
+# Get the Reporting Overview (GraphQL)
 
 | | |
 |---|---|

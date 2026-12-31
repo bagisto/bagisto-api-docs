@@ -44,7 +44,7 @@ examples:
         solution: Send a valid storefront API key.
 
   - id: get-country
-    title: Get Single Country
+    title: Get a Country by ID
     description: Retrieve a single country by ID. States are inlined when the country has them.
     request: |
       curl -X GET "http://localhost/api/shop/countries/40" \
@@ -65,10 +65,10 @@ examples:
             "code": "AB",
             "defaultName": "Alberta",
             "translations": [
-              "/api/shop/country_state_translations/66",
-              "/api/shop/country_state_translations/634",
-              "/api/shop/country_state_translations/1220",
-              "/api/shop/country_state_translations/1788"
+              "/api/shop/country-state-translations/66",
+              "/api/shop/country-state-translations/634",
+              "/api/shop/country-state-translations/1220",
+              "/api/shop/country-state-translations/1788"
             ]
           },
           {
@@ -78,10 +78,10 @@ examples:
             "code": "BC",
             "defaultName": "British Columbia",
             "translations": [
-              "/api/shop/country_state_translations/67",
-              "/api/shop/country_state_translations/635",
-              "/api/shop/country_state_translations/1221",
-              "/api/shop/country_state_translations/1789"
+              "/api/shop/country-state-translations/67",
+              "/api/shop/country-state-translations/635",
+              "/api/shop/country-state-translations/1221",
+              "/api/shop/country-state-translations/1789"
             ]
           }
         ],
@@ -100,7 +100,7 @@ examples:
 
 ---
 
-# Countries
+# List Countries and Get One by ID
 
 Countries are the catalog of nations available for billing/shipping addresses, taxes, and storefront scoping. Each country may have one or more sub-divisions ("states", "provinces", "territories" — generically called *country states* in this API).
 
@@ -126,7 +126,7 @@ Use the example switcher above to flip between the two.
 | Parameter   | Type    | Default | Description                                 |
 |-------------|---------|---------|---------------------------------------------|
 | `page`      | integer | 1       | Page number (1-based)                       |
-| `per_page`  | integer | 10      | Items per page. Max **50**.                 |
+| `per_page`  | integer | 10      | Items per page. Max **300**.                |
 
 Pagination headers (`X-Total-Count`, `X-Page`, `X-Per-Page`, `X-Total-Pages`) are emitted on the collection. See [Pagination](/api/rest-api/introduction#pagination).
 
@@ -158,7 +158,7 @@ Each entry has the same fields as `/country-states/{id}` — see the [Country St
 ## Best Practices
 
 - **Cache the list** — there are 254 countries and the set effectively never changes; refetching it on every checkout render wastes a round trip.
-- **Raise `per_page` to 50 and page through** — the default of 10 means 26 requests to collect the full list.
+- **Raise `per_page` to 300** — the cap on this collection is high enough to read every country in a single request, where the default of 10 means 26 of them.
 - **Read the states from the country's own `states` block** — it is inline, so a country/state picker needs no second call per country.
 - **Send `X-Locale` rather than reading `translations`** — country names already follow the request locale.
 

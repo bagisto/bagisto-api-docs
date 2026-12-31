@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: rest
-    title: List Return Statuses
+    title: List RMA Statuses
     query: |
       curl -X GET "https://your-domain.com/api/admin/rma/statuses" -H "Authorization: Bearer <token>"
     response: |
@@ -31,7 +31,7 @@ examples:
       }
 ---
 
-# List RMA statuses
+# List RMA Statuses
 
 Returns the store's return statuses. Default statuses cannot be deleted. Rows come back in the standard `{ data, meta }` envelope.
 
@@ -76,6 +76,6 @@ Each filter narrows the result; supplying more than one combines with logical **
 | `status` | `1` active, `0` inactive. |
 | `color` | Hex color of the status badge (e.g. `#FDB022`). |
 | `default` | `1` for a built-in system status (cannot be deleted), `0` for a custom one. |
-| `message` | `null` on create / update / read; populated only on the delete confirmation. |
+| `message` | `null` on create / update / read; populated on the mass-action confirmation. A single delete answers `204` with no body at all. |
 
 For how this menu fits the rest of the RMA settings, see the [menu overview](./).

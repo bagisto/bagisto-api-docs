@@ -5,11 +5,11 @@ examples:
     title: Generate Sitemap
     description: Build the actual XML files for a sitemap, once per channel it covers, and record the written paths.
     query: |
-      mutation CreateAdminMarketingSitemapGenerate(
-        $input: createAdminMarketingSitemapGenerateInput!
+      mutation GenerateAdminMarketingSitemap(
+        $input: generateAdminMarketingSitemapInput!
       ) {
-        createAdminMarketingSitemapGenerate(input: $input) {
-          adminMarketingSitemapGenerate {
+        generateAdminMarketingSitemap(input: $input) {
+          adminMarketingSitemap {
             sitemapId
             generatedFiles
             urls
@@ -23,14 +23,14 @@ examples:
     variables: |
       {
         "input": {
-          "id": "/api/admin/marketing/sitemaps/1"
+          "sitemapId": 1
         }
       }
     response: |
       {
         "data": {
-          "createAdminMarketingSitemapGenerate": {
-            "adminMarketingSitemapGenerate": {
+          "generateAdminMarketingSitemap": {
+            "adminMarketingSitemap": {
               "sitemapId": 1,
               "generatedFiles": [
                 {
@@ -73,14 +73,15 @@ New here? Read the [Sitemaps overview](/api/graphql-api/admin/marketing/search-s
 
 | Operation | Type | Purpose |
 |-----------|------|---------|
-| `createAdminMarketingSitemapGenerate` | Mutation | Build the XML files for a sitemap |
+| `generateAdminMarketingSitemap` | Mutation | Build the XML files for a sitemap |
 
 ## Details
 
 - Requires an admin Bearer token and the `marketing.search_seo.sitemaps.edit`
   permission.
-- Pass the sitemap's IRI (e.g. `/api/admin/marketing/sitemaps/1`) as `id`. Use
-  the [list](/api/graphql-api/admin/marketing/search-seo/sitemaps-list) query to
+- Pass the sitemap's numeric id as `sitemapId`. REST takes it from the URL;
+  GraphQL takes it from this field. Use the
+  [list](/api/graphql-api/admin/marketing/search-seo/sitemaps-list) query to
   discover valid ids.
 - Generation runs synchronously — the response carries the written paths once it
   finishes.
@@ -94,7 +95,7 @@ New here? Read the [Sitemaps overview](/api/graphql-api/admin/marketing/search-s
 
 | Field | Type | Required | Notes |
 |-------|------|----------|-------|
-| `id` | ID | Yes | The sitemap's IRI |
+| `sitemapId` | Int | Yes | The sitemap to regenerate |
 
 ## Response fields
 

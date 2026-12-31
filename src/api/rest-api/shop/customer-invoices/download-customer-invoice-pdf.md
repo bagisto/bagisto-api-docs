@@ -9,20 +9,25 @@ examples:
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
       Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
     response: |
-      Binary PDF file
+      HTTP/1.1 200 OK
       Content-Type: application/pdf
-      Content-Disposition: attachment; filename="invoice-1.pdf"
+      Content-Disposition: attachment; filename="invoice-21-07-2026.pdf"
+
+      (binary PDF stream)
     commonErrors:
       - error: 404 Not Found
-        cause: Invoice with specified ID does not exist or does not belong to the customer
+        cause: No invoice of the customer's orders has this id
         solution: Verify the invoice ID and ensure it belongs to the authenticated customer's orders
+      - error: 403 Forbidden
+        cause: The storefront key is invalid (invalid_key), or no customer token was sent
+        solution: Check the storefront key is active, and log in to obtain a customer accessToken
       - error: 401 Unauthorized
-        cause: Missing or invalid Bearer token
-        solution: Login and provide a valid customer authentication token
+        cause: The X-STOREFRONT-KEY header is missing (missing_key)
+        solution: Send the storefront key on every request
 
 ---
 
-# Download Customer Invoice PDF
+# Download Invoice PDF
 
 Download an invoice as a PDF file. The response is a binary PDF stream containing the full invoice document.
 
@@ -76,16 +81,16 @@ curl -X GET "https://api-demo.bagisto.com/api/shop/customer-invoices/1/pdf" \
 
 | Status | Body `detail` | Cause |
 |--------|---------------|-------|
-| `404` | `Customer invoice with ID "999999" not found` | No such invoice, or it belongs to another customer's order. |
-| `403` | `Unauthenticated. Please login to perform this action` | No customer Bearer token was sent. |
-| `401` | — | The storefront key header was missing or wrong. |
+| `404` | `Customer invoice with ID "999999" not found` | No invoice of the customer's orders has this id. |
+| `403` | `Unauthenticated. Please login to perform this action` | The storefront key is invalid (`invalid_key`), or no customer token was sent. |
+| `401` | — | The `X-STOREFRONT-KEY` header is missing (`missing_key`). |
 
 An error answers with JSON even though the success path is binary, so branch on the status code before writing the body to a file.
 
 ## Use Cases
 
 - **"Download invoice" button** — fetch with both auth headers and save the response body; the `downloadUrl` field on the invoice payload points at this same route.
-- **Attach an invoice to an email or ticket** — the PDF is the only place the invoiced line items are available over REST.
+- **Attach an invoice to an email or ticket** — the PDF is the rendered document; the invoiced lines themselves are also on the order's `invoices` array in [Get an Order of the Customer](/api/rest-api/shop/customer-orders/get-customer-order).
 
 ## Best Practices
 
@@ -95,6 +100,6 @@ An error answers with JSON even though the success path is binary, so branch on 
 
 ## Related Resources
 
-- [Get All Customer Invoices](/api/rest-api/shop/customer-invoices/get-customer-invoices) — every invoice raised against the customer's orders
-- [Get Single Customer Invoice](/api/rest-api/shop/customer-invoices/get-customer-invoice) — one invoice by id
-- [Get Customer Orders](/api/rest-api/shop/customer-orders/get-customer-orders) — the customer's order history
+- [List Invoices for the Authenticated Customer](/api/rest-api/shop/customer-invoices/get-customer-invoices) — every invoice raised against the customer's orders
+- [Get an Invoice of the Customer](/api/rest-api/shop/customer-invoices/get-customer-invoice) — one invoice by id
+- [List the Customer's Orders](/api/rest-api/shop/customer-orders/get-customer-orders) — the customer's order history

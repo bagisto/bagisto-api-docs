@@ -91,7 +91,7 @@ examples:
     commonErrors:
       - error: invalid-pagination
         cause: Invalid pagination arguments
-        solution: Use valid first/after or last/before combinations with max value 100
+        solution: Use valid first/after or last/before combinations; `first` and `last` default to 30 and are capped at 50
       - error: invalid-product-id
         cause: Product ID is not a valid integer
         solution: Use a valid numeric product ID
@@ -154,11 +154,11 @@ examples:
         solution: Use a valid numeric product ID from your store
       - error: invalid-pagination
         cause: Invalid pagination arguments
-        solution: Use valid first/after or last/before combinations with max value 100
+        solution: Use valid first/after or last/before combinations; `first` and `last` default to 30 and are capped at 50
 
   - id: get-product-reviews-by-status
-    title: Get Product Reviews - Filtered by Status
-    description: Retrieve reviews filtered by approval status. Use "approved" to show published reviews, "pending" for those awaiting moderation, or "disapproved" for declined reviews.
+    title: Get Product Reviews - Passing a Status
+    description: The storefront publishes approved reviews only, so `status` is accepted and then ignored. Whatever value is sent, the result is the same approved reviews, each carrying `status` as `"approved"`.
     query: |
       query productReviewsByStatus($status: String, $first: Int, $after: String) {
         productReviews(status: $status, first: $first, after: $after) {
@@ -231,12 +231,12 @@ examples:
         }
       }
     commonErrors:
-      - error: invalid-status
-        cause: Status value is not a recognised string
-        solution: Use one of "approved", "pending", or "disapproved"
+      - error: unmoderated reviews are missing
+        cause: Every storefront review query is restricted to approved reviews, whatever `status` says
+        solution: Read pending or disapproved reviews through the Admin API, not the Shop API
       - error: invalid-pagination
         cause: Invalid pagination arguments
-        solution: Use valid first/after or last/before combinations with max value 100
+        solution: Use valid first/after or last/before combinations; `first` and `last` default to 30 and are capped at 50
 
   - id: get-product-reviews-by-rating
     title: Get Product Reviews - Filtered by Rating
@@ -332,7 +332,7 @@ examples:
         solution: Use an integer between 1 and 5
       - error: invalid-pagination
         cause: Invalid pagination arguments
-        solution: Use valid first/after or last/before combinations with max value 100
+        solution: Use valid first/after or last/before combinations; `first` and `last` default to 30 and are capped at 50
 
   # - id: get-product-reviews-filtered
   #   title: Get Product Reviews - Filtered by Product
@@ -433,7 +433,7 @@ examples:
   #   commonErrors:
   #     - error: invalid-pagination
   #       cause: Invalid pagination arguments or exceeding maximum limit
-  #       solution: Use valid first/after or last/before combinations with max value 100
+  #       solution: Use valid first/after or last/before combinations; `first` and `last` default to 30 and are capped at 50
   #     - error: invalid-product-id
   #       cause: Product ID is not a valid integer
   #       solution: Use a valid numeric product ID
@@ -572,7 +572,7 @@ examples:
   #   commonErrors:
   #     - error: invalid-pagination
   #       cause: Invalid pagination arguments or exceeding maximum limit
-  #       solution: Use valid first/after or last/before combinations with max value 100
+  #       solution: Use valid first/after or last/before combinations; `first` and `last` default to 30 and are capped at 50
   #     - error: invalid-product-id
   #       cause: Product ID is not a valid integer
   #       solution: Use a valid numeric product ID
@@ -585,14 +585,14 @@ examples:
 
 ---
 
-# Product Reviews
+# List Reviews for a Product
 
 ## About
 
 The `productReviews` query retrieves a collection of product reviews with filtering and pagination support. Use this query to:
 
 - Display product reviews on product detail pages
-- Filter reviews by product, status, and rating
+- Filter reviews by product and rating
 - Build review listing pages with cursor pagination
 - Display customer feedback and testimonials
 - Calculate average ratings and review counts
@@ -601,7 +601,7 @@ Two behaviours decide what you get back:
 
 | Behaviour | What it means |
 |-----------|---------------|
-| **Approved only, by default** | Omitting `status` returns approved reviews and nothing else — the right default for a product page, since a customer's review stays `pending` until an admin approves it. Pass `status` to override, which is how moderation tooling asks for `"pending"` or `"disapproved"`. |
+| **Approved only, always** | The storefront returns approved reviews and nothing else, since a customer's review stays `pending` until an admin approves it. `status` is accepted as an argument but has no effect — there is no way to read a pending or disapproved review through the Shop API, so moderation tooling belongs on the Admin API. |
 | **Fixed order, oldest first** | Reviews come back in review-ID order and there is no sort argument. Sort in the client when a product page needs newest or highest-rated first. |
 
 ## Arguments
@@ -609,11 +609,11 @@ Two behaviours decide what you get back:
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
 | `product_id` | `Int` | ❌ No | Restrict the result to one product's reviews. Omit to read reviews across the whole catalog. |
-| `status` | `String` | ❌ No | Filter by review status (`"pending"`, `"approved"`, `"disapproved"`). Defaults to `"approved"`. |
+| `status` | `String` | ❌ No | Accepted and ignored — only approved reviews are public, so the value changes nothing. |
 | `rating` | `Int` | ❌ No | Filter by rating value (1-5 stars). |
-| `first` | `Int` | ❌ No | Number of results to return (forward pagination). Default: `30` |
+| `first` | `Int` | ❌ No | Number of results to return (forward pagination). Default: `30`, capped at `50` |
 | `after` | `String` | ❌ No | Pagination cursor for forward navigation. Use with `first`. |
-| `last` | `Int` | ❌ No | Number of results for backward pagination. Default: `30` |
+| `last` | `Int` | ❌ No | Number of results for backward pagination. Default: `30`, capped at `50` |
 | `before` | `String` | ❌ No | Pagination cursor for backward navigation. Use with `last`. |
 
 Supplying several filters narrows the result — they combine, they never widen the set.
@@ -642,24 +642,26 @@ Supplying several filters narrows the result — they combine, they never widen 
 | `title` | `String!` | Review title or headline. |
 | `rating` | `Int!` | Star rating, 1 to 5. |
 | `comment` | `String` | Review body text. |
-| `status` | `String!` | Approval status (`"pending"`, `"approved"`, `"disapproved"`). |
+| `status` | `String!` | Approval status. Always `"approved"` on the storefront, which publishes no other state. |
 | `attachments` | `String` | Images the customer attached to the review, as a JSON value. `null` when none were uploaded. |
 | `createdAt` | `String` | ISO 8601 timestamp of when the review was submitted. |
 | `updatedAt` | `String` | ISO 8601 timestamp of the last change. |
 
 ## Review Status
 
-| Status | Description |
-|--------|-------------|
-| `"pending"` | Awaiting moderation approval |
-| `"approved"` | Published and visible on the storefront |
-| `"disapproved"` | Declined and not published |
+A review moves through three states, but only one of them is readable from the storefront:
+
+| Status | Description | Readable here |
+|--------|-------------|---------------|
+| `"pending"` | Awaiting moderation approval | No |
+| `"approved"` | Published and visible on the storefront | Yes |
+| `"disapproved"` | Declined and not published | No |
 
 ## Use Cases
 
 ### 1. Reviews block on a product page
 
-Scope to the product and let the default status do the filtering — nothing pending or disapproved reaches the page.
+Scope to the product; the storefront does the status filtering for you, so nothing pending or disapproved reaches the page.
 
 ```graphql
 query productPageReviews($productId: Int!) {
@@ -704,23 +706,7 @@ Keep `first: 1` rather than `first: 0` — a zero page size fails the request.
 
 ### 3. Confirming a review the shopper just submitted
 
-A review created through [Create Product Review](/api/graphql-api/shop/mutations/create-product-review) is `pending`, so it will not appear in the block above. Ask for the pending set to show a "your review is awaiting approval" state instead of leaving the shopper wondering where it went.
-
-```graphql
-query pendingForProduct($productId: Int!) {
-  productReviews(product_id: $productId, status: "pending", first: 5) {
-    totalCount
-    edges {
-      node {
-        _id
-        title
-        rating
-        createdAt
-      }
-    }
-  }
-}
-```
+A review created through [Create Product Review](/api/graphql-api/shop/mutations/create-product-review) is `pending`, and no storefront query returns it — `status: "pending"` does not reach it either, because the argument is ignored. Show the "your review is awaiting approval" state from the mutation's own response instead of re-querying, so the shopper is not left wondering where the review went.
 
 ### 4. Newest-first review lists
 
@@ -728,11 +714,11 @@ The API returns reviews in review-ID order, so a "most recent" tab is built in t
 
 ## Best Practices
 
-1. **Omit `status` for anything customer-facing** — the default already restricts the result to approved reviews, so a product page needs no filter of its own. Send `status: "pending"` only to confirm a shopper's own freshly submitted review, never to build a public list
+1. **Leave `status` out** — the storefront already restricts the result to approved reviews, and the argument is ignored, so sending it only suggests a filter that is not there
 2. **Scope to a product** — pass `product_id` on a product detail page, otherwise the query reads reviews across the whole catalog
 3. **Paginate** — a popular product accumulates hundreds of reviews; page through them with `first` and `after` rather than raising `first`
 4. **Sort client-side** — the API returns reviews oldest first and offers no sort argument, so reorder in the client if the page needs newest or highest-rated first
-5. **Cache the result** — reviews change infrequently, so they cache well per product and status
+5. **Cache the result** — reviews change infrequently, so they cache well per product and rating
 
 ## Related Resources
 

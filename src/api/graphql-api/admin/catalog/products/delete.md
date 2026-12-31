@@ -12,7 +12,7 @@ examples:
       }
     variables: |
       {
-        "input": { "id": "/api/admin/catalog_products/42" }
+        "input": { "id": "/api/admin/catalog/products/42" }
       }
     response: |
       {
@@ -24,7 +24,7 @@ examples:
       }
 ---
 
-# Catalog Product — Delete
+# Delete a Catalog Product (GraphQL)
 
 Equivalent to [`DELETE /api/admin/catalog/products/{id}`](/api/rest-api/admin/catalog/products/delete).
 

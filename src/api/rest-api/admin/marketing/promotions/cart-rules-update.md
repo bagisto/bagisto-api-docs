@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: update
-    title: Update Cart Rule
+    title: Update a Cart Rule
     description: Update a cart rule's name and discount. Update is a partial merge — send only the fields you change.
     query: |
       curl -X PUT "https://your-domain.com/api/admin/marketing/cart-rules/47" \
@@ -40,14 +40,26 @@ examples:
         "usesAttributeConditions": 0,
         "sortOrder": 0,
         "couponCode": "QALIVE99",
-        "channels": [1],
-        "customerGroups": [2],
+        "channels": [
+          {
+            "id": 1,
+            "code": "default",
+            "name": "Default"
+          }
+        ],
+        "customerGroups": [
+          {
+            "id": 2,
+            "code": "general",
+            "name": "General"
+          }
+        ],
         "createdAt": "2026-06-09T13:48:29+05:30",
         "updatedAt": "2026-06-09T14:02:11+05:30"
       }
 ---
 
-# Update Cart Rule
+# Update a Cart Rule
 
 Updates an existing cart rule — the **Edit Rule** action on the admin **Marketing →
 Promotions → Cart Rules** screen.

@@ -2,12 +2,11 @@
 outline: false
 examples:
   - id: admin-customer-note-create-gql
-    title: Add Note to Customer
+    title: Add a Note to a Customer
     query: |
       mutation CreateNote($input: createAdminCustomerNoteInput!) {
         createAdminCustomerNote(input: $input) {
           adminCustomerNote {
-            id
             _id
             customerId
             note
@@ -29,7 +28,6 @@ examples:
         "data": {
           "createAdminCustomerNote": {
             "adminCustomerNote": {
-              "id": "/api/admin/customer_notes/5",
               "_id": 5,
               "customerId": 14,
               "note": "Followed up about return RMA-1023",
@@ -41,9 +39,11 @@ examples:
       }
 ---
 
-# Add Customer Note (GraphQL)
+# Add a Note to a Customer (GraphQL)
 
 Appends a note to a customer's timeline. Notes are append-only — each call adds a new row and never overwrites an existing one. Set `customerNotified` to `true` to record that the customer was informed.
+
+The note resource declares only the collection endpoint, so its `id` is an IRI that resolves to nothing — read `_id` for the new note's number.
 
 Permission: `customers.customers.edit`.
 

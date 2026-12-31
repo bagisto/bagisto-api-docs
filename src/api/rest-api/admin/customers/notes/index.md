@@ -28,7 +28,7 @@ When adding a note you can set `customer_notified` to email the note's text to t
 
 | Action | Endpoint |
 |--------|----------|
-| [List Notes](./list.md) | `GET /api/admin/customers/{customerId}/notes` |
-| [Add Note](./create.md) | `POST /api/admin/customers/{customerId}/notes` |
+| [List Notes](./list.md) | `GET /api/admin/customers/{customer_id}/notes` |
+| [Add Note](./create.md) | `POST /api/admin/customers/{customer_id}/notes` |
 
 Permission: `customers.customers.edit`.

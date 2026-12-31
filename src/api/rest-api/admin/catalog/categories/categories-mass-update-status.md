@@ -26,7 +26,7 @@ examples:
         solution: Send a valid admin Bearer token (Integration token) in the Authorization header. See the Authentication page.
 ---
 
-# Category — Mass Update Status
+# Mass Update Category Status
 
 Bulk-flips the status (enabled/disabled) of a batch of categories.
 

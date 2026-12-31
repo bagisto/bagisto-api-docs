@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: reopen-return
-    title: Reopen a Return
+    title: Reopen a Return Request
     description: Reopen a canceled or declined return (RMA) request back to pending.
     request: |
       POST /api/shop/returns/12/reopen
@@ -10,6 +10,8 @@ examples:
       X-STOREFRONT-KEY: pk_storefront_PvlE42nWGsKRVIf8bDlJngTPAdWAZbIy
       Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
     response: |
+      HTTP/1.1 201 Created
+
       {
         "id": 12,
         "orderId": 45,
@@ -38,7 +40,7 @@ examples:
         solution: Only return IDs belonging to the logged-in customer can be reopened
 ---
 
-# Reopen a Return
+# Reopen a Return Request
 
 Reopen a canceled or declined return (RMA) request back to `Pending` — but only when the store's settings allow customers to reopen returns. If reopening is disabled, the endpoint returns HTTP 400. The response carries the updated return.
 
@@ -68,9 +70,9 @@ This endpoint requires an authenticated customer — send the storefront key and
 
 ## Request Body
 
-No body is required — send an empty body.
+No body is required — send an empty JSON body (`{}`).
 
-## Response Fields (200 OK)
+## Response Fields (201 Created)
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -90,14 +92,15 @@ No body is required — send an empty body.
 
 | Status | Meaning |
 |--------|---------|
-| `200 OK` | Return reopened. |
+| `201 Created` | Return reopened. |
 | `400 Bad Request` | Reopening is disabled in the store's settings. |
 | `401 Unauthorized` | Missing or invalid storefront key. |
 | `403 Forbidden` | Missing or invalid customer Bearer token. |
 | `404 Not Found` | The return does not exist or is not the customer's. |
+| `422 Unprocessable Entity` | Validation failed on the request. |
 
 ## Related Resources
 
-- [Cancel a Return](/api/rest-api/shop/returns/cancel-return) — withdraw a return the customer raised
-- [Close a Return](/api/rest-api/shop/returns/close-return) — mark a return solved
-- [Returns Overview](/api/rest-api/shop/returns/) — the returns menu overview, including the settings that gate it
+- [Cancel a Return Request](/api/rest-api/shop/returns/cancel-return) — withdraw a return the customer raised
+- [Close a Return Request](/api/rest-api/shop/returns/close-return) — mark a return solved
+- [Returns (RMA)](/api/rest-api/shop/returns/) — the menu overview, including the settings that gate it

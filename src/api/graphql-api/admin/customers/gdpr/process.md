@@ -2,12 +2,12 @@
 outline: false
 examples:
   - id: admin-customer-gdpr-process-gql
-    title: Process GDPR Request
+    title: Process a GDPR Request
     description: The GraphQL input uses requestId because id is reserved as the resource IRI on mutation inputs.
     query: |
-      mutation Process($input: createAdminCustomerGdprProcessInput!) {
-        createAdminCustomerGdprProcess(input: $input) {
-          adminCustomerGdprProcess {
+      mutation Process($input: processAdminCustomerGdprRequestInput!) {
+        processAdminCustomerGdprRequest(input: $input) {
+          adminCustomerGdprRequest {
             id
             _id
             requestId
@@ -30,9 +30,9 @@ examples:
     response: |
       {
         "data": {
-          "createAdminCustomerGdprProcess": {
-            "adminCustomerGdprProcess": {
-              "id": "/api/admin/customers/gdpr-requests/9/process",
+          "processAdminCustomerGdprRequest": {
+            "adminCustomerGdprRequest": {
+              "id": "/api/admin/customers/gdpr-requests/9",
               "_id": 9,
               "requestId": 9,
               "customerId": 14,
@@ -47,7 +47,7 @@ examples:
       }
 ---
 
-# Process GDPR Request (GraphQL)
+# Process a GDPR Request (GraphQL)
 
 Approves and executes a GDPR request. For `type=delete` requests this cascades the customer deletion (`customerDeleted` reports whether it happened); for `type=update` it marks the request approved so the admin can apply the changes manually.
 

@@ -27,11 +27,15 @@ examples:
                 options
               }
               translations {
-                id
-                _id
-                sectionId
-                locale
-                options
+                edges {
+                  node {
+                    id
+                    _id
+                    sectionId
+                    locale
+                    options
+                  }
+                }
               }
             }
             cursor
@@ -67,21 +71,25 @@ examples:
                   "createdAt": "2024-04-16T21:44:15+05:30",
                   "updatedAt": "2026-08-21T18:05:39+05:30",
                   "translation": {
-                    "id": "/api/shop/section_translations/3",
+                    "id": "/api/shop/section-translations/3",
                     "_id": 3,
                     "sectionId": 3,
                     "locale": "en",
                     "options": "{\"filters\": {\"sort\": \"asc\", \"limit\": \"10\"}}"
                   },
-                  "translations": [
-                    {
-                      "id": "/api/shop/section_translations/3",
-                      "_id": 3,
-                      "sectionId": 3,
-                      "locale": "en",
-                      "options": "{\"filters\": {\"sort\": \"asc\", \"limit\": \"10\"}}"
-                    }
-                  ]
+                  "translations": {
+                    "edges": [
+                      {
+                        "node": {
+                          "id": "/api/shop/section-translations/3",
+                          "_id": 3,
+                          "sectionId": 3,
+                          "locale": "en",
+                          "options": "{\"filters\": {\"sort\": \"asc\", \"limit\": \"10\"}}"
+                        }
+                      }
+                    ]
+                  }
                 },
                 "cursor": "MA=="
               }
@@ -145,7 +153,7 @@ examples:
       }
 ---
 
-# sections
+# List Storefront Sections
 
 The published sections of the current channel's active theme, in render order, as a cursor-paginated connection.
 
@@ -174,7 +182,7 @@ The published sections of the current channel's active theme, in render order, a
 | `createdAt` | `String` | ISO 8601. |
 | `updatedAt` | `String` | ISO 8601. |
 | `translation` | object | Content for the current locale. |
-| `translations` | array | Every locale the section has content for. |
+| `translations` | `SectionTranslationCursorConnection` | Every locale the section has content for, as a cursor connection — read the rows through `edges { node { … } }`. |
 
 Each translation carries `id`, `_id`, `sectionId`, `locale` and `options`.
 

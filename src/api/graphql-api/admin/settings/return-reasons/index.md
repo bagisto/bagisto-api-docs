@@ -15,8 +15,8 @@ The **Return Reasons** menu is part of the store's **RMA (Returns) settings**. R
 | [Create]( ./mutations/create ) | `createAdminRmaReason` mutation |
 | [Update]( ./mutations/update ) | `updateAdminRmaReason` mutation |
 | [Delete]( ./mutations/delete ) | `deleteAdminRmaReason` mutation |
-| [Mass delete]( ./mutations/mass-delete ) | `createAdminRmaReasonMassDelete` mutation |
-| [Mass update status]( ./mutations/mass-update-status ) | `createAdminRmaReasonMassUpdateStatus` mutation |
+| [Mass delete]( ./mutations/mass-delete ) | `massDeleteAdminRmaReason` mutation |
+| [Mass update status]( ./mutations/mass-update-status ) | `massUpdateStatusAdminRmaReason` mutation |
 
 List queries are cursor-paginated Relay connections.
 

@@ -2,10 +2,10 @@
 outline: false
 examples:
   - id: change-password
-    title: Change Password
+    title: Change the Customer Password
     description: A logged-in customer changes their password by supplying the current password plus a new password and its confirmation.
     request: |
-      PUT /api/shop/customer-profile-updates/1192
+      PUT /api/shop/customer/profile
       Content-Type: application/json
       X-STOREFRONT-KEY: pk_storefront_xxxxxxxxxxxxxxxxxxxxxxxx
       Authorization: Bearer 3628|zGSvw5t...
@@ -16,6 +16,8 @@ examples:
         "confirmPassword": "NewPass456!"
       }
     response: |
+      HTTP/1.1 200 OK
+
       {
         "id": "1192",
         "_id": "1192",
@@ -43,19 +45,19 @@ examples:
 
 ---
 
-# Change Password
+# Change the Customer Password
 
 A **logged-in** customer changes their own password by sending their **current** password together with a new password and its confirmation. This is part of the customer profile-update endpoint.
 
-This endpoint is for a customer who knows their current password. A **forgotten** password goes through [Forgot Password](/api/rest-api/shop/customers/forgot-password) instead, which emails a reset link the shopper completes on the web — the storefront API exposes no token-based reset.
+This endpoint is for a customer who knows their current password. A **forgotten** password goes through [Request a Password Reset Link](/api/rest-api/shop/customers/forgot-password) instead, which emails a reset link; the token in that link is redeemed either on the storefront web page or through `POST /api/shop/customer/reset-password`.
 
 ## Endpoint
 
 ```
-PUT /api/shop/customer-profile-updates/{id}
+PUT /api/shop/customer/profile
 ```
 
-`{id}` is the authenticated customer's ID.
+The call takes no path parameter — the account acted on is the one the Bearer token belongs to.
 
 ## Request Headers
 
@@ -63,7 +65,7 @@ PUT /api/shop/customer-profile-updates/{id}
 |--------|----------|-------------|
 | `Content-Type` | Yes | application/json |
 | `X-STOREFRONT-KEY` | Yes | Your storefront API key |
-| `Authorization` | Yes | `Bearer <token>` — the customer's token from [Customer Login](/api/rest-api/shop/customers/customer-login) |
+| `Authorization` | Yes | `Bearer <token>` — the customer's token from [Log In with Email and Password](/api/rest-api/shop/customers/customer-login) |
 
 ## Request Body
 
@@ -94,10 +96,10 @@ The endpoint returns the updated customer profile.
 | `success` | boolean | Whether the update succeeded |
 | `message` | string | Human-readable result |
 
-After the change, the old password stops working and the customer logs in with the new one (existing tokens remain valid until they expire).
+After the change, the old password stops working and the customer logs in with the new one. The current session is not ended by the change; the access token stays usable until it expires and the refresh token keeps the session alive. Call `POST /api/shop/customer/logout-all` after a password change if the flow should sign the shopper out of every other device.
 
 ## Related Resources
 
-- [Customer Login](/api/rest-api/shop/customers/customer-login) — authenticate and receive a customer token
-- [Update Customer Profile](/api/rest-api/shop/customers/update-customer-profile) — patch name, email, phone, and other profile fields
-- [Forgot Password](/api/rest-api/shop/customers/forgot-password) — email a reset link to the shopper
+- [Log In with Email and Password](/api/rest-api/shop/customers/customer-login) — authenticate and receive a customer token
+- [Update the Customer Profile](/api/rest-api/shop/customers/update-customer-profile) — patch name, email, phone, and other profile fields
+- [Request a Password Reset Link](/api/rest-api/shop/customers/forgot-password) — email a reset link to the shopper

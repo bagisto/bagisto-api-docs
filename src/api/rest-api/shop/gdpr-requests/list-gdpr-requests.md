@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: list-gdpr-requests
-    title: List Own GDPR Requests
+    title: List the Customer's Own GDPR Data Requests
     description: Retrieve a paginated list of the authenticated customer's own GDPR data requests, newest first.
     request: |
       GET /api/shop/gdpr-requests?sort=id&order=desc
@@ -42,7 +42,7 @@ examples:
         solution: Provide a valid X-STOREFRONT-KEY header
 ---
 
-# List GDPR Requests
+# List the Customer's Own GDPR Data Requests
 
 Retrieve a paginated list of the authenticated customer's **own** GDPR data requests. Requests are always scoped to the logged-in customer — a customer can never see another customer's requests. Results are ordered newest first by default.
 
@@ -83,7 +83,7 @@ A bare JSON array of the customer's own requests. There is no `data` wrapper and
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | integer | Request ID. Use it on [View](/api/rest-api/shop/gdpr-requests/view-gdpr-request), [Revoke](/api/rest-api/shop/gdpr-requests/revoke-gdpr-request), and [Delete](/api/rest-api/shop/gdpr-requests/delete-gdpr-request). |
+| `id` | integer | Request ID. Pass it to [Get One of the Customer's Own GDPR Data Requests](/api/rest-api/shop/gdpr-requests/view-gdpr-request), [Revoke a GDPR Data Request](/api/rest-api/shop/gdpr-requests/revoke-gdpr-request) or [Delete a GDPR Data Request](/api/rest-api/shop/gdpr-requests/delete-gdpr-request). |
 | `email` | string | Email address tied to the request. |
 | `status` | string | `pending`, `processing`, `declined`, `approved`, or `revoked`. |
 | `type` | string | `delete` or `update`. |
@@ -91,7 +91,7 @@ A bare JSON array of the customer's own requests. There is no `data` wrapper and
 | `revokedAt` | string | Timestamp of the revocation, `null` while the request is live. Note this one is a plain date-time, not the ISO 8601 form the other two use. |
 | `createdAt` / `updatedAt` | string | ISO 8601 timestamps. |
 | `successMessage` | string | Populated only on a write response — always `null` when listing. |
-| `customer` | string | Path of the owning customer, e.g. `/api/shop/customers/7`. Not a nested object. |
+| `customer` | string | IRI of the owning customer — a path string, not a nested object. |
 
 ## Empty Collection
 
@@ -110,6 +110,6 @@ A customer who has raised nothing gets `200` with `[]` and `X-Total-Count: 0`.
 
 ## Related Resources
 
-- [View GDPR Request](/api/rest-api/shop/gdpr-requests/view-gdpr-request) — one request by id
-- [Raise a GDPR Request](/api/rest-api/shop/gdpr-requests/create-gdpr-request) — raise a delete or update request
-- [GDPR Requests Overview](/api/rest-api/shop/gdpr-requests/) — the GDPR menu overview, including the setting that gates it
+- [Get One of the Customer's Own GDPR Data Requests](/api/rest-api/shop/gdpr-requests/view-gdpr-request) — one request by id
+- [Raise a GDPR Data Request](/api/rest-api/shop/gdpr-requests/create-gdpr-request) — raise a delete or update request
+- [GDPR Data Requests](/api/rest-api/shop/gdpr-requests/) — the menu overview, including the setting that gates it

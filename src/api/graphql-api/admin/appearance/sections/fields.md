@@ -3,7 +3,7 @@ outline: false
 apiType: graphql
 examples:
   - id: basic
-    title: Section Fields
+    title: Get the Editable Fields of a Section
     query: |
       query sectionFields($sectionId: Int!, $locale: String) {
         adminAppearanceSectionFields(sectionId: $sectionId, locale: $locale) {
@@ -36,9 +36,15 @@ examples:
       }
 ---
 
-# adminAppearanceSectionFields
+# Get the Editable Fields of a Section (GraphQL)
 
-The field set a section's type is built from, together with the values it currently holds. This is what makes a client-side editor possible without knowing the six types in advance: render the `schema`, fill it from `options`, and send the result to [createAdminAppearanceSectionDraft](/api/graphql-api/admin/appearance/sections/draft).
+The field set a section's type is built from, together with the values it currently holds. This is what makes a client-side editor possible without knowing the six types in advance: render the `schema`, fill it from `options`, and send the result to [saveDraftAdminAppearanceSection](/api/graphql-api/admin/appearance/sections/draft).
+
+## Operation
+
+| Operation | Type | Purpose |
+|-----------|------|---------|
+| `adminAppearanceSectionFields` | Query | Field schema and current options of a section |
 
 ## Arguments
 

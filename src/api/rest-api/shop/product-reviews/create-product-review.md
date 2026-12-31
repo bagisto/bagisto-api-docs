@@ -2,7 +2,7 @@
 outline: false
 examples:
   - id: create-product-review
-    title: Create Product Review
+    title: Create a Product Review
     description: Submit a review for a product. The product is named in the body, not in the path, and the review is stored as pending until an admin approves it.
     request: |
       POST /api/shop/reviews
@@ -11,7 +11,7 @@ examples:
       Authorization: Bearer 12|Iy8NExampleCustomerAccessToken
 
       {
-        "productId": 126,
+        "product_id": 126,
         "title": "Excellent product!",
         "comment": "Very satisfied with this purchase. Great quality and fast delivery.",
         "rating": 5,
@@ -46,10 +46,13 @@ examples:
       - error: 403 Forbidden — Reviews are disabled
         cause: The store has customer reviews switched off entirely
         solution: Nothing client-side; reviews must be enabled in the admin panel
+      - error: 422 Unprocessable Entity
+        cause: A required field is missing, or rating is not an integer from 1 to 5
+        solution: Send product_id, title, comment, rating and name, with rating between 1 and 5
 
 ---
 
-# Create Product Review
+# Create a Product Review
 
 Submit a review and rating for a product.
 
@@ -59,7 +62,7 @@ Submit a review and rating for a product.
 POST /api/shop/reviews
 ```
 
-The product is identified by `productId` **in the body**. There is no `POST /products/{id}/reviews` route — that path exists for reading only.
+The product is identified by `product_id` **in the body**. The `/api/shop/products/{product_id}/reviews` path takes no `POST` — it exists for reading only.
 
 ## Request Headers
 
@@ -73,7 +76,7 @@ The product is identified by `productId` **in the body**. There is no `POST /pro
 
 ```json
 {
-  "productId": 126,
+  "product_id": 126,
   "title": "Excellent product!",
   "comment": "Very satisfied with this purchase.",
   "rating": 5,
@@ -83,11 +86,13 @@ The product is identified by `productId` **in the body**. There is no `POST /pro
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `productId` | integer | Yes | The product being reviewed. `product_id` is accepted as well. |
+| `product_id` | integer | Yes | The product being reviewed. |
 | `title` | string | Yes | Review headline. |
 | `comment` | string | Yes | Review body. No minimum length is enforced. |
 | `rating` | integer | Yes | Star rating from 1 to 5. |
-| `name` | string | No | Display name shown with the review. |
+| `name` | string | Yes | Display name shown with the review. It is not filled in from the customer's profile. |
+| `email` | string | No | Reviewer email, for a guest submission. |
+| `attachments` | string | No | JSON-encoded attachment metadata. |
 
 ## Response Fields (201 Created)
 
@@ -95,7 +100,7 @@ The stored review, flat — there is no wrapper object and no message.
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | integer | Review ID. Needed for [Update](/api/rest-api/shop/product-reviews/update-product-review) and [Delete](/api/rest-api/shop/product-reviews/delete-product-review). |
+| `id` | integer | Review ID. Needed for [Update an Existing Product Review](/api/rest-api/shop/product-reviews/update-product-review) and [Delete a Product Review](/api/rest-api/shop/product-reviews/delete-product-review). |
 | `name` | string | Display name as submitted. |
 | `title` / `comment` | string | Review text as submitted. |
 | `rating` | integer | Star rating. |
@@ -117,18 +122,18 @@ Nothing stops the same customer reviewing the same product more than once — en
 
 ## Use Cases
 
-- **Review form on a product page** — post the four fields and show the returned `status` of `pending`, since the review will not appear in the default listing until it is approved.
-- **Show the customer their own submission** — the default product-review listing excludes pending rows, so read it back with `?status=pending` on [Get Product Reviews](/api/rest-api/shop/product-reviews/get-product-reviews).
+- **Review form on a product page** — post the five required fields and show the returned `status` of `pending`, since the review will not appear in the default listing until it is approved.
+- **Show the customer their own submission** — the default product-review listing excludes pending rows, so read it back with `?status=pending` on [List Reviews for a Product](/api/rest-api/shop/product-reviews/get-product-reviews).
 
 ## Best Practices
 
 - **Tell the shopper the review is awaiting approval** — a `201` here does not mean the review is visible; it is stored as `pending`.
 - **Validate the rating before sending** — the server rejects anything outside 1–5, and a slider that allows 0 produces a `400` after the shopper has typed a review.
-- **Send `name` explicitly** — it is optional and is not filled in from the customer's profile, so a review submitted without it displays with an empty author.
+- **Send `name` explicitly** — it is required and is not filled in from the customer's profile, so the form has to ask for it.
 - **Check the store's review settings before rendering the form** — a store with reviews disabled answers `403` on every submission, so the form should not be shown at all.
 
 ## Related Resources
 
-- [Get Product Reviews](/api/rest-api/shop/product-reviews/get-product-reviews) — a product's reviews, approved only by default
-- [Update Product Review](/api/rest-api/shop/product-reviews/update-product-review) — edit the customer's own review
-- [Delete Product Review](/api/rest-api/shop/product-reviews/delete-product-review) — remove the customer's own review
+- [List Reviews for a Product](/api/rest-api/shop/product-reviews/get-product-reviews) — approved only by default
+- [Update an Existing Product Review](/api/rest-api/shop/product-reviews/update-product-review) — edit the customer's own review
+- [Delete a Product Review](/api/rest-api/shop/product-reviews/delete-product-review) — remove the customer's own review

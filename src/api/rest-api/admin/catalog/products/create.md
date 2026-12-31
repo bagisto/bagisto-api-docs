@@ -3,7 +3,7 @@ outline: false
 apiType: rest
 examples:
   - id: admin-catalog-product-create-simple
-    title: Create — Simple
+    title: Create a Catalog Product
     description: Step-1 create for a simple product. Only sku, attribute_family_id and type are submitted; everything else (name, price, inventory, images) is added later via the Update endpoint.
     query: |
       curl -X POST "https://your-domain.com/api/admin/catalog/products" \
@@ -228,7 +228,7 @@ examples:
         solution: Send a non-empty map of attribute code (or id) to option ids
 ---
 
-# Catalog Product — Create (step 1)
+# Create a Catalog Product
 
 Creates a new catalog product — mirrors the Bagisto admin Create-Product
 wizard step 1. Only the bare-minimum fields are accepted at this step;

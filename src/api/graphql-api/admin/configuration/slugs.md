@@ -6,7 +6,7 @@ examples:
     description: Discover every configuration slug (section / group key) you can pass to the Values and Update operations.
     query: |
       query AdminConfigurationSlugs {
-        listAdminConfigurationSlug {
+        adminConfigurationSlugs {
           slugs
         }
       }
@@ -15,7 +15,7 @@ examples:
     response: |
       {
         "data": {
-          "listAdminConfigurationSlug": {
+          "adminConfigurationSlugs": {
             "slugs": [
               {
                 "slug": "general",
@@ -51,9 +51,9 @@ examples:
       }
 ---
 
-# Configuration Slugs (GraphQL)
+# List the Configuration Slugs (GraphQL)
 
-Query field: **`listAdminConfigurationSlug`**.
+Query field: **`adminConfigurationSlugs`**.
 
 Lists every registered configuration **slug** (a section or group key) so you
 can discover the valid slugs to pass to the

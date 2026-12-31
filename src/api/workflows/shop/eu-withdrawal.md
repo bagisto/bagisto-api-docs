@@ -9,21 +9,21 @@ The EU right-of-withdrawal flow — a shopper files a withdrawal against an orde
 ## Prerequisites
 
 - A valid storefront key ([Setup](/api/setup), [Authentication](/api/authentication)).
-- **Customer path:** a logged-in customer (Bearer `token`).
+- **Customer path:** a signed-in customer, sending the `accessToken` from login as the Bearer.
 - **Guest path:** no login — the guest endpoint identifies the order from the order reference.
 
-## Dependency diagram
+## Dependency Diagram
 
 ```mermaid
 flowchart TD
-  key[Storefront key] --> who{Logged in?}
+  key[Storefront key] --> who{Signed in?}
   who -- customer --> cfile[POST file withdrawal]
   who -- guest --> gfile[POST file withdrawal - guest]
   cfile --> track[GET list / view withdrawal]
   gfile --> track
 ```
 
-## Ordered call table
+## Ordered Call Table
 
 | # | Step | Endpoint | Depends on | Note |
 |---|------|----------|-----------|------|
@@ -32,9 +32,9 @@ flowchart TD
 | 2 | List withdrawals | [GET list](/api/rest-api/shop/eu-withdrawal/list-eu-withdrawals) · [GraphQL](/api/graphql-api/shop/eu-withdrawal/queries/list-eu-withdrawals) | logged-in customer | Customer's filed withdrawals |
 | 3 | View withdrawal | [GET view](/api/rest-api/shop/eu-withdrawal/view-eu-withdrawal) · [GraphQL](/api/graphql-api/shop/eu-withdrawal/queries/view-eu-withdrawal) | a filed withdrawal | Status + detail |
 
-> **GraphQL equivalents:** `euWithdrawals` / `euWithdrawal` (track) and the `createEuWithdrawal` / `createGuestEuWithdrawal` mutations. Select **result fields** on the mutation payload, not `id` — see [Identifiers](/api/graphql-api/identifiers).
+> **GraphQL equivalents:** the queries `euWithdrawals` / `euWithdrawal` (track), `euWithdrawalStatus` and `guestEuWithdrawalConfirmation`; the mutations `createEuWithdrawal` and `createGuestEuWithdrawal`, both answering under the payload key `euWithdrawal`.
 
-## End-to-end sequence
+## End-to-End Sequence
 
 - **Customer:** file withdrawal → list / view to track.
 - **Guest:** file withdrawal (guest) with the order reference — no login, no account listing.

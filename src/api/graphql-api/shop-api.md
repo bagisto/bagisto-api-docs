@@ -1,32 +1,158 @@
 # Shop API Reference
 
-The Bagisto Shop API provides all necessary endpoints for customer-facing e-commerce operations including product browsing, shopping cart management, and checkout functionality.
+This page is a tour of the storefront GraphQL schema. It walks each area a shopper moves
+through — categories, the catalog, the cart, checkout, the customer account, orders, reviews and
+the wishlist — and gives one runnable operation per job, so you can see how the surface fits
+together before you open the reference page for a single endpoint.
 
-## Overview
+Every operation here runs against `POST /api/graphql` and is written the way the schema declares it
+on v3.0.0. The per-operation pages — [Queries](/api/graphql-api/shop/queries/get-products) and
+[Mutations](/api/graphql-api/shop/mutations/add-to-cart) — carry the full argument lists and error
+cases.
 
-The Shop API is designed for:
-- **Headless Commerce**: Frontend frameworks (React, Vue, Angular, Next.js)
-- **Mobile Applications**: iOS and Android apps
-- **Third-party Integrations**: External marketplace apps
-- **Progressive Web Apps (PWA)**: Mobile-web hybrids
+## What the Shop API Is For
+
+- **Headless storefronts** built on React, Vue, Angular or Next.js
+- **Mobile applications** on iOS and Android
+- **Progressive web apps** and other mobile-web hybrids
+- **Third-party integrations** that shop on a customer's behalf
+
+## Authentication
+
+Storefront requests carry one required header and, depending on who is shopping, one bearer token.
+
+### The Storefront Key
+
+Every `/api/shop/*` request and every `POST /api/graphql` operation but introspection needs the
+storefront key:
+
+```bash
+X-STOREFRONT-KEY: <your storefront key>
+```
+
+A missing key is `401 missing_key`; a key that is unknown, inactive or used from an unlisted IP is
+`403 invalid_key`; a key over its limit is `429 rate_limit_exceeded`. See the
+[Storefront API Key Management Guide](/api/storefront-api-key-management-guide).
+
+### A Guest Cart Token
+
+A guest's cart is addressed by a token rather than an id. `createCart` mints one:
+
+```graphql
+mutation CreateCart {
+  createCart(input: {}) {
+    cart {
+      id
+      cartToken
+      sessionToken
+      isGuest
+      success
+      message
+    }
+  }
+}
+```
+
+Send the `cartToken` back as a bearer on every later cart call:
+
+```bash
+Authorization: Bearer <cartToken>
+```
+
+### A Customer Access Token
+
+A signed-in customer gets a JWT access token and a single-use refresh token. Customers no longer
+use Sanctum tokens, and `customers.token` and `api_token` are not accepted as bearers.
+
+```graphql
+mutation CreateCustomerSession($input: createCustomerSessionInput!) {
+  createCustomerSession(input: $input) {
+    customerSession {
+      tokenType
+      accessToken
+      expiresIn
+      accessTokenExpiresAt
+      refreshToken
+      refreshTokenExpiresAt
+      session
+      customer
+      cartId
+      success
+      message
+    }
+  }
+}
+```
+
+```json
+{
+  "input": {
+    "email": "john@example.com",
+    "password": "SecurePassword123!",
+    "deviceName": "iPhone 15",
+    "clientType": "mobile",
+    "guestCartToken": "9f1c7f1e-5b1a-4f0e-9a2c-2b8a0c7d41ef"
+  }
+}
+```
+
+`session` and `customer` are `Iterable` scalars — select them as plain fields, with no subselection.
+Passing `guestCartToken` merges that guest cart into the customer's cart and returns its id in
+`cartId`. `token` repeats `accessToken` for one release; read `accessToken`.
+
+An access token lives 15 minutes by default and is tied to the channel it was issued on. Renew it
+with `refreshCustomerSession`, which needs the storefront key only — no bearer:
+
+```graphql
+mutation RefreshCustomerSession($refreshToken: String!) {
+  refreshCustomerSession(input: { refreshToken: $refreshToken }) {
+    customerSession {
+      tokenType
+      accessToken
+      expiresIn
+      accessTokenExpiresAt
+      refreshToken
+      refreshTokenExpiresAt
+    }
+  }
+}
+```
+
+A refresh token is single-use: the answer carries a new one, and the old one stops working.
+
+A refused sign-in is an HTTP error — `401 invalid_credentials`, `403 account_inactive`,
+`403 account_unverified` or `429 too_many_login_attempts` — not a `201` with `success: false`.
+[Authentication](/api/graphql-api/authentication) covers `createSocialCustomerSession`,
+`verifyCustomerSession`, `deleteCurrentCustomerSession`, `deleteAllCustomerSession` and
+`deleteCustomerSession`.
+
+## Identifiers
+
+- **`id`** is the IRI — an opaque string such as `/api/shop/products/12`. Send it back verbatim.
+- **`_id`** is the numeric primary key, and is what arguments like `productId` and `product_id`
+  expect.
+
+IRIs changed in v3.0.0, so one stored from an earlier release has to be re-fetched rather than
+rewritten. See [Identifiers](/api/graphql-api/identifiers).
 
 ## Categories
 
-Organize and browse products by category.
+### Get the Category Tree
 
-### Get Category Tree
-
-Retrieve the hierarchical category structure.
+`treeCategories` returns active categories as a nested list rather than a connection. With
+`parentId` it returns that category's descendants, without the category itself:
 
 ```graphql
-query {
-  treeCategories(parentId: 1) {
+query TreeCategories($parentId: Int) {
+  treeCategories(parentId: $parentId) {
     id
+    _id
     position
     status
     displayMode
     logoUrl
     bannerUrl
+    url
     translation {
       name
       slug
@@ -39,14 +165,21 @@ query {
       edges {
         node {
           id
+          _id
           position
-          status
-          translation { name slug }
+          translation {
+            name
+            slug
+            urlPath
+          }
           children {
             edges {
               node {
                 id
-                translation { name slug }
+                translation {
+                  name
+                  slug
+                }
               }
             }
           }
@@ -57,66 +190,61 @@ query {
 }
 ```
 
-**Parameters:**
-- `parentId`: Parent category ID (default: 1 for root)
-
-**Response Example:**
 ```json
 {
   "data": {
-    "treeCategories": {
-      "id": "1",
-      "position": 0,
-      "status": true,
-      "translation": {
-        "name": "Root",
-        "slug": "root",
-        "urlPath": ""
-      },
-      "children": {
-        "edges": [
-          {
-            "node": {
-              "id": "2",
-              "position": 1,
-              "translation": {
-                "name": "Electronics",
-                "slug": "electronics"
-              },
-              "children": {
-                "edges": [
-                  {
-                    "node": {
-                      "id": "3",
-                      "translation": {
-                        "name": "Smartphones",
-                        "slug": "smartphones"
-                      }
-                    }
-                  }
-                ]
+    "treeCategories": [
+      {
+        "id": "/api/shop/categories/2",
+        "_id": 2,
+        "position": 1,
+        "status": true,
+        "displayMode": "products_and_description",
+        "logoUrl": null,
+        "bannerUrl": null,
+        "url": "electronics",
+        "translation": {
+          "name": "Electronics",
+          "slug": "electronics",
+          "urlPath": "electronics",
+          "metaTitle": null,
+          "metaDescription": null,
+          "metaKeywords": null
+        },
+        "children": {
+          "edges": [
+            {
+              "node": {
+                "id": "/api/shop/categories/3",
+                "_id": 3,
+                "position": 1,
+                "translation": {
+                  "name": "Smartphones",
+                  "slug": "smartphones",
+                  "urlPath": "electronics/smartphones"
+                },
+                "children": { "edges": [] }
               }
             }
-          }
-        ]
+          ]
+        }
       }
-    }
+    ]
   }
 }
 ```
 
-### Get Products by Category
+Per-locale values live on `translation` (the current locale) and `translations` (every locale), not
+on the category itself.
+
+### Get Products in a Category
+
+The catalog filter is a JSON string, so a category is one key inside it:
 
 ```graphql
-query {
-  products(
-    channel: "default"
-    categoryId: 2
-    first: 20
-    filters: {
-      status: [1]
-    }
-  ) {
+query CategoryProducts($filter: String, $first: Int, $channel: String) {
+  products(filter: $filter, first: $first, channel: $channel) {
+    totalCount
     pageInfo {
       hasNextPage
       hasPreviousPage
@@ -127,17 +255,50 @@ query {
       cursor
       node {
         id
+        _id
         name
         sku
-        description
+        urlKey
         shortDescription
         price
-        productFlat {
-          id
-          url
-          new
-          featured
-          status
+        formattedPrice
+        specialPrice
+        formattedSpecialPrice
+        isSaleable
+        new
+        featured
+        baseImageUrl
+      }
+    }
+  }
+}
+```
+
+```json
+{ "filter": "{\"category_id\": 2}", "first": 20, "channel": "default" }
+```
+
+### Get a Category's Filters
+
+```graphql
+query CategoryAttributeFilters($categoryId: Int, $first: Int) {
+  categoryAttributeFilters(categoryId: $categoryId, first: $first) {
+    edges {
+      node {
+        id
+        code
+        type
+        adminName
+        options {
+          edges {
+            node {
+              id
+              swatchValue
+              translation {
+                label
+              }
+            }
+          }
         }
       }
     }
@@ -147,17 +308,15 @@ query {
 
 ## Products
 
-Browse, search, and filter products with advanced capabilities.
+A product is returned only when the storefront would show it — in channel, enabled and visible
+individually. The `cost` field is no longer returned on any product shape.
 
-### Get All Products
+### Get the Product Listing
 
 ```graphql
-query {
-  products(
-    channel: "default"
-    first: 50
-    after: "cursor"
-  ) {
+query Products($first: Int, $after: String, $channel: String, $locale: String) {
+  products(first: $first, after: $after, channel: $channel, locale: $locale) {
+    totalCount
     pageInfo {
       hasNextPage
       endCursor
@@ -165,22 +324,37 @@ query {
     edges {
       node {
         id
+        _id
         name
         sku
         type
+        urlKey
         shortDescription
         description
         price
-        cost
+        formattedPrice
+        specialPrice
+        minimumPrice
+        formattedMinimumPrice
+        maximumPrice
         status
         weight
+        isSaleable
+        averageRating
+        reviewsCount
+        metaTitle
+        metaDescription
+        metaKeywords
+        new
+        featured
         images {
           edges {
             node {
               id
               type
               path
-              url
+              publicPath
+              position
             }
           }
         }
@@ -190,29 +364,20 @@ query {
               id
               type
               path
-              url
+              publicPath
             }
           }
         }
-        attributes {
+        attributeValues {
           edges {
             node {
-              id
-              code
-              label
               value
+              attribute {
+                code
+                adminName
+              }
             }
           }
-        }
-        productFlat {
-          id
-          url
-          metaTitle
-          metaDescription
-          metaKeywords
-          new
-          featured
-          status
         }
       }
     }
@@ -220,53 +385,82 @@ query {
 }
 ```
 
-### Get Product by ID
+`first` defaults to 30 and is capped at 50, and `first: 0` returns an empty page. Product media and
+attribute values are connections on the product — there is no flat `productFlat` object.
+
+### Get a Product
+
+One query reads a product by whichever identifier you have. Pass exactly one of `id`, `sku` or
+`urlKey`:
 
 ```graphql
-query {
-  product(id: "1") {
+query Product($id: ID, $sku: String, $urlKey: String, $channel: String, $locale: String) {
+  product(id: $id, sku: $sku, urlKey: $urlKey, channel: $channel, locale: $locale) {
     id
+    _id
     name
     sku
     type
+    urlKey
     description
     shortDescription
     price
-    cost
+    formattedPrice
+    specialPrice
+    specialPriceFrom
+    specialPriceTo
     weight
     status
-    created_at
-    updated_at
+    isSaleable
+    averageRating
+    reviewsCount
+    createdAt
+    updatedAt
     images {
       edges {
         node {
           id
-          url
-          alt
           type
+          publicPath
+          position
         }
       }
     }
-    attributes {
+    attributeValues {
       edges {
         node {
-          id
-          code
-          label
           value
+          attribute {
+            code
+            adminName
+          }
         }
       }
     }
-    reviews {
-      pageInfo { hasNextPage }
+    approvedReviews(first: 10) {
+      totalCount
+      pageInfo {
+        hasNextPage
+      }
       edges {
         node {
           id
           title
           rating
           comment
-          customerName
+          name
           createdAt
+        }
+      }
+    }
+    categories {
+      edges {
+        node {
+          id
+          translation {
+            name
+            slug
+          }
         }
       }
     }
@@ -274,135 +468,116 @@ query {
 }
 ```
 
-### Get Product by SKU
-
-```graphql
-query {
-  productBySkU(sku: "PROD-001") {
-    id
-    name
-    sku
-    description
-    price
-    availability
-    status
-  }
-}
+```json
+{ "sku": "sku-123", "channel": "default", "locale": "en" }
 ```
 
-### Get Product by URL Key
-
-```graphql
-query {
-  productByUrl(url: "awesome-product-name") {
-    id
-    name
-    sku
-    description
-    price
-    productFlat {
-      url
-      metaTitle
-      metaDescription
-    }
-  }
-}
+```json
+{ "urlKey": "awesome-product-name" }
 ```
 
 ### Search Products
 
 ```graphql
-query {
-  products(
-    channel: "default"
-    search: "laptop"
-    first: 20
-  ) {
+query SearchProducts($query: String, $first: Int) {
+  products(query: $query, first: $first) {
+    totalCount
     edges {
       node {
         id
         name
         sku
         price
-        description
+        formattedPrice
+        urlKey
       }
     }
   }
 }
 ```
 
-### Filter & Sort Products
+```json
+{ "query": "laptop", "first": 20 }
+```
+
+`query` matches SKU and name partially. To search from a photo, send it to `createImageSearch` as a
+base64 `image` — the mutation answers with `keywords`, which you then feed back into
+`products(query:)`.
+
+### Filter and Sort Products
 
 ```graphql
-query {
-  products(
-    channel: "default"
-    first: 20
-    sort: "name"
-    order: "DESC"
-    filters: {
-      price: { from: 100, to: 500 }
-      status: [1]
-      brand: ["Apple", "Samsung"]
-      rating: { from: 4 }
-    }
-  ) {
+query FilterProducts($filter: String, $sortKey: String, $reverse: Boolean, $first: Int) {
+  products(filter: $filter, sortKey: $sortKey, reverse: $reverse, first: $first) {
+    totalCount
     edges {
       node {
         id
         name
+        sku
         price
-        rating {
-          rate
-          count
-        }
+        formattedPrice
+        averageRating
+        totalRating
       }
     }
   }
 }
 ```
 
-**Available Sorting Options:**
-- `name`: Product name A-Z
-- `price`: Price ascending
-- `rating`: Customer ratings
-- `newest`: Recently added
-- `popularity`: Most viewed
+```json
+{
+  "filter": "{\"type\": \"configurable\", \"price\": \"100,500\", \"color\": \"1,2\"}",
+  "sortKey": "PRICE",
+  "reverse": false,
+  "first": 20
+}
+```
 
-**Available Filters:**
-- `search`: Text search
-- `price`: Price range
-- `status`: Product status
-- `brand`: Brand filter
-- `rating`: Star rating
+**Sorting.** `sortKey` is `TITLE` (or `NAME`), `CREATED_AT`, `UPDATED_AT`, `PRICE` or `ID`, which is
+the default. Sorting is ascending unless `reverse` is `true`. The catalog takes no `sort`/`order`
+pair — that is the REST listing's spelling, and on GraphQL only `wishlists` uses it.
 
-### Get Configurable Products
+**Filtering.** `filter` is a JSON object passed as a string. It accepts `type`, `sku`, `name`,
+`category_id`, `price` as a `from,to` pair, and any filterable attribute by its code, with option
+ids as the value. Read the filters a category offers from `categoryAttributeFilters`.
 
-For products with multiple variants (e.g., size, color).
+### Get a Configurable Product's Variants
 
 ```graphql
-query {
-  product(id: "1") {
+query ConfigurableProduct($id: ID!) {
+  product(id: $id) {
     id
     name
     type
+    minimumPrice
+    formattedMinimumPrice
     variants {
       edges {
         node {
           id
+          _id
           sku
+          name
           price
+          formattedPrice
           weight
+          isSaleable
           images {
             edges {
-              node { url }
+              node {
+                publicPath
+              }
             }
           }
-          attributes {
+          attributeValues {
             edges {
               node {
-                code
                 value
+                attribute {
+                  code
+                  adminName
+                }
               }
             }
           }
@@ -414,13 +589,17 @@ query {
         node {
           id
           code
-          label
+          adminName
+          swatchType
           options {
             edges {
               node {
                 id
-                label
-                value
+                _id
+                swatchValue
+                translation {
+                  label
+                }
               }
             }
           }
@@ -431,22 +610,36 @@ query {
 }
 ```
 
-### Get Product Attributes
+### Get an Attribute
+
+The attribute query takes an id rather than a code, so look the code up through the category's
+filters or the product's `attributeValues` first:
 
 ```graphql
-query {
-  attribute(code: "color") {
+query Attribute($id: ID!) {
+  attribute(id: $id) {
     id
+    _id
     code
-    label
+    adminName
     type
+    swatchType
+    isFilterable
+    isConfigurable
+    translation {
+      name
+    }
     options {
       edges {
         node {
           id
-          label
-          value
+          _id
           swatchValue
+          swatchValueUrl
+          sortOrder
+          translation {
+            label
+          }
         }
       }
     }
@@ -456,64 +649,101 @@ query {
 
 ## Shopping Cart
 
-Manage shopping cart operations for both guest and authenticated customers.
+The cart is resolved from the bearer token — the guest cart token or the customer's access token —
+so no cart mutation takes a `cartId`. That is the single biggest change in v3.0.0 for a storefront
+client: every cart call that used to pass one now passes nothing but the item it acts on.
 
-### Create Cart
+### Create a Cart
 
-**For Guest Users:**
 ```graphql
-mutation {
-  createCartToken(input: {}) {
-    cartToken
+mutation CreateCart {
+  createCart(input: {}) {
+    cart {
+      id
+      _id
+      cartToken
+      sessionToken
+      isGuest
+      itemsCount
+      itemsQty
+      grandTotal
+      success
+      message
+    }
   }
 }
 ```
 
-**For Authenticated Customers:**
+Called without an `Authorization` header it creates a guest cart and returns a `cartToken`. Called
+with a customer's access token it returns that customer's cart, and `isGuest` is `false`.
+
+### Add an Item to the Cart
+
 ```graphql
-mutation {
-  createCart(input: {}) {
+mutation AddItemCart($input: addItemCartInput!) {
+  addItemCart(input: $input) {
+    cart {
+      id
+      _id
+      itemsCount
+      itemsQty
+      grandTotal
+      formattedGrandTotal
+      success
+      message
+      items {
+        edges {
+          node {
+            id
+            _id
+            productId
+            name
+            sku
+            quantity
+            price
+            formattedPrice
+            total
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+```json
+{
+  "input": {
+    "productId": 12,
+    "quantity": 2,
+    "superAttribute": { "23": 1, "24": 5 }
+  }
+}
+```
+
+`superAttribute` maps attribute id to option id for a configurable product.
+`selectedConfigurableOption` names the variant directly when you already know it.
+`bundleOptions`, `groupedQty`, `links`, `customizableOptions`, `booking` and `isBuyNow` cover the
+other product types.
+
+### Update an Item's Quantity
+
+```graphql
+mutation UpdateItemCart($cartItemId: Int!, $quantity: Int!) {
+  updateItemCart(input: { cartItemId: $cartItemId, quantity: $quantity }) {
     cart {
       id
       itemsCount
       itemsQty
       grandTotal
-    }
-  }
-}
-```
-
-### Add Product to Cart
-
-```graphql
-mutation {
-  addProductsToCart(input: {
-    cartId: "your-cart-id"
-    items: [
-      {
-        productId: "1"
-        quantity: 2
-        superAttributeSelection: {
-          color: "red"
-          size: "L"
-        }
-      }
-    ]
-  }) {
-    cart {
-      id
-      itemsCount
+      success
+      message
       items {
         edges {
           node {
             id
-            productId
             quantity
-            product {
-              id
-              name
-              price
-            }
+            total
           }
         }
       }
@@ -522,134 +752,130 @@ mutation {
 }
 ```
 
-### Update Cart Item
+### Remove an Item from the Cart
 
 ```graphql
-mutation {
-  updateCart(input: {
-    cartId: "your-cart-id"
-    items: [
-      {
-        cartItemId: "1"
-        quantity: 5
-      }
-    ]
-  }) {
+mutation RemoveItemCart($cartItemId: Int!) {
+  removeItemCart(input: { cartItemId: $cartItemId }) {
     cart {
       id
       itemsCount
-      items {
-        edges {
-          node {
-            id
-            quantity
-          }
-        }
-      }
+      grandTotal
+      success
+      message
     }
   }
 }
 ```
 
-### Remove Item from Cart
+`removeItemsCart(input: { itemIds: [...] })` removes several items in one call.
+
+### Get the Cart
 
 ```graphql
-mutation {
-  removeCartItem(input: {
-    cartId: "your-cart-id"
-    cartItemId: "1"
-  }) {
-    cart {
-      id
-      itemsCount
-      items {
-        edges {
-          node { id }
-        }
-      }
-    }
-  }
-}
-```
-
-### Get Cart
-
-```graphql
-query {
-  cart(id: "your-cart-id") {
+query Cart {
+  cart {
     id
+    _id
+    cartToken
+    isGuest
     itemsCount
     itemsQty
-    grandTotal
     subtotal
+    formattedSubtotal
     taxTotal
-    shippingTotal
+    shippingAmount
     discountAmount
+    grandTotal
+    formattedGrandTotal
     couponCode
+    selectedShippingRate
+    selectedShippingRateTitle
+    paymentMethod
+    paymentMethodTitle
+    billingAddress
+    shippingAddress
+    haveStockableItems
+    success
+    message
     items {
       edges {
         node {
           id
+          _id
           productId
+          name
+          sku
+          productUrlKey
+          baseImage
           quantity
-          basePrice
-          totalPrice
-          product {
-            id
-            name
-            sku
-            images {
-              edges {
-                node { url }
-              }
-            }
-          }
+          canChangeQty
+          price
+          formattedPrice
+          total
+          formattedTotal
+          options
         }
       }
     }
-    address {
-      firstName
-      lastName
-      address
-      city
-      state
-      country
-      zipCode
+  }
+}
+```
+
+The query takes no arguments — it reads the cart the bearer token resolves to. `billingAddress`,
+`shippingAddress` and an item's `options` are `Iterable` scalars, so they take no subselection.
+
+### Merge a Guest Cart into a Customer Cart
+
+```graphql
+mutation MergeCart($guestCartToken: String, $cartId: Int) {
+  mergeCart(input: { guestCartToken: $guestCartToken, cartId: $cartId }) {
+    cart {
+      id
+      _id
+      isGuest
+      itemsCount
+      grandTotal
+      success
+      message
     }
   }
 }
 ```
 
-### Apply Coupon
+Run it with the customer's access token. The merge needs `guestCartToken` — a bare `cartId` is not
+enough. Passing `guestCartToken` to `createCustomerSession` does the same thing at sign-in.
+
+### Apply a Coupon
 
 ```graphql
-mutation {
-  applyCoupon(input: {
-    cartId: "your-cart-id"
-    couponCode: "SUMMER2024"
-  }) {
+mutation ApplyCouponCart($couponCode: String!) {
+  applyCouponCart(input: { couponCode: $couponCode }) {
     cart {
       id
       couponCode
       discountAmount
+      formattedDiscountAmount
       grandTotal
+      success
+      message
     }
   }
 }
 ```
 
-### Remove Coupon
+### Remove a Coupon
 
 ```graphql
-mutation {
-  removeCoupon(input: {
-    cartId: "your-cart-id"
-  }) {
+mutation RemoveCouponCart {
+  removeCouponCart(input: {}) {
     cart {
       id
       couponCode
       discountAmount
       grandTotal
+      success
+      message
     }
   }
 }
@@ -658,441 +884,588 @@ mutation {
 ### Estimate Shipping
 
 ```graphql
-mutation {
-  estimateShipping(input: {
-    cartId: "your-cart-id"
-    country: "US"
-    state: "CA"
-    zipCode: "90210"
-  }) {
-    shippingMethods {
-      edges {
-        node {
-          id
-          code
-          title
-          description
-          price
-          basePrice
-        }
-      }
+mutation EstimateShippingCart($country: String, $state: String, $postcode: String) {
+  estimateShippingCart(input: { country: $country, state: $state, postcode: $postcode }) {
+    cart {
+      id
+      shippingAmount
+      formattedShippingAmount
+      taxTotal
+      grandTotal
+      formattedGrandTotal
+      selectedShippingRate
+      selectedShippingRateTitle
+      success
+      message
     }
   }
 }
 ```
 
-### Move to Wishlist
+```json
+{ "country": "US", "state": "CA", "postcode": "90210" }
+```
+
+The estimate is applied to the cart and answers with the cart's new totals. Pass
+`shippingMethod` to estimate one specific rate. To list the rates themselves, use `shippingRates`.
+
+### Move Cart Items to the Wishlist
 
 ```graphql
-mutation {
-  moveToWishlist(input: {
-    cartId: "your-cart-id"
-    cartItemId: "1"
-  }) {
-    status
-    message
+mutation MoveItemsToWishlistCart($itemIds: Iterable!, $quantities: Iterable) {
+  moveItemsToWishlistCart(input: { itemIds: $itemIds, quantities: $quantities }) {
+    cart {
+      id
+      itemsCount
+      grandTotal
+      success
+      message
+    }
   }
 }
 ```
+
+```json
+{ "itemIds": [41], "quantities": { "41": 1 } }
+```
+
+This answers under `cart`, because it is a cart mutation — the cart is what changed. The mutation
+that goes the other way, `moveToCartWishlist`, answers under `wishlist`.
 
 ## Checkout
 
-Complete the checkout process and create orders.
+Checkout is four mutations on the same cart, in order: address, shipping method, payment method,
+place order. None of them takes a cart id.
 
-### Save Address
-
-```graphql
-mutation {
-  saveCustomerAddress(input: {
-    firstName: "John"
-    lastName: "Doe"
-    email: "john@example.com"
-    address: "123 Main Street"
-    city: "New York"
-    country: "US"
-    state: "NY"
-    zipCode: "10001"
-    phoneNumber: "2125551234"
-    defaultAddress: true
-  }) {
-    address {
-      id
-      firstName
-      lastName
-      address
-      city
-      state
-      country
-      zipCode
-    }
-  }
-}
-```
-
-### Set Shipping Method
+### Save the Checkout Address
 
 ```graphql
-mutation {
-  saveShippingMethod(input: {
-    cartId: "your-cart-id"
-    shippingMethodCode: "flatrate_flatrate"
-  }) {
+mutation SaveAddressCart($input: saveAddressCartInput!) {
+  saveAddressCart(input: $input) {
     cart {
       id
-      shippingMethodCode
-      shippingTotal
-      grandTotal
+      success
+      message
+      billingFirstName
+      billingLastName
+      billingEmail
+      billingAddress
+      billingCity
+      billingState
+      billingCountry
+      billingPostcode
+      shippingFirstName
+      shippingCity
     }
   }
 }
 ```
 
-### Get Payment Methods
+```json
+{
+  "input": {
+    "billingFirstName": "John",
+    "billingLastName": "Doe",
+    "billingEmail": "john@example.com",
+    "billingAddress": "123 Main Street",
+    "billingCity": "New York",
+    "billingState": "NY",
+    "billingCountry": "US",
+    "billingPostcode": "10001",
+    "billingPhoneNumber": "2125551234",
+    "useForShipping": true
+  }
+}
+```
+
+With `useForShipping: false`, pass the matching `shipping*` fields as well. The saved address reads
+back from the `cartAddress` query, and this mutation answers under `cart` even though the query is
+`cartAddress`.
+
+### List the Shipping Rates
 
 ```graphql
-query {
-  paymentMethods(cartId: "your-cart-id") {
-    edges {
-      node {
-        code
-        title
-        description
-        image
-        sortOrder
+query ShippingRates {
+  shippingRates {
+    id
+    code
+    carrier
+    carrierTitle
+    method
+    methodTitle
+    methodDescription
+    price
+    formattedPrice
+    basePrice
+  }
+}
+```
+
+### Set the Shipping Method
+
+```graphql
+mutation SetShippingMethodCart($shippingMethod: String!) {
+  setShippingMethodCart(input: { shippingMethod: $shippingMethod }) {
+    cart {
+      id
+      shippingMethod
+      success
+      message
+    }
+  }
+}
+```
+
+```json
+{ "shippingMethod": "flatrate_flatrate" }
+```
+
+A method the cart does not offer is refused with *Invalid or unavailable shipping method*, so take
+the value from `shippingRates` rather than hard-coding it.
+
+### List the Payment Methods
+
+```graphql
+query PaymentMethods {
+  paymentMethods {
+    id
+    method
+    title
+    description
+    icon
+    isAllowed
+    additionalData
+  }
+}
+```
+
+### Set the Payment Method
+
+```graphql
+mutation SetPaymentMethodCart($paymentMethod: String!) {
+  setPaymentMethodCart(input: { paymentMethod: $paymentMethod }) {
+    cart {
+      id
+      paymentMethod
+      paymentGatewayUrl
+      paymentRedirectUrl
+      paymentData
+      success
+      message
+    }
+  }
+}
+```
+
+```json
+{ "paymentMethod": "cashondelivery" }
+```
+
+`paymentCancelUrl`, `paymentFailureUrl` and `paymentSuccessUrl` tell a redirecting gateway where to
+send the shopper back.
+
+### Place the Order
+
+```graphql
+mutation PlaceOrderCart {
+  placeOrderCart(input: {}) {
+    cart {
+      id
+      success
+      message
+      orderId
+      redirect
+      redirectUrl
+      cartToken
+    }
+  }
+}
+```
+
+```json
+{
+  "data": {
+    "placeOrderCart": {
+      "cart": {
+        "id": "/api/shop/cart",
+        "success": true,
+        "message": "Order placed successfully",
+        "orderId": "41",
+        "redirect": false,
+        "redirectUrl": null,
+        "cartToken": null
       }
     }
   }
 }
 ```
 
-### Save Payment Method
+One mutation places the order for a guest and for a signed-in customer alike — the bearer token
+decides which. There is no separate guest order mutation. When the payment method redirects,
+`redirect` is `true` and `redirectUrl` is where to send the shopper; `initiatePaymentCart` and
+`confirmPaymentCart` handle a gateway that needs a session of its own.
 
-```graphql
-mutation {
-  savePaymentMethod(input: {
-    cartId: "your-cart-id"
-    method: "paypal"
-  }) {
-    status
-    message
-  }
-}
-```
-
-### Create Order
-
-**For Authenticated Customers:**
-```graphql
-mutation {
-  createOrder(input: {
-    cartId: "your-cart-id"
-    billingAddressId: "1"
-    shippingAddressId: "1"
-    shippingMethod: "flatrate_flatrate"
-    paymentMethod: "paypal"
-  }) {
-    order {
-      id
-      incrementId
-      status
-      grandTotal
-      shippingTotal
-      taxTotal
-      discountAmount
-      createdAt
-      items {
-        edges {
-          node {
-            id
-            productId
-            quantity
-            price
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-**For Guest Users:**
-```graphql
-mutation {
-  createGuestOrder(input: {
-    cartId: "your-cart-id"
-    billingAddress: {
-      firstName: "John"
-      lastName: "Doe"
-      email: "john@example.com"
-      address: "123 Main Street"
-      city: "New York"
-      country: "US"
-      state: "NY"
-      zipCode: "10001"
-      phoneNumber: "2125551234"
-    }
-    shippingMethod: "flatrate_flatrate"
-    paymentMethod: "paypal"
-  }) {
-    order {
-      id
-      incrementId
-      status
-      grandTotal
-      createdAt
-    }
-  }
-}
-```
+Read the thank-you text with `checkoutMessage(orderId:)`.
 
 ## Customers
 
-Manage customer profiles and accounts.
-
-### Customer Registration
+### Register a Customer
 
 ```graphql
-mutation {
-  createCustomer(input: {
-    firstName: "John"
-    lastName: "Doe"
-    email: "john@example.com"
-    password: "SecurePassword123!"
-    passwordConfirmation: "SecurePassword123!"
-  }) {
+mutation CreateCustomer($input: createCustomerInput!) {
+  createCustomer(input: $input) {
     customer {
       id
+      _id
       firstName
       lastName
       email
-      createdAt
+      phone
+      status
+      accessToken
+      expiresIn
+      refreshToken
+      message
     }
   }
 }
 ```
 
-### Customer Login
-
-```graphql
-mutation {
-  createLogin(input: {
-    email: "john@example.com"
-    password: "SecurePassword123!"
-  }) {
-    accessToken
-    customer {
-      id
-      firstName
-      lastName
-      email
-    }
+```json
+{
+  "input": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john@example.com",
+    "password": "SecurePassword123!",
+    "confirmPassword": "SecurePassword123!",
+    "subscribedToNewsLetter": true
   }
 }
 ```
 
-### Get Customer Profile
+Registration returns a token pair, so a newly registered customer is signed in. When email
+verification is on, finish with `confirmCustomerVerification`, and resend the mail with
+`resendCustomerVerification`.
+
+### Get the Customer Profile
 
 ```graphql
-query {
-  customer {
+query CustomerProfile {
+  customerProfile {
     id
+    _id
     firstName
     lastName
     email
+    phone
     gender
     dateOfBirth
-    createdAt
-    addresses {
-      edges {
-        node {
-          id
-          firstName
-          lastName
-          address
-          city
-          state
-          country
-          zipCode
-          defaultBilling
-          defaultShipping
-        }
+    image
+    status
+    isVerified
+    isSuspended
+    subscribedToNewsLetter
+    customerGroupId
+    customerGroupCode
+    customerGroupName
+    success
+    message
+  }
+}
+```
+
+Addresses are their own query rather than a field on the profile:
+
+```graphql
+query CustomerAddresses($first: Int) {
+  customerAddresses(first: $first) {
+    totalCount
+    edges {
+      node {
+        id
+        _id
+        firstName
+        lastName
+        address
+        city
+        state
+        country
+        postcode
+        phone
+        companyName
+        vatId
+        defaultAddress
       }
     }
   }
 }
 ```
 
-### Update Customer Profile
+### Update the Customer Profile
 
 ```graphql
-mutation {
-  updateCustomer(input: {
-    firstName: "Jane"
-    lastName: "Smith"
-    email: "jane@example.com"
-    gender: "Female"
-    dateOfBirth: "1990-05-15"
-  }) {
-    customer {
+mutation UpdateCustomerProfile($input: updateCustomerProfileInput!) {
+  updateCustomerProfile(input: $input) {
+    customerProfile {
       id
+      _id
       firstName
       lastName
       email
+      gender
+      dateOfBirth
+      subscribedToNewsLetter
+      success
+      message
     }
   }
 }
 ```
 
-### Change Password
-
-```graphql
-mutation {
-  changeCustomerPassword(input: {
-    oldPassword: "OldPassword123!"
-    newPassword: "NewPassword456!"
-    passwordConfirmation: "NewPassword456!"
-  }) {
-    status
-    message
+```json
+{
+  "input": {
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "email": "jane@example.com",
+    "gender": "Female",
+    "dateOfBirth": "1990-05-15"
   }
 }
 ```
 
-### Add Customer Address
+### Change the Password
+
+Changing the password is the profile mutation with the password fields, not a mutation of its own.
+`currentPassword` is required, and a wrong one is refused:
 
 ```graphql
-mutation {
-  addCustomerAddress(input: {
-    firstName: "John"
-    lastName: "Doe"
-    address: "456 Oak Avenue"
-    city: "Los Angeles"
-    state: "CA"
-    country: "US"
-    zipCode: "90001"
-    phoneNumber: "2105551234"
-    defaultBilling: false
-    defaultShipping: true
-  }) {
-    address {
+mutation ChangeCustomerPassword($input: updateCustomerProfileInput!) {
+  updateCustomerProfile(input: $input) {
+    customerProfile {
       id
-      firstName
-      address
-      city
-      defaultShipping
+      success
+      message
     }
   }
 }
 ```
 
-### Update Customer Address
+```json
+{
+  "input": {
+    "currentPassword": "OldPassword123!",
+    "password": "NewPassword456!",
+    "confirmPassword": "NewPassword456!"
+  }
+}
+```
+
+### Add a Customer Address
 
 ```graphql
-mutation {
-  updateCustomerAddress(input: {
-    addressId: "1"
-    firstName: "Jane"
-    lastName: "Smith"
-    address: "789 Pine Road"
-    city: "San Francisco"
-    state: "CA"
-    country: "US"
-    zipCode: "94102"
-  }) {
-    address {
+mutation CreateCustomerAddress($input: createCustomerAddressInput!) {
+  createCustomerAddress(input: $input) {
+    customerAddress {
       id
+      _id
+      addressId
       firstName
-      address
+      lastName
+      address1
       city
+      state
+      country
+      postcode
+      phone
+      defaultAddress
     }
   }
 }
 ```
 
-### Delete Customer Address
-
-```graphql
-mutation {
-  deleteCustomerAddress(input: {
-    addressId: "1"
-  }) {
-    status
-    message
+```json
+{
+  "input": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "address1": "456 Oak Avenue",
+    "address2": "Apt 3",
+    "city": "Los Angeles",
+    "state": "CA",
+    "country": "US",
+    "postcode": "90001",
+    "phone": "2105551234",
+    "defaultAddress": true
   }
 }
 ```
 
-### Forgot Password
+The street is `address1` and `address2` on the way in, and reads back as a single `address` on the
+`customerAddress` and `customerAddresses` queries. One `defaultAddress` flag replaces the old
+billing and shipping pair — which address is used for what is decided at checkout.
+
+### Update a Customer Address
 
 ```graphql
-mutation {
-  forgotPassword(input: {
-    email: "john@example.com"
-  }) {
-    status
-    message
+mutation UpdateCustomerAddress($input: updateCustomerAddressInput!) {
+  updateCustomerAddress(input: $input) {
+    customerAddress {
+      id
+      addressId
+      firstName
+      lastName
+      address1
+      city
+      state
+      postcode
+    }
   }
 }
 ```
 
-### Reset Password
-
-```graphql
-mutation {
-  resetPassword(input: {
-    token: "reset-token-from-email"
-    email: "john@example.com"
-    password: "NewPassword123!"
-    passwordConfirmation: "NewPassword123!"
-  }) {
-    status
-    message
+```json
+{
+  "input": {
+    "addressId": 1,
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "address1": "789 Pine Road",
+    "city": "San Francisco",
+    "state": "CA",
+    "country": "US",
+    "postcode": "94102"
   }
 }
 ```
 
-### Customer Logout
+`addressId` is the numeric id, not the IRI.
+
+### Delete a Customer Address
 
 ```graphql
-mutation {
-  createLogout(input: {}) {
-    status
-    message
+mutation DeleteCustomerAddress($addressId: Int!) {
+  deleteCustomerAddress(input: { addressId: $addressId }) {
+    customerAddress {
+      id
+    }
   }
 }
 ```
+
+This is the one delete on the storefront that answers with the id alone — there is nothing else left
+to report.
+
+### Request a Password Reset
+
+```graphql
+mutation RequestResetCustomerPassword($email: String!) {
+  requestResetCustomerPassword(input: { email: $email }) {
+    customerPassword {
+      id
+      success
+      message
+    }
+  }
+}
+```
+
+### Reset a Password with the Emailed Token
+
+```graphql
+mutation ResetCustomerPassword($input: resetCustomerPasswordInput!) {
+  resetCustomerPassword(input: $input) {
+    customerPassword {
+      id
+      success
+      message
+    }
+  }
+}
+```
+
+```json
+{
+  "input": {
+    "email": "john@example.com",
+    "token": "reset-token-from-email",
+    "password": "NewPassword123!",
+    "passwordConfirmation": "NewPassword123!"
+  }
+}
+```
+
+### Sign Out
+
+```graphql
+mutation DeleteCurrentCustomerSession($deviceToken: String) {
+  deleteCurrentCustomerSession(input: { deviceToken: $deviceToken }) {
+    customerSession {
+      id
+      success
+      message
+    }
+  }
+}
+```
+
+`deleteAllCustomerSession` ends every session and reports how many it `revoked`;
+`customerSessions` lists them, as a plain list rather than a connection.
+
+### Delete the Account
+
+```graphql
+mutation DeleteCustomerProfile($password: String!) {
+  deleteCustomerProfile(input: { password: $password }) {
+    customerProfile {
+      id
+      email
+      success
+      message
+    }
+  }
+}
+```
+
+Deleting an account needs the password, and is refused while the customer has a pending or
+processing order. The mutation answers with the whole profile shape, not the id alone.
 
 ## Orders
 
-Retrieve order information and history.
-
-### Get Customer Orders
+### Get the Customer's Orders
 
 ```graphql
-query {
-  customerOrders(first: 20) {
+query CustomerOrders($first: Int, $after: String, $status: String) {
+  customerOrders(first: $first, after: $after, status: $status) {
+    totalCount
     pageInfo {
       hasNextPage
       endCursor
     }
     edges {
+      cursor
       node {
         id
+        _id
         incrementId
         status
         grandTotal
-        itemsCount
-        createdAt
+        totalItemCount
+        totalQtyOrdered
         shippingMethod
-        paymentMethod
+        shippingTitle
+        createdAt
         items {
           edges {
             node {
               id
               productId
-              quantity
+              name
+              sku
+              qtyOrdered
               price
-              productName
+              total
             }
           }
         }
@@ -1102,49 +1475,59 @@ query {
 }
 ```
 
-### Get Order Details
+`status` filters on `pending`, `processing`, `completed`, `canceled`, `closed` or `fraud`.
+
+### Get an Order
 
 ```graphql
-query {
-  order(id: "1") {
+query CustomerOrder($id: ID!) {
+  customerOrder(id: $id) {
     id
+    _id
     incrementId
     status
     grandTotal
-    subtotal
-    taxTotal
-    shippingTotal
+    subTotal
+    taxAmount
+    shippingAmount
     discountAmount
     couponCode
+    shippingMethod
+    shippingTitle
     createdAt
-    billingAddress {
-      firstName
-      lastName
-      address
-      city
-      state
-      country
-      zipCode
+    payment {
+      id
+      method
+      methodTitle
     }
-    shippingAddress {
-      firstName
-      lastName
-      address
-      city
-      state
-      country
-      zipCode
+    addresses {
+      edges {
+        node {
+          id
+          addressType
+          firstName
+          lastName
+          address
+          city
+          state
+          country
+          postcode
+        }
+      }
     }
     items {
       edges {
         node {
           id
+          _id
           productId
-          productName
+          name
           sku
-          quantity
+          qtyOrdered
+          qtyShipped
+          qtyInvoiced
           price
-          totalPrice
+          total
         }
       }
     }
@@ -1152,18 +1535,23 @@ query {
       edges {
         node {
           id
-          status
+          _id
           carrierTitle
           trackNumber
+          totalQty
           createdAt
-          items {
-            edges {
-              node {
-                id
-                quantity
-              }
-            }
-          }
+        }
+      }
+    }
+    invoices {
+      edges {
+        node {
+          id
+          _id
+          incrementId
+          state
+          grandTotal
+          createdAt
         }
       }
     }
@@ -1171,50 +1559,55 @@ query {
 }
 ```
 
+A customer reads only their own orders — any other id is not found. `cancelCustomerOrder` and
+`reorderCustomerOrder` act on one.
+
 ## Reviews
 
-Browse and manage product reviews.
+Only approved reviews are returned. A `status` filter sent by a client is ignored.
 
-### Get Product Reviews
+### Get a Product's Reviews
 
 ```graphql
-query {
-  reviews(productId: "1", first: 20) {
+query ProductReviews($product_id: Int, $rating: Int, $first: Int) {
+  productReviews(product_id: $product_id, rating: $rating, first: $first) {
+    totalCount
     pageInfo {
       hasNextPage
       endCursor
     }
     edges {
+      cursor
       node {
         id
+        _id
+        name
         title
         rating
         comment
-        customerName
-        email
+        attachments
+        customerImageUrl
         status
         createdAt
-        productId
+        updatedAt
       }
     }
   }
 }
 ```
 
-### Create Product Review
+The same reviews are reachable from a product as its `approvedReviews` connection.
+`customerReviews` returns the signed-in customer's own reviews, whatever their status.
+
+### Write a Product Review
 
 ```graphql
-mutation {
-  createReview(input: {
-    productId: "1"
-    title: "Great Product!"
-    rating: 5
-    comment: "Excellent quality and fast shipping."
-    name: "John Doe"
-    email: "john@example.com"
-  }) {
-    review {
+mutation CreateProductReview($input: createProductReviewInput!) {
+  createProductReview(input: $input) {
+    productReview {
       id
+      _id
+      name
       title
       rating
       comment
@@ -1225,32 +1618,83 @@ mutation {
 }
 ```
 
+```json
+{
+  "input": {
+    "productId": 12,
+    "title": "Great product",
+    "rating": 5,
+    "comment": "Excellent quality and fast shipping.",
+    "name": "John Doe",
+    "email": "john@example.com"
+  }
+}
+```
+
+A new review starts as `pending`, so it will not appear in `productReviews` until it is approved.
+`updateProductReview` and `deleteProductReview` act on the customer's own reviews.
+
 ## Wishlist
 
-Manage customer wishlists.
+A wishlist row holds one product, so adding and removing act on rows rather than on a single
+wishlist object.
 
-### Add to Wishlist
+### Add a Product to the Wishlist
 
 ```graphql
-mutation {
-  addToWishlist(input: {
-    productId: "1"
-  }) {
-    status
-    message
+mutation CreateWishlist($productId: Int!) {
+  createWishlist(input: { productId: $productId }) {
     wishlist {
       id
-      items {
-        edges {
-          node {
-            id
-            productId
-            product {
-              id
-              name
-              price
-            }
-          }
+      _id
+      message
+      product {
+        id
+        name
+        price
+        formattedPrice
+      }
+      createdAt
+    }
+  }
+}
+```
+
+`toggleWishlist(input: { productId })` adds the product if it is absent and removes it if it is
+there, which is what a heart icon wants.
+
+### Get the Wishlist
+
+```graphql
+query Wishlists($first: Int, $after: String, $sort: String, $order: String) {
+  wishlists(first: $first, after: $after, sort: $sort, order: $order) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      cursor
+      node {
+        id
+        _id
+        shared
+        movedToCart
+        createdAt
+        product {
+          id
+          _id
+          name
+          sku
+          price
+          formattedPrice
+          urlKey
+          baseImageUrl
+          isSaleable
+        }
+        channel {
+          id
+          code
         }
       }
     }
@@ -1258,26 +1702,147 @@ mutation {
 }
 ```
 
-### Get Wishlist
+`sort` is `id` or `created_at`, and `order` is `asc` or `desc`. `wishlist(id:)` reads one row.
+
+### Remove a Product from the Wishlist
 
 ```graphql
-query {
-  wishlist {
+mutation DeleteWishlist($id: ID!) {
+  deleteWishlist(input: { id: $id }) {
+    wishlist {
+      id
+      _id
+      message
+    }
+  }
+}
+```
+
+`deleteAllWishlist(input: {})` empties the wishlist and reports how many rows it removed.
+
+### Move a Wishlist Item to the Cart
+
+```graphql
+mutation MoveToCartWishlist($wishlistItemId: Int!, $quantity: Int) {
+  moveToCartWishlist(input: { wishlistItemId: $wishlistItemId, quantity: $quantity }) {
+    wishlist {
+      id
+      message
+      success
+      itemsCount
+      grandTotal
+    }
+  }
+}
+```
+
+The key is `wishlist`, after the mutation's own resource suffix, even though what it returns
+describes the cart.
+
+## Store Data
+
+### Get the Default Channel
+
+```graphql
+query DefaultChannel {
+  defaultChannel {
     id
-    items {
-      edges {
-        node {
-          id
-          productId
-          addedAt
-          product {
-            id
-            name
-            sku
-            price
-            images {
-              edges {
-                node { url }
+    _id
+    code
+    name
+    description
+    hostname
+    theme
+    timezone
+    logoUrl
+    faviconUrl
+    rootCategoryId
+    defaultLocaleId
+    baseCurrencyId
+    locales
+    currencies
+    inventorySources
+    isMaintenanceOn
+    maintenanceModeText
+  }
+}
+```
+
+`locales`, `currencies` and `inventorySources` are `Iterable` scalars. `channel(id:)` reads one
+channel by IRI and `channels` lists them with their locales and currencies as connections.
+
+### Get the Storefront Configuration
+
+`storeConfig` returns, in one call, the settings a client needs before it can render anything —
+which features are on, how prices are displayed, and what the catalog, cart and checkout allow. It
+takes no arguments and answers for the current channel and locale.
+
+```graphql
+query StoreConfig {
+  storeConfig {
+    id
+    channel
+    locale
+    weightUnit
+    categoryView
+    listingMode
+    productsPerPage
+    defaultSortBy
+    guestCheckoutEnabled
+    miniCartEnabled
+    cartPageEnabled
+    compareEnabled
+    wishlistEnabled
+    customerReviewEnabled
+    guestReviewEnabled
+    newsletterEnabled
+    emailVerificationRequired
+    estimateShippingEnabled
+    minimumOrderEnabled
+    minimumOrderAmount
+    minimumOrderMessage
+    searchMinQueryLength
+    searchMaxQueryLength
+    imageSearchEnabled
+    socialLoginProviders
+    taxCartDisplayPrices
+    taxCartDisplaySubtotal
+    taxCartDisplayShipping
+    returnWindowDays
+    returnPolicy
+    gdprEnabled
+    euWithdrawalEnabled
+    footerCopyright
+    storeInformation
+  }
+}
+```
+
+`socialLoginProviders`, `socialShareProviders`, `storeInformation`, `richSnippets`,
+`returnAllowedFileTypes` and `returnAllowedProductTypes` are `Iterable` scalars, so they take no
+subselection. There are around a hundred fields in all — select only what the screen needs.
+
+### Get the Countries and Their States
+
+```graphql
+query Countries($first: Int) {
+  countries(first: $first) {
+    totalCount
+    edges {
+      node {
+        id
+        _id
+        code
+        name
+        states {
+          edges {
+            node {
+              id
+              _id
+              code
+              defaultName
+              translation {
+                defaultName
               }
             }
           }
@@ -1288,86 +1853,134 @@ query {
 }
 ```
 
-### Remove from Wishlist
+### Get the Available Locales
 
 ```graphql
-mutation {
-  removeFromWishlist(input: {
-    wishlistItemId: "1"
-  }) {
-    status
-    message
-  }
-}
-```
-
-## Utilities
-
-### Get Countries and States
-
-```graphql
-query {
-  countries {
+query Locales($first: Int) {
+  locales(first: $first) {
+    totalCount
     edges {
       node {
         id
+        _id
         code
         name
-        states {
-          edges {
-            node {
-              id
-              code
-              defaultName
-            }
-          }
-        }
+        direction
+        logoUrl
       }
     }
   }
 }
 ```
 
-### Get Default Channel
+### Resolve a Storefront URL
 
 ```graphql
-query {
-  channel(code: "default") {
+query UrlResolver($path: String!) {
+  urlResolver(path: $path) {
     id
-    code
-    name
-    currencyCode
-    localeCode
-    rootCategoryId
+    path
+    type
+    entityId
+    targetPath
+    redirectType
   }
 }
 ```
 
-### Get Available Locales
+```json
+{ "path": "electronics/smartphones" }
+```
 
-```graphql
-query {
-  locales {
-    edges {
-      node {
-        id
-        code
-        name
+One call tells a headless storefront whether a path is a category, a product or a redirect, and
+which row to fetch next. For a redirect, `targetPath` is where to send the shopper and
+`redirectType` is the status to send.
+
+## Error Handling
+
+GraphQL answers with `200` and an `errors` array for most failures. The storefront key and the
+bearer token are checked before the query runs, so those refusals carry an HTTP status of their own
+as well.
+
+### A Missing or Invalid Storefront Key
+
+```json
+{
+  "message": "The storefront key is missing.",
+  "error": "missing_key",
+  "header_name": "X-STOREFRONT-KEY",
+  "errors": [
+    {
+      "message": "The storefront key is missing.",
+      "extensions": {
+        "code": "UNAUTHENTICATED"
       }
     }
-  }
+  ]
 }
 ```
 
----
+### An Expired Customer Token
 
-**💡 Pro Tips:**
-- Use pagination for large result sets
-- Cache category trees for faster navigation
-- Implement optimistic UI updates for cart changes
-- Load high-resolution product images only when needed
+```json
+{
+  "message": "The access token has expired. Refresh it to continue.",
+  "error": "access_token_expired",
+  "errors": [
+    {
+      "message": "The access token has expired. Refresh it to continue.",
+      "extensions": {
+        "code": "access_token_expired",
+        "status": 401
+      }
+    }
+  ]
+}
+```
 
-**📚 Related Documentation:**
-- 🔐 [Authentication](/api/graphql-api/authentication)
-- 💻 [Integration Guides (GraphQL)](/api/graphql-api/integrations)
-- 🎯 [Best Practices](/api/graphql-api/best-practices)
+Refresh with `refreshCustomerSession` and retry once. The codes you may see are
+`access_token_expired`, `unauthenticated`, `refresh_token_invalid`, `invalid_credentials`,
+`account_inactive`, `account_unverified`, `too_many_login_attempts`, `too_many_refresh_requests`
+and `rate_limit_exceeded`. Login, registration, social login, refresh and the password operations
+never refuse a request for a stale bearer, so a client can always sign in again.
+
+### A Rejected Field or Business Rule
+
+```json
+{
+  "errors": [
+    {
+      "message": "Invalid or unavailable shipping method"
+    }
+  ]
+}
+```
+
+A rejected input, an unknown id and a refused state change all arrive this way, with `data` null for
+the field that failed. See [Errors](/api/errors) for the full catalog.
+
+## Scope Headers and Limits
+
+Three optional headers set the scope a request is read in. `X-Channel` takes a channel code,
+`X-Locale` a locale code and `X-Currency` a currency code; a locale or currency the channel does not
+offer falls back to the channel's default. An **unknown `X-Channel` is now rejected with
+`400 invalid_channel`** rather than ignored, which is a breaking change for any client that sent a
+stale code. The `locale` and `channel` arguments on `products` and `product` do the same thing for
+one query.
+
+- `first` is capped at 50 on every list, and `first: 0` returns an empty page.
+- Query complexity is capped at 400 and query depth at 20.
+- A `GET` carrying a `query` parameter needs the storefront key, exactly like a `POST`. Opening the
+  playground does not.
+- A `429` carries `Retry-After`.
+
+## Related Documentation
+
+- [Authentication](/api/graphql-api/authentication)
+- [Storefront API Key Management Guide](/api/storefront-api-key-management-guide)
+- [Identifiers](/api/graphql-api/identifiers)
+- [Pagination](/api/graphql-api/pagination)
+- [GraphQL Playground](/api/graphql-api/playground)
+- [Integration Guides (GraphQL)](/api/graphql-api/integrations)
+- [Admin API Reference](/api/graphql-api/admin-api)
+- [Best Practices](/api/graphql-api/best-practices)
